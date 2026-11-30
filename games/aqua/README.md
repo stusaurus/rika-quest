@@ -27,7 +27,7 @@ node games/aqua/browser-test.cjs   # Playwright と Chromium/WebKit が必要
 ## 第6ステージ
 スポイトのゴムを押して空気を出し、先を色水につけて手をはなすと吸い上げられます。容器に移したら、はじめからの動作を繰り返して2種類の目盛りをそろえます。
 
-開発中。第7ステージと、iPad実機・授業での検証はこれからです。公開・mainへのマージはしません。
+iPad実機と授業での使用は未検証です。既存ゲーム、main、本番公開は変更しません。
 
-### Stage 7: 水の文明を復活させろ
-Close the archive lid, admit air at the top of the reservoir, route the junction to the wheel and open the gate. The dry manuscript is a constraint, not a score bonus. Wrong branches consume water and are reversible. The city and bridge light up at the endpoint, with a link-back folio of six discoveries. All seven now have playable paths; current browser and touch evidence is in the isolated PR Actions run. No iPad hardware is implied.
+## 第7ステージ
+古文書を守るふた、貯水そうの空気口、分かれ道の接続を調べます。水が庭やつながっていない水路に流れると貯水量が減り、やり直せます。町を復活させると、これまでの発見を見返せます。全ステージの通し検証結果は Draft PR の Actions を参照してください。

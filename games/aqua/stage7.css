@@ -1,4 +1,4 @@
-#cityScene{display:block;width:100%;height:auto;max-height:62vh;user-select:none}
+#cityScene{display:block;width:100%;height:auto;max-height:62vh;user-select:none;touch-action:none}
 #cityScene [role=button]{cursor:pointer}
 #cityScene [role=button]:focus-visible{outline:3px solid #ffdd8c;outline-offset:3px}
 #cityScene #junction7{touch-action:none;cursor:grab}

@@ -20,7 +20,15 @@ async function playStage7({p,swipe,capture,width}){
  else{
   const svg=p.locator('#cityScene');await svg.scrollIntoViewIfNeeded();
   const [a,b]=await svg.evaluate((s)=>[[520,369],[617,333]].map(([x,y])=>{const q=s.createSVGPoint();q.x=x;q.y=y;const t=q.matrixTransform(s.getScreenCTM());return [t.x,t.y]}));
+  const picked=await p.evaluate(([x,y])=>document.elementFromPoint(x,y)?.closest('[role=button]')?.id??null,a);
+  A.equal(picked,'junction7');
+  await p.locator('#junction7').evaluate(e=>{
+   const log=[];window.__qaJunction=log;
+   for(const t of ['pointerdown','pointerup','pointercancel','lostpointercapture'])e.addEventListener(t,v=>log.push([v.type,v.pointerType]),{once:true});
+  });
   await swipe(a,b,22);
+  try{await p.waitForFunction(()=>document.querySelector('[data-hose="wheel"]').getAttribute('aria-pressed')==='true',null,{timeout:2500})}
+  catch(e){throw new Error('junction input: '+JSON.stringify(await p.evaluate(()=>window.__qaJunction)),{cause:e})}
  }
  A.equal(await p.locator('[data-hose="wheel"]').getAttribute('aria-pressed'),'true');
  await capture('stage7-workshop');

@@ -10,7 +10,7 @@
  bookWet:'古文書がぬれた。水と古文書を元に戻し、ふたを確かめよう。',
  turning:'水が水車を回している。町の明かりを見てみよう。',
  empty:'貯水そうが空になった。水を戻し、水路を確かめよう。',
- restored:'古文書は無事。水車が回り、町と橋に明かりが戻った。'
+ restored:'古文書は無事。水車が回って、町と橋に明かりが戻った。'
  };
  const pressed=(id,value)=>$(id).setAttribute('aria-pressed',String(value));
  const attrs=(id,o)=>{for(const [k,v] of Object.entries(o))$(id).setAttribute(k,v)};
@@ -33,7 +33,7 @@
   attrs('junctionArm7',{d:'M512 369'+({wheel:'L554 334',garden:'L554 391',none:'h43'})[s.hose]});
   const running=s.flow&&s.vent&&s.reservoir>0;
   for(const [id,on] of [['riverWheel',s.hose==='wheel'],['riverGarden',s.hose==='garden'],['spill7',s.hose==='none']]){
-   attrs(id,{opacity:(running&&on ? .95 : s.city&&id==='riverWheel' ? .64 : 0)});
+   attrs(id,{opacity:(running&&on ? .95 : 0)});
    $(id).classList.toggle('running',running&&on);
   }
   attrs('cityWheel7',{transform:'translate(710 334) rotate('+s.turbine*47+')'});
@@ -45,7 +45,7 @@
   attrs('cityVentSvg',{'aria-label':s.vent?'貯水そうの空気口を閉める':'貯水そうの空気口を開ける'});
   $('plug7').textContent=s.seal?'古文書：ふたを開ける':'古文書：ふたを閉める';
   $('vent7').textContent=s.vent?'空気口：閉める':'空気口：開ける';
-  $('valve7').textContent=s.flow?'水門を閉める':'水門を開ける';
+  $('valve7').textContent=s.city?'水門：閉じている':s.flow?'水門を閉める':'水門を開ける';
   $('retry7').textContent=s.city?'この神殿をもう一度':'水と古文書を元に戻す';
   for(const b of document.querySelectorAll('[data-hose]')){b.setAttribute('aria-pressed',String(b.dataset.hose===s.hose));b.disabled=s.city}
   for(const id of ['plug7','vent7','valve7'])$(id).disabled=s.city;
