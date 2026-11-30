@@ -1,0 +1,22 @@
+(function(r,f){if(typeof module==='object'&&module.exports)module.exports=f();else r.AquaSignal=f()})(globalThis,()=>{
+ 'use strict';
+ // Fictional fixed signal machine, tokens remain in a closed guide. These
+ // normalized values are game balances, not pressures or dimensions.
+ const target=Object.freeze({first:[.32,.57],second:[.67,.86]});
+ const clamp=(v,a,b)=>Math.max(a,Math.min(v,b));
+ function compress({rear=0,front=true,seal=true}={}){
+  if(!Number.isFinite(rear))throw new RangeError('invalid piston state');
+  const f=clamp(rear,0,1),held=front&&seal;
+  return {rear:f,pocket:held?1-.54*f:1,stored:held?Math.max(0,f-.11):0,front,seal};
+ }
+ function cycle(held,lane){
+  const s=compress(held);const region=target[lane];if(!region)throw new RangeError('unknown signal lane');
+  const transfer=clamp(s.stored/.89,0,1);
+  if(!s.front)return {transfer:0,pulse:false,hit:false,note:'noFront'};
+  if(!s.seal)return {transfer:0,pulse:false,hit:false,note:'leak'};
+  if(transfer<.12)return {transfer,hit:false,pulse:false,note:'small'};
+  const hit=transfer>=region[0]&&transfer<=region[1];
+  return {transfer,pulse:true,hit,note:hit?'hit':transfer<region[0]?'short':'over'};
+ }
+ return {compress,cycle};
+});

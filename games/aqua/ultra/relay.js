@@ -1,0 +1,60 @@
+(() => {
+'use strict';
+const M=window.AquaSignal,$=v=>document.getElementById(v),scene=$('relay'),knob=$('rearKnob'),key='rika-quest.aqua.ultra4.v1',reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const fresh=()=>({lane:'first',front:true,seal:true,active:[]});
+let s=fresh(),rear=0,drag=null,running=false,anim=0,mark={x:373,y:219};
+try{const j=JSON.parse(localStorage.getItem(key));if(j&&['first','second'].includes(j.lane)&&Array.isArray(j.active)&&typeof j.seal==='boolean'&&typeof j.front==='boolean')s=j;}catch{}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(s));}catch{}};
+const msg=t=>$('relayNote').textContent=t;
+const clamp=v=>Math.min(1,Math.max(0,v));
+const dock=()=>({x:373,y:219});
+function paint(){
+ const m=M.compress({rear,seal:s.seal,front:s.front}),x=209+rear*116;
+ scene.dataset.pocket=String(m.pocket);
+ knob.setAttribute('transform',`translate(${x-209} 0)`);knob.setAttribute('aria-valuenow',String(Math.round(rear*100)));
+ $('sealedSpace').setAttribute('d',s.front&&s.seal&&!running?`M${x+20} 191H355v58H${x+20}Z`:'');
+ $('frontMarker').toggleAttribute('hidden',!s.front);$('frontMarker').setAttribute('transform',`translate(${mark.x} ${mark.y})`);
+ $('gateValve').style.opacity=s.seal?'1':'.55';
+ $('relayMeter').style.width=100*rear+'%';
+ $('relayLevel').textContent=rear===0?'まだ押していない':rear<.39?'弱い':rear<.68?'中くらい':'強い';
+ $('relayFront').textContent=s.front?'前の玉をはずす':'前の玉を入れる';$('relayFront').setAttribute('aria-pressed',String(s.front));
+ $('relaySeal').textContent=s.seal?'空気の口を開ける':'空気の口を閉じる';$('relaySeal').setAttribute('aria-pressed',String(s.seal));
+ for(const i of ['first','second'])$(i).setAttribute('aria-pressed',String(s.lane===i));
+ $('nearSeal').classList.toggle('lit',s.active.includes('first'));$('farSeal').classList.toggle('lit',s.active.includes('second'));
+ document.documentElement.dataset.relayWon=String(s.active.length===2);$('relayWon').hidden=s.active.length<2;
+ $('relayFire').disabled=running;$('forceUp').disabled=running;$('forceDown').disabled=running;
+}
+function move(n){if(running||s.active.length===2)return;rear=clamp(n);mark=dock();paint();}
+function release(){
+ if(running||s.active.length===2)return;
+ const q=M.cycle({rear,front:s.front,seal:s.seal},s.lane);rear=0;mark=dock();
+ const say={noFront:'前の玉がなく、間に空気をとじこめられなかった。',leak:'開いた口から空気が出て、前の玉は動かなかった。',small:'押し方が弱く、前の玉はほとんど動かなかった。',short:'前の玉は動いたけれど、印まで届かなかった。',over:'印より先まで動いた。今度は少し弱く押してみよう。',hit:'ちぢんだ空気がもどり、前の玉が印を動かした。'};
+ if(!q.pulse){msg(say[q.note]);paint();return;}
+ running=true;paint();const t0=performance.now();
+ // Normalized travel is only rendered inside the glass guide.
+ const goalX=q.hit?(s.lane==='first'?524:650):373+344*q.transfer;
+ const goalY=s.lane==='first'?239:185;
+ function go(now){
+  const t=reduce.matches?1:clamp((now-t0)/610);
+  const eased=1-(1-t)**2;
+  mark={x:373+(goalX-373)*eased,y:219+(goalY-219)*clamp((eased-.57)*2.5)};paint();
+  if(t<1)anim=requestAnimationFrame(go);else{
+   running=false;
+   if(q.hit&&!s.active.includes(s.lane))s.active.push(s.lane);
+   msg(s.active.length===2?'二つの印が光って、橋が下りた！':say[q.note]);paint();save();
+  }
+ }
+ anim=requestAnimationFrame(go);
+}
+function point(e){const p=scene.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(scene.getScreenCTM().inverse());}
+scene.onpointerdown=e=>{if(drag||running||(e.pointerType==='mouse'&&e.button!==0)||!e.target.closest('#rearKnob'))return;e.preventDefault();drag={id:e.pointerId,x:point(e).x,v:rear};try{scene.setPointerCapture(e.pointerId);}catch{}};
+document.addEventListener('pointermove',e=>{if(e.pointerId===drag?.id)move(drag.v+(point(e).x-drag.x)/116);});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(ev,e=>{if(e.pointerId===drag?.id){const q=drag;drag=null;if(ev==='pointercancel')move(q.v);}});
+knob.onkeydown=e=>{const a={ArrowRight:rear+.1,ArrowLeft:rear-.1,Home:0,End:1}[e.key];if(a!==undefined){e.preventDefault();move(a);}else if(e.key==='Enter'||e.key===' '){e.preventDefault();release();}};
+$('forceDown').onclick=()=>move(Math.round((rear-.1)*100)/100);$('forceUp').onclick=()=>move(Math.round((rear+.1)*100)/100);$('relayFire').onclick=release;
+for(const i of ['first','second'])$(i).onclick=()=>{if(running)return;s.lane=i;mark=dock();paint();save();};
+$('relayFront').onclick=()=>{if(running)return;s.front=!s.front;mark=dock();paint();save();};
+$('relaySeal').onclick=()=>{if(running)return;s.seal=!s.seal;paint();save();};
+$('relayReset').onclick=()=>{if(!confirm('第4の神殿をやり直す？'))return;if(anim)cancelAnimationFrame(anim);running=false;drag=null;s=fresh();rear=0;mark=dock();msg('後ろの玉を押して、間の空気を見よう。');paint();save();};
+paint();scene.dataset.ready='true';
+})();

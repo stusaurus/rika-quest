@@ -1,0 +1,35 @@
+const A=require('node:assert/strict'),{join}=require('node:path'),{pathToFileURL}=require('node:url'),{mkdirSync}=require('node:fs');
+const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
+(async()=>{
+ const eng=process.env.ENGINE||'chromium',b=await pw[eng].launch();
+ try{for(const width of [834,390]){
+  const p=await b.newPage({viewport:{width,height:width===834?1112:844},hasTouch:true});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.goto(pathToFileURL(join(__dirname,'relay.html')).href);
+  const click=id=>p.locator('#'+id).click(),loc=id=>p.locator('#'+id),scene=loc('relay');
+  A.equal(await scene.getAttribute('data-ready'),'true');
+  const note=loc('relayNote'),front=loc('frontMarker'),knob=loc('rearKnob');
+  async function drag(rear){
+   await scene.scrollIntoViewIfNeeded();
+   const [u,v]=await scene.evaluate((s,v)=>[[209,220],[209+116*v,220]].map(([x,y])=>{const z=s.createSVGPoint();z.x=x;z.y=y;const a=z.matrixTransform(s.getScreenCTM());return [a.x,a.y]}),rear);
+   if(eng==='chromium'){
+    const d=await p.context().newCDPSession(p);await d.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:u[0],y:u[1]}]});
+    for(let i=1;i<=18;i++)await d.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:u[0]+(v[0]-u[0])*i/18,y:u[1]}]});
+    await d.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await d.detach();
+   }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps:18});await p.mouse.up();}
+  }
+  const shot=async n=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'.png'),animations:'disabled'});}};
+  const advance=async n=>{for(let i=0;i<n;i++)await click('forceUp');};
+  const releaseAndSettle=async()=>{await click('relayFire');await p.waitForFunction(()=>!document.getElementById('relayFire').disabled);};
+  let init=await loc('sealedSpace').getAttribute('d');
+  await click('relaySeal');await advance(5);await releaseAndSettle();A.match(await note.textContent(),/空気が出て/);
+  await click('relaySeal');await click('relayFront');A.equal(await front.isVisible(),false);await advance(8);await releaseAndSettle();A.match(await note.textContent(),/前の玉がなく/);
+  await click('relayFront');await drag(.52);A.ok(+await knob.getAttribute('aria-valuenow')>=46);A.notEqual(await loc('sealedSpace').getAttribute('d'),init);await shot('relay-compression');
+  await releaseAndSettle();A.match(await loc('nearSeal').getAttribute('class'),/lit/);A.equal(await loc('relayWon').isVisible(),false);
+  await click('second');await advance(3);await releaseAndSettle();A.match(await note.textContent(),/届かなかった/);
+  await knob.focus();for(let i=0;i<8;i++)await p.keyboard.press('ArrowRight');await p.keyboard.press('Enter');
+  await loc('relayWon').waitFor();await shot('relay-bridge');await p.reload();A.equal(await loc('relayWon').isVisible(),true);
+  p.once('dialog',d=>d.accept());await click('relayReset');A.equal(await loc('relayWon').isVisible(),false);A.equal(await loc('sealedSpace').getAttribute('d'),init);
+  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);A.deepEqual(errors,[]);
+  console.log(eng,width,'relay offline sealed pocket, missing marker and leak, physical slide, both goals, reload reset');await p.close();
+ }}finally{await b.close();}
+})().catch(e=>{console.error(e);process.exit(1)});
