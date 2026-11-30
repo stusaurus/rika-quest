@@ -71,5 +71,5 @@ html[data-shaft-open=true] .shaftWinPose{display:block;left:74%;bottom:53%}
 html[data-shaft-open=true] .shaftActor{visibility:hidden}
 #readings{margin:7px 0 0;padding-left:1.15em;font-size:.86rem;color:#dfd8c1}
 #shaftReset{margin-left:auto}
-@media(max-width:550px){.plungerHit{height:114px;y:121px}.pinHit{r:53}.controls button{font-size:.79rem;padding-inline:7px}}
+@media(max-width:550px){.controls button{font-size:.79rem;padding-inline:7px}}
 @media(prefers-reduced-motion:reduce){#shaftGate,#circuitCore{transition:none}}

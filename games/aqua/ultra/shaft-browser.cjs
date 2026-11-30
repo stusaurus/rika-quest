@@ -18,6 +18,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   }
   const shot=async n=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'.png'),animations:'disabled'});}};
   A.deepEqual(errors,[]);A.equal(await svg.getAttribute('data-ready'),'true');
+  for(const selector of ['.plungerHit', '.pinHit']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}
   A.equal(await notes.isVisible(),false);A.equal(await p.locator('#nextRelay').isVisible(),false);
   await shot('shaft-initial');
   await drag([220,180],[220,262]);A.equal(await input.getAttribute('aria-valuenow'),'100',JSON.stringify({eng,width,errors}));A.ok(+await gel.getAttribute('height')<90);A.match(await notes.textContent(),/空気/);

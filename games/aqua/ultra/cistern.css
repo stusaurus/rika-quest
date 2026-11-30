@@ -51,5 +51,5 @@ html[data-open=true] .cisternTyranon{visibility:hidden}
 #gateTunnel,.farGlow{pointer-events:none}
 html[data-open=true] .farGlow{animation:gate-glow 1.3s ease-out both}
 @keyframes gate-glow{0%{opacity:.14}55%{opacity:.74}100%{opacity:.44}}
-@media(max-width:530px){.pumpHit{height:118px;y:-58px;width:120px;x:149px}.hoseHit{r:59}}
+
 @media(prefers-reduced-motion:reduce){html[data-open=true] .cisternJoy,html[data-open=true] .farGlow{animation:none}}

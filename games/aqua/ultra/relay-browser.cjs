@@ -6,7 +6,8 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   const p=await b.newPage({viewport:{width,height:width===834?1112:844},hasTouch:true});const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(pathToFileURL(join(__dirname,'relay.html')).href);
   const click=id=>p.locator('#'+id).click(),loc=id=>p.locator('#'+id),scene=loc('relay');
-  A.equal(await scene.getAttribute('data-ready'),'true');A.equal(await loc('nextReservoir').isVisible(),false);
+  A.equal(await scene.getAttribute('data-ready'),'true');
+  for(const selector of ['.rearHit']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}A.equal(await loc('nextReservoir').isVisible(),false);
   const note=loc('relayNote'),front=loc('frontMarker'),knob=loc('rearKnob');
   async function drag(rear){
    await scene.scrollIntoViewIfNeeded();

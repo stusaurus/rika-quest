@@ -9,6 +9,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  const stroke=async()=>{await pump.click();await pump.click();};
  const airIs=n=>p.waitForFunction(v=>document.querySelector('#vesselState').dataset.air===String(v),n);
  await airIs(0);
+  for(const selector of ['.pumpHit', '.hoseHit']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}
  await stroke();A.match(await p.locator('#clue').textContent(),/ポンプの口/);
  await h.click();await stroke();await p.waitForFunction(()=>!document.querySelector('#effects2').childElementCount);await airIs(0);
  A.equal(await p.locator('#nextShaft').isVisible(),false);
