@@ -16,3 +16,21 @@ test('a disconnected circuit never moves, a locked out piston stays pinned, remo
  A.equal(M.atForce('air',0).compressed,0);
  A.throws(()=>M.drive('liquid',30));
 });
+test('the shipped controller can apply pointer input through the exported model',()=>{
+ const fs=require('node:fs'),vm=require('node:vm'),p=require('node:path');
+ const read=f=>fs.readFileSync(p.join(__dirname,f),'utf8'),events=new Map();
+ const nodes=Object.fromEntries(Array.from(read('shaft.html').matchAll(/\bid="([\w-]+)"/g),m=>[m[1],node(m[1])]));
+ function node(id){return {id,style:{},dataset:{},attr:{},classList:{toggle(){}},setAttribute(k,v){this.attr[k]=v},replaceChildren(){},addEventListener(n,f){events.set(id+':'+n,f);}}}
+ const document={...node('doc'),getElementById:id=>nodes[id],documentElement:node('html'),createElement:node};
+ vm.runInNewContext(read('shaft.js'),{window:{AquaShaft:M},document,localStorage:{getItem(){},setItem(){}},confirm:()=>true});
+ A.equal(nodes.shaft.dataset.ready,'true');
+ nodes.shaft.createSVGPoint=()=>({matrixTransform(){return this;}});
+ nodes.shaft.getScreenCTM=()=>({inverse(){}});
+ const ev=y=>({target:{closest:()=>true},button:0,pointerType:'mouse',pointerId:1,clientX:220,clientY:y,preventDefault(){}});
+ events.get('shaft:pointerdown')(ev(177));events.get('doc:pointermove')(ev(260));events.get('doc:pointerup')(ev(260));
+ A.equal(nodes.shaftPlunger.attr['aria-valuenow'],'100');
+ A.ok(+nodes.mediumFill.attr.height<90);
+ nodes.release.onclick();A.equal(nodes.mediumFill.attr.height,118);
+ nodes.water.onclick();nodes.press.onclick();A.ok(+nodes.mediumFill.attr.height>115);
+ nodes.pin.onclick();nodes.press.onclick();A.equal(nodes.shaftPassed.hidden,false);
+});

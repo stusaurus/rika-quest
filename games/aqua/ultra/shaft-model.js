@@ -24,5 +24,5 @@
  function paired(readings){
   return readings.some(a=>a.medium==='air'&&a.force>=.5&&readings.some(b=>b.medium==='water'&&Math.abs(a.force-b.force)<=.08));
  }
- return {STROKE,LANDING,LOAD,atForce,drive,paired};
+ return {STROKE,LANDING,LOAD,atForce,drive,paired,clamp};
 });
