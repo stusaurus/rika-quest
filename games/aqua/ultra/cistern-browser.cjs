@@ -11,6 +11,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  await airIs(0);
  await stroke();A.match(await p.locator('#clue').textContent(),/ポンプの口/);
  await h.click();await stroke();await p.waitForFunction(()=>!document.querySelector('#effects2').childElementCount);await airIs(0);
+ A.equal(await p.locator('#nextShaft').isVisible(),false);
  const stage=p.locator('#stageScene');
  async function drag(a,b,steps=16){
   await stage.scrollIntoViewIfNeeded();
@@ -29,6 +30,8 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  await stroke();await airIs(16);A.equal(await p.locator('#passed').isVisible(),true);A.match(await p.locator('#clue').textContent(),/縄/);
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-open.png'),animations:'disabled'});
+ await p.locator('#nextShaft').click();await p.waitForFunction(()=>document.querySelector('#shaft')?.dataset.ready==='true');
+ A.match(p.url(),/shaft[.]html$/);await p.locator('.brand').click();await airIs(16);
  await p.reload();await airIs(16);A.equal(await h.getAttribute('aria-pressed'),'true');
  p.once('dialog',d=>d.accept());await p.locator('#stageReset').click();await airIs(0);A.equal(await h.getAttribute('aria-pressed'),'false');
  A.deepEqual(errors,[]);console.log(engine,width,'cistern offline hose/piston drag, detached and missed, caught bubbles, gate, save/reset');await p.close();

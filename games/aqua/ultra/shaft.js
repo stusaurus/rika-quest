@@ -14,7 +14,9 @@ function render(){
  const moved=test?test.compressed:input*M.STROKE;
  plunger.setAttribute('transform',`translate(0 ${moved})`);plunger.setAttribute('aria-valuenow',String(Math.round(input*100)));
  const f=$('mediumFill');f.setAttribute('y',242+moved);f.setAttribute('height',Math.max(0,118-moved));f.setAttribute('fill',s.material==='water'?'url(#fluid3)':'transparent');
- $('shaftCage').setAttribute('transform',`translate(0 ${-Math.min(180,s.won?180:scale*3.2)})`);
+ const shift=Math.min(180,s.won?180:scale*3.2);
+ $('shaftCage').setAttribute('transform',`translate(0 ${-shift})`);
+ for(const id of ['shaftRam','shaftRamGlint'])$(id).setAttribute('y1',373-shift);
  const chain=s.linked?'M255 357H307Q335 357 335 382V413H471V374':'M255 357h50m22 1q8 8 8 24v31h136v-39';
  for(const i of ['circuit','circuitCore'])$(i).setAttribute('d',chain);
  $('circuitCore').setAttribute('stroke',s.material==='water'&&s.linked?'#568e95':'#ac8251');
