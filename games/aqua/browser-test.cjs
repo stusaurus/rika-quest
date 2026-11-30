@@ -6,7 +6,7 @@ const {join}=require('node:path');
 const {playStage3}=require('./stage3-scenario.cjs');
 (async()=>{
 const server=createServer((q,r)=>{
- const files={'/':'index.html','/index.html':'index.html','/motion.js':'motion.js','/stage2.html':'stage2.html','/stage2.js':'stage2.js','/stage2.css':'stage2.css','/stage2-model.js':'stage2-model.js','/stage3.html':'stage3.html','/stage3.js':'stage3.js','/stage3-model.js':'stage3-model.js'},file=files[q.url];
+ const files={'/':'index.html','/index.html':'index.html','/motion.js':'motion.js','/stage2.html':'stage2.html','/stage2.js':'stage2.js','/stage2.css':'stage2.css','/stage2-model.js':'stage2-model.js','/stage3.html':'stage3.html','/stage3.js':'stage3.js','/stage3-model.js':'stage3-model.js','/stage4-model.js':'stage4-model.js','/stage4.js':'stage4.js','/stage4.html':'stage4.html','/stage4.css':'stage4.css'},file=files[q.url];
  if(!file){r.writeHead(404);r.end();return}
  r.setHeader('Content-Type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'application/javascript');
  r.end(readFileSync(join(__dirname,file)));
@@ -140,7 +140,7 @@ try{
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await capture('reset');
  A.deepEqual(errors,[]);
- console.log(engine,width,'same-depth captured pair, plug drag/cancel/keyboard, three-stage route, hose + plunger, compression + lift, wrong try/excess/save/reset PASS',touch?'(CDP touch drag)':'(mouse drag)');
+ console.log(engine,width,'same-depth captured pair, plug drag/cancel/keyboard, four-stage route, hose + plunger, compression + lift, two switches, wrong try/excess/save/reset PASS',touch?'(CDP touch drag)':'(mouse drag)');
  await p.close();
  }
  }finally{await b.close()}

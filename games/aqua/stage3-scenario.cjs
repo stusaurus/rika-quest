@@ -1,4 +1,5 @@
 const A=require('node:assert/strict');
+const {playStage4}=require('./stage4-scenario.cjs');
 /** Browser scenario for the draft stage: real pointer plus accessible fallback. */
 async function playStage3({p,swipe,capture,width}){
   await p.waitForURL('**/stage3.html');
@@ -30,7 +31,10 @@ async function playStage3({p,swipe,capture,width}){
   await sample('water');A.ok(await lift()>=45);await p.locator('#liftWin').waitFor({state:'visible'});await capture('stage3-lift');
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await p.reload();await p.locator('#liftWin').waitFor({state:'visible'});
-  await p.locator('#liftReset').click();A.equal(await lift(),0);
+  await p.locator('#stage4Continue').click();await playStage4({p,swipe,capture,width});
+  await p.locator('a.brand').click();await p.waitForURL('**/stage3.html');
+  await p.locator('#liftWin').waitFor({state:'visible'});
+  await p.locator('#liftReset').click();A.equal(await p.locator('#stage4Continue').isHidden(),true);A.equal(await lift(),0);
   A.match(await obs('air'),/まだ/);A.match(await obs('water'),/まだ/);A.equal(await p.locator('#liftWin').isHidden(),true);
 }
 module.exports={playStage3};
