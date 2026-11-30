@@ -1,0 +1,75 @@
+(() => {
+'use strict';
+const M=window.AquaCistern,$=x=>document.getElementById(x),NS='http://www.w3.org/2000/svg',KEY='rika-quest.aqua.ultra2.v1';
+const stage=$('stageScene'),nozzle=$('hoseTip'),piston=$('pumpHandle');
+let state=M.initial(), handle={...M.HANDLE}, tip={x:433,y:285,linked:false},raf=0,last=0,drag=null;
+try{
+ const v=JSON.parse(localStorage.getItem(KEY));
+ if(v?.t&&Number.isFinite(v.t.x+v.t.y)&&typeof v.t.linked==='boolean'&&M.validLedger(v.s)) {
+  tip=v.t;state={...v.s,bubbles:[],vented:v.s.vented+v.s.bubbles.reduce((n,p)=>n+p.units,0)};
+ }
+}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({s:state,t:tip}));}catch{}};
+const msg=t=>$('clue').textContent=t;
+function film(){
+ $('piston').setAttribute('transform',`translate(0 ${177-handle.travel*96})`);
+ $('shaft').setAttribute('d',`M209 ${181-handle.travel*96} V202`);
+ $('pumpPress').textContent=handle.primed?'ポンプを押す':'ポンプをひく';
+ nozzle.setAttribute('transform',`translate(${tip.x} ${tip.y})`);
+ const a=tip.linked?322:354,s=`M${a},310 C${a+70},335 ${tip.x-54},${tip.y+54} ${tip.x},${tip.y}`;
+ for(const nm of ['hoseBack','hosePath'])$(nm).setAttribute('d',s);
+ $('hoseConnect').setAttribute('aria-pressed',String(tip.linked));$('hoseConnect').textContent=tip.linked?'ホースをはずす':'ホースをつなぐ';
+ const waterY=224+113*state.air/M.CAP;
+ $('cupWater2').setAttribute('y',waterY);$('cupWater2').setAttribute('height',Math.max(0,337-waterY));
+ $('cupLevel2').setAttribute('d',`M542 ${waterY}h114`);
+ $('airMeter').style.width=100*state.air/M.CAP+'%';
+ $('vesselState').dataset.air=String(state.air);$('vesselState').textContent=state.air===0?'水でいっぱい':state.water===0?'空気でいっぱい':'上に空気、下に水';
+ $('effects2').replaceChildren(...state.bubbles.map(p=>{const n=document.createElementNS(NS,'circle');n.setAttribute('cx',p.x);n.setAttribute('cy',p.y);n.setAttribute('r','4');n.setAttribute('fill','none');n.setAttribute('stroke','#d9fcf7');n.setAttribute('stroke-width','1.4');return n;}));
+ document.documentElement.dataset.open=String(state.won);
+ $('gateLeaf').style.transform=state.won?'translateY(-195px)':'';
+ $('liftCup').style.transform=state.won?'translateY(-35px)':'';
+ $('gateCounter').style.transform=state.won?'translateY(26px)':'';
+ $('stageSeal').setAttribute('aria-label',state.won?'水門は開いています':'水門は閉まっています');$('passed').hidden=!state.won;
+}
+function advance(time){
+ const old=state;state=M.tick(state,(time-last)/1000);last=time;
+ if(state.air!==old.air)msg(state.won?'コップが浮いて、つないだ縄が水門を引いた！':'空気がコップに入ると、中の水面が下がった。');
+ else if(old.bubbles.length&&!state.bubbles.length&&state.air===0)msg('あわは水面まで上がった。コップの中はどうかな？');
+ film();if(state.bubbles.length)raf=requestAnimationFrame(advance);else{raf=0;save();}
+}
+function pump(v,end){
+ const a=M.handle(handle,v,end);handle=a.state;
+ if(a.discharge&&!state.won){
+  state=M.pump(state,tip);
+  if(!tip.linked)msg('空気はポンプの口から出た。ホースはつながっているかな？');
+  else if(!state.bubbles.length)msg('ホースの先から空気が出た。でも、水そうにあわは見えない。');
+  else{msg('あわがどこへ行くか見てみよう。');if(!raf){last=performance.now();raf=requestAnimationFrame(advance);}}
+  save();
+ }
+ film();
+}
+function move(x,y){tip={...tip,x:M.clamp(x,349,808),y:M.clamp(y,160,374)};film();}
+function point(e){const p=stage.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(stage.getScreenCTM().inverse());}
+for(const el of [piston,nozzle]){
+ el.onpointerdown=e=>{if(drag||e.button!==0)return;e.preventDefault();const p=point(e);
+  drag={id:e.pointerId,x:p.x,y:p.y,tip,handle};el.setPointerCapture(e.pointerId);};
+ el.onpointermove=e=>{if(e.pointerId!==drag?.id)return;const p=point(e);
+  if(el===piston)pump(drag.handle.travel+(drag.y-p.y)/96,false);
+  else move(drag.tip.x+p.x-drag.x,drag.tip.y+p.y-drag.y);};
+ for(const name of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(name,e=>{
+  if(e.pointerId!==drag?.id)return;const a=drag;drag=null;
+  if(name==='pointercancel'){tip=a.tip;handle=a.handle;film();}
+  else if(name==='pointerup'){if(el===piston)pump(handle.travel,true);save();}
+ });
+}
+$('hoseConnect').onclick=()=>{tip={...tip,linked:!tip.linked};msg(tip.linked?'ホースをつないだ。':'ホースをはずした。');film();save();};
+$('pumpPress').onclick=()=>pump(handle.primed?0:1,true);
+piston.onkeydown=e=>{if(['ArrowUp','ArrowDown','Enter',' '].includes(e.key)){e.preventDefault();pump(e.key==='ArrowUp'?1:e.key==='ArrowDown'?0:handle.primed?0:1,true);}};
+const arrows={left:[-17,0],right:[17,0],up:[0,-17],down:[0,17]};
+function step(n){const a=arrows[n];if(a){move(tip.x+a[0],tip.y+a[1]);save();}}
+nozzle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();step(e.key.slice(5).toLowerCase());}};
+for(const b of document.querySelectorAll('[data-move]'))b.onclick=()=>step(b.dataset.move);
+$('stageReset').onclick=()=>{if(!window.confirm('第2の神殿をやり直す？'))return;if(raf)cancelAnimationFrame(raf);
+ raf=0;state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();};
+film();
+})();

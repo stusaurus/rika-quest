@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空気を集めろ｜AQUA QUEST</title>
+<link rel="stylesheet" href="cistern.css">
+<script src="cistern-model.js" defer></script><script src="cistern.js" defer></script>
+</head>
+<body><main>
+<header><a href="index.html" class="brand" aria-label="アクアクエスト 第1の神殿へ"><b aria-hidden="true">◇</b><span>AQUA QUEST<small>アクアクエスト　失われた水の文明</small></span></a><span class="chapter">第2の神殿</span></header>
+<section class="mission"><div><p class="kicker">地下水路の工房</p><h1 id="goal">空気を集めろ</h1><p>地下の水門が止まっている。古いポンプを動かしてみよう。</p></div><span id="stageSeal" class="seal" aria-label="水門は閉まっています">Ⅱ</span></section>
+<section class="visual" aria-label="古代の水門と手押しポンプ">
+<svg id="stageScene" width="950" height="450" viewBox="0 0 950 450" role="group" aria-label="工房。左のポンプから伸びたホース、右の水そうにさかさのコップ。">
+<defs>
+ <linearGradient id="hall" x2="0" y2="1"><stop stop-color="#213640"/><stop offset=".55" stop-color="#304a46"/><stop offset="1" stop-color="#16272d"/></linearGradient>
+ <linearGradient id="stone2" x2="0" y2="1"><stop stop-color="#a59872"/><stop offset=".19" stop-color="#6e7662"/><stop offset=".79" stop-color="#4b5550"/><stop offset="1" stop-color="#394942"/></linearGradient>
+ <linearGradient id="pbronze"><stop stop-color="#633f2d"/><stop offset=".21" stop-color="#b88048"/><stop offset=".38" stop-color="#e5b676"/><stop offset=".59" stop-color="#927045"/><stop offset=".88" stop-color="#62513a"/><stop offset="1" stop-color="#433a2e"/></linearGradient>
+ <linearGradient id="tank" x2="0" y2="1"><stop stop-color="#3fc3ba" stop-opacity=".5"/><stop offset=".38" stop-color="#226e80" stop-opacity=".9"/><stop offset="1" stop-color="#153e65"/></linearGradient>
+ <linearGradient id="jarGlass"><stop stop-color="#e8fff2" stop-opacity=".17"/><stop offset=".55" stop-color="#eef8c1" stop-opacity=".05"/><stop offset="1" stop-color="#bbdfd5" stop-opacity=".37"/></linearGradient>
+ <radialGradient id="beacon"><stop stop-color="#c7ffe3" stop-opacity=".7"/><stop offset="1" stop-color="#c7ffe3" stop-opacity="0"/></radialGradient>
+ <pattern id="stones" width="125" height="61" patternUnits="userSpaceOnUse"><path d="M0 0H125M0 31H125M58 0V31M11 31v30" fill="none" stroke="#d6cda0" stroke-opacity=".11" stroke-width="2"/></pattern>
+ <clipPath id="gateOpening"><path d="M841 377V195q0-26 16-41l21-17 22 17q15 15 15 41v182Z"/></clipPath>
+ <clipPath id="cupBody2"><path d="M542 337V244q0-20 20-20h71q22 0 22 20v93Z"/></clipPath>
+</defs>
+<g aria-hidden="true">
+ <path d="M89 382h284v18H81zM115 400v43h-17v-43m248 0v43h-18v-43" fill="#63513f" stroke="#aa8657" stroke-width="3"/>
+ <path d="M329 211H824V395H329Z" fill="url(#tank)" stroke="#70aaa4" stroke-width="4"/>
+ <path d="M330 211h490M331 220h488" stroke="#c9ffed" stroke-opacity=".49" stroke-width="3" fill="none"/>
+ <g opacity=".15" stroke="#d1fff4" fill="none" stroke-width="2"><path d="M344 259q34-10 69 0t72 0 72 0 72 0 72 0M499 359q43-10 76 0 38 10 72 0 38-10 68 0 42 10 72 0M343 337q55-12 90 0 41 12 92 0"/></g>
+ <path d="M326 388h506v17H326Z" fill="url(#stone2)" stroke="#968a63" stroke-width="2"/>
+ <path d="M825 388V191q0-30 18-46t35-31q15 15 33 31t19 46v197z" fill="url(#stone2)" stroke="#baa178" stroke-width="3"/>
+ <path d="M841 377V195q0-26 16-41l21-17 22 17q15 15 15 41v182Z" fill="#172932" stroke="#7f7454" stroke-width="3"/>
+ <g clip-path="url(#gateOpening)"><g id="gateLeaf"><path d="M843 377V204q0-28 35-54 35 26 35 54v173Z" fill="#4a6f64" stroke="#c2ab79" stroke-width="3"/>
+  <path d="M854 370V209q0-21 24-42 24 21 24 42v161Z" stroke="#203b3b" stroke-width="3" fill="#345758"/>
+  <path d="M878 231l16 21-16 22-16-22z" fill="#ddcb88" opacity=".74"/><path d="M850 291h56m-56 35h56" stroke="#a0875c" stroke-width="3" opacity=".8"/></g></g>
+ <path d="M647 197h179v14H647z" fill="url(#stone2)" stroke="#a58c64" stroke-width="2"/>
+ <path id="gateRopeShadow" d="M599 225V199q0-12 13-12h178q17 0 17 16v28" fill="none" stroke="#423527" stroke-width="6"/>
+ <path id="gateRope" d="M599 225V199q0-12 13-12h178q17 0 17 16v28" fill="none" stroke="#c6a472" stroke-width="2.6" stroke-dasharray="3 1"/>
+ <g stroke="#a6895b" stroke-width="3"><circle cx="610" cy="198" r="12" fill="#715c44"/><circle cx="796" cy="198" r="12" fill="#715c44"/><path d="M602 198h16m-8-8v16m178-8h16m-8-8v16" stroke="#d6b780"/></g>
+ <g id="gateCounter"><circle cx="807" cy="233" r="16" fill="#866643" stroke="#dfba7c" stroke-width="3"/><path d="M799 234h16m-8-9v16" stroke="#42352b" stroke-width="3"/></g>
+</g>
+<g id="liftCup"><path d="M542 337V244q0-20 20-20h71q22 0 22 20v93Z" fill="#c7eddf" fill-opacity=".17"/>
+<g clip-path="url(#cupBody2)"><rect id="cupWater2" x="540" y="224" width="118" height="115" fill="#297eaa" fill-opacity=".92"/><path id="cupLevel2" d="M542 224h114" stroke="#d5fff1" stroke-width="3" fill="none"/><path d="M542 337V244q0-20 20-20h71q22 0 22 20v93Z" fill="url(#jarGlass)"/></g>
+<path d="M542 337V244q0-20 20-20h71q22 0 22 20v93M537 337h17m89 0h17" fill="none" stroke="#dcfff1" stroke-width="4" stroke-linecap="round"/>
+<path d="M552 315v-68q0-12 10-12h10m74 20v65" stroke="#e1ffe8" opacity=".52" stroke-width="2" fill="none"/>
+<path d="M590 225v-5q9-12 18 0v5" fill="none" stroke="#e1bf80" stroke-width="3"/></g>
+<path d="M579 348l20 10 20-10" fill="none" stroke="#efd18a" opacity=".8" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M218 380v-14m-41 11h83" stroke="#f0cb88" stroke-width="2" opacity=".4"/>
+<path d="M166 371V211q0-14 16-14h54q16 0 16 14v160Z" fill="url(#pbronze)" stroke="#d4b37b" stroke-width="3"/>
+<path d="M169 228h80m-80 113h80M165 368h87" stroke="#493d2e" stroke-width="5"/><path d="M184 250h16v66h-16z" fill="#e7c287" opacity=".42"/>
+<path d="M250 318h47l10-9h15" fill="none" stroke="#c39561" stroke-width="10" stroke-linecap="round"/>
+<path id="hoseBack" d="" fill="none" stroke="#533e2c" stroke-width="12"/>
+<path id="hosePath" d="" fill="none" stroke="#c49765" stroke-width="6"/>
+<g id="effects2" aria-hidden="true"></g>
+<g class="cisternMotes" fill="#bbe9dd" opacity=".25"><circle cx="372" cy="276" r="2"/><circle cx="435" cy="353" r="1.8"/><circle cx="697" cy="263" r="2"/><circle cx="769" cy="324" r="2"/></g>
+<g id="pumpHandle" role="button" tabindex="0" aria-label="ポンプの取っ手。矢印キーで引く、押す。">
+ <path id="shaft" d="M209 194V202" fill="none" stroke="#d2b987" stroke-width="7"/><g id="piston"><rect class="focusRing" x="161" y="-20" width="96" height="46" rx="11" fill="none" stroke="#f6d992" stroke-width="3"/><rect x="165" y="-8" width="88" height="19" rx="6" fill="url(#pbronze)" stroke="#e5c486" stroke-width="2"/><rect x="158" y="-26" width="103" height="55" rx="10" fill="transparent" pointer-events="all"/></g>
+</g>
+<g id="hoseTip" role="button" tabindex="0" aria-label="ホースの先。ドラッグか矢印キーで動かす。">
+ <circle class="focusRing" r="26" fill="none" stroke="#f9dfa6" stroke-width="3"/><path d="M-11 6Q-5-12 13-9" fill="none" stroke="#dfb780" stroke-width="11" stroke-linecap="round"/><circle cx="13" cy="-9" r="5" fill="#433b2c" stroke="#f5d69c" stroke-width="2"/><circle r="28" fill="transparent" pointer-events="all"/>
+</g>
+</svg><img class="cisternTyranon" id="stage2Tyranon" src="assets/tyranon-idle.webp" alt="ティラノン"></section>
+<div class="controls">
+ <button id="hoseConnect" aria-pressed="false" class="primary">ホースをつなぐ</button>
+ <div class="movePad" aria-label="ホースを動かす"><button data-move="left" aria-label="ホースを左へ">←</button><button data-move="up" aria-label="ホースを上へ">↑</button><button data-move="down" aria-label="ホースを下へ">↓</button><button data-move="right" aria-label="ホースを右へ">→</button></div>
+ <button id="pumpPress" class="primary">ポンプをひく</button><button type="button" id="stageReset">やり直す</button>
+</div>
+<section class="discover" aria-label="観察メモ">
+ <article><h2>コップの中</h2><p id="vesselState" data-air="0">水でいっぱい</p><div class="meter" aria-hidden="true"><i id="airMeter"></i></div></article>
+ <article><h2>発見ノート</h2><p id="clue" aria-live="polite">ポンプとホースを調べよう。</p></article>
+</section>
+<section class="arrival" id="passed" hidden><h2>水門が開いた！</h2><p>空気が水を押し出し、浮き上がったコップがつないだ縄を引いた。水門の奥に明かりが見える。</p><a href="index.html">第1の神殿へ戻る</a></section>
+<p class="tip">ホースと取っ手はドラッグできます。キー操作は Tab で選び、矢印キーや Enter を使います。</p>
+</main></body></html>

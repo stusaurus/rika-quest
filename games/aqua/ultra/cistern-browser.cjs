@@ -1,0 +1,36 @@
+const A=require('node:assert/strict'),{join}=require('node:path'),{pathToFileURL}=require('node:url'),{mkdirSync}=require('node:fs');
+const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
+(async()=>{
+ const engine=process.env.ENGINE||'chromium',b=await pw[engine].launch();
+ try{for(const [width,height] of [[834,1112],[390,844]]){
+ const p=await b.newPage({viewport:{width,height},hasTouch:true});const errors=[];p.on('pageerror',x=>errors.push(x.message));
+ await p.goto(pathToFileURL(join(__dirname,'cistern.html')).href);
+ const air=p.locator('#vesselState'),pump=p.locator('#pumpPress'),h=p.locator('#hoseConnect');
+ const stroke=async()=>{await pump.click();await pump.click();};
+ const airIs=n=>p.waitForFunction(v=>document.querySelector('#vesselState').dataset.air===String(v),n);
+ await airIs(0);
+ await stroke();A.match(await p.locator('#clue').textContent(),/ポンプの口/);
+ await h.click();await stroke();await p.waitForFunction(()=>!document.querySelector('#effects2').childElementCount);await airIs(0);
+ const stage=p.locator('#stageScene');
+ async function drag(a,b,steps=16){
+  await stage.scrollIntoViewIfNeeded();
+  const [u,v]=await stage.evaluate((s,pts)=>pts.map(([x,y])=>{const q=s.createSVGPoint();q.x=x;q.y=y;const w=q.matrixTransform(s.getScreenCTM());return [w.x,w.y]}),[a,b]);
+  if(engine==='chromium'){
+   const d=await p.context().newCDPSession(p);
+   await d.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:u[0],y:u[1]}]});
+   for(let j=1;j<=steps;j++)await d.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:u[0]+(v[0]-u[0])*j/steps,y:u[1]+(v[1]-u[1])*j/steps}]});
+   await d.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await d.detach();
+  }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps});await p.mouse.up();}
+ }
+ await drag([433,285],[600,365]);
+ await drag([209,177],[209,81]); await drag([209,81],[209,177]);
+ await airIs(8);A.equal(await p.locator('#passed').isVisible(),false);
+ if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-half.png'),animations:'disabled'});}
+ await stroke();await airIs(16);A.equal(await p.locator('#passed').isVisible(),true);A.match(await p.locator('#clue').textContent(),/縄/);
+ A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-open.png'),animations:'disabled'});
+ await p.reload();await airIs(16);A.equal(await h.getAttribute('aria-pressed'),'true');
+ p.once('dialog',d=>d.accept());await p.locator('#stageReset').click();await airIs(0);A.equal(await h.getAttribute('aria-pressed'),'false');
+ A.deepEqual(errors,[]);console.log(engine,width,'cistern offline hose/piston drag, detached and missed, caught bubbles, gate, save/reset');await p.close();
+ }}finally{await b.close();}
+})().catch(e=>{console.error(e);process.exit(1)});
