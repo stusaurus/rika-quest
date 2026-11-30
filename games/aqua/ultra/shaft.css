@@ -73,3 +73,8 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 #shaftReset{margin-left:auto}
 @media(max-width:550px){.controls button{font-size:.79rem;padding-inline:7px}}
 @media(prefers-reduced-motion:reduce){#shaftGate,#circuitCore{transition:none}}
+
+.sceneTools{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sceneTools button{min-inline-size:53px;min-block-size:44px;padding:4px 6px;font-size:.745rem}
+.sceneTools button[aria-pressed=true]{border-color:#e3c98a;color:#ffe4a2}
+@media(max-width:420px){.sceneTools{gap:4px}.sceneTools .chapter{font-size:.69rem;padding-inline:6px}.brand small{display:none}}

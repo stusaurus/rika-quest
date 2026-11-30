@@ -40,6 +40,7 @@ jobs:
           PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/reservoir-browser.cjs
           PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/mix-browser.cjs
           PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/restore-browser.cjs
+          PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/sound-browser.cjs
       - name: Play all seven stages from a clean campaign
         env:
           ENGINE: ${{ matrix.engine }}

@@ -39,8 +39,9 @@ function step(){
  if(s.spill>before.spill&&vent==='low'){if(!noted.has('low'))window.AquaCompanion?.('surprise');observe('low','下の口が水につかっていると、そこから水がもれた。');}
  if(s.phase==='spill')observe('spill','水は流れたけれど、水路を外れてしまった。');
  if(s.priorSlow&&!before.priorSlow)observe('slow','同じ口から水が出たり、空気が入ったりして、流れがとぎれた。');
- if(s.upperObserved&&!before.upperObserved){window.AquaCompanion?.('inspect');observe('upper','上の口から空気が入り、下の出口の流れが続いた。');}
- if(s.won&&!before.won){window.AquaCompanion?.('delight',true);msg('流れがつづいて、水路に必要な水がとどいた！');}
+ if(s.phase==='bubble'&&before.phase!=='bubble')window.AquaSound?.('glug');
+ if(s.upperObserved&&!before.upperObserved){window.AquaSound?.('water');window.AquaCompanion?.('inspect');observe('upper','上の口から空気が入り、下の出口の流れが続いた。');}
+ if(s.won&&!before.won){window.AquaSound?.('win');window.AquaCompanion?.('delight',true);msg('流れがつづいて、水路に必要な水がとどいた！');}
  if(!s.water){if(!s.won)msg('水そうが空になった。水を入れ直して、ちがうやり方を試そう。');open=false;clearInterval(job);job=0;}
  draw();save();
 }

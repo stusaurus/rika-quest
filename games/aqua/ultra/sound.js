@@ -1,0 +1,74 @@
+(()=>{'use strict';
+const button=document.getElementById('sound')||document.getElementById('sceneSound');
+if(!button)return;
+const key='rika-quest.aqua.ultra.audio.v1',legacy='rika-quest.aqua.ultra1.v1.audio';
+const search=new URLSearchParams(location.search),incoming=search.get('sfx');
+const scenes=/^(?:index|cistern|shaft|relay|reservoir|mix|restore)\.html$/;
+let on=false,chosen=false,ctx,mix,flight=null,voices=0,last=new Map();
+try{
+ const v=localStorage.getItem(key)??localStorage.getItem(legacy);
+ if(v==='on'||v==='off'){on=v==='on';chosen=true;}
+}catch{}
+if(incoming==='on'||incoming==='off'){on=incoming==='on';chosen=true;}
+const cues={
+ item:[[659,0,.13,'sine'],[784,.07,.18,'sine']],
+ water:[[392,0,.13,'sine'],[607,.06,.14,'sine']],
+ pump:[[196,0,.1,'triangle'],[294,.026,.08,'sine']],
+ pressure:[[262,0,.12,'triangle'],[196,.08,.14,'sine']],
+ rebound:[[260,0,.11,'sine'],[392,.057,.14,'sine']],
+ relay:[[184,0,.1,'triangle'],[330,.05,.09,'sine']],
+ metal:[[392,0,.13,'triangle'],[587,.065,.17,'sine']],
+ glug:[[265,0,.08,'sine'],[183,.055,.15,'sine']],
+ drop:[[522,0,.11,'sine'],[395,.04,.09,'sine']],
+ win:[[392,0,.23,'sine'],[523,.1,.24,'sine'],[659,.2,.25,'sine'],[784,.31,.3,'sine']],
+ city:[[294,0,.41,'sine'],[392,.09,.37,'sine'],[522,.21,.39,'sine'],[659,.34,.4,'sine'],[784,.50,.43,'sine']]
+};
+function show(){
+ button.textContent=on?'音：入':'音：切';button.setAttribute('aria-pressed',String(on));
+ const a=on?'効果音を消す':'効果音をつける';button.setAttribute('aria-label',a);button.title=a;
+}
+function unlock(){
+ if(!on)return null;
+ try{
+  const Audio=window.AudioContext||window.webkitAudioContext;
+  if(!ctx&&Audio){ctx=new Audio();mix=ctx.createGain();mix.gain.value=.17;mix.connect(ctx.destination);}
+  if(ctx&&mix&&ctx.state==='suspended')flight??=ctx.resume().catch(()=>{}).finally(()=>{flight=null;});
+  return flight;
+ }catch{return null;}
+}
+window.AquaSound=function(name){
+ const list=cues[name];if(!on||!list||!ctx||!mix||voices>10)return;
+ const t=performance.now();if(t-(last.get(name)??-999)<115)return;
+ const render=()=>{
+  if(!on||ctx.state!=='running'||voices>10)return;
+  last.set(name,t);
+  try{
+   for(const [hz,wait,duration,type] of list){
+    const start=ctx.currentTime+wait,o=ctx.createOscillator(),g=ctx.createGain();
+    o.type=type;o.frequency.setValueAtTime(hz,start);
+    g.gain.setValueAtTime(.0001,start);g.gain.exponentialRampToValueAtTime(.24,start+.018);
+    g.gain.exponentialRampToValueAtTime(.0001,start+duration);
+    o.connect(g);g.connect(mix);o.onended=()=>{voices--;o.disconnect();g.disconnect();};
+    o.start(start);o.stop(start+duration+.012);voices++;
+   }
+  }catch{}
+ };
+ if(flight)flight.then(render);else render();
+};
+button.addEventListener('click',()=>{
+ on=!on;chosen=true;show();try{localStorage.setItem(key,on?'on':'off')}catch{}
+ if(on){unlock();if(mix)mix.gain.value=.17;window.AquaSound('item');}
+ else if(mix){mix.gain.value=0;last.clear();}
+});
+for(const e of ['pointerdown','keydown'])document.addEventListener(e,unlock,{capture:true,passive:true});
+document.addEventListener('click',e=>{
+ if(!chosen||e.defaultPrevented)return;
+ const link=e.target.closest('a[href]');
+ if(!link||link.target||link.hasAttribute('download'))return;
+ const dest=new URL(link.href,location.href),here=new URL(location.href);
+ const last=dest.pathname.slice(dest.pathname.lastIndexOf('/')+1);
+ if(dest.protocol!==here.protocol||dest.host!==here.host||dest.pathname.slice(0,-last.length)!==here.pathname.slice(0,here.pathname.lastIndexOf('/')+1)||!scenes.test(last))return;
+ dest.searchParams.set('sfx',on?'on':'off');link.href=dest.href;
+});
+show();
+})();

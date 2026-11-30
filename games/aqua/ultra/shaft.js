@@ -32,6 +32,7 @@ function render(){
 }
 function sample(){
  if(input<.5||s.won)return;
+ window.AquaSound?.('pressure');
  if(!s.linked){say('管がはずれていて、かごには力が届かない。');return;}
  if(s.locked){
   const q=M.atForce(s.material,input);
@@ -41,7 +42,7 @@ function sample(){
   else say('同じ強さで、もう一方も押してくらべよう。');
  }else{
   const q=M.drive(s.material,input*M.STROKE,s);
-  if(q.gate&&M.paired(s.readings)){add('relay');s.won=true;say('かごが上の階に届いた！');}
+  if(q.gate&&M.paired(s.readings)){add('relay');s.won=true;window.AquaSound?.('win');say('かごが上の階に届いた！');}
   else if(q.gate)say('上まで動いた！ 止め金をもう一度かけ、同じ力で空気と水をくらべよう。');
   else say(q.out>0?'かごは動いたけれど、上の階には届かない。':'かごが動かない。押し棒の中をよく見てみよう。');
  }
@@ -55,7 +56,7 @@ pin.onclick=latch;$('pin').onclick=latch;
 pin.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();latch();}};
 $('couple').onclick=()=>{if(s.won)return;s.linked=!s.linked;input=0;say(s.linked?'管がつながった。':'管をはずした。');save();render();};
 $('press').onclick=()=>act(1,true);
-$('release').onclick=()=>{const rebound=s.material==='air'&&input>.25&&!s.won;act(0,false);if(rebound)say('手をはなすと、ちぢんだ空気がもどった。');};
+$('release').onclick=()=>{const rebound=s.material==='air'&&input>.25&&!s.won;act(0,false);if(rebound){window.AquaSound?.('rebound');say('手をはなすと、ちぢんだ空気がもどった。');}};
 function point(e){const p=stage.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(stage.getScreenCTM().inverse());}
 stage.addEventListener('pointerdown',e=>{
  if(drag||(e.pointerType==='mouse'&&e.button!==0))return;

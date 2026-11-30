@@ -53,3 +53,8 @@ html[data-open=true] .farGlow{animation:gate-glow 1.3s ease-out both}
 @keyframes gate-glow{0%{opacity:.14}55%{opacity:.74}100%{opacity:.44}}
 
 @media(prefers-reduced-motion:reduce){html[data-open=true] .cisternJoy,html[data-open=true] .farGlow{animation:none}}
+
+.sceneTools{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sceneTools button{min-inline-size:53px;min-block-size:44px;padding:4px 6px;font-size:.745rem}
+.sceneTools button[aria-pressed=true]{border-color:#e3c98a;color:#ffe4a2}
+@media(max-width:420px){.sceneTools{gap:4px}.sceneTools .chapter{font-size:.69rem;padding-inline:6px}.brand small{display:none}}

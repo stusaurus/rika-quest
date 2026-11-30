@@ -35,7 +35,8 @@ function handle(){
  if(s.won)return;
  const q=s.pressed?M.release(s,site()):M.push(s,site());if(q===s)return;s=q;
  const lines={expelled:'空気を押し出した。',bubbles:'先から空気のあわが出た。',draw:'先を液の中に入れたままはなすと、液が入った。',air:'先が液の外にあったので、空気が入った。',drop:'調合びんに、ひとしずく入った。',lost:'液が調合びんの外へ出た。'};
- msg(lines[s.event]);if(s.event==='bubbles')bubbles();
+ msg(lines[s.event]);if(s.event==='bubbles'){bubbles();window.AquaSound?.('glug');}
+ if(['draw','drop'].includes(s.event))window.AquaSound?.('drop');
  if(s.event==='draw')window.AquaCompanion?.('inspect');else if(['lost','air'].includes(s.event))window.AquaCompanion?.('surprise');draw();save();
 }
 function choose(label){if(s.won)return;p={...bays[label]};draw()}
@@ -67,7 +68,7 @@ pressControl.onclick=e=>{
 };
 }
 bindPress($('handle6'));bindPress($('bulb6'),true);
-$('inspect6').onclick=()=>{s=M.check(s);msg(s.won?'しるしが光った。ちょうどの量だ！':s.water>2||s.gold>1?'多く入れすぎた。びんを空けて試そう。':'まだ必要なしずくがそろっていない。');draw();save();};
+$('inspect6').onclick=()=>{const prior=s.won;s=M.check(s);if(s.won&&!prior)window.AquaSound?.('win');msg(s.won?'しるしが光った。ちょうどの量だ！':s.water>2||s.gold>1?'多く入れすぎた。びんを空けて試そう。':'まだ必要なしずくがそろっていない。');draw();save();};
 $('rinse6').onclick=()=>{if(!s.won){s=M.rinse(s);msg('調合びんを空けた。');draw();save();}};
 $('reset6').onclick=()=>{if(confirm('第6の神殿をやり直す？')){s=M.fresh();p={...bays.air};window.AquaCompanion?.('idle',true);msg('スポイトのゴムを押したり、はなしたりしてみよう。');draw();save();}};
 function point(e){const a=scene.createSVGPoint();a.x=e.clientX;a.y=e.clientY;return a.matrixTransform(scene.getScreenCTM().inverse());}

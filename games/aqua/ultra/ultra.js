@@ -9,28 +9,8 @@ try{const q=JSON.parse(localStorage.getItem(K));if(M.safe(q))st=q;}catch{}
 target=st.actor;
 if(!st.trials){st.trials=[];st.seen=st.seen.filter(q=>q!=='repair');st.won=false;}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
-let poseTimer=0,wetReaction=false,ac=null,audio=false;
-try{audio=localStorage.getItem(K+'.audio')==='on'}catch{}
-function showSound(){
- $('sound').textContent=audio?'音：入':'音：切';$('sound').setAttribute('aria-pressed',String(audio));
- const label=audio?'効果音を消す':'効果音をつける';$('sound').setAttribute('aria-label',label);$('sound').title=label;
-}
-function enableAudio(){
- if(!audio)return;
- try{const Audio=window.AudioContext||window.webkitAudioContext;if(!ac&&Audio)ac=new Audio();if(ac?.state==='suspended')ac.resume().catch(()=>{});}catch{}
-}
-function cue(name){
- if(!audio||ac?.state!=='running')return;
- const sequence={item:[659,784],win:[392,523.25,659.25,783.99,1046.50]}[name];if(!sequence)return;
- try{
-  sequence.forEach((hz,i)=>{const t=ac.currentTime+i*(name==='win'?.11:.055),o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=hz;
-   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(name==='win'?.047:.032,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+.23);
-   o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.24);});
- }catch{}
-}
-$('sound').onclick=()=>{audio=!audio;try{localStorage.setItem(K+'.audio',audio?'on':'off')}catch{}showSound();if(audio){enableAudio();setTimeout(()=>cue('item'),100);}};
-document.addEventListener('pointerdown',enableAudio,{passive:true});document.addEventListener('keydown',enableAudio);
-showSound();
+let poseTimer=0,wetReaction=false;
+const cue=name=>window.AquaSound?.(name);
 function actorState(s){
  clearTimeout(poseTimer);
  $('actor').dataset.state=s;

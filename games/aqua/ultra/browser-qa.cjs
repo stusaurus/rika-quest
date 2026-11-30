@@ -1,6 +1,6 @@
 const A=require('node:assert/strict'),{readFileSync,mkdirSync}=require('node:fs'),{createServer}=require('node:http'),{join}=require('node:path'),{pathToFileURL}=require('node:url');
 const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
-const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple.webp','assets/tyranon-idle.webp','assets/tyranon-walk.webp','assets/lab-alcove.webp','assets/workbench.webp','assets/tyranon-react.webp'];
+const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','assets/temple.webp','assets/tyranon-idle.webp','assets/tyranon-walk.webp','assets/lab-alcove.webp','assets/workbench.webp','assets/tyranon-react.webp'];
 (async()=>{
  const s=createServer((q,r)=>{
   const n=q.url==='/ '?'index.html':q.url==='/'?'index.html':q.url.slice(1);
@@ -99,7 +99,7 @@ const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple
   if(offline){
    await p.locator('#nextCistern').click();
    await p.locator('#hoseConnect').waitFor();
-   A.match(p.url(),/cistern[.]html$/);
+   A.match(p.url(),/cistern[.]html(?:\?sfx=off)?$/);
    A.equal(await p.locator('#vesselState').getAttribute('data-air'),'0');
    await p.locator('.brand').click();await p.locator('#nextCistern').waitFor();
    A.equal(await p.locator('#count').textContent(),'3');

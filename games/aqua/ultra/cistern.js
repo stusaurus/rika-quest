@@ -35,13 +35,14 @@ function film(){
 }
 function advance(time){
  const old=state;state=M.tick(state,(time-last)/1000);last=time;
- if(state.air!==old.air)msg(state.won?'コップが浮いて、つないだ縄が水門を引いた！':'空気がコップに入ると、中の水面が下がった。');
+ if(state.air!==old.air){window.AquaSound?.(state.won?'win':'water');msg(state.won?'コップが浮いて、つないだ縄が水門を引いた！':'空気がコップに入ると、中の水面が下がった。');}
  else if(old.bubbles.length&&!state.bubbles.length&&state.air===0)msg('あわは水面まで上がった。コップの中はどうかな？');
  film();if(state.bubbles.length)raf=requestAnimationFrame(advance);else{raf=0;save();}
 }
 function pump(v,end){
  const a=M.handle(handle,v,end);handle=a.state;
  if(a.discharge&&!state.won){
+  window.AquaSound?.('pump');
   state=M.pump(state,{...tip,x:tip.x+13,y:tip.y-9});
   if(!tip.linked)msg('空気はポンプの口から出た。ホースはつながっているかな？');
   else if(!state.bubbles.length)msg('ホースの先から空気が出た。でも、水そうにあわは見えない。');

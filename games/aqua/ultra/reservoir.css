@@ -58,3 +58,8 @@ html[data-reservoir-linked=true] #chute5{transform:none}
 #reservoir [aria-disabled=true] .largeTap{pointer-events:none}
 .controls button:disabled{cursor:default;color:#aebfbb;background:#1b363c;border-color:#44615e}
 .controls button.primary:disabled{background:#2b4550;color:#ead49e;border-color:#887756}
+
+.sceneTools{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sceneTools button{min-inline-size:53px;min-block-size:44px;padding:4px 6px;font-size:.745rem}
+.sceneTools button[aria-pressed=true]{border-color:#e3c98a;color:#ffe4a2}
+@media(max-width:420px){.sceneTools{gap:4px}.sceneTools .chapter{font-size:.69rem;padding-inline:6px}.brand small{display:none}}

@@ -27,6 +27,8 @@ function paint(){
  for(const id of ['plug7','vent7','hose7','gate7','resetWater7'])$(id).disabled=s.city;
  for(const id of ['bookCase7','mouth7','branch7','sluice7']){const target=$(id);target.setAttribute('aria-disabled',String(s.city));target.setAttribute('tabindex',s.city?'-1':'0');}
  if(s.status!==last){$('note7').textContent=text[s.status];
+  if(s.status==='restored'&&last)window.AquaSound?.('city');
+  else if(s.status==='turning')window.AquaSound?.('water');
   const poses={restored:'delight',turning:'inspect',bookWet:'surprise',ready:'idle'};if(poses[s.status])window.AquaCompanion?.(poses[s.status],s.city);last=s.status;}
  $('cityWon').hidden=!s.city;
 }
