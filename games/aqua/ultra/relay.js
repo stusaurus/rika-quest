@@ -24,7 +24,9 @@ function paint(){
  document.documentElement.dataset.relayWon=String(s.active.length===2);$('relayWon').hidden=s.active.length<2;
  $('relayFire').disabled=running;$('forceUp').disabled=running;$('forceDown').disabled=running;
 }
-function move(n){if(running||s.active.length===2)return;rear=clamp(n);mark=dock();paint();}
+function move(n){if(running||s.active.length===2)return;rear=clamp(n);mark=dock();
+ if(rear>0&&s.front&&s.seal)msg('前の玉はまだ動かない。間の空気の場所を見よう。');
+ paint();}
 function release(){
  if(running||s.active.length===2)return;
  const q=M.cycle({rear,front:s.front,seal:s.seal},s.lane);rear=0;mark=dock();
@@ -53,8 +55,8 @@ for(const ev of ['pointerup','pointercancel','lostpointercapture'])document.addE
 knob.onkeydown=e=>{const a={ArrowRight:rear+.1,ArrowLeft:rear-.1,Home:0,End:1}[e.key];if(a!==undefined){e.preventDefault();move(a);}else if(e.key==='Enter'||e.key===' '){e.preventDefault();release();}};
 $('forceDown').onclick=()=>move(Math.round((rear-.1)*100)/100);$('forceUp').onclick=()=>move(Math.round((rear+.1)*100)/100);$('relayFire').onclick=release;
 for(const i of ['first','second'])$(i).onclick=()=>{if(running)return;s.lane=i;mark=dock();paint();save();};
-$('relayFront').onclick=()=>{if(running)return;s.front=!s.front;mark=dock();paint();save();};
-$('relaySeal').onclick=()=>{if(running)return;s.seal=!s.seal;paint();save();};
+$('relayFront').onclick=()=>{if(running)return;s.front=!s.front;mark=dock();msg(s.front?'前の玉を入れた。':'前の玉をはずした。');paint();save();};
+$('relaySeal').onclick=()=>{if(running)return;s.seal=!s.seal;msg(s.seal?'空気の口を閉じた。':'空気の口を開けた。');paint();save();};
 $('relayReset').onclick=()=>{if(!confirm('第4の神殿をやり直す？'))return;if(anim)cancelAnimationFrame(anim);running=false;drag=null;s=fresh();rear=0;mark=dock();msg('後ろの玉を押して、間の空気を見よう。');paint();save();};
 paint();scene.dataset.ready='true';
 })();
