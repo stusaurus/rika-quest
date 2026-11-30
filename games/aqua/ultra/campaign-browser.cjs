@@ -1,0 +1,87 @@
+const {strict:A}=require('node:assert'),{join}=require('node:path'),{pathToFileURL}=require('node:url'),{mkdirSync,readFileSync}=require('node:fs'),{createServer}=require('node:http');
+const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
+const types={html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript; charset=utf-8',webp:'image/webp'};
+const server=createServer((req,res)=>{
+ const path=new URL(req.url,'http://127.0.0.1').pathname.slice(1)||'index.html';
+ if(!/^(?:assets\/)?[a-z0-9-]+\.(?:html|css|js|webp)$/.test(path)){res.writeHead(404).end();return;}
+ try{const body=readFileSync(join(__dirname,path));res.writeHead(200,{'Content-Type':types[path.split('.').at(-1)]});res.end(body);}
+ catch{res.writeHead(404).end();}
+});
+(async()=>{
+ const eng=process.env.ENGINE||'chromium';
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await pw[eng].launch();
+ try{for(const [width,offline] of [[834,true],[390,false]]){
+  const p=await b.newPage({viewport:{width,height:width===834?1112:844},hasTouch:true});const errors=[],missing=[];
+  p.on('pageerror',e=>errors.push(e.message));p.on('requestfailed',q=>missing.push(q.url()));
+  p.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))missing.push(r.url());});
+  const e=id=>p.locator('#'+id),click=id=>e(id).click(),f=sel=>p.locator(sel);
+  const touch=eng==='chromium'?await p.context().newCDPSession(p):null;
+  const tapTouch=async id=>{
+   if(!touch)return e(id).tap();
+   await e(id).scrollIntoViewIfNeeded();const box=await e(id).boundingBox();A.ok(box);
+   await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});
+   await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  };
+  const url=name=>new RegExp('/'+name+'\\.html$');
+  const gate=async(id,name)=>{A.equal(await e(id).isVisible(),true);await click(id);await p.waitForURL(url(name));};
+  const ready=async id=>{await e(id).waitFor();A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);};
+  const stat=async(id,k,v)=>p.waitForFunction(([id,k,v])=>document.getElementById(id)?.dataset[k]===v,[id,k,String(v)]);
+  const vis=async id=>e(id).waitFor();
+  const shot=async n=>{if(process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'campaign-'+width+'-'+n+'.png'),animations:'disabled'});}};
+  async function drag(id,a,z,steps=19){
+   const scene=e(id);await scene.scrollIntoViewIfNeeded();
+   const [u,v]=await scene.evaluate((s,ps)=>ps.map(([x,y])=>{const a=s.createSVGPoint();a.x=x;a.y=y;const b=a.matrixTransform(s.getScreenCTM());return [b.x,b.y]}),[a,z]);
+   if(touch){
+    await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:u[0],y:u[1]}]});
+    for(let j=1;j<=steps;j++)await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:u[0]+(v[0]-u[0])*j/steps,y:u[1]+(v[1]-u[1])*j/steps}]});
+    await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps});await p.mouse.up();}
+  }
+  await p.goto(offline?pathToFileURL(join(__dirname,'index.html')).href:`http://127.0.0.1:${server.address().port}/index.html`);
+  // Stage 1: explore, compare at equal depth, and retrieve the paper dry.
+  await ready('findCup');A.equal(await e('nextCistern').isVisible(),false);
+  for(const id of ['findCup','findPlug','findTube']){await click(id);await stat(id,'found',true);}
+  await click('workshop');await f('[data-part=plug]').click();await click('socket-port');await click('fromBench');
+  await drag('tank',[174,145],[343,301]);await stat('tank','wet',false);
+  const fit=async id=>{await f('[data-close=experiment]').click();await f('[data-part='+id+']').click();await click('socket-port');await click('fromBench');};
+  await fit('plug');await drag('tank',[174,145],[343,301]);await stat('tank','matched',true);await stat('tank','wet',true);
+  await fit('tape');await drag('tank',[174,145],[343,328]);await drag('tank',[343,328],[659,328]);await stat('tank','wet',false);
+  A.match(await e('task').textContent(),/古文書を守れた/);await click('returnTemple');await shot('01');await gate('nextCistern','cistern');
+  // Stage 2: connect hose, aim at the submerged vessel and pump.
+  await ready('hoseConnect');A.equal(await e('nextShaft').isVisible(),false);await click('hoseConnect');
+  await drag('stageScene',[433,285],[600,365]);for(let i=0;i<4;i++)await click('pumpPress');
+  await stat('vesselState','air',16);await shot('02');await gate('nextShaft','shaft');
+  // Stage 3: compare equal effort in trapped air and water, then lift the cage.
+  await ready('shaftPlunger');A.equal(await e('nextRelay').isVisible(),false);await drag('shaft',[220,180],[220,262]);await click('release');
+  await click('pin');await click('press');await click('water');await click('pin');await click('press');
+  A.match(await e('readings').textContent(),/同じ力/);await click('pin');await e('shaftPlunger').focus();await p.keyboard.press('End');
+  await vis('shaftPassed');await shot('03');await gate('nextRelay','relay');
+  // Stage 4: compress the sealed pocket and send both markers.
+  await ready('rearKnob');A.equal(await e('nextReservoir').isVisible(),false);
+  await drag('relay',[209,220],[269.3,220]);await click('relayFire');await p.waitForFunction(()=>!document.querySelector('#relayFire').disabled);
+  A.match(await e('nearSeal').getAttribute('class'),/lit/);
+  await click('second');await e('rearKnob').focus();for(let i=0;i<8;i++)await p.keyboard.press('ArrowRight');await p.keyboard.press('Enter');
+  await vis('relayWon');await shot('04');await gate('nextReservoir','reservoir');
+  // Stage 5: compare the intermittent outlet with a separate open air passage.
+  await ready('reservoir');A.equal(await e('nextFromReservoir').isVisible(),false);
+  await click('waterRoute');await click('outlet');await stat('reservoir','phase','bubble');await click('ventHigh5');
+  await vis('reservoirWon');await shot('05');await gate('nextFromReservoir','mix');
+  // Stage 6: direct drag into an immersed position, then release the soft bulb.
+  await ready('mixroom');A.equal(await e('nextFromMix').isVisible(),false);
+  await tapTouch('handle6');await drag('mixroom',[310,124],[208,239]);
+  await tapTouch('handle6');await stat('liquid6','liquid','water');
+  await click('cup6');await click('handle6');
+  for(const source of ['water6','gold6']){await click(source);await click('handle6');await click('cup6');await click('handle6');}
+  await click('inspect6');await vis('mixWon');await shot('06');await gate('nextFromMix','restore');
+  // Stage 7: safe reservoir routing restores the town visibly and survives reload.
+  await ready('cityRoom');A.equal(await e('cityWon').isVisible(),false);await click('plug7');await click('vent7');await click('hose7');await click('hose7');await click('gate7');await vis('cityWon');
+  await p.waitForFunction(()=>Number(getComputedStyle(document.querySelector('#cityLights7')).opacity)>.9);
+  await shot('07');await p.reload();await vis('cityWon');
+  A.equal(await e('meter7').textContent(),'5 / 5');
+  const checkpoints=[['mix','mixWon'],['reservoir','reservoirWon'],['relay','relayWon'],['shaft','shaftPassed'],['cistern','passed'],['index','nextCistern']];
+  for(const [name,win] of checkpoints){await f('a.brand').click();await p.waitForURL(url(name));await vis(win);}
+  A.match(await e('task').textContent(),/古文書を守れた/);A.deepEqual(errors,[]);A.deepEqual(missing,[]);
+  console.log(eng,width,offline?'file':'http','7 contiguous levels, 6 routes forward, 6 checkpoints revisited, no data seeding');
+  await p.close();
+ }}finally{await b.close();}
+})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());

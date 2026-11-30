@@ -21,7 +21,7 @@ function paint(){
  $('meter7').textContent=Math.min(5,s.turbine)+' / 5';
  for(const [group,button,state] of [['bookCase7','plug7',s.seal],['mouth7','vent7',s.vent],['sluice7','gate7',s.flow]]){
   $(group).setAttribute('aria-pressed',String(state));$(button).setAttribute('aria-pressed',String(state));}
- $('gate7').textContent=s.flow?'水の出口を閉じる':'水の出口を開ける';
+ $('gate7').textContent=s.city?'水車が回った':s.flow?'水の出口を閉じる':'水の出口を開ける';
  $('hose7').textContent='つぎ手：'+names[s.hose];
  $('branch7').setAttribute('aria-label','分かれ道のつぎ手：'+names[s.hose]);
  for(const id of ['plug7','vent7','hose7','gate7','resetWater7'])$(id).disabled=s.city;

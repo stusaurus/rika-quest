@@ -49,3 +49,5 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 @keyframes wheel7{to{transform:rotate(360deg)}}
 @keyframes cheer7{43%{transform:translateY(-14%)}}
 @media(prefers-reduced-motion:reduce){#cityLights7,#canals7{transition:none}#cityRoom *,#routeStream7{animation:none!important}}
+
+.controls button:disabled{cursor:default;background:#1b363c;color:#acc2be;border-color:#415d61;box-shadow:none}.controls button.primary:disabled{color:#ecd79d;border-color:#7d7256;background:#2a4349}
