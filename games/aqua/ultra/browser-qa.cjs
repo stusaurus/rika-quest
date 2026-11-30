@@ -47,6 +47,12 @@ const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple
    await p.locator('[data-part='+id+']').click();
    await click('socket-port');await click('fromBench');
   }
+  const dial=p.locator('#tiltWheel');
+  await drag([269,117],[181,219],22);
+  A.ok(Number(await dial.getAttribute('aria-valuenow'))>=60);
+  await dial.focus();await p.keyboard.press('Home');
+  A.equal(await dial.getAttribute('aria-valuenow'),'0');
+  await click('retry');
   await drag([174,145],[343,301]);
   await p.waitForFunction(()=>document.querySelector('#count').textContent==='1');
   A.equal(await tank.getAttribute('data-wet'),'false');A.equal(await tank.getAttribute('data-matched'),'false');
@@ -66,7 +72,11 @@ const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple
   await p.waitForFunction(()=>document.querySelector('#task').textContent.includes('古文書を守れた'));
   A.equal(await tank.getAttribute('data-wet'),'false');
   A.equal(await p.locator('#count').textContent(),'3');
+  await p.waitForFunction(()=>+getComputedStyle(document.querySelector('#barrier')).opacity<.05);
   await shot('restored');
+  await click('returnTemple');A.match(await p.locator('#speech').textContent(),/水路に光/);
+  A.ok(await p.locator('#world').evaluate(x=>x.classList.contains('restored')));
+  await shot('temple-awakens');
   await p.reload();await p.locator('#findPlug').waitFor();A.equal(await p.locator('#findPlug').getAttribute('data-found'),'true');A.equal(await p.locator('#count').textContent(),'3');
   A.match(await p.locator('#task').textContent(),/古文書を守れた/);
   await click('noteBtn');A.match(await p.locator('#findings').textContent(),/同じ深さ/);await click('noteBtn');

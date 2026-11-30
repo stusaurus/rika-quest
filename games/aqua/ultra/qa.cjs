@@ -25,3 +25,12 @@ test('observe matched depths rather than treating any dry and wet trials as a fa
  record('plug',305,12);A.equal(!!s.matched,false);
  record('tape',305);A.equal(s.matched,true);
 });
+test('arc tilt handles wrapping, a dead center and model collision until the gate actually opens',()=>{
+ const o={x:174,y:145};
+ A.equal(M.tiltDelta({x:269,y:145},o,{x:174,y:225},0),84);
+ A.equal(M.tiltDelta({x:79,y:146},o,{x:79,y:144},0)>0,true);
+ A.equal(M.tiltDelta({x:269,y:145},o,{x:177,y:150},0),null);
+ const a={...M.fresh(),x:362,y:301},b={x:635,y:301,a:0};
+ A.equal(M.traverse(a,b,'plug',false).blocked,true);
+ A.equal(M.traverse(a,b,'plug',true).x,635);
+});

@@ -47,12 +47,12 @@ const AquaUltra=(()=>{
   const left=Math.min(...q.map(x=>x[0])),right=Math.max(...q.map(x=>x[0]));
   return right<=WALL.left||left>=WALL.right;
  }
- function traverse(a,b,fit){
+ function traverse(a,b,fit,openGate=false){
   const n=Math.max(1,Math.ceil(Math.max(Math.abs(b.x-a.x)/3,Math.abs(b.y-a.y)/3,Math.abs(b.a-a.a)/2.5)));
   let pos=a,loss=0;
   for(let k=1;k<=n;k++){
    const t=k/n,tryP={...a,x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,a:a.a+(b.a-a.a)*t};
-   if(!fits(tryP))return {...pos,lost:loss,blocked:true};
+   if(!openGate&&!fits(tryP))return {...pos,lost:loss,blocked:true};
    pos=fit ? sim({...pos,x:tryP.x,y:tryP.y,a:tryP.a},fit) : tryP;
    loss+=pos.lost||0;
   }
@@ -71,8 +71,14 @@ const AquaUltra=(()=>{
   const matched=paired.length>0, repair=paired.some(t=>t.fit!=='plain');
   return {...st,trials:trials.slice(-32),matched:!!st.matched||matched,repair:!!st.repair||repair};
  }
+ function tiltDelta(start,origin,p,angle0) {
+  const phi=q=>Math.atan2(q.y-origin.y,q.x-origin.x)*180/Math.PI;
+  const v=phi(p)-phi(start),delta=(v+540)%360-180;
+  if(Math.hypot(p.x-origin.x,p.y-origin.y)<14)return null;
+  return Math.max(-84,Math.min(84,angle0+delta));
+ }
  const safe=s=>s&&s.version===1&&Number.isFinite(s.actor)&&Array.isArray(s.parts)&&Array.isArray(s.seen)&&options.includes(s.fit)&&typeof s.handle==='boolean'&&typeof s.won==='boolean';
- return {TOP,init,options,take,add,world,area,clip,fresh,sim,safe,full,fits,traverse,trial};
+ return {TOP,init,options,take,add,world,area,clip,fresh,sim,safe,full,fits,traverse,trial,tiltDelta};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;

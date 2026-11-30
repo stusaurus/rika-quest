@@ -56,7 +56,7 @@ button:focus-visible{outline:3px solid #f9de98;outline-offset:3px}button:hover{f
 .discovery:not(#launch){top:calc(var(--y) - 8%)}
 .depthGauge{pointer-events:none}
 #runeReward{display:none}
-.restored #runeReward{display:block;text-align:center;font-weight:800;letter-spacing:.14em;color:#ffe3a2;text-shadow:0 0 17px #f7a758;font-size:1.15em;padding:9px 0 4px;animation:restored-reveal .68s ease-out both}
+.restored #runeReward{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;text-align:center;font-weight:800;letter-spacing:.14em;color:#ffe3a2;text-shadow:0 0 17px #f7a758;font-size:1.15em;padding:9px 0 4px;animation:restored-reveal .68s ease-out both}
 .restored #dockLight{filter:drop-shadow(0 0 10px #fcf6a5);animation:rune-light 1.2s ease-in-out infinite alternate}
 .world.restored .rays{opacity:.95;background:conic-gradient(from 135deg at 64% -1%,transparent 0deg,#ffe99990 17deg,#ffe99918 33deg,transparent 45deg)}
 @keyframes rune-light{to{r:10;opacity:.76}}@keyframes restored-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
@@ -70,3 +70,15 @@ button:focus-visible{outline:3px solid #f9de98;outline-offset:3px}button:hover{f
 [data-part=tube] .partIcon{border:4px double #e0ae68;border-top-left-radius:14px;border-bottom-right-radius:13px;border-right-color:transparent;border-bottom-color:transparent;transform:rotate(-25deg)}
 [data-part=handle] .partIcon{width:17px;margin-inline:2px;border:3px solid #b4834d;border-top-color:#f7d693;border-bottom-color:#f1c583;border-radius:4px 8px 8px 4px}
 @media(max-width:480px){.socket.grip{left:calc(50% + 50px)}.inventory button{padding-inline:8px;gap:5px}}
+
+#tiltWheel{cursor:ew-resize;touch-action:none;outline:none}
+#tiltWheel:focus-visible circle:nth-child(2){stroke:#fff7c5;stroke-width:4}
+#gateFx{opacity:0;pointer-events:none}
+#barrier{transition:transform .9s cubic-bezier(.18,.72,.32,1),opacity .86s;pointer-events:none}
+.restored #barrier{transform:translateY(-205px);opacity:0}
+.restored #gateFx{animation:gate-light 1.25s ease-out both}
+@keyframes gate-light{0%{opacity:0}43%{opacity:.9}100%{opacity:0}}
+.templeAwake{position:absolute;inset:15% 12% 8% 41%;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 35% 72%,#8ffefca3,transparent 43%),radial-gradient(ellipse at 54% 15%,#ffe1847c,transparent 52%);mix-blend-mode:screen;z-index:-2}
+.world.restored .templeAwake{opacity:.84;animation:awaken 2.5s ease-out both}
+@keyframes awaken{0%{opacity:.05;transform:scale(.86)}62%{opacity:1}100%{opacity:.84;transform:scale(1)}}
+@media(max-width:480px){#tiltWheel .dial-hit{r:50}}
