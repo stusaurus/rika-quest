@@ -1,0 +1,47 @@
+name: Aqua Quest QA
+on:
+  pull_request:
+    paths:
+      - 'games/aqua/**'
+      - '.github/workflows/aqua-qa.yml'
+permissions:
+  contents: read
+concurrency:
+  group: aqua-qa-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate new and existing game source
+        run: |
+          node --test games/aqua/motion.test.cjs games/aqua/stage2-model.test.cjs games/aqua/stage3-model.test.cjs games/aqua/stage4-model.test.cjs games/aqua/stage5-model.test.cjs games/aqua/stage6-model.test.cjs games/aqua/stage7-model.test.cjs
+          node scripts/check-game.mjs
+      - name: Run isolated Aqua browser tests
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+          ENGINES: ${{ matrix.engine }}
+          AQUA_SCREEN_DIR: aqua-screens
+        run: |
+          npm install --prefix /tmp/aqua-test --no-audit --no-fund playwright@1.56.1
+          PLAYWRIGHT_PACKAGE=/tmp/aqua-test/node_modules/playwright node games/aqua/browser-test.cjs
+      - name: Verify downloadable folder with no web server
+        if: matrix.engine == 'chromium'
+        env:
+          AQUA_FILE_PREVIEW: '1'
+          ENGINES: chromium
+        run: PLAYWRIGHT_PACKAGE=/tmp/aqua-test/node_modules/playwright node games/aqua/browser-test.cjs
+      - name: Keep actual Aqua Quest browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aqua-campaign-${{ matrix.engine }}
+          path: aqua-screens/
+          if-no-files-found: ignore
+          retention-days: 5

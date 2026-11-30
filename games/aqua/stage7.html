@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>水の文明を復活させろ｜AQUA QUEST</title><link rel="stylesheet" href="stage2.css"><link rel="stylesheet" href="stage7.css"><script src="stage7-model.js" defer></script><script src="stage7.js" defer></script></head>
+<body><main>
+<header><a class="brand" href="stage6.html" aria-label="第6の神殿へ"><b aria-hidden="true">◇</b><span>AQUA QUEST<small>アクアクエスト　失われた水の文明</small></span></a><span class="chapter">最後の神殿</span></header>
+<section class="mission"><div><p class="kicker">水と空気の工房</p><h1>水の文明を復活させろ</h1><p>古文書をぬらさず、水車に水を送って、町に明かりをともそう。</p></div><span class="seal">Ⅶ</span></section>
+<section class="visual">
+<svg id="cityScene" viewBox="0 0 950 500" width="950" height="500" role="group" aria-label="左の古文書、空気口のある貯水そう、中央の水路、右の水車と町">
+<defs><linearGradient id="citySky" x2="0" y2="1"><stop stop-color="#1b284c"/><stop offset=".48" stop-color="#4e6460"/><stop offset="1" stop-color="#585648"/></linearGradient><linearGradient id="cityOre" x2="0" y2="1"><stop stop-color="#aa9b75"/><stop offset="1" stop-color="#4c5651"/></linearGradient><linearGradient id="cityWater" x2="0" y2="1"><stop stop-color="#5bc2cf"/><stop offset="1" stop-color="#256684"/></linearGradient><radialGradient id="cityGlow"><stop stop-color="#f9eda9" stop-opacity=".65"/><stop offset="1" stop-color="#f9eda9" stop-opacity="0"/></radialGradient><linearGradient id="cityStone7" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9b8f69"/><stop offset=".62" stop-color="#655e4d"/><stop offset="1" stop-color="#3a4c4d"/></linearGradient>
+<pattern id="cityBrick7" width="118" height="44" patternUnits="userSpaceOnUse"><path d="M0 1h118M0 22h118M72 1v21m-39 0v23" fill="none" stroke="#d8c493" stroke-opacity=".22" stroke-width="2"/><path d="M0 4h118m-118 22h118" fill="none" stroke="#202e33" stroke-opacity=".2"/></pattern>
+<pattern id="cityGlass7" width="28" height="16" patternUnits="userSpaceOnUse"><path d="M0 4q7-4 14 0t14 0" fill="none" stroke="#c2fff1" stroke-opacity=".06" stroke-width="1"/></pattern>
+<radialGradient id="cityMoonHalo7"><stop stop-color="#e6d194" stop-opacity=".33"/><stop offset="1" stop-color="#d2be89" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="950" height="500" fill="url(#citySky)"/><g fill="#f9e6af" opacity=".65" pointer-events="none"><circle cx="52" cy="43" r="1.8"/><circle cx="159" cy="99" r="1.3"/><circle cx="249" cy="29" r="2"/><circle cx="329" cy="68" r="1.3"/><circle cx="401" cy="83" r="2.0"/><circle cx="571" cy="38" r="1.5"/><circle cx="633" cy="51" r="1.8"/><circle cx="876" cy="39" r="1.5"/><circle cx="917" cy="94" r="2.3"/><path d="m480 37 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z"/></g>
+<circle cx="751" cy="73" r="70" fill="url(#cityMoonHalo7)"/><circle cx="751" cy="73" r="36" fill="#e7d5a8" opacity=".72"/>
+<path d="M0 229 133 140 210 182 312 111 445 172 573 98 716 171 821 116 950 189V269H0" fill="#384d4c"/>
+<path d="M21 258v-97l63-45 64 45v97m359 0v-97l46-50 43 50v96m28-1V134l52-59 51 59v127m21-3v-109l46-51 48 51v112m24-2v-80l51-49 42 49v81" fill="#856f57" stroke="#a79770" stroke-width="4"/>
+<g pointer-events="none">
+<path d="M20 216h129m-125 16h119m366-6h442m-442 11h441M622 130l54-59 51 57m21 21 47-55 51 54" fill="none" stroke="#cbb388" stroke-opacity=".37" stroke-width="4"/>
+<path d="M519 245v-65q0-18 20-32 21 13 21 32v65m87-3v-86q0-22 19-40 23 17 23 40v86m79 3v-68q0-16 17-31 19 15 19 31v68m77 1v-57q0-12 13-21 15 9 15 21v57" fill="none" stroke="#594b48" stroke-width="5" opacity=".78"/>
+<path d="M533 182h35m-4 27h-42m130-42h34m-34 47h34m92-40h24m-23 49h26m78-31h22m-24 36h29" fill="none" stroke="#a9946b" opacity=".59" stroke-width="3"/>
+<path d="M28 247v-40q14-15 28 0v40m47 1v-31q16-17 31 0v31" fill="none" stroke="#534a3c" stroke-width="5"/>
+</g>
+<g id="cityLights" opacity=".12"><circle cx="684" cy="187" r="132" fill="url(#cityGlow)"/><circle cx="805" cy="180" r="100" fill="url(#cityGlow)"/><path d="M545 181h19v28h-19zM666 152h19v29h-19zM789 173h19v24h-19zM878 189h19v20h-19z" fill="#ffe3a5"/></g>
+<path d="M0 245h950v156H0Z" fill="url(#cityStone7)" stroke="#b3a076" stroke-width="4"/>
+<path d="M0 263h950v135H0Z" fill="url(#cityBrick7)" pointer-events="none"/>
+<path d="M0 258h950m-950 131h950m-950 7h950" fill="none" stroke="#bdad85" stroke-width="3" opacity=".45"/>
+<path d="M203 272h22v109h-22zM900 271h22v109h-22z" fill="#756e5a" stroke="#b4a580" stroke-width="2"/>
+<path d="M205 277l16 13-16 13 16 13-16 13 16 13-16 13 16 13m683-91 14 13-14 13 14 13-14 13 14 13-14 13 14 13" fill="none" stroke="#bcb28a" stroke-opacity=".35" stroke-width="2"/>
+<path d="M0 402h950v98H0Z" fill="#284651"/><path d="M12 424q52-9 102 0t104 0m187 5q63-11 126 0t126 0M3 454q87-11 174 0t174 0m23 4q90-16 180 0t155 0M9 478q72-6 144 0t144 0m104-5q88-8 176 0t174 0" stroke="#8cb6b6" opacity=".37" stroke-width="2"/>
+<path d="M28 356h175v29H28Z" fill="#68563e" stroke="#c2a478" stroke-width="3"/>
+<path d="M24 351h179v37H24z" fill="#675844" stroke="#ae9063" stroke-width="2"/>
+<path d="M29 364h169m-163 14h155" stroke="#b49b76" opacity=".57" stroke-width="2"/>
+<rect x="46" y="233" width="137" height="120" rx="14" fill="#214b57" stroke="#ccded2" stroke-width="4"/><path d="M57 248v88m115-89v89" fill="none" stroke="#d0dfce" stroke-opacity=".49" stroke-width="3"/>
+<path id="book7" d="M73 273h81v48H73z" fill="#ead09c" stroke="#875d43" stroke-width="4"/><path d="M84 286h52m-52 10h46m-46 10h53" stroke="#9b7650" stroke-width="3"/>
+<rect id="bookWet7" x="49" y="238" width="131" height="111" rx="12" fill="#59add0" opacity="0"/>
+<path d="M46 333v42h160m-98-21v28" fill="none" stroke="#a39779" stroke-width="5" opacity=".8"/>
+<text x="61" y="203" fill="#f6e4bc" font-size="16" font-weight="700">古文書</text>
+<g id="cityPlugSvg" tabindex="0" role="button" aria-label="古文書の容器を閉める"><path id="cityCap7" d="M67 232h98v-18H67z" fill="#ab8453" stroke="#ddc08b" stroke-width="3"/><rect x="61" y="197" width="112" height="48" fill="transparent"/></g>
+<rect x="239" y="193" width="198" height="154" rx="18" fill="#1d4d54" stroke="#d3b981" stroke-width="5"/><text x="248" y="179" fill="#f6e4bc" font-size="16" font-weight="700">貯水そう</text><rect id="water7" x="248" y="224" width="180" height="112" rx="12" fill="url(#cityWater)"/>
+<rect x="248" y="210" width="180" height="126" fill="url(#cityGlass7)" pointer-events="none"/>
+<g stroke="#e7d0a0" stroke-opacity=".53" stroke-width="2"><path d="M253 246h17m-17 23h11m-11 23h17m-17 24h11m153-96v99"/><path d="M264 213h80" stroke-linecap="round"/></g>
+<path d="M326 192v-25h29v25" fill="none" stroke="#ad9063" stroke-width="10"/>
+<g id="cityVentSvg" tabindex="0" role="button" aria-label="貯水そうの空気口を開ける"><rect id="cityVentCap7" x="320" y="151" width="42" height="18" rx="3" fill="#b39368" stroke="#eed0a0" stroke-width="3"/><rect x="309" y="138" width="64" height="42" fill="transparent"/></g>
+<path d="M351 348v20h162l34-34h158m-190 34 74 35h227" fill="none" stroke="#5b5242" stroke-width="21"/>
+<path id="riverWheel" d="M351 348v20h162l34-34h158" fill="none" stroke="#87e8e1" stroke-width="10" opacity="0" stroke-dasharray="14 8"/>
+<path id="riverGarden" d="M351 348v20h162l76 35h227" fill="none" stroke="#87e8e1" stroke-width="10" opacity="0" stroke-dasharray="14 8"/>
+<path id="spill7" d="M513 368q-5 25-26 48" fill="none" stroke="#87e8e1" stroke-width="10" opacity="0" stroke-dasharray="12 7"/>
+<g id="junction7" tabindex="0" role="button" aria-label="水路の分かれ道。ドラッグで接続、Enterで切り替え">
+ <path id="junctionArm7" d="M512 369h43" stroke="#e7c589" stroke-width="8" stroke-linecap="round"/>
+ <circle cx="513" cy="369" r="12" fill="#35494d" stroke="#dfb270" stroke-width="4"/>
+ <circle cx="520" cy="369" r="29" fill="transparent" pointer-events="all"/>
+</g>
+<g id="cityValveSvg" tabindex="0" role="button" aria-label="水門の開閉"><circle cx="445" cy="369" r="19" fill="#826343" stroke="#eac996" stroke-width="4"/><path id="cityValveArm" d="M445 351v36" stroke="#d0bb7c" stroke-width="6"/><circle cx="445" cy="369" r="30" fill="transparent"/></g>
+<g id="wheelHousing7"><text x="653" y="264" fill="#f6e4bc" font-size="16" font-weight="700">町の水車</text></g><g id="cityWheel7" transform="translate(710 334)"><circle r="51" fill="#404d44" stroke="#bd9562" stroke-width="7"/><path d="M-36-36 36 36m0-72-72 72m-15-36H50M0-52V51" stroke="#ddbc86" stroke-width="7"/><circle r="12" fill="#b48c57"/></g>
+<path d="M805 384h73v48h-73z" fill="#4e613f" stroke="#947349" stroke-width="3"/><path d="M812 383q-3-17-10-20m32 20q-5-22-3-29m28 29q9-13 12-12" fill="none" stroke="#869c67" stroke-width="4"/>
+<text x="832" y="366" fill="#f6e4bc" font-size="16" font-weight="700">庭</text><g id="cityBridge7" opacity=".35"><path d="M746 442v-12m145 14v-12" stroke="#f7d48d" stroke-width="5"/><circle cx="746" cy="429" r="8" fill="url(#cityGlow)"/><circle cx="891" cy="431" r="8" fill="url(#cityGlow)"/><path d="M730 452q89-42 179 0v19H730Z" fill="#a29874" stroke="#d0baa1" stroke-width="5"/><path d="M745 449v22m42-37v37m40-38v38m41-26v26m25-21v21" stroke="#7f7e6d" stroke-width="4"/></g>
+</svg>
+</section>
+<div class="controls controls7" aria-label="水路の操作">
+ <button id="plug7" aria-pressed="false">古文書：ふたを閉める</button>
+ <button id="vent7" aria-pressed="false">空気口：開ける</button>
+ <fieldset><legend>水路のつなぎ先</legend><button data-hose="garden" aria-pressed="false">庭</button><button data-hose="wheel" aria-pressed="false">水車</button></fieldset>
+ <button class="primary" id="valve7" aria-pressed="false">水門を開ける</button>
+ <button id="retry7">水と古文書を元に戻す</button>
+</div>
+<section class="discover"><article><h2>町の様子</h2><p id="progress7" data-reservoir="9" data-turbine="0" data-paper="dry">水車は止まっている。古文書はぬれていない。</p></article><article><h2>発見ノート</h2><p id="hint7" aria-live="polite">水門の向こうに町が見える。装置を一つずつ調べよう。</p></article></section>
+<section class="arrival" id="win7" hidden>
+ <p class="kicker">THE CITY AWAKENS</p><h2>水の文明がよみがえった！</h2><p>ふたで水を防ぎ、貯水そうに空気を入れ、水の通り道を水車へ。三つのしくみが合わさって、町の明かりがともった。</p>
+ <details><summary>これまでの発見を見返す</summary><ol>
+ <li><a href="index.html">古文書</a>：容器の空気が場所をとるので、水が入りにくかった。</li>
+ <li><a href="stage2.html">空気集め</a>：水の中で空気を集めると、その場所にあった水が押し出された。</li>
+ <li><a href="stage3.html">エレベーター</a>：空気は押し縮められるが、水はこの実験ではほとんど縮まなかった。</li>
+ <li><a href="stage4.html">遠くのスイッチ</a>：押し縮めた空気には、元の体積に戻ろうとする力があった。</li>
+ <li><a href="stage5.html">貯水そう</a>：水が出ていく場所に、別の口から空気が入ると流れが続いた。</li>
+ <li><a href="stage6.html">調合室</a>：スポイトを押して空気を出し、水の中で離すと吸い上げられた。</li>
+ </ol></details>
+</section>
+<p class="tip">絵の金具をタップできます。水路のつなぎ先は、分かれ道の金具をドラッグするか、下のボタンで選べます。</p>
+</main></body></html>

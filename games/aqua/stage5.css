@@ -1,0 +1,10 @@
+#reservoir{display:block;width:100%;height:auto;max-height:62vh;touch-action:none;user-select:none}
+#cap5,#hoseTip5{outline:none;cursor:grab}#valve5{outline:none;cursor:pointer}
+#cap5:focus-visible .focusRing,#hoseTip5:focus-visible .focusRing,#valve5:focus-visible .focusRing{opacity:1}
+.controls [aria-pressed=true]{border-color:#f4d68c;background:#365d52;color:#ffedb6}
+.controls .primary[aria-pressed=true]{border-color:#ffe7a4;color:#243a34;background:#eacf90}
+#waterWin[hidden]{display:none}
+#stream5.running,#overflow5.running{animation:flow5 .72s linear infinite}
+@keyframes flow5{to{stroke-dashoffset:-24}}
+@media(max-width:690px){.controls button{min-width:44px}}
+@media(prefers-reduced-motion:reduce){#stream5.running,#overflow5.running{animation:none}}

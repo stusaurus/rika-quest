@@ -1,0 +1,19 @@
+#cityScene{display:block;width:100%;height:auto;max-height:62vh;user-select:none;touch-action:none}
+#cityScene [role=button]{cursor:pointer}
+#cityScene [role=button]:focus-visible{outline:3px solid #ffdd8c;outline-offset:3px}
+#cityScene #junction7{touch-action:none;cursor:grab}
+#cityScene #junction7:active{cursor:grabbing}
+#cityScene .running{animation:cityRun .6s linear infinite}
+@keyframes cityRun{to{stroke-dashoffset:-22}}
+#cityLights,#cityBridge7,#bookWet7,#cityCap7,#cityVentCap7,#junctionArm7,#cityValveArm,#cityWheel7{transition:opacity .32s ease,transform .25s ease}
+.controls7{align-items:center}
+.controls7 button{min-height:44px;min-width:44px}
+.controls7 [aria-pressed=true]{border-color:#e6c78b;background:#38564d;color:#ffe2a4}
+.controls7 fieldset{display:flex;flex-wrap:wrap;gap:.35rem;padding:.2rem .4rem .35rem;border:1px solid #67735b;border-radius:8px;margin:0;min-width:0}
+.controls7 legend{font-size:.78rem;color:#d7ccac;padding:0 .2rem}
+#win7 summary{cursor:pointer;padding:.65rem 0;min-height:44px}
+#win7 ol{padding-inline-start:1.25rem;line-height:1.65}
+#win7 li a,.continue{color:#f8dfa3;text-underline-offset:.17em}
+.controls7 button:disabled{opacity:.58}
+@media(max-width:540px){.controls7{gap:.42rem}.controls7 button{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){#cityScene .running{animation:none}#cityScene *{transition:none!important}}

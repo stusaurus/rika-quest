@@ -1,0 +1,6 @@
+#mixScene{display:block;width:100%;height:auto;max-height:62vh;touch-action:none;user-select:none}
+#pipette6{outline:none;cursor:grab}#pipette6:active{cursor:grabbing}#pipette6:focus-visible .focusRing{opacity:1}
+.mixPlaces{display:flex;gap:5px;flex-wrap:wrap}
+.mixPlaces [aria-pressed=true]{border-color:#f4d396;color:#ffe4a5;background:#3d6057}.mixPlaces button{min-width:44px}
+#reset6{margin-left:auto}.controls button{min-width:44px}
+@media(max-width:540px){.controls .mixPlaces{width:100%}.mixPlaces button{font-size:.77rem}.controls #reset6{margin-left:0}}

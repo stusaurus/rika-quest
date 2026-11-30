@@ -1,0 +1,30 @@
+*{box-sizing:border-box}:root{color-scheme:dark;--light:#e5f4ef;--gold:#efd393;--frame:#4f706a}
+body{margin:0;color:var(--light);background:radial-gradient(ellipse at 50% 0,#24494d,#12252d 62%);font:16px system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+main{max-width:1160px;margin:auto;padding:14px 20px 20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f2d499;font-size:1.15rem;font-weight:750;letter-spacing:.12em}
+.brand b{font-size:1.6rem;display:grid;place-items:center;width:40px;height:40px;border:1px solid #a58d61;border-radius:12px;background:#264447}
+.brand small{display:block;color:#afc5be;font-size:.62rem;letter-spacing:.07em;font-weight:400}
+.chapter{font-size:.8rem;color:#f2dbab;padding:6px 10px;border:1px solid var(--frame);border-radius:20px;white-space:nowrap}
+.mission{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border:1px solid var(--frame);border-radius:12px 12px 0 0;background:#153039}
+h1,.mission p,.discover h2,.arrival h2,.discover p,.arrival p{margin:0}.mission p.kicker{color:#edce92;font-size:.73rem;letter-spacing:.1em}h1{font-size:1.35rem;color:#ffdf9c;margin:2px 0 3px}.mission p{font-size:.86rem}.seal{width:34px;height:34px;border-radius:50%;border:1px solid #9a865a;background:#2b524f;display:grid;place-items:center;color:#efd496;font-weight:800;flex-shrink:0}
+.visual{border-inline:1px solid var(--frame);background:#213640;position:relative;overflow:hidden}
+#stageScene{width:100%;height:auto;max-height:62vh;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+#pumpHandle,#hoseTip{cursor:grab;touch-action:none;outline:none}
+#pumpHandle:active,#hoseTip:active{cursor:grabbing}
+.focusRing{opacity:0;pointer-events:none}
+#pumpHandle:focus-visible .focusRing,#hoseTip:focus-visible .focusRing{opacity:1}
+#effects2{pointer-events:none}#gateLeaf,#gateCounter{transition:transform .45s ease;transform-box:fill-box;transform-origin:center}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;background:#16353b;border:1px solid var(--frame);border-radius:0 0 12px 12px}
+button,.arrival a{font:inherit;font-weight:650;color:inherit;background:#255052;border:1px solid #729590;border-radius:9px;padding:8px 12px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover,.arrival a:hover{background:#376866}button:focus-visible,a:focus-visible{outline:3px solid #f8d996;outline-offset:3px}
+button.primary{background:#efd092;border-color:#ffe0a7;color:#1e352f;min-width:126px}button.primary:hover{background:#ffe2a5}
+#stageReset{margin-left:auto}.movePad{display:flex;gap:6px}.movePad button{min-width:44px}
+.discover{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin:12px 0}.discover article,.arrival{min-width:0;padding:10px 13px;border:1px solid #436764;border-radius:10px;background:#142e36}
+.discover h2,.arrival h2{color:#f1d497;font-size:.83rem;margin-bottom:6px}.discover p,.arrival p{font-size:.9rem;line-height:1.55}
+.meter{height:6px;margin-top:8px;background:#2783a0;border-radius:5px;overflow:hidden}.meter i{display:block;width:0;height:100%;background:#d4efd5;transition:width .3s}
+.arrival{margin-top:10px;border-color:#9f9361;background:#234239}.arrival[hidden]{display:none}.arrival a{display:inline-flex;align-items:center;text-decoration:none;margin-top:8px}
+.arrival a.primaryLink{background:#ebcf91;color:#243b34;border-color:#f7dba4}.arrival a.primaryLink:hover{background:#ffe5ac}
+.tip{color:#adc5bf;text-align:center;font-size:.74rem;margin:8px 0}
+@media(max-width:690px){main{padding:8px}.brand{font-size:.97rem;gap:7px}.brand b{width:32px;height:32px}.mission{padding:8px 10px}h1{font-size:1.1rem}.mission p{font-size:.75rem}.discover{gap:5px}.discover article{padding:8px}.discover p{font-size:.78rem}.controls{padding:6px;gap:6px}.controls button{padding:7px;min-width:44px;font-size:.82rem}.movePad{gap:3px}button.primary{min-width:104px}}
+@media(prefers-reduced-motion:reduce){#gateLeaf,#gateCounter,.meter i{transition:none}}

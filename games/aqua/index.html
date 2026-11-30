@@ -1,0 +1,190 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>AQUA QUEST｜失われた水の文明</title><style>
+*{box-sizing:border-box} :root{color-scheme:dark;--gold:#efd294;--ink:#e9f8f3;--muted:#a8c6c3;--panel:#132e32}body{margin:0;background:radial-gradient(ellipse at 50% 0,#244d50,#101f28 60%);color:var(--ink);font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;min-height:100vh}button{font:inherit;color:inherit;cursor:pointer;border:1px solid #537777;background:#1c4145;border-radius:12px;padding:10px 16px;font-weight:700;touch-action:manipulation}button:hover{background:#2d5557}button:focus-visible{outline:3px solid #f6d788;outline-offset:3px}button:disabled{opacity:.45;cursor:default}.app{max-width:1220px;margin:auto;padding:14px 20px 20px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.brand{display:flex;gap:12px;align-items:center}.crest{height:42px;width:42px;display:grid;place-items:center;border:1px solid #bda36d;transform:rotate(45deg);border-radius:8px;background:#254649;color:#f5d995}.crest span{transform:rotate(-45deg);font-size:23px}.title{letter-spacing:.15em;font-weight:800;color:#f4d9a1;font-size:21px;line-height:1.15}.subtitle{font-size:12px;color:#b9cfca;letter-spacing:.1em;margin-top:4px}.chapter{font-size:12px;color:#dfd0a7;border:1px solid #596c64;border-radius:20px;padding:7px 13px;white-space:nowrap}.mission{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#102d34;border:1px solid #3e6464;border-radius:14px 14px 0 0;padding:12px 16px}.mission h1{font-size:19px;line-height:1.3;margin:0 0 4px;color:#f7e4b5}.mission p{margin:0;color:#d5e7e2;font-size:14px}.steps{display:flex;gap:8px;flex-shrink:0}.step{width:30px;height:30px;display:grid;place-items:center;border:1px solid #577776;border-radius:50%;color:#a2b9b4;font-weight:800}.step.active{background:#edd19a;color:#203b3d;border-color:#edd19a}.step.done{background:#336a60;color:white;border-color:#6eaa93}.game{position:relative;border:1px solid #3e6464;border-top:0;overflow:hidden;background:#143f47;isolation:isolate}.game svg{display:block;width:100%;height:auto;touch-action:none;user-select:none;max-height:60vh}.game svg text{user-select:none;pointer-events:none}.hud{position:absolute;left:12px;top:12px;display:flex;gap:6px;pointer-events:none;flex-wrap:wrap}.tag{border:1px solid #81a9a5;background:#102b30e8;color:#e9f6f0;border-radius:20px;padding:5px 11px;font-size:12px;box-shadow:0 2px 10px #0003}.tag.wet{background:#793e32;border-color:#dda58a}.game-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:#153139;border:1px solid #3e6464;border-top:0;border-radius:0 0 14px 14px}.game-controls button{padding:8px 13px;font-size:14px}.game-controls .primary,.primary{background:#e8c990;color:#243a36;border-color:#f8dba2}.game-controls .primary:hover,.primary:hover{background:#ffdfa3}.game-controls .right{margin-left:auto}.notes{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.note{background:#142e35;border:1px solid #37565b;border-radius:12px;padding:12px 15px;min-height:75px}.note b{font-size:12px;color:#e6ca90;letter-spacing:.08em}.note p{margin:5px 0 0;font-size:14px;line-height:1.6;color:#dfefea}.modal{position:absolute;inset:0;background:#071a23b9;display:grid;place-items:center;padding:12px;z-index:3}.modal[hidden]{display:none}.dialog{max-width:540px;width:100%;max-height:100%;overflow:auto;padding:20px;background:linear-gradient(135deg,#28494b,#102e37);border:1px solid #a28b60;border-radius:18px;box-shadow:0 15px 80px #001b26b0}.dialog h2{margin:0 0 8px;color:#f5dca9;font-size:23px}.dialog p{margin:5px 0 15px;line-height:1.5;font-size:14px}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px;min-width:0;font-size:14px}.choice svg{width:80px;height:85px}.choice small{font-weight:400;color:#c7ded5;font-size:11px}.finish{display:flex;gap:8px;flex-wrap:wrap}.tip{font-size:12px;color:#a1c0bc;margin-top:10px;text-align:center}.drag-hint{animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.45}}@media(max-width:650px){.app{padding:8px}.title{font-size:16px}.crest{width:32px;height:32px}.chapter{font-size:10px;padding:5px 8px}.mission{padding:10px}.mission h1{font-size:15px}.mission p{font-size:12px}.step{width:23px;height:23px;font-size:12px}.steps{gap:4px}.hud{left:5px;top:5px}.tag{font-size:10px;padding:3px 6px}.game svg{max-height:none;min-height:190px}.game-controls{gap:5px;padding:8px}.game-controls button{font-size:12px;padding:8px}.game-controls .right{margin-left:0}.notes{grid-template-columns:1fr;gap:5px;margin-top:8px}.note{min-height:0;padding:8px 10px}.note p{font-size:12px}.dialog{padding:10px}.dialog h2{font-size:17px}.dialog p{font-size:12px;margin-bottom:8px}.choice svg{height:50px}.choice{padding:5px;font-size:12px}.tip{font-size:10px}}@media(prefers-reduced-motion:reduce){.drag-hint{animation:none}}
+ 
+.modal{position:fixed;z-index:50;background:#071a23e0}
+.dialog.workshop{max-width:600px;padding:clamp(14px,3vw,22px);background:radial-gradient(ellipse at 53% -10%,#45635a,#163037 72%);border:1px solid #b79861}
+.workshop h2{letter-spacing:.06em;margin-bottom:3px}
+.workshop .bench-instruction{color:#dfebe4;margin-bottom:12px}
+.bench{position:relative;aspect-ratio:2/1;min-height:148px;width:100%;border:1px solid #846e4d;border-radius:12px;overflow:hidden;background:#202c2a;touch-action:none}
+.bench>svg{display:block;width:100%;height:100%;pointer-events:none}
+.bench .peg{position:absolute;z-index:2;left:var(--px);top:var(--py);transform:translate(-50%,-50%);width:clamp(44px,11%,66px);height:clamp(44px,28%,65px);padding:0;border:0;background:transparent;display:grid;place-items:center;touch-action:none;cursor:grab}
+.bench .peg:active{cursor:grabbing}.bench .peg i{display:block;width:80%;height:44%;background:linear-gradient(#f8dfa4,#ac7940 40%,#6b4529 56%,#a9763f 78%,#6a492e);border:1px solid #eac282;border-radius:45% 45% 34% 34% / 33% 33% 22% 22%;box-shadow:0 4px 9px #0a1815a0;pointer-events:none}
+.bench .peg[aria-pressed=true] i{transform:scale(.82);box-shadow:0 3px 7px #051a21d0}.bench [data-seat]{fill:#132828;stroke:#bca377;stroke-width:2;stroke-dasharray:5 4}
+.bench[data-aim=hole] #plugSocket,.bench[data-aim=tray] #plugTray{fill:#537d6e;stroke:#f4d696;stroke-dasharray:none}
+.bench [data-seat].taken{stroke-dasharray:none;stroke:#d1b57e}.bench-caption{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:8px 0 10px;font-size:14px;font-weight:700;color:#f1dcac}
+.bench-caption button,.bench-actions button{min-height:44px}.bench-actions{display:flex;align-items:center;gap:9px;justify-content:flex-end;flex-wrap:wrap}.bench-actions .primary{min-width:110px}
+@media(max-width:420px){.bench-caption{font-size:12px}.bench-caption button{font-size:12px;padding:6px 9px}.bench-actions button{font-size:13px}}
+
+.game-controls button{min-height:44px}
+#inspectionLine,#glassWetLine{pointer-events:none}
+#cup:focus-visible #cupOutlineFocus{opacity:1}
+#cupOutlineFocus{opacity:0;pointer-events:none}
+.lab{margin-top:14px;padding:14px 16px 16px;background:radial-gradient(ellipse at 55% 0,#1c4144,#142b35 72%);border:1px solid #536b64;border-radius:14px}
+.lab[hidden]{display:none}.nextStage[hidden]{display:none}.nextStage{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;background:#efd398;color:#243a36;text-decoration:none;font-weight:750}.nextStage:focus-visible{outline:3px solid #f9de9b;outline-offset:3px}.nextStage:hover{background:#ffe6ad}
+.lab h2{margin:0 0 4px;font-size:18px;color:#f1d8a1}
+.lab p{margin:0;color:#d3e7e1;font-size:13px;line-height:1.55}
+.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.sample{position:relative;min-width:0;display:grid;grid-template-columns:68px 1fr;gap:10px;align-items:center;min-height:120px;padding:8px 12px;border:1px solid #486a68;border-radius:10px;background:#122a31}
+.sample[data-sample=true]{border-color:#8b9878}
+.sample h3{font-size:14px;margin:0 0 5px;color:#f0dfb3}
+.sample .card-glass{width:64px;min-width:0;height:89px}
+.sample .card-fluid{opacity:0}
+.sample[data-sample=true] .card-fluid{opacity:1}
+.sample[data-sample=true] .awaiting{display:none}
+.sample[data-sample=false] .card-plug,.sample[data-sample=false] .card-hole{opacity:.45}
+.lab #labConclusion{color:#fff0cb;font-weight:650}
+@media(max-width:540px){.lab{padding:10px}.lab h2{font-size:16px}.compare-grid{gap:6px}.sample{grid-template-columns:1fr;gap:4px;min-height:145px;padding:8px;align-content:start}.sample .card-glass{height:60px;max-width:100%}.sample h3{font-size:13px}.sample p{font-size:12px}#route text,#hintArrow text{display:none}}
+</style></head><body><main class="app"><header class="head"><div class="brand"><div class="crest"><span>✧</span></div><div><div class="title">AQUA QUEST</div><div class="subtitle">アクアクエスト　失われた水の文明</div></div></div><div class="chapter">第1の神殿</div></header><section class="mission"><div><h1 id="objective">ぬらしてはいけない古文書</h1><p id="instruction">コップをまっすぐ水にしずめよう。</p></div><div class="steps" aria-label="進みぐあい"><span class="step active">1</span><span class="step">2</span><span class="step">3</span></div></section><div class="game"><svg id="scene" viewBox="0 0 1000 510" role="img" aria-label="古代神殿の水そう。コップを動かして空気と水を調べる。"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#193b43"/><stop offset="1" stop-color="#43756b"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#46d0c5" stop-opacity=".63"/><stop offset=".45" stop-color="#177d91" stop-opacity=".86"/><stop offset="1" stop-color="#113c65" stop-opacity=".95"/></linearGradient><linearGradient id="stone" x2=".7" y2="1"><stop stop-color="#9a9c75"/><stop offset=".45" stop-color="#626f5e"/><stop offset="1" stop-color="#354a49"/></linearGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".4" stop-color="#bf9b54"/><stop offset="1" stop-color="#65552f"/></linearGradient><linearGradient id="glass" x2="1" y2=".4"><stop stop-color="#edfff8" stop-opacity=".4"/><stop offset=".28" stop-color="#d4f9f3" stop-opacity=".06"/><stop offset=".75" stop-color="#d4f9f3" stop-opacity=".09"/><stop offset="1" stop-color="#edfff8" stop-opacity=".42"/></linearGradient><radialGradient id="light"><stop stop-color="#e6f6c1" stop-opacity=".5"/><stop offset="1" stop-color="#b8f9dc" stop-opacity="0"/></radialGradient><pattern id="bricks" width="112" height="54" patternUnits="userSpaceOnUse"><rect width="112" height="54" fill="none" stroke="#172e34" stroke-opacity=".4"/><path d="M0 27H112M56 0V27M28 27V54" stroke="#172e34" stroke-opacity=".55"/></pattern><pattern id="floor" width="78" height="40" patternUnits="userSpaceOnUse"><rect width="78" height="40" fill="#354a49"/><path d="M0 0H78V40H0Z M0 18H78M38 0V18M15 18V40" stroke="#142d39" stroke-width="2" fill="none"/></pattern><filter id="glow"><feGaussianBlur stdDeviation="5"/></filter><clipPath id="waterClip"><rect x="0" y="235" width="1000" height="235"/></clipPath><clipPath id="cupClip"><polygon id="clipPoly" points=""/></clipPath></defs>
+<rect width="1000" height="510" fill="url(#sky)"/><ellipse cx="490" cy="55" rx="490" ry="270" fill="url(#light)"/>
+<g opacity=".45" fill="#18353b" stroke="#729083" stroke-width="2"><path d="M50 470V160Q50 40 155 40T260 160V470Z"/><path d="M370 470V160Q370 40 475 40T580 160V470Z"/><path d="M700 470V160Q700 40 805 40T910 160V470Z"/></g><rect width="1000" height="470" fill="url(#bricks)" opacity=".5"/><g id="columns"></g>
+<g opacity=".3" stroke="#b9cda0" fill="none" stroke-width="2"><path d="M94 84Q152 3 210 84V208H94Z M414 84Q472 3 530 84V208H414Z M744 84Q802 3 860 84V208H744Z"/><path d="M118 190V100Q152 51 186 100V190 M768 190V100Q802 51 836 100V190"/></g><g fill="#b5e9c6" opacity=".14"><path d="M105 48L280 465H450L194 48Z"/><path d="M782 48L540 465H730L836 48Z"/></g>
+<rect x="0" y="235" width="1000" height="235" fill="url(#water)"/><g clip-path="url(#waterClip)" opacity=".22" stroke="#aaf5d9" stroke-width="2" fill="none" id="caustics"></g><path id="surface" d="M0 235H1000" stroke="#b9fff0" stroke-width="3" opacity=".8" fill="none"/><path d="M0 241H1000" stroke="#67e7dd" stroke-width="8" opacity=".24"/>
+<g id="barrier" opacity=".22"><path d="M463 0H537V286L519 306H481L463 286Z" fill="url(#stone)" stroke="#b7b18b" stroke-width="2"/><path d="M471 0V286M529 0V286M463 52H537M463 103H537M463 154H537M463 205H537M463 256H537" stroke="#303f3d" stroke-width="3"/><path d="M480 280H520L500 298Z" fill="url(#gold)"/><path d="M485 0V270M515 0V270" stroke="#e5d59e" stroke-opacity=".5"/></g>
+<rect x="0" y="470" width="1000" height="40" fill="url(#floor)"/><path d="M0 470H1000" stroke="#b1ad81" stroke-width="5"/><g id="plants"></g>
+<g id="dock"><path d="M765 221H938L929 235H774Z" fill="url(#stone)" stroke="#c5bc8a" stroke-width="2"/><path d="M793 235L806 280H825V235M879 235V280H898L910 235" fill="url(#stone)" stroke="#556b60"/><path d="M815 220V180Q815 148 851 148T887 180V220" fill="none" stroke="#b39d6a" stroke-width="9"/><path d="M828 220V182Q828 163 851 163T874 182V220" fill="#377b76" stroke="#94b6a1" stroke-width="2"/><path d="M851 171L864 188L851 204L838 188Z" fill="#d3edce" opacity=".75"/><ellipse id="dockGlow" cx="851" cy="194" rx="78" ry="53" fill="url(#light)" opacity=".2"/><text x="851" y="130" fill="#e6d3a1" font-size="15" font-weight="bold" text-anchor="middle">古文書のとびら</text></g>
+<g id="route" opacity="0" pointer-events="none"><path d="M235 374H780" stroke="#ddf7d6" stroke-width="3" stroke-dasharray="7 15" fill="none" opacity=".5"/><path d="M760 363L780 374L760 385" stroke="#e0f0c9" fill="none" stroke-width="4"/><text x="500" y="409" text-anchor="middle" fill="#d7f0d2" font-size="16">下を通ろう</text></g>
+<g id="inspectionLine" visibility="hidden" aria-hidden="true">
+<path d="M35 341H142M218 341H305" fill="none" stroke="#e7cf90" stroke-width="2" stroke-dasharray="4 6" opacity=".7"/>
+<path d="M27 341L35 334L43 341L35 348Z M297 341L305 334L313 341L305 348Z" fill="#dbc288" stroke="#385557" stroke-width="1"/>
+</g><g id="bubbles" pointer-events="none"></g><g id="cup" tabindex="0" role="group" aria-label="コップ。ドラッグで移動、矢印キーでも移動できます。" style="cursor:grab;outline:none"><polygon id="cupInterior" fill="#e4f7e0" fill-opacity=".24" stroke="none"/><polygon id="insideWater" fill="#248bb3" fill-opacity=".9"/><line id="innerSurface" stroke="#e0fffd" stroke-width="3" opacity=".94"/><line id="glassWetLine" stroke="#75cde6" stroke-width="8" opacity=".36" visibility="hidden"/><g id="cupLocal"><path d="M-52 70V-54Q-52-70-36-70H36Q52-70 52-54V70" fill="url(#glass)" stroke="#e8fff4" stroke-width="4" stroke-linejoin="round"/><path d="M-44 62V-47Q-44-60-32-60H32" fill="none" stroke="#fff" stroke-width="2" opacity=".57"/><path d="M44-50V60" stroke="#baf5ed" opacity=".45" stroke-width="3"/><path d="M-57 70H-39M39 70H57" stroke="#e5f6dc" stroke-width="6" stroke-linecap="round"/><g id="paper"><path d="M-26-56Q-34-46-25-35L24-31Q35-40 25-53Z" fill="#f5d59c" stroke="#8a6a43" stroke-width="2"/><path d="M-19-48H15M-17-42H21M-12-36H11" stroke="#9b7546" stroke-width="1.5"/><circle cx="20" cy="-46" r="4" fill="#b76b4b"/></g><g id="vent" visibility="hidden"><circle cx="0" cy="-70" r="6" fill="#14333d" stroke="#e5c580" stroke-width="2"/></g><path id="cupPlug" d="M-8 -71H8L6 -77H-6Z" fill="#ac7849" stroke="#f5d695" stroke-width="1.5" visibility="hidden"/><path id="cupOutlineFocus" d="M-63 82V-54Q-63-80-36-80H36Q63-80 63-54V82" fill="none" stroke="#f9de9b" stroke-width="3" stroke-dasharray="8 6"/><rect x="-64" y="-82" width="128" height="166" rx="20" fill="transparent" pointer-events="all"/></g></g><g id="airLabel" pointer-events="none"><rect x="0" y="0" rx="10" width="58" height="23" fill="#10383de0" stroke="#a6dbcf"/><text x="29" y="16" text-anchor="middle" fill="#e4f8eb" font-size="13" font-weight="bold">空気</text></g><g id="hintArrow" class="drag-hint" pointer-events="none"><path d="M180 224V286M162 267L180 286L198 267" stroke="#f4e2a0" stroke-width="5" stroke-linecap="round" fill="none"/><text x="208" y="260" fill="#f9e7aa" font-size="15" font-weight="bold">ここへ</text></g></svg><div class="hud"><span class="tag" id="paperStatus">古文書：かわいている</span><span class="tag" id="cupStatus">穴のないコップ</span></div></div><div class="modal" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle"></div></div><div class="game-controls"><button id="left">↶ 左にかたむける</button><button id="straight">↑ まっすぐ</button><button id="right">↷ 右にかたむける</button><button id="lift">水から出す</button><button id="workshop" class="primary right" hidden>発明工房へ</button><button id="reset">やり直す</button><a href="stage2.html" class="nextStage" id="stage2Continue" hidden>第2の神殿へ →</a></div><div class="notes"><div class="note"><b>発見ノート</b><p id="note">コップの中には、何が入っているのかな？</p></div><div class="note"><b>ヒント</b><p id="hint">コップをつかんで、水の中へ動かそう。水と空気のさかい目をよく見てね。</p></div></div><section class="lab" id="lab" aria-labelledby="labTitle" hidden>
+<h2 id="labTitle">工房の観察帳</h2><p id="labHelp">同じ深さで比べられるよ。コップをまっすぐにして、横の金色の目印までしずめよう。</p>
+<div class="compare-grid"><article class="sample" id="sealedCard" data-sample="false">
+ <svg viewBox="0 0 80 99" class="card-glass" aria-hidden="true">
+ <path class="awaiting" d="M13 89V27q0-17 15-17h24q15 0 15 17V89" fill="none" stroke="#6e999d" stroke-width="2" stroke-dasharray="5 4"/>
+ <g class="card-fluid"><path d="M15 87V25q0-13 13-13h24q13 0 13 13v62" fill="#8dcbb5" fill-opacity=".24"/>
+ <path id="sealedFill" fill="#2c99b7"/><path id="sealedLevel" stroke="#d6fff6" stroke-width="2" fill="none"/>
+ <path d="M13 89V27q0-17 15-17h24q15 0 15 17V89" fill="none" stroke="#d6efe1" stroke-width="3"/>
+ <path id="sealedPaper" d="M25 24h30v9H25Z" stroke="#776446" stroke-width="1"/></g><path class="card-plug" d="M34 11h12l-2-7h-8z" fill="#e1b775" stroke="#ae834d"/></svg>
+ <div><h3>栓をしたコップ</h3><p id="sealedResult">まだ観察していない</p></div></article><article class="sample" id="openCard" data-sample="false">
+ <svg viewBox="0 0 80 99" class="card-glass" aria-hidden="true">
+ <path class="awaiting" d="M13 89V27q0-17 15-17h24q15 0 15 17V89" fill="none" stroke="#6e999d" stroke-width="2" stroke-dasharray="5 4"/>
+ <g class="card-fluid"><path d="M15 87V25q0-13 13-13h24q13 0 13 13v62" fill="#8dcbb5" fill-opacity=".24"/>
+ <path id="openFill" fill="#2c99b7"/><path id="openLevel" stroke="#d6fff6" stroke-width="2" fill="none"/>
+ <path d="M13 89V27q0-17 15-17h24q15 0 15 17V89" fill="none" stroke="#d6efe1" stroke-width="3"/>
+ <path id="openPaper" d="M25 24h30v9H25Z" stroke="#776446" stroke-width="1"/></g><circle class="card-hole" cx="40" cy="11" r="3" fill="#16282d" stroke="#ebc990"/></svg>
+ <div><h3>上の穴を開けたコップ</h3><p id="openResult">まだ観察していない</p></div></article></div><p id="labConclusion" role="status" aria-live="polite"></p>
+</section><div class="tip">マウス・タッチでコップを動かせます。キーボード：矢印キーで移動、Q / E でかたむける、R でまっすぐ。</div></main>
+<script src="motion.js"></script>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id), svg=$('scene'),NS='http://www.w3.org/2000/svg', W=235, H=140, WW=104, AREA=H*WW;let x=180,y=145,a=0,angleTarget=0,air=AREA,wet=false,vent=false,phase=0,drag=null,hold=0,crossed=false,last=performance.now(),bubbles=[],bubbleClock=0,finished=false,discoveries=[],logbook={},observing=0,workshopBuilt=false;const reduced=matchMedia('(prefers-reduced-motion: reduce)');const motion=window.AquaMotion,KEY='rika-quest.aqua.stage-1.v1';const clamp=(v,l,h)=>Math.max(l,Math.min(h,v));const pts=()=>[[-52,-70],[52,-70],[52,70],[-52,70]].map(([u,v])=>world(u,v));function world(u,v){const r=a*Math.PI/180;return [x+u*Math.cos(r)-v*Math.sin(r),y+u*Math.sin(r)+v*Math.cos(r)]}function clip(poly,line,above){let out=[];for(let i=0;i<poly.length;i++){let p=poly[i],q=poly[(i+1)%poly.length],ok=above?p[1]<=line:p[1]>=line,ok2=above?q[1]<=line:q[1]>=line;if(ok)out.push(p);if(ok!==ok2){let f=(line-p[1])/(q[1]-p[1]);out.push([p[0]+f*(q[0]-p[0]),line])}}return out}function area(p){let v=0;for(let i=0;i<p.length;i++){let q=p[(i+1)%p.length];v+=p[i][0]*q[1]-p[i][1]*q[0]}return Math.abs(v)/2}function pressure(line){return 1+Math.max(0,line-W)*.00045}function setPoly(id,p){$(id).setAttribute('points',p.map(v=>v.join(',')).join(' '))}function el(tag,props,parent){let o=document.createElementNS(NS,tag);for(let k in props)o.setAttribute(k,props[k]);parent.append(o);return o}for(let i=0;i<4;i++){let X=[22,306,642,962][i],g=el('g',{},$('columns'));el('rect',{x:X,y:0,width:28,height:470,fill:'url(#stone)',stroke:'#a8a987','stroke-width':1},g);for(let j=0;j<9;j++)el('path',{d:`M${X-3} ${j*53}h34`,stroke:'#293f3b','stroke-width':4},g);el('rect',{x:X-5,y:18,width:38,height:9,rx:2,fill:'#9b9d79'},g)}for(let i=0;i<16;i++){let X=i*73-30,Y=282+(i%4)*45;el('path',{d:`M${X} ${Y}q30 -17 63 0t63 0`,class:'caustic'},$('caustics'))}for(let i=0;i<10;i++){let X=30+i*103;let g=el('g',{opacity:.65},$('plants'));for(let j=0;j<4;j++)el('path',{d:`M${X} 470q${(j-1.5)*28} -${28+j*8} ${(j-1.5)*19} -${43+j*7}`,stroke:['#437d66','#3e9b83','#42715d'][j%3],'stroke-width':4,fill:'none','stroke-linecap':'round'},g)}
+function spawn(p,n=1){for(let i=0;i<n;i++){let r=3+Math.random()*5;let node=el('circle',{cx:p[0],cy:p[1],r,fill:'#d7ffef30',stroke:'#d9fff0','stroke-width':1.2},$('bubbles'));bubbles.push({x:p[0]+Math.random()*10-5,y:p[1],r,node,t:Math.random()*6})}}function ui(){document.querySelectorAll('.step').forEach((v,i)=>{v.className='step '+(i<phase?'done':i===phase?'active':'');v.textContent=i<phase?'✓':i+1});$('paperStatus').textContent='古文書：'+(wet?'ぬれた！':'かわいている');$('paperStatus').classList.toggle('wet',wet);$('cupStatus').textContent=workshopBuilt?(vent?'上の穴：開いている':'上の穴：栓で閉めた'):'穴のないコップ';$('workshop').hidden=phase!==2||finished;$('lab').hidden=phase<2;$('stage2Continue').hidden=!finished;$('inspectionLine').setAttribute('visibility',phase===2?'visible':'hidden');$('barrier').setAttribute('opacity',phase===2?'1':'.22');$('route').setAttribute('opacity',phase===2&&!crossed?'1':'0');$('hintArrow').setAttribute('opacity',phase===0&&y<230?'1':'0');$('note').textContent=discoveries.length?discoveries.join('　'):'コップの中には、何が入っているのかな？';if(phase===0){$('objective').textContent='ぬらしてはいけない古文書';$('instruction').textContent='コップをまっすぐ水にしずめよう。';$('hint').textContent='コップをつかんで、水の中へ動かそう。水と空気のさかい目をよく見てね。'}else if(phase===1){$('objective').textContent='空気をにがすと？';$('instruction').textContent='水の中でコップをかたむけよう。';$('hint').textContent='コップの上の方が水の中にあるとき、左右どちらかにかたむけてみよう。'}else{ $('objective').textContent='古文書をとびらへ運ぼう';$('instruction').textContent=wet?'古文書がぬれた！ 工房でつくり直そう。':'石のかべの下を通り、右のとびらまで運ぼう。';$('hint').textContent=wet?'空気がにげた場所はどこ？ 発明工房でコップを変えてもう一度。':'水の中ではコップをまっすぐに。かべの下を通ったら、水から出そう。'}}
+function redrawLog(){
+ for(const key of ['sealed','open']){
+  const record=logbook[key],card=$(key+'Card');card.dataset.sample=String(!!record);
+  $(key+'Result').textContent=record?(record.wet?'古文書がぬれた':'古文書はかわいたまま'):'まだ観察していない';
+  if(!record)continue;
+  const at=12+record.air*75;
+  // Approximate schematic from the actual settled surface state, with no quantity scales.
+  $(key+'Fill').setAttribute('d',`M15 ${at}H65V87H15Z`);
+  $(key+'Level').setAttribute('d',record.air<.98?`M15 ${at}H65`:'');
+  $(key+'Paper').setAttribute('fill',record.wet?'#8ba69a':'#f5d59c');
+ }
+ $('labConclusion').textContent=logbook.open&&logbook.sealed?'空気がにげた方に水が入った。深さを変えなくても、穴の開け閉めで結果が変わるんだ。':logbook.open||logbook.sealed?'もう片方も同じ金色の目印で試してみよう。':'コップを変えて試すと、結果をここに記録するよ。';
+}
+function observe(dt,top,bottom,line,water){
+ const key=vent?'open':'sealed';
+ if(logbook[key]||phase!==2||!workshopBuilt||drag||Math.abs(x-180)>39||Math.abs(y-341)>8||Math.abs(a)>1||top<=W||!$('modal').hidden){observing=0;return}
+ const gotAir=1-area(water)/AREA;
+ if(vent?(!wet||gotAir>.035):(wet||gotAir<.84)){observing=0;return;}
+ observing+=dt;
+ if(observing>.16){
+  logbook[key]={air:clamp((line-top)/(bottom-top),0,1),wet};
+  observing=0;redrawLog();save();
+ }
+}
+function workshop(){
+ drag=null;$('cup').style.cursor='grab';const modal=$('modal'), panel=$('dialog');
+ const out=document.activeElement;
+ let plugged=!vent,grab=null,suppressClick=false;panel.classList.add('workshop');modal.hidden=false;
+ panel.innerHTML=`<h2 id="dialogTitle">発明工房</h2><p class="bench-instruction">コップの上の穴を、開けたり閉めたりして試そう。</p>
+ <div class="bench" id="bench">
+ <svg viewBox="0 0 520 260" preserveAspectRatio="none" aria-hidden="true">
+ <defs><linearGradient id="benchWood" x2="0" y2="1"><stop stop-color="#574436"/><stop offset="1" stop-color="#272b29"/></linearGradient><linearGradient id="benchGlass"><stop stop-color="#9fddd1" stop-opacity=".35"/><stop offset=".6" stop-color="#51a79d" stop-opacity=".13"/><stop offset="1" stop-color="#d1f9de" stop-opacity=".4"/></linearGradient></defs>
+ <rect width="520" height="260" fill="url(#benchWood)"/>
+ <path d="M0 34H520M0 116H520M0 204H520M120 34V116M400 34V116M150 116V204M349 204V260" fill="none" stroke="#241e19" stroke-opacity=".65" stroke-width="3"/>
+ <path d="M18 62q45-9 108 0m280 156q38 5 93-3M15 202q50 5 126-4M339 90q50 5 158-4M39 140q35 3 75-2" stroke="#9a7750" stroke-opacity=".4" fill="none"/>
+ <rect x="208" y="41" width="278" height="183" rx="12" fill="#244747" stroke="#ac9260" stroke-width="2"/>
+ <path d="M221 211V54H472V211ZM225 147H467M342 58V207" stroke="#789a88" opacity=".33" fill="none" stroke-dasharray="5 5"/>
+ <path d="M272 204V102q0-25 22-25h96q22 0 22 25v102" fill="url(#benchGlass)" stroke="#c0dfce" stroke-width="5" stroke-linecap="round"/>
+ <path d="M283 196v-89q0-17 13-17h31M402 109v87" fill="none" stroke="#cce8d8" stroke-opacity=".52" stroke-width="2"/>
+ <path d="M315 105l53-2 7 26-61 1z" fill="#eed19b" stroke="#815c3f" stroke-width="2"/>
+ <path d="M323 114h30m-31 8h28" stroke="#9f6a42" stroke-width="2"/>
+ <circle cx="342" cy="78" r="10" data-seat="" id="plugSocket"/>
+ <rect x="53" y="153" width="100" height="58" rx="10" fill="#92754d" stroke="#c2a375" stroke-width="3"/>
+ <ellipse cx="103" cy="182" rx="32" ry="21" data-seat="" id="plugTray"/>
+ </svg><button class="peg" id="peg" type="button" aria-label="コップの栓をさす・はずす" aria-pressed="false"><i></i></button></div>
+ <div class="bench-caption"><span id="plugState" role="status"></span><button type="button" id="togglePlug"></button></div>
+ <div class="bench-actions"><button id="closeBench" type="button">神殿にもどる</button><button class="primary" id="runTest" type="button">この形で試す</button></div>`;
+ const bench=$('bench'),peg=$('peg'), tray=[.198,.7], socket=[.658,.30];
+ function mark(px,py){bench.style.setProperty('--px',px*100+'%');bench.style.setProperty('--py',py*100+'%')}
+ function sync(){
+  mark(...(plugged?socket:tray));peg.setAttribute('aria-pressed',String(plugged));
+  $('plugSocket').classList.toggle('taken',plugged);$('plugTray').classList.toggle('taken',!plugged);
+  $('plugState').textContent=plugged?'穴は栓で閉まっている':'上の穴が開いている';
+  $('togglePlug').textContent=plugged?'栓をはずす':'栓をさす';
+ }
+ const movePeg=e=>{
+  const r=bench.getBoundingClientRect(),px=clamp((e.clientX-r.left)/r.width,.06,.94),py=clamp((e.clientY-r.top)/r.height,.12,.88);
+  const near=([x,y])=>Math.hypot((px-x)*r.width,(py-y)*r.height)<=Math.max(31,r.width*.105);
+  return {px,py,over:near(socket)?'hole':near(tray)?'tray':''};
+ };
+ peg.addEventListener('pointerdown',e=>{if(e.button!==0||grab)return;grab={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false};peg.setPointerCapture(e.pointerId);});
+ peg.addEventListener('pointermove',e=>{
+  if(grab?.id!==e.pointerId)return;
+  grab.moved ||= Math.hypot(e.clientX-grab.x,e.clientY-grab.y)>7;
+  if(grab.moved){const q=movePeg(e);mark(q.px,q.py);bench.dataset.aim=q.over;}
+ });
+ function drop(e){
+  if(grab?.id!==e.pointerId)return;
+  if(grab.moved&&e.type==='pointerup'){const q=movePeg(e);if(q.over)plugged=q.over==='hole';suppressClick=true;setTimeout(()=>{suppressClick=false},0);}
+  grab=null;delete bench.dataset.aim;sync();
+ }
+ for(const n of ['pointerup','pointercancel','lostpointercapture'])peg.addEventListener(n,drop);
+ peg.onclick=()=>{if(!suppressClick){plugged=!plugged;sync();}};
+ $('togglePlug').onclick=()=>{plugged=!plugged;sync();};
+ function close(test){
+  panel.onkeydown=null;panel.classList.remove('workshop');modal.hidden=true;
+  if(test){workshopBuilt=true;observing=0;vent=!plugged;x=180;y=145;a=angleTarget=0;air=AREA;wet=false;crossed=false;hold=0;$('cupLocal').setAttribute('transform',`translate(${x} ${y}) rotate(0)`);ui();save();}
+  if(test)$('cup').focus({preventScroll:true});else if(out&&out!==document.body&&!out.hidden)out.focus({preventScroll:true});else $('workshop').focus({preventScroll:true});
+ }
+ $('closeBench').onclick=()=>close(false);$('runTest').onclick=()=>close(true);
+ panel.onkeydown=e=>{
+  if(e.key==='Escape'){e.preventDefault();close(false);}
+  if(e.key==='Tab'){const bs=[...panel.querySelectorAll('button')];if(e.shiftKey&&document.activeElement===bs[0]){e.preventDefault();bs.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===bs.at(-1)){e.preventDefault();bs[0].focus();}}
+ };
+ sync();peg.focus({preventScroll:true});
+}
+function win(){finished=true;phase=3;discoveries.push('③ 空気の通り道を考えると、水から守れる。');save();$('note').textContent=discoveries.join('　');document.querySelectorAll('.step').forEach(v=>{v.className='step done';v.textContent='✓'});$('objective').textContent='古文書を救い出した！';$('instruction').textContent='水の神殿のとびらが開いた。';$('dockGlow').setAttribute('opacity','1');$('workshop').hidden=true;$('stage2Continue').hidden=false;$('modal').hidden=false;$('dialog').innerHTML=`<h2 id="dialogTitle">✧ 神殿のとびらが開いた！</h2><p>空気がコップの中にあるから、水が入りにくい。空気がにげると、水が入ってくる。きみは空気のひみつを使って、古文書を守った！</p><div class="finish"><a class="nextStage" id="nextStage" href="stage2.html">第2の神殿へ →</a><button id="again">もう一度あそぶ</button><button id="closeFinish">神殿を見る</button></div>`;$('again').onclick=reset;$('closeFinish').onclick=()=>{$('modal').hidden=true};$('nextStage').focus()}
+function reset(){phase=0;finished=false;discoveries=[];logbook={};observing=0;workshopBuilt=false;redrawLog();x=180;y=145;a=angleTarget=0;air=AREA;wet=vent=crossed=false;hold=0;drag=null;$('modal').hidden=true;$('dockGlow').setAttribute('opacity','.2');bubbles.forEach(b=>b.node.remove());bubbles=[];try{localStorage.removeItem(KEY)}catch(_){}$('cupLocal').setAttribute('transform',`translate(${x} ${y}) rotate(${a})`);ui()}
+function move(nx,ny){
+ if(finished||!$('modal').hidden)return;
+ const pose=motion.sweep({x,y},nx,ny,a,phase===2);
+ x=pose.x;y=pose.y;
+ if(phase===2){if(pose.passed)crossed=true;else if(x<500)crossed=false;}
+}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify({x,y,a,air,wet,vent,phase,crossed,finished,discoveries,logbook,workshopBuilt}));}catch(_){}
+}
+function restore(){
+ try{
+  const s=JSON.parse(localStorage.getItem(KEY)||'null');
+  if(!s||!Number.isInteger(s.phase)||s.phase<0||s.phase>3||typeof s.wet!=='boolean'||typeof s.vent!=='boolean'||
+    typeof s.crossed!=='boolean'||s.finished!==(s.phase===3)||!Number.isFinite(s.a)||Math.abs(s.a)>82||
+    ![s.x,s.y,s.air].every(Number.isFinite)||s.air<0||s.air>AREA||!motion.fits(s.x,s.y,s.a,s.phase===2)||
+    !Array.isArray(s.discoveries)||s.discoveries.length>3||!s.discoveries.every(t=>typeof t==='string'&&t.length<80))return;
+  ({x,y,a,air,wet,vent,phase,crossed,finished,discoveries}=s);
+  workshopBuilt=!!s.workshopBuilt||phase>=2&&(vent||crossed||finished);
+  if(phase>=2)for(const m of ['sealed','open']){
+   const r=s.logbook?.[m];if(r&&Number.isFinite(r.air)&&r.air>=0&&r.air<=1&&r.wet===(m==='open'))logbook[m]={air:r.air,wet:r.wet};
+  }
+  angleTarget=a;$('cupLocal').setAttribute('transform',`translate(${x} ${y}) rotate(${a})`);
+ }catch(_){}
+}
+function tick(now){let dt=Math.min(.05,Math.max(0,(now-last)/1000));last=now;if(!finished&&$('modal').hidden){let na=a+(angleTarget-a)*Math.min(1,dt*13);if(Math.abs(angleTarget-na)<.1)na=angleTarget;if(motion.fits(x,y,na,phase===2))a=na;move(x,y);let p=pts(),mouth=p.slice(2),top=Math.min(...p.map(q=>q[1])),bottom=Math.max(...p.map(q=>q[1])),opening=Math.min(mouth[0][1],mouth[1][1]),exit=mouth[0][1]<mouth[1][1]?mouth[0]:mouth[1],line=bottom;
+if(opening<=W){let fillLine=clamp(W,top,bottom);air=area(clip(p,fillLine,true));line=fillLine;if(bottom<=W){air=AREA;line=bottom}}else{let cap=area(clip(p,opening,true))*pressure(opening);let old=air;air=Math.min(air,cap);if(vent){let v=world(0,-70);if(v[1]>W){const trapped=area(clip(p,v[1],true))*pressure(v[1]);if(air>trapped){air=Math.max(trapped,air-dt*AREA*.85);exit=v}}else{air=area(clip(p,clamp(W,top,bottom),true));}}if(!reduced.matches&&old-air>AREA*.001&&exit[1]>W){bubbleClock+=dt;if(bubbleClock>.04){spawn(exit,Math.min(3,Math.ceil((old-air)/AREA*40)));bubbleClock=0}}let lo=top,hi=bottom;for(let i=0;i<22;i++){let mid=(lo+hi)/2;if(area(clip(p,mid,true))*pressure(mid)<air)lo=mid;else hi=mid}line=(lo+hi)/2;}
+setPoly('cupInterior',p);setPoly('clipPoly',p);let water=clip(p,line,false);setPoly('insideWater',water);let edges=[];for(let i=0;i<4;i++){let q=p[i],z=p[(i+1)%4];if((q[1]-line)*(z[1]-line)<0){let f=(line-q[1])/(z[1]-q[1]);edges.push(q[0]+f*(z[0]-q[0]))}}let s=$('innerSurface');if(edges.length===2&&area(water)>20){s.setAttribute('x1',edges[0]);s.setAttribute('x2',edges[1]);s.setAttribute('y1',line);s.setAttribute('y2',line);s.setAttribute('visibility','visible')}else s.setAttribute('visibility','hidden');const gl=$('glassWetLine');gl.setAttribute('visibility',s.getAttribute('visibility'));if(edges.length===2)for(const k of ['x1','x2','y1','y2'])gl.setAttribute(k,s.getAttribute(k));$('cupLocal').setAttribute('transform',`translate(${x} ${y}) rotate(${a})`);$('vent').setAttribute('visibility',workshopBuilt?'visible':'hidden');$('cupPlug').setAttribute('visibility',workshopBuilt&&!vent?'visible':'hidden');let paper= [[-25,-35],[24,-31],[-26,-56],[25,-53]].map(q=>world(...q));if(!wet&&area(water)>10&&paper.some(q=>q[1]>line+1)){wet=true;ui()}$('paper').querySelector('path').setAttribute('fill',wet?'#8d9c8c':'#f5d59c');let label=$('airLabel');let ap=clip(p,line,true);if(area(ap)>AREA*.24){let c=ap.reduce((t,q)=>[t[0]+q[0]/ap.length,t[1]+q[1]/ap.length],[0,0]);label.setAttribute('transform',`translate(${c[0]-29} ${c[1]-2})`);label.setAttribute('visibility','visible')}else label.setAttribute('visibility','hidden');
+observe(dt,top,bottom,line,water);if(phase===0&&top>W+5&&!wet&&Math.abs(a)<12){hold+=dt;if(hold>.45){phase=1;discoveries.push('① さかさのコップの中で、空気が場所をとっている。');ui();save()}}else if(phase===0)hold=0;if(phase===1&&wet){phase=2;discoveries.push('② 空気がにげると、水が入る。');ui();save();workshop()}if(phase===2&&!wet&&crossed&&x>790&&x<910&&bottom<W+1&&Math.abs(a)<18)win();if(phase===0&&wet){$('hint').textContent='古文書がぬれたね。「やり直す」でまっすぐしずめてみよう。'}$('hintArrow').setAttribute('opacity',phase===0&&y<230?'1':'0');}
+for(let b of bubbles){b.y-=dt*85;b.t+=dt*5;b.x+=Math.sin(b.t)*dt*13;b.node.setAttribute('cx',b.x);b.node.setAttribute('cy',b.y);if(b.y<W){b.node.remove();b.dead=true}}bubbles=bubbles.filter(b=>!b.dead);let t=now/1000;$('surface').setAttribute('d','M0 235'+Array.from({length:20},(_,i)=>` Q${i*50+25} ${235+(reduced.matches?0:Math.sin(t*1.4+i*.7)*2.8)} ${i*50+50} 235`).join(''));requestAnimationFrame(tick)}
+function coords(e){let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}$('cup').addEventListener('pointerdown',e=>{if(finished||!$('modal').hidden)return;e.preventDefault();let p=coords(e);drag={id:e.pointerId,dx:p.x-x,dy:p.y-y};$('cup').setPointerCapture(e.pointerId);$('cup').style.cursor='grabbing'});$('cup').addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id){let p=coords(e);move(p.x-drag.dx,p.y-drag.dy)}});function stop(e){if(drag&&e.pointerId===drag.id){drag=null;$('cup').style.cursor='grab';save()}}$('cup').addEventListener('pointerup',stop);$('cup').addEventListener('pointercancel',stop);$('cup').addEventListener('lostpointercapture',stop);function turn(v){if(!finished&&$('modal').hidden)angleTarget=clamp(v,-82,82)}$('left').onclick=()=>turn(-82);$('right').onclick=()=>turn(82);$('straight').onclick=()=>turn(0);$('lift').onclick=()=>move(x,145);$('workshop').onclick=workshop;$('reset').onclick=reset;window.addEventListener('keydown',e=>{if(!$('modal').hidden||finished||e.target.tagName==='BUTTON')return;let k=e.key.toLowerCase();if(['arrowleft','arrowright','arrowup','arrowdown','q','e','r'].includes(k)){e.preventDefault();if(k==='arrowleft')move(x-14,y);if(k==='arrowright')move(x+14,y);if(k==='arrowup')move(x,y-14);if(k==='arrowdown')move(x,y+14);if(k==='q')turn(-82);if(k==='e')turn(82);if(k==='r')turn(0)}});restore();redrawLog();ui();if(finished){$('objective').textContent='古文書を救い出した！';$('instruction').textContent='水の神殿のとびらが開いた。';$('dockGlow').setAttribute('opacity','1');}window.addEventListener('pagehide',save);requestAnimationFrame(tick);
+})();</script></body></html>

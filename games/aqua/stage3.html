@@ -1,0 +1,35 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>動かないエレベーター｜AQUA QUEST</title><link rel="stylesheet" href="stage2.css"><style>#liftScene{display:block;width:100%;height:auto;touch-action:none;user-select:none}#pusher,#latchedControl{outline:none;cursor:grab}#pusher:focus-visible .focusRing,#latchedControl:focus-visible .focusRing,.sampleTab:focus-visible .focusRing{opacity:1}.sampleTab{cursor:pointer}.controls [aria-pressed=true]{border-color:#f9de9a;color:#fff0ca;background:#3e6157}.liftLab{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.liftLab article{padding:10px;background:#162d33;border:1px solid var(--frame);border-radius:10px}.liftLab b{font-size:.88rem;color:#f8dd9b}.liftLab p{font-size:.82rem;margin:.3rem 0}.liftGate{margin-top:8px}</style><script src="stage3-model.js" defer></script><script src="stage3.js" defer></script></head>
+<body><main>
+<header><a class="brand" href="stage2.html"><b aria-hidden="true">◇</b><span>AQUA QUEST<small>アクアクエスト　失われた水の文明</small></span></a><span class="chapter">第3の神殿</span></header>
+<section class="mission"><div><p class="kicker">昇降機の工房</p><h1>動かないエレベーター</h1><p>空気と水をくらべて、重い石の台を上の足場まで運ぼう。</p></div><span class="seal" id="liftSeal">Ⅲ</span></section>
+<section class="visual"><svg id="liftScene" viewBox="0 0 950 450" width="950" height="450" role="group" aria-label="密閉した装置、左に手押しのピストン、右に昇降機。">
+<defs><linearGradient id="stoneLift" x2="0" y2="1"><stop stop-color="#8d8670"/><stop offset=".6" stop-color="#525952"/><stop offset="1" stop-color="#303b3b"/></linearGradient><linearGradient id="backLift" x2="0" y2="1"><stop stop-color="#253c49"/><stop offset="1" stop-color="#162d33"/></linearGradient><linearGradient id="brassLift"><stop stop-color="#755537"/><stop offset=".35" stop-color="#e2ba7d"/><stop offset=".72" stop-color="#a57d4e"/><stop offset="1" stop-color="#493a2e"/></linearGradient><pattern id="masonryLift" width="124" height="68" patternUnits="userSpaceOnUse"><path d="M0 0h124M0 34h124M63 0v34M21 34v34" fill="none" stroke="#b5b395" stroke-opacity=".19" stroke-width="2"/></pattern></defs>
+<rect width="950" height="450" fill="url(#backLift)"/>
+<path d="M36 414V152Q97-18 254 18 359 27 402 152V414ZM514 414V158Q552 28 698 10 843 40 892 158V414Z" fill="#2c4748" stroke="#a79469" stroke-opacity=".6" stroke-width="4"/>
+<rect width="950" height="423" fill="url(#masonryLift)"/>
+<path d="M0 414H950v37H0z" fill="url(#stoneLift)" stroke="#ada48b" stroke-width="2"/>
+<path d="M116 382h264v20H116zM137 403v24m218-24v24" fill="#5a493a" stroke="#b88b53" stroke-width="5"/>
+<path d="M217 370v28h454V290" fill="none" stroke="#493f35" stroke-width="29"/>
+<path id="conduit" d="M217 370v28h454V290" fill="none" stroke="#afd4c1" stroke-width="11"/>
+<path d="M147 373V224q0-18 20-18h103q20 0 20 18v149Z" fill="#132b33" fill-opacity=".76" stroke="#c8bb8c" stroke-width="4"/>
+<rect id="inputMedium" x="153" y="245" width="131" height="123" fill="#a7ccbc" fill-opacity=".67"/>
+<path d="M147 231h143m-143 142h143M162 253v106m112-106v106" stroke="#d7d3a2" stroke-opacity=".45" stroke-width="2"/>
+<path d="M620 372V187h105v185Z" fill="#10262e" stroke="#a3aa86" stroke-width="4"/>
+<rect id="outputMedium" x="625" y="311" width="95" height="58" fill="#a1c6b6" fill-opacity=".66"/>
+<path d="M577 157v220M758 157v220" stroke="#a88b63" stroke-width="12"/><path d="M569 160h16v231h-16zM750 160h16v231h-16z" fill="none" stroke="#ded1a1" opacity=".45"/>
+<path d="M760 235h126v21H760z" fill="url(#stoneLift)" stroke="#b9ad87" stroke-width="3"/>
+<path d="M769 222h104l-11-8m11 8-11 8" stroke="#dfc68a" fill="none" stroke-width="3.5" opacity=".72"/>
+<g id="liftPlatform"><path d="M670 324V280" stroke="url(#brassLift)" stroke-width="24"/><path d="M577 273h182v21H577z" fill="url(#stoneLift)" stroke="#d1ae71" stroke-width="3"/><path d="M643 271v-47h53v47z" fill="url(#stoneLift)" stroke="#c7b28a" stroke-width="3"/><path d="M668 230l16 14-16 15-16-15z" fill="#ddb972" opacity=".6"/></g>
+<g id="pusher" role="button" tabindex="0" aria-label="ピストン。下矢印で押す、上矢印でもどす。"><g id="pushArt"><path d="M217 158v80" stroke="url(#brassLift)" stroke-width="13"/><rect x="154" y="231" width="129" height="15" rx="4" fill="url(#brassLift)" stroke="#e8d098" stroke-width="2"/><rect x="166" y="148" width="103" height="22" rx="7" fill="url(#brassLift)" stroke="#e7c48b" stroke-width="3"/><rect class="focusRing" x="160" y="141" width="115" height="37" rx="7" fill="none" stroke="#ffe8ae" stroke-width="3"/><rect x="150" y="128" width="137" height="62" fill="transparent" pointer-events="all"/></g></g>
+<g id="latchedControl" role="button" tabindex="0" aria-label="昇降機を止める実験用の止め金"><circle cx="780" cy="340" r="17" fill="#39555a" stroke="#d1b37b" stroke-width="3"/><path id="latchBar" d="M780 340L822 316" stroke="url(#brassLift)" stroke-width="11" stroke-linecap="round"/><circle class="focusRing" cx="790" cy="331" r="30" fill="none" stroke="#ffe7ae" stroke-width="3"/><circle cx="790" cy="331" r="34" fill="transparent" pointer-events="all"/></g>
+</svg></section>
+<div class="controls">
+<button data-medium="air" aria-pressed="true">空気を入れる</button><button data-medium="water" aria-pressed="false">水を入れる</button>
+<button id="latched" aria-pressed="true">止め金：かけている</button><button id="liftPush" class="primary">ピストンを押す</button><button id="liftReset">やり直す</button>
+</div>
+<div class="liftLab" aria-label="同じ条件の比較">
+<article><b>空気を入れたとき</b><p id="airWitness">まだ観察していない</p></article>
+<article><b>水を入れたとき</b><p id="waterWitness">まだ観察していない</p></article></div>
+<section class="discover"><article><h2>装置</h2><p id="liftState" data-output="0">止め金をかけている</p></article><article><h2>発見ノート</h2><p id="liftHint" aria-live="polite">止め金で台が動かないようにして、同じ押し方で空気と水を試そう。</p></article></section>
+<section class="arrival liftGate" id="liftWin" hidden><h2>上の通路に着いた！</h2><p>水は空気にくらべて押しちぢめにくい。この装置では、同じ押し方でも台がより大きく動いた。</p><a href="stage4.html" id="stage4Continue" class="primaryLink">第4の神殿へ →</a></section>
+</main></body></html>

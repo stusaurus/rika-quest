@@ -1,0 +1,11 @@
+#signalScene{display:block;width:100%;height:auto;max-height:62vh;touch-action:none;user-select:none}
+#ram4{cursor:ew-resize;outline:none}#ram4:focus-visible .focusRing{opacity:1}
+.notches{flex:1 1 210px;display:flex;align-items:center;gap:10px;min-height:44px;font-size:.89rem;color:#ffedc7;font-weight:700}
+.notches input{width:100%;min-width:58px;accent-color:#edcf94;min-height:44px}.notches input:focus-visible{outline:2px solid #fbdd94;outline-offset:3px}
+.angles{display:flex;gap:4px}.angles button{min-width:44px}.angles [aria-pressed=true]{border-color:#f3d797;background:#3c625b;color:#fff0ba}
+#nearSignal[data-lit=true] .switchFace,#farSignal[data-lit=true] .switchFace{fill:#d6ce77;stroke:#ffffc3}
+#guideTracks .active{stroke:#f2d891;stroke-width:3.4}
+#windGate[data-open=true]{opacity:1;transition:opacity .35s ease}
+#reset4{margin-left:auto}
+@media(max-width:540px){.controls .notches{flex:1 1 100%}.notches{font-size:.8rem}.angles button{min-width:44px}.controls .primary{min-width:102px}#signalScene text{display:none}}
+@media(prefers-reduced-motion:reduce){#windGate[data-open=true]{transition:none}}
