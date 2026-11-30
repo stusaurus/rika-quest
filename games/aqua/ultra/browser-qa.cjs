@@ -18,6 +18,10 @@ const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple
   await p.locator('#actor img').evaluate(e=>e.decode());
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   A.equal(await p.locator('#nextCistern').isVisible(),false);
+  A.equal(await p.locator('#world').getAttribute('data-first-tool'),'true');
+  A.match(await p.locator('#task').textContent(),/コップ/);
+  if(width===390&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'first-journey-390.png'),animations:'disabled'});}
+
   await click('noteBtn');A.match(await p.locator('#findings').textContent(),/まだ発見/);await click('noteBtn');
   await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
   await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
@@ -35,6 +39,13 @@ const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple
   await p.waitForFunction(()=>document.getElementById('socket-port').dataset.fit==='plug');
   if(width===834&&!offline&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bench.png'),animations:'disabled'});
   await click('fromBench');
+  A.equal(await p.locator('#labHelp').isVisible(),false);
+  await click('labHint');A.match(await p.locator('#labHelp').textContent(),/水にしずめて/);A.equal(await p.locator('#labHint').getAttribute('aria-expanded'),'true');
+  await click('labHint');A.equal(await p.locator('#labHelp').isVisible(),false);
+  if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'lab-first-390.png'),animations:'disabled'});
+  for(const hit of ['.cup-hit','.dial-hit']){
+   const box=await p.locator(hit).boundingBox();A.ok(box.width>=44&&box.height>=44,JSON.stringify({width,hit,box}));
+  }
   const tank=p.locator('#tank');
   await tank.scrollIntoViewIfNeeded();
   const touch=width<900&&process.env.ENGINE==='chromium'?await p.context().newCDPSession(p):null;

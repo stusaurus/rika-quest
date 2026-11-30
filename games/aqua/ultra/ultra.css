@@ -81,7 +81,7 @@ button:focus-visible{outline:3px solid #f9de98;outline-offset:3px}button:hover{f
 .templeAwake{position:absolute;inset:15% 12% 8% 41%;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 35% 72%,#8ffefca3,transparent 43%),radial-gradient(ellipse at 54% 15%,#ffe1847c,transparent 52%);mix-blend-mode:screen;z-index:-2}
 .world.restored .templeAwake{opacity:.84;animation:awaken 2.5s ease-out both}
 @keyframes awaken{0%{opacity:.05;transform:scale(.86)}62%{opacity:1}100%{opacity:.84;transform:scale(1)}}
-@media(max-width:480px){#tiltWheel .dial-hit{r:50}}
+
 
 header .headerControls{gap:6px;justify-content:flex-end;letter-spacing:0}
 #sound{padding-inline:9px;font-size:.82rem;color:#c8d8cc}
@@ -100,3 +100,13 @@ header .headerControls{gap:6px;justify-content:flex-end;letter-spacing:0}
 #nextCistern{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;color:#ffe7a7;background:linear-gradient(#3e6152,#24423b);border:1px solid #dfba71;border-radius:10px;font-weight:750;text-decoration:none}
 #nextCistern:focus-visible{outline:3px solid #ffdf8b;outline-offset:3px}
 @media(max-width:485px){#nextCistern{font-size:.75rem;padding-inline:7px}}
+
+.world[data-first-tool=true] #findCup{border-color:#f9e0a6;background:#234749;box-shadow:0 0 0 2px #e7c99283,0 0 17px #e6cb79a6;animation:first-tool 2.45s ease-out 2}
+@keyframes first-tool{50%{box-shadow:0 0 0 5px #e7c99263,0 0 23px #e6cb79c4}}
+.expActions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.expActions button{min-width:44px}
+.quietAction{background:#183b41;border-color:#7c9c94}
+.labHelp{margin:0 0 9px;padding:9px 11px;border-left:3px solid #d6bc79;background:#183638;color:#f8edcb;border-radius:6px;line-height:1.5}
+#tiltWheel:focus-visible .dial-hit,#cup:focus-visible .cup-hit{stroke:#f7d682;stroke-width:2.5;stroke-dasharray:5 4}
+@media(max-width:430px){.expHead{align-items:flex-start}.expActions button{font-size:.7rem;padding-inline:6px}.expHead h2{max-width:46%}}
+@media(prefers-reduced-motion:reduce){.world[data-first-tool=true] #findCup{animation:none}}

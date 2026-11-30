@@ -43,7 +43,8 @@ function display(){
   $(id).dataset.found=String(st.parts.includes(key));
  }
  $('launch').disabled=!st.parts.includes('cup');$('workshop').disabled=!st.parts.includes('cup');
- $('task').textContent=st.won?'古文書を守れた！':st.parts.includes('cup')?'工房と水そうを行き来して、古文書を守ろう。':'工房で道具を見つけよう。';
+ $('world').dataset.firstTool=String(!st.parts.includes('cup'));
+ $('task').textContent=st.won?'古文書を守れた！':st.parts.includes('cup')?'工房と水そうを行き来して、古文書を守ろう。':'光っている「コップ」を調べよう。';
  $('count').textContent=st.seen.length;
  $('runeReward').hidden=!st.won;
  $('nextCistern').hidden=!st.won;
@@ -130,7 +131,19 @@ function openBench(){
  panel('experiment',false);panel('bench',true);
  chosen=null;benchDraw();benchHint('部品を選ぶか、コップの金色の場所まで動かそう。');
 }
-function startTank(){if(!st.parts.includes('cup'))return;panel('bench',false);panel('experiment',true);r=M.fresh();lab(false);}
+function showLabHelp(show){
+ const elt=$('labHelp');
+ elt.hidden=!show;$('labHint').setAttribute('aria-expanded',String(show));
+ if(!show){elt.textContent='';return;}
+ const line=st.won?'はっけんノートで、見つけたことを読み返せるよ。':
+  st.matched?'コップを動かして、奥の印へ。石の壁の下も見てみよう。':
+  st.seen.includes('pocket')&&st.seen.includes('escape')?'ぬれたときと、ぬれなかったときの深さをそろえて比べよう。':
+  st.seen.includes('pocket')?'次は同じ深さで、水の入り方が変わるやり方を試そう。':
+  'まず水にしずめて、コップの中に何が入るか見よう。';
+ if(elt.textContent!==line)elt.textContent=line;
+}
+$('labHint').onclick=()=>showLabHelp($('labHelp').hidden);
+function startTank(){if(!st.parts.includes('cup'))return;showLabHelp(false);panel('bench',false);panel('experiment',true);r=M.fresh();lab(false);}
 $('returnTemple').onclick=()=>{panel('experiment',false);panel('bench',false);say('水路に光がもどった！');actorState('delight');$('launch').focus()};
 $('workshop').onclick=openBench;$('fromBench').onclick=startTank;$('launch').onclick=()=>walk(73,startTank);
 $('hint').onclick=()=>say(!st.parts.length?'工房の印をタップしてみよう。':$('experiment').hidden?'見つけた部品は発明工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
@@ -167,7 +180,7 @@ function lab(record=true,settle=false){
    if(st.repair)st=M.add(st,'repair');
    st.won=true;wetReaction=false;cue('win');gateReadyAt=performance.now()+(reduced.matches?0:900);say('神殿に光がもどった！');
   }
-  display();save();
+  display();if(!$('labHelp').hidden)showLabHelp(true);save();
  }
  $('tank').dataset.matched=String(!!st.matched);
  $('dockLight').setAttribute('fill',st.won?'#e8f7b2':'#cfa95b');

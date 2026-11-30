@@ -3,12 +3,12 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>アクアクエスト｜ぬらしてはいけない古文書</title><link rel="stylesheet" href="ultra.css"><script src="quest-model.js" defer></script><script src="ultra.js" defer></script></head>
 <body><main>
  <header><div><span class="rune" aria-hidden="true">◇</span><span>AQUA QUEST<small>アクアクエスト</small></span></div><div class="headerControls"><button id="sound" type="button" aria-pressed="false" aria-label="効果音をつける" title="効果音をつける">音：切</button><button id="noteBtn" aria-expanded="false" aria-controls="notebook">はっけんノート <span id="count">0</span></button></div></header>
- <section class="mission"><p>第一の神殿</p><h1>ぬらしてはいけない古文書</h1><p id="task">工房で道具を見つけよう。</p></section>
+ <section class="mission"><p>第一の神殿</p><h1>ぬらしてはいけない古文書</h1><p id="task">光っている「コップ」を調べよう。</p></section>
  <section class="world" id="world" aria-label="ティラノンが歩く古代神殿">
   <div class="temple" aria-hidden="true"></div><div class="rays" aria-hidden="true"></div>
   <div class="fall fl" aria-hidden="true"></div><div class="fall fr" aria-hidden="true"></div><div class="ripples" aria-hidden="true"></div><div class="templeAwake" aria-hidden="true"></div>
   <svg class="footpath" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 Q140 20 235 32 T470 32 Q610 16 796 30L829 57Q493 90 0 76" fill="#22190e" opacity=".17"/></svg>
-  <button id="findCup" class="discovery" style="--x:16%;--y:47%" aria-label="コップをしらべる"><span aria-hidden="true">◈</span><b>コップ</b></button>
+  <button id="findCup" class="discovery" style="--x:16%;--y:47%" aria-label="コップをしらべる" aria-describedby="task"><span aria-hidden="true">◈</span><b>コップ</b></button>
   <button id="findPlug" class="discovery" style="--x:28%;--y:51%" aria-label="ふたの部品をしらべる"><span aria-hidden="true">◈</span><b>せん</b></button>
   <button id="findTube" class="discovery" style="--x:42%;--y:55%" aria-label="チューブと取っ手をしらべる"><span aria-hidden="true">◈</span><b>空気の道具</b></button>
   <button id="launch" class="discovery" style="--x:73%;--y:59%" aria-label="水そうを調べる"><span aria-hidden="true">◇</span><b>水そうへ</b></button>
@@ -45,7 +45,8 @@
  </div>
  <div class="benchBottom"><button id="benchRestore">コップを元に戻す</button><button id="fromBench">水そうへ</button></div>
  </section>
- <section class="panel" id="experiment" hidden><div class="expHead"><h2>古文書の水そう</h2><button data-close="experiment">工房へ戻る</button></div>
+ <section class="panel" id="experiment" hidden><div class="expHead"><h2>古文書の水そう</h2><div class="expActions"><button id="labHint" class="quietAction" aria-expanded="false" aria-controls="labHelp">観察のヒント</button><button data-close="experiment">工房へ戻る</button></div></div>
+ <p id="labHelp" class="labHelp" role="status" hidden></p>
  <div class="labScene"><svg id="tank" viewBox="0 0 760 435" role="group" aria-label="コップをドラッグして水にしずめる実験">
   <defs><linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#2ad2d2" stop-opacity=".58"/><stop offset="1" stop-color="#124367" stop-opacity=".95"/></linearGradient><linearGradient id="glass" x1="0" x2="1" y2="1"><stop stop-color="#bffaea" stop-opacity=".44"/><stop offset=".5" stop-color="#87d9e8" stop-opacity=".04"/><stop offset="1" stop-color="#a0e9ff" stop-opacity=".32"/></linearGradient><linearGradient id="frameGold" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f0d9a2"/><stop offset=".18" stop-color="#785432"/><stop offset=".47" stop-color="#bb9465"/><stop offset="1" stop-color="#382d2d"/></linearGradient><linearGradient id="gateStone" x2="1" y2="0"><stop stop-color="#374743"/><stop offset=".53" stop-color="#767369"/><stop offset="1" stop-color="#2f403c"/></linearGradient><pattern id="cutstone" width="54" height="37" patternUnits="userSpaceOnUse"><path d="M0 1h54M0 18h54M31 1v18M17 18v19" fill="none" stroke="#102831" stroke-opacity=".7" stroke-width="2"/></pattern><clipPath id="tankClip"><rect x="26" y="221" width="708" height="175" rx="3"/></clipPath></defs>
   <rect x="23" y="56" width="714" height="345" rx="18" fill="#0e2931" fill-opacity=".47" stroke="url(#frameGold)" stroke-width="7"/>
@@ -64,10 +65,10 @@
    <path id="plugVisual" d="M-10-64H10l-4 9H-6Z" fill="#b98d59" stroke="#f1d1a1" hidden/>
    <path id="tubeVisual" d="M0-62v-20q30-46 62-24v-18" fill="none" stroke="#d9ad64" stroke-width="6" hidden/>
    <path id="handleVisual" d="M-22-63v-11q22-18 44 0v11" fill="none" stroke="#e9c17c" stroke-width="5" hidden/>
-   <rect x="-53" y="-65" width="106" height="132" fill="transparent" pointer-events="all"/>
+   <rect class="cup-hit" x="-55" y="-65" width="110" height="132" rx="8" fill="transparent" pointer-events="all"/>
   </g>
   <g id="tiltWheel" role="slider" tabindex="0" aria-label="コップのかたむき" aria-valuemin="-84" aria-valuemax="84" aria-valuenow="0">
-   <circle class="dial-hit" r="34" fill="transparent"/>
+   <circle class="dial-hit" r="54" fill="transparent" pointer-events="all"/>
    <circle r="19" stroke="#f0cc83" stroke-width="2" fill="#214247" pointer-events="none"/>
    <path d="M-8 4a9 9 0 1 1 15 1M7-3 8 6 15 3" fill="none" stroke="#f3d491" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" pointer-events="none"/>
   </g>
