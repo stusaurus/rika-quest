@@ -118,3 +118,15 @@ header .headerControls{gap:6px;justify-content:flex-end;letter-spacing:0}
  .world #findTube{left:61%;top:39%}
  .world #launch{left:81%;top:62%}
 }
+
+.pairReview{border:1px solid #777653;border-radius:10px;padding:10px 12px;margin:12px 0;background:linear-gradient(150deg,#263b36,#142f37)}
+.pairReview h3,.pairReview p{margin:0}.pairReview h3{font-size:.94rem;color:#ffe4aa}.pairReview p{font-size:.8rem;color:#dce9dd;line-height:1.5}
+.pairCards{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:8px 0}
+.sampleCard{margin:0;overflow:hidden;border:1px solid #60817a;background:#183138;border-radius:8px}
+.sampleArt{height:86px;position:relative;isolation:isolate;background:linear-gradient(170deg,#173944 0 24%,#49adb4 25%,#255271 88%);overflow:hidden}
+.sampleCup{display:block;position:absolute;left:50%;width:60px;height:62px;bottom:8px;transform:translateX(-50%) perspective(110px) rotateX(12deg);border:2px solid #ccfbeb;border-radius:14px 14px 4px 4px;background:linear-gradient(90deg,#c8ffed5f,#0c35475e 48%,#88e5f1a2);box-shadow:0 0 8px #c4ffe358}
+.sampleCard.wet .sampleCup{background:linear-gradient(180deg,#d3fbfb53 0 20%,#79e1dc 22%,#46a6bc 26%,#2d7fa2 100%)}
+.sampleScroll{position:absolute;width:29px;height:10px;left:50%;top:19%;transform:translateX(-50%) rotate(-4deg);border-radius:4px;background:linear-gradient(#ffe5a0,#d7a05a);border:1px solid #9c6e41}
+.sampleScroll:after{content:"";position:absolute;right:4px;top:2px;width:4px;height:4px;border-radius:50%;background:#913c44}
+.wet .sampleScroll{background:linear-gradient(#adbd9c,#6192a0);border-color:#365264}
+.sampleCard figcaption{padding:6px 8px;color:#fff0b7;font-size:.80rem}.sampleCard small{display:block;font-size:.74rem;color:#b9d5cb;margin-top:2px}

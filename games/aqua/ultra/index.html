@@ -17,7 +17,12 @@
   <span class="sceneHint" id="speech" role="status"></span>
  </section>
  <section class="bar"><button id="left" aria-label="左に歩く">◂</button><button id="right" aria-label="右に歩く">▸</button><button id="workshop" disabled>発明工房</button><button id="hint">ヒント</button><a id="nextCistern" href="cistern.html" hidden>地下の水路へ →</a><button id="reset">やり直す</button></section>
- <aside class="panel" id="notebook" hidden><h2>はっけんノート</h2><ul id="findings"></ul><button data-close="notebook">閉じる</button></aside>
+ <aside class="panel" id="notebook" hidden><h2>はっけんノート</h2><ul id="findings"></ul>
+ <section id="pairReview" class="pairReview" hidden><h3>深さをそろえて比べた記録</h3><div class="pairCards">
+  <figure class="sampleCard"><div class="sampleArt" aria-hidden="true"><i class="sampleCup"><i class="sampleScroll"></i></i></div><figcaption><b>ぬれなかった</b><small id="keptFit"></small></figcaption></figure>
+  <figure class="sampleCard wet"><div class="sampleArt" aria-hidden="true"><i class="sampleCup"><i class="sampleScroll"></i></i></div><figcaption><b>ぬれた</b><small id="wetFit"></small></figcaption></figure>
+ </div><p>図は見くらべるためのもの。青い部分は水で、コップの中の透明な場所には空気があるよ。</p></section>
+ <button data-close="notebook">閉じる</button></aside>
  <section class="panel" id="bench" hidden>
  <div class="expHead"><h2>発明工房</h2><button data-close="bench">探索に戻る</button></div>
  <p id="benchHint" role="status">部品を選ぶか、コップの金色の場所まで動かそう。</p>
@@ -59,10 +64,25 @@
   <polygon id="insideWater" fill="#2096b6" opacity=".62"/>
   <line id="boundary" stroke="#d5fff7" stroke-width="2" hidden/>
   <g id="cup" role="button" tabindex="0" aria-label="古文書の入ったコップ">
-   <path d="M-50 61-42-54Q-39-61-28-61H28Q39-61 42-54L50 61" stroke="#d1f9f7" stroke-width="4" linejoin="round" fill="url(#glass)"/>
+   <defs>
+    <linearGradient id="cupSkin"><stop stop-color="#d6fffa" stop-opacity=".55"/><stop offset=".13" stop-color="#6dabc6" stop-opacity=".29"/><stop offset=".47" stop-color="#effffa" stop-opacity=".04"/><stop offset=".84" stop-color="#8adbfa" stop-opacity=".17"/><stop offset="1" stop-color="#e0fff5" stop-opacity=".59"/></linearGradient>
+    <linearGradient id="cupEdge" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".3" stop-color="#e9fff6"/><stop offset=".63" stop-color="#6bb0c3"/><stop offset=".93" stop-color="#c5f6eb"/><stop offset="1" stop-color="#e7fff0"/></linearGradient>
+    <linearGradient id="scrollDry" x2=".2" y2="1"><stop stop-color="#fff0b2"/><stop offset=".5" stop-color="#e2ae68"/><stop offset="1" stop-color="#a36537"/></linearGradient>
+    <linearGradient id="scrollWet" x2=".2" y2="1"><stop stop-color="#b9c3a5"/><stop offset=".55" stop-color="#6d9d9d"/><stop offset="1" stop-color="#335f70"/></linearGradient>
+    <radialGradient id="sealGem"><stop stop-color="#f28366"/><stop offset=".48" stop-color="#a83636"/><stop offset="1" stop-color="#5c2132"/></radialGradient>
+   </defs>
+   <path d="M-50 60-42-54Q-39-61-28-61H28Q39-61 42-54L50 60Z" stroke="url(#cupEdge)" stroke-width="4" linejoin="round" fill="url(#cupSkin)"/>
+   <path d="M-43 52-35-49Q-33-55-19-55l-6 10-11 94Z" fill="#f8ffe7" opacity=".19"/><path d="M31-50 43 56h-6L26-45Z" fill="#c7ffee" opacity=".24"/>
+   <ellipse cx="0" cy="60" rx="52" ry="5.5" fill="#a3ffe3" fill-opacity=".11" stroke="url(#cupEdge)" stroke-width="2.8"/>
+   <path d="M-29 60q29 3 57 0M23-58q12-2 15 7" fill="none" stroke="#edfff1" stroke-opacity=".8" stroke-width="2"/>
    <path d="M-41 48-34-49Q-30-53-20-53M-52 61h104" fill="none" stroke="#fff" opacity=".49" stroke-width="3"/>
-   <g id="paper"><path d="M-29-42Q-35-27-24-23L26-24Q31-32 26-42Z" fill="#efd49d" stroke="#9b774b" stroke-width="2"/><path d="M-21-38h38m-38 6h29" stroke="#9c7550"/><circle cx="20" cy="-31" r="5" fill="#813f3b"/></g>
-   <path id="plugVisual" d="M-10-64H10l-4 9H-6Z" fill="#b98d59" stroke="#f1d1a1" hidden/>
+   <g id="paper" data-wet="false">
+    <path fill="url(#scrollDry)" class="paperSurface" d="M-28-42Q-18-45-10-42L23-42Q30-41 29-31Q29-23 22-23H-25Q-31-25-31-32Q-31-38-28-42Z" stroke="#a47b4d" stroke-width="1.7"/>
+    <ellipse cx="-25" cy="-33" rx="5" ry="10" fill="#402b24" opacity=".42"/><path d="M-24-40q-5 3-3 12M-16-38h26m-26 5h24m-22 5h16" fill="none" stroke="#875637" stroke-width=".9" opacity=".75"/>
+    <path d="m18-31-1 8 3-2 3 2 1-8" fill="#863e39"/><circle cx="21" cy="-33" r="5.5" fill="url(#sealGem)" stroke="#713437"/><path d="m21-35 2 2-2 2-2-2Z" fill="#e79d70"/>
+   </g>
+   <g id="ventVisual" hidden aria-hidden="true"><ellipse cy="-59" rx="7.2" ry="3.5" fill="#183b4d" stroke="#fff0ae" stroke-width="1.7"/><path d="M-4-60Q0-62 4-60" fill="none" stroke="#d7f3d8"/></g>
+   <g id="plugVisual" fill="#b98d59" hidden aria-hidden="true"><path d="M-11-64H11l-4 9H-7Z" stroke="#f1d1a1" stroke-width="1.5"/><ellipse cy="-64" rx="11" ry="3" fill="#edc78c" stroke="#fff0bc" stroke-width="1.4"/><path d="M-8-61l3 3m5-3 1 2m3-1 2 1" stroke="#916a4e" stroke-width="1.1"/></g>
    <path id="tubeVisual" d="M0-62v-20q30-46 62-24v-18" fill="none" stroke="#d9ad64" stroke-width="6" hidden/>
    <path id="handleVisual" d="M-22-63v-11q22-18 44 0v11" fill="none" stroke="#e9c17c" stroke-width="5" hidden/>
    <rect class="cup-hit" x="-55" y="-65" width="110" height="132" rx="8" fill="transparent" pointer-events="all"/>

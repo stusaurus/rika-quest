@@ -32,7 +32,7 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
    if(process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'first-journey-390.png'),animations:'disabled'});}
   }
 
-  await click('noteBtn');A.match(await p.locator('#findings').textContent(),/まだ発見/);await click('noteBtn');
+  await click('noteBtn');A.match(await p.locator('#findings').textContent(),/まだ発見/);A.equal(await p.locator('#pairReview').isVisible(),false);await click('noteBtn');
   await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
   await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
   await click('findTube');await p.waitForFunction(()=>document.querySelector('#findTube').dataset.found==='true');
@@ -88,8 +88,9 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   A.match(await p.locator('#observation').textContent(),/石の壁/);
   A.doesNotMatch(await p.locator('#task').textContent(),/古文書を守れた/);
   await fit('plug'); // same part again opens the existing hole.
+  A.equal(await p.locator('#ventVisual').isVisible(),true);
   await drag([174,145],[343,301]);
-  A.equal(await tank.getAttribute('data-wet'),'true');
+  A.equal(await tank.getAttribute('data-wet'),'true');A.equal(await p.locator('#paper').getAttribute('data-wet'),'true');
   A.equal(await tank.getAttribute('data-matched'),'true');
   await shot('flooded');
   await drag([343,301],[343,328]);await drag([343,328],[659,328]);
@@ -116,7 +117,10 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   }
   await p.reload();await p.locator('#findPlug').waitFor();A.equal(await p.locator('#findPlug').getAttribute('data-found'),'true');A.equal(await p.locator('#count').textContent(),'3');
   A.match(await p.locator('#task').textContent(),/古文書を守れた/);
-  await click('noteBtn');A.match(await p.locator('#findings').textContent(),/同じ深さ/);await click('noteBtn');
+  await click('noteBtn');A.match(await p.locator('#findings').textContent(),/同じ深さ/);
+  A.equal(await p.locator('#pairReview').isVisible(),true);A.match(await p.locator('#wetFit').textContent(),/穴をあけた/);
+  A.match(await p.locator('#keptFit').textContent(),/せんをつけた/);await shot('notebook-match');
+  await click('noteBtn');
   p.once('dialog',d=>d.accept());await click('reset');await p.reload();
   A.equal(await p.locator('#findPlug').getAttribute('data-found'),'false');A.equal(await p.locator('#count').textContent(),'0');
   A.deepEqual(errors,[]);console.log(process.env.ENGINE,width,offline?'file':'http','exploration/assembly, fair comparison, wall collision, wet failure, dry route, notes, save and reset');await p.close();

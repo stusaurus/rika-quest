@@ -7,7 +7,8 @@ const observations={pocket:'コップをしずめても、空気がいる場所�
 let st=M.init(),r=M.fresh(),target=12,frame=0,callback=null,prev=0,drag=null,gateReadyAt=0;
 try{const q=JSON.parse(localStorage.getItem(K));if(M.safe(q))st=q;}catch{}
 target=st.actor;
-if(!st.trials){st.trials=[];st.seen=st.seen.filter(q=>q!=='repair');st.won=false;}
+if(!Array.isArray(st.trials)){st.trials=[];st.seen=st.seen.filter(q=>q!=='repair');st.won=false;}
+st.trials=st.trials.filter(t=>t&&['dry','wet'].includes(t.kind)&&Number.isFinite(t.depth)&&M.options.includes(t.fit)).slice(-32);
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
 let poseTimer=0,wetReaction=false;
 const cue=name=>window.AquaSound?.(name);
@@ -17,6 +18,7 @@ function actorState(s){
  if(['inspect','surprise','delight'].includes(s))poseTimer=setTimeout(()=>{if($('actor').dataset.state===s)$('actor').dataset.state='idle'},s==='delight'?1750:1450);
 }
 const say=s=>$('speech').textContent=s;
+let lastReview=null;
 function display(){
  $('actor').style.setProperty('--at',st.actor+'%');
  for(const [id,key] of [['findCup','cup'],['findPlug','plug'],['findTube','tube']]){
@@ -30,6 +32,15 @@ function display(){
  $('nextCistern').hidden=!st.won;
  $('world').classList.toggle('restored',st.won);$('experiment').classList.toggle('restored',st.won);
  $('findings').replaceChildren(...(st.seen.length?st.seen.map(q=>observations[q]).filter(Boolean):['まだ発見はないよ。']).map(q=>{const n=document.createElement('li');n.textContent=q;return n}));
+ if(lastReview===st.trials)return;lastReview=st.trials;
+ const t=st.trials,dry=t.find(a=>a.kind==='dry'&&t.some(b=>b.kind==='wet'&&Math.abs(a.depth-b.depth)<=4));
+ const wet=dry&&t.find(b=>b.kind==='wet'&&Math.abs(dry.depth-b.depth)<=4);
+ $('pairReview').hidden=!wet;
+ if(wet){
+  const title={plain:'穴をあけていないとき',plug:'せんをつけたとき',tape:'テープをはったとき',open:'穴をあけたとき',tube:'管をつないだとき'};
+  $('keptFit').textContent=title[dry.fit]??'空気がにげなかったとき';
+  $('wetFit').textContent=title[wet.fit]??'空気がにげたとき';
+ }
 }
 function walk(to,after=null){
  callback=after;target=Math.max(6,Math.min(79,to));
@@ -149,7 +160,8 @@ function lab(record=true,settle=false){
  const ln=$('boundary');
  if(r.water>8&&r.intersections.length===2){ln.removeAttribute('hidden');for(const [i,[x,y]] of r.intersections.entries()){ln.setAttribute('x'+(i+1),x);ln.setAttribute('y'+(i+1),y)}}
  else ln.setAttribute('hidden','');
- $('paper').firstElementChild.setAttribute('fill',r.wet?'#6a9291':'#efd49d');
+ $('paper').dataset.wet=String(r.wet);$('paper').firstElementChild.setAttribute('fill',r.wet?'url(#scrollWet)':'url(#scrollDry)');
+ $('ventVisual').toggleAttribute('hidden',st.fit!=='open');
  $('plugVisual').toggleAttribute('hidden',!['plug','tape'].includes(st.fit));$('plugVisual').setAttribute('fill',st.fit==='tape'?'#dbb575':'#bb895b');
  $('tubeVisual').toggleAttribute('hidden',st.fit!=='tube');$('handleVisual').toggleAttribute('hidden',!st.handle);
  const shallow=r.edge>M.TOP+10;
