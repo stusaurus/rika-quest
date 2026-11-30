@@ -41,5 +41,5 @@ body{background:radial-gradient(ellipse at 47% 0,#584032,#172430 75%);min-height
 html[data-mix-won=true] #mixGlow{opacity:.9}
 .mixActor{position:absolute;bottom:5%;left:4%;width:13%;pointer-events:none}
 #reset6{margin-left:auto}
-@media(max-width:530px){.controls button{font-size:.78rem;padding-inline:7px}#grip6{width:108px;x:-54px}#bulb6 circle{r:54}}
+@media(max-width:530px){.controls button{font-size:.78rem;padding-inline:7px}}
 @media(prefers-reduced-motion:reduce){#mixGlow{transition:none}}

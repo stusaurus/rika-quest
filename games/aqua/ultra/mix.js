@@ -41,15 +41,16 @@ function handle(){
 function choose(label){if(s.won)return;p={...bays[label]};draw()}
 function button(id,fn){const e=$(id);e.onclick=fn;e.onkeydown=k=>{if(k.key===' '||k.key==='Enter'){k.preventDefault();fn();}}}
 for(const label of Object.keys(bays))$(''+label+'6').onclick=()=>choose(label);
-button('wellWater',()=>choose('water'));button('wellGold',()=>choose('gold'));button('mixVessel',()=>choose('cup'));button('bulb6',handle);
+button('wellWater',()=>choose('water'));button('wellGold',()=>choose('gold'));button('mixVessel',()=>choose('cup'));
 // Commit a touch on the pushbutton itself on pointer-up, without waiting for
 // a compatibility click after a preceding SVG drag. Mouse, key and AT clicks work normally.
-const pressControl=$('handle6');let pressTouch=null,lastTouch=-Infinity;
+function bindPress(pressControl,svg=false){
+ let pressTouch=null,lastTouch=-Infinity;
 pressControl.addEventListener('pointerdown',e=>{
  if(e.pointerType==='touch'&&e.isPrimary)pressTouch={id:e.pointerId,x:e.clientX,y:e.clientY};
  else if(e.isPrimary)lastTouch=-Infinity;
 });
-pressControl.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter')lastTouch=-Infinity;});
+pressControl.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){lastTouch=-Infinity;if(svg){e.preventDefault();handle();}}});
 pressControl.addEventListener('pointercancel',e=>{if(pressTouch?.id===e.pointerId)pressTouch=null;});
 pressControl.addEventListener('pointerup',e=>{
  if(pressTouch?.id!==e.pointerId)return;
@@ -64,6 +65,8 @@ pressControl.onclick=e=>{
  if(performance.now()-lastTouch<700&&(e.detail!==0||e.clientX!==0||e.clientY!==0||e.pointerType==='touch'))return;
  handle();
 };
+}
+bindPress($('handle6'));bindPress($('bulb6'),true);
 $('inspect6').onclick=()=>{s=M.check(s);msg(s.won?'しるしが光った。ちょうどの量だ！':s.water>2||s.gold>1?'多く入れすぎた。びんを空けて試そう。':'まだ必要なしずくがそろっていない。');draw();save();};
 $('rinse6').onclick=()=>{if(!s.won){s=M.rinse(s);msg('調合びんを空けた。');draw();save();}};
 $('reset6').onclick=()=>{if(confirm('第6の神殿をやり直す？')){s=M.fresh();p={...bays.air};window.AquaCompanion?.('idle',true);msg('スポイトのゴムを押したり、はなしたりしてみよう。');draw();save();}};
