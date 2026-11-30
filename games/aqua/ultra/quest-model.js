@@ -18,6 +18,8 @@ const AquaUltra=(()=>{
   const top=Math.min(...poly.map(q=>q[1])),bottom=Math.max(...poly.map(q=>q[1]));
   let line=bottom;
   const vent=world(x,y,a,[[0,-56]])[0];
+  const upperMouth=mouth[0][1]<=mouth[1][1]?mouth[0]:mouth[1];
+  const exit=(fit==='open'||fit==='tube')&&vent[1]<=edge?vent:upperMouth;
   if(edge<=TOP){
    line=Math.max(top,Math.min(bottom,TOP));gas=area(clip(poly,line,true));
   }else if((fit==='open'||fit==='tube')&&vent[1]<=TOP){
@@ -35,10 +37,28 @@ const AquaUltra=(()=>{
   wet ||= water>25&&paper.some(q=>q[1]>line+1);
   const intersections=[];
   for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%4];if((p[1]-line)*(q[1]-line)<0)intersections.push([p[0]+(q[0]-p[0])*(line-p[1])/(q[1]-p[1]),line]);}
-  return {x,y,a,gas,wet,water,wetPoly,intersections,lost,edge,top,vent};
+  return {x,y,a,gas,wet,water,wetPoly,intersections,lost,edge,top,vent,exit};
+ }
+ const WALL={left:458,right:507,top:55,bottom:252};
+ function fits(p){
+  const poly=world(p.x,p.y,p.a,[[-47,-61],[47,-61],[53,64],[-53,64]]);
+  const q=clip(clip(poly,WALL.top,false),WALL.bottom,true);
+  if(q.length===0)return true;
+  const left=Math.min(...q.map(x=>x[0])),right=Math.max(...q.map(x=>x[0]));
+  return right<=WALL.left||left>=WALL.right;
+ }
+ function traverse(a,b){
+  const n=Math.max(1,Math.ceil(Math.max(Math.abs(b.x-a.x)/3,Math.abs(b.y-a.y)/3,Math.abs(b.a-a.a)/2.5)));
+  let pos=a;
+  for(let k=1;k<=n;k++){
+   const t=k/n,tryP={...a,x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,a:a.a+(b.a-a.a)*t};
+   if(!fits(tryP))return {...pos,blocked:true};
+   pos=tryP;
+  }
+  return {...pos,blocked:false};
  }
  const safe=s=>s&&s.version===1&&Number.isFinite(s.actor)&&Array.isArray(s.parts)&&Array.isArray(s.seen)&&options.includes(s.fit)&&typeof s.handle==='boolean'&&typeof s.won==='boolean';
- return {TOP,init,options,take,add,world,area,clip,fresh,sim,safe,full};
+ return {TOP,init,options,take,add,world,area,clip,fresh,sim,safe,full,fits,traverse};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;

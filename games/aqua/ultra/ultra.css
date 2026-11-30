@@ -42,3 +42,12 @@ button:focus-visible{outline:3px solid #f9de98;outline-offset:3px}button:hover{f
 .socket[data-fit=plug],.socket[data-fit=tape],.socket[data-fit=tube]{border-style:solid;background:#43553d}
 #experiment{background:linear-gradient(135deg,#112935f0,#102c38fc),url("assets/temple.webp") 82% 54%/cover}
 #tank{background:radial-gradient(ellipse at 50% 65%,#24687338,transparent 74%);border-radius:10px}
+.walkSprite{position:absolute;inset:0;display:none;background:url("assets/tyranon-walk.webp") 0 0/400% 100% no-repeat;transform:scaleX(var(--face,1));filter:drop-shadow(0 3px 6px #102019b6)}
+.actor[data-state=walk] .walkSprite{display:block;animation:walkcycle .54s steps(1,end) infinite}
+.actor[data-state=walk] img{visibility:hidden}
+@keyframes walkcycle{0%{background-position:0 0}25%{background-position:33.333% 0}50%{background-position:66.667% 0}75%{background-position:100% 0}}
+.labScene{position:relative;background:url("assets/lab-alcove.webp") center/cover;border-radius:13px 13px 4px 4px;overflow:hidden}
+#tank{background:none;position:relative;max-height:62vh}
+.lab-caustics{pointer-events:none;animation:caustics 4s ease-in-out infinite}
+@keyframes caustics{0%,100%{transform:translateX(-15px);opacity:.64}50%{transform:translateX(14px);opacity:.96}}
+.discovery[data-found=true]{transform:translate(-50%,-73%)}.discovery[data-found=true] b{opacity:.77}

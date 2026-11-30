@@ -3,7 +3,7 @@
 const M=window.AquaUltra,$=id=>document.getElementById(id),K='rika-quest.aqua.ultra1.v1',S='http://www.w3.org/2000/svg';
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 const labels={cup:'コップ',plug:'せん',tape:'テープ',tube:'チューブ',handle:'取っ手'};
-const observations={pocket:'コップをしずめても、空気がいる場所には水が入らなかった。',escape:'気泡が出ると、空気がいた場所に水が入ってきた。',repair:'空気がにげる穴をふさぐと、同じ深さでも古文書を守れた。'};
+const observations={pocket:'コップをしずめても、空気がいる場所には水が入らなかった。',escape:'空気がにげた場所に、水が入ってきた。',repair:'空気がにげる穴をふさぐと、同じ深さでも古文書を守れた。'};
 let st=M.init(),r=M.fresh(),target=12,frame=0,callback=null,prev=0,drag=null;
 try{const q=JSON.parse(localStorage.getItem(K));if(M.safe(q))st=q;}catch{}
 target=st.actor;
@@ -105,7 +105,7 @@ $('reset').onclick=()=>{if(!window.confirm('第1の神殿をやり直す？'))re
 const svg=$('tank'),cup=$('cup'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
 function puff(){
  if(reduced.matches)return;
- const c=document.createElementNS(S,'circle');c.setAttribute('cx',r.vent[0]);c.setAttribute('cy',Math.max(M.TOP+6,r.vent[1]));c.setAttribute('r',3.6);c.setAttribute('fill','none');c.setAttribute('stroke','#e6fff4');$('bubbleFx').append(c);
+ const c=document.createElementNS(S,'circle');c.setAttribute('cx',r.exit[0]);c.setAttribute('cy',Math.max(M.TOP+6,r.exit[1]));c.setAttribute('r',3.6);c.setAttribute('fill','none');c.setAttribute('stroke','#e6fff4');$('bubbleFx').append(c);
  c.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-37px)',opacity:0}],{duration:720}).onfinish=()=>c.remove();
 }
 function lab(record=true){
@@ -120,16 +120,22 @@ function lab(record=true){
  $('tubeVisual').toggleAttribute('hidden',st.fit!=='tube');$('handleVisual').toggleAttribute('hidden',!st.handle);
  const shallow=r.edge>M.TOP+10;
  if(record){
-  if(r.lost>M.full*.035&&r.edge>M.TOP+2){puff();if(r.water>M.full*.1)st=M.add(st,'escape');}
+  if(r.edge>M.TOP+2&&r.gas<M.full*.78&&r.water>M.full*.1)st=M.add(st,'escape');
+  if(r.lost>M.full*.012&&r.exit[1]>M.TOP+2)puff();
   if(shallow&&r.water<M.full*.14&&!r.wet)st=M.add(st,'pocket');
   if(r.x>598&&r.y>255&&Math.abs(r.a)<15&&!r.wet&&st.seen.includes('pocket')&&st.seen.includes('escape')&&['plain','plug','tape'].includes(st.fit)){
    if(['plug','tape'].includes(st.fit))st=M.add(st,'repair');st.won=true;
   }
   display();save();
  }
+ $('dockLight').setAttribute('fill',st.won?'#e8f7b2':'#cfa95b');
  $('observation').textContent=st.won?'古文書はぬれていない。扉の印がひかった！':r.wet?'古文書がぬれた。何がコップの中に入った？':shallow?'コップの中の水面を見てみよう。':'コップをつかんで水へ。';
 }
-function move(x,y,a=r.a){r={x:Math.max(80,Math.min(683,x)),y:Math.max(107,Math.min(333,y)),a,gas:r.gas,wet:r.wet};lab()}
+function move(x,y,a=r.a){
+ const q=M.traverse(r,{x:Math.max(80,Math.min(683,x)),y:Math.max(107,Math.min(333,y)),a});
+ r=q;lab();
+ if(q.blocked&&!st.won)$('observation').textContent='石の壁に当たった。水の中に通り道があるよ。';
+}
 cup.onpointerdown=e=>{if(e.button!==0||drag)return;e.preventDefault();const p=px(e);drag={id:e.pointerId,dx:p.x-r.x,dy:p.y-r.y,start:r};cup.setPointerCapture(e.pointerId)};
 cup.onpointermove=e=>{if(e.pointerId===drag?.id){const p=px(e);move(p.x-drag.dx,p.y-drag.dy)}};
 for(const name of ['pointerup','pointercancel','lostpointercapture'])cup.addEventListener(name,e=>{if(e.pointerId===drag?.id){const a=drag;drag=null;if(name==='pointercancel'){r=a.start;lab(false)}}});
