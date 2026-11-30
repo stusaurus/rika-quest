@@ -22,7 +22,8 @@ function draw(){
  if(s.phase==='stream')f='M537 335v25h121l23 19';
  if(s.phase==='spill')f='M537 334v26q25 9 47 55';
  if(s.phase==='side')f='M416 292.3q37 6 37 34v66';
- $('flow5').setAttribute('d',f);
+ $('flow5').setAttribute('d',s.water?f:'');
+ $('ventHigh5').classList.toggle('ventOpen',vent==='high');$('ventLow5').classList.toggle('ventOpen',vent==='low');
  for(const v of ['sealed','low','high'])$(v).setAttribute('aria-pressed',String(vent===v));
  $('waterRoute').setAttribute('aria-pressed',String(aligned));$('waterRoute').textContent=aligned?'水路をはずす':'水路をつなぐ';
  $('outlet').setAttribute('aria-pressed',String(open));$('outlet').textContent=open?'出口を閉じる':'出口を開ける';

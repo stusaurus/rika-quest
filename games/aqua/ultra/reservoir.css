@@ -50,3 +50,5 @@ html[data-reservoir-linked=true] #chute5{transform:none}
 #reservoirReset{margin-left:auto}
 @media(max-width:530px){#reservoir circle.largeTap{r:54}.controls button{font-size:.78rem;padding-inline:7px}}
 @media(prefers-reduced-motion:reduce){.bubbles,#flow5{animation:none}#gate5,#chute5{transition:none}}
+
+#reservoir .ventOpen circle:first-child{fill:#173842;stroke:#e6efb6;stroke-width:4}
