@@ -117,7 +117,7 @@ try{
  A.equal(await amount(),8);
  await doPump();await doPump();
  A.equal(await amount(),16);await p.waitForFunction(()=>Number(document.getElementById('cupWater2').getAttribute('height'))===0);A.equal(await p.locator('#passed').isVisible(),true);
- A.match(await p.locator('#liftCup').getAttribute('transform'),/-10\)/);
+ await p.waitForFunction(()=>document.getElementById('liftCup').getAttribute('transform')==='translate(0 -10)');
  await doPump();await doPump();A.equal(await amount(),16);A.match(await state(),/入りきらない/);
  await capture('stage2-watergate');
  if(width===390)A.equal(await p.locator('#effects2 circle').count(),0);
