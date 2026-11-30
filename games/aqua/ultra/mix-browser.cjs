@@ -1,0 +1,31 @@
+const A=require('node:assert/strict'),{join}=require('node:path'),{pathToFileURL}=require('node:url'),{mkdirSync}=require('node:fs');
+const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
+(async()=>{
+ const eng=process.env.ENGINE||'chromium',b=await pw[eng].launch();
+ try{for(const width of [834,390]){
+  const p=await b.newPage({viewport:{width,height:width===834?1112:844},hasTouch:true});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.goto(pathToFileURL(join(__dirname,'mix.html')).href);
+  const e=id=>p.locator('#'+id),tap=id=>e(id).tap(),scene=e('mixroom');
+  const shot=async n=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'.png'),animations:'disabled'});}};
+  A.equal(await scene.getAttribute('data-ready'),'true');
+  await tap('handle6');await tap('handle6');A.match(await e('note6').textContent(),/空気が入った/);A.equal(await e('liquid6').isVisible(),false);
+  await tap('handle6');await scene.scrollIntoViewIfNeeded();
+  const [u,v]=await scene.evaluate(s=>[[310,124],[208,239]].map(([x,y])=>{const q=s.createSVGPoint();q.x=x;q.y=y;const c=q.matrixTransform(s.getScreenCTM());return [c.x,c.y]}));
+  if(eng==='chromium'){
+   const d=await p.context().newCDPSession(p);await d.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:u[0],y:u[1]}]});
+   for(let i=1;i<=16;i++)await d.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:u[0]+(v[0]-u[0])*i/16,y:u[1]+(v[1]-u[1])*i/16}]});
+   await d.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await d.detach();
+  }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps:16});await p.mouse.up();}
+  A.equal(await e('grip6').getAttribute('aria-valuetext'),'水');
+  await tap('handle6');A.equal(await e('liquid6').isVisible(),true);await shot('mix-draw');
+  await tap('cup6');await tap('handle6');A.equal(await e('recipe6').getAttribute('data-water'),'1');
+  await tap('inspect6');A.equal(await e('mixWon').isVisible(),false);
+  for(const k of ['water6','gold6']){await tap(k);await tap('handle6');await tap('cup6');await tap('handle6');}
+  A.equal(await e('recipe6').getAttribute('data-water'),'2');A.equal(await e('recipe6').getAttribute('data-gold'),'1');
+  await tap('inspect6');A.equal(await e('mixWon').isVisible(),true);await shot('mix-won');
+  await p.reload();A.equal(await e('mixWon').isVisible(),true);
+  p.once('dialog',d=>d.accept());await tap('reset6');A.equal(await e('mixWon').isVisible(),false);
+  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);A.deepEqual(errors,[]);await p.close();
+  console.log(eng,width,'mix offline actual pipette drag, immersed draw, counted dispense, check/reload/reset');
+ }}finally{await b.close();}
+})().catch(e=>{console.error(e);process.exit(1)});
