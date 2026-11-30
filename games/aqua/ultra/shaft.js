@@ -1,0 +1,70 @@
+(() => {
+'use strict';
+const M=window.AquaShaft,$=id=>document.getElementById(id),stage=$('shaft'),plunger=$('shaftPlunger'),pin=$('shaftPin'),K='rika-quest.aqua.ultra3.v1';
+const clean=()=>({material:'air',locked:true,linked:true,notes:[],readings:[],won:false});
+let s=clean(),input=0,drag=null;
+try{const v=JSON.parse(localStorage.getItem(K));if(v&&['air','water'].includes(v.material)&&Array.isArray(v.readings)&&Array.isArray(v.notes))s=v;}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
+const add=key=>{if(!s.notes.includes(key))s.notes.push(key)};
+const say=t=>$('observe').textContent=t;
+const lines={air:'空気は、押すと体積が小さくなった。',water:'同じように力をかけても、水の体積はほとんど変わらない。',pair:'同じ力でくらべると、空気と水のちぢみ方はちがった。',relay:'ほとんどちぢまない水は、押した力をかごまで伝えた。'};
+function render(){
+ const scale=s.locked||!s.linked?0:M.drive(s.material,input*M.STROKE,s).out;
+ const test=s.locked&&s.linked?M.atForce(s.material,input):null;
+ const moved=test?test.compressed:input*M.STROKE;
+ plunger.setAttribute('transform',`translate(0 ${moved})`);plunger.setAttribute('aria-valuenow',String(Math.round(input*100)));
+ const f=$('mediumFill');f.setAttribute('y',242+moved);f.setAttribute('height',Math.max(0,118-moved));f.setAttribute('fill',s.material==='water'?'url(#fluid3)':'transparent');
+ $('shaftCage').setAttribute('transform',`translate(0 ${-Math.min(180,s.won?180:scale*3.2)})`);
+ const chain=s.linked?'M255 357H307Q335 357 335 382V413H471V374':'M255 357h50m22 1q8 8 8 24v31h136v-39';
+ for(const i of ['circuit','circuitCore'])$(i).setAttribute('d',chain);
+ $('circuitCore').setAttribute('stroke',s.material==='water'&&s.linked?'#568e95':'#ac8251');
+ pin.classList.toggle('off',!s.locked);pin.setAttribute('aria-pressed',String(s.locked));
+ $('pin').textContent=s.locked?'止め金をはずす':'止め金をかける';$('pin').setAttribute('aria-pressed',String(s.locked));
+ $('couple').textContent=s.linked?'管をはずす':'管をつなぐ';$('couple').setAttribute('aria-pressed',String(s.linked));
+ for(const i of ['air','water'])$(i).setAttribute('aria-pressed',String(s.material===i));
+ $('force').textContent=input===0?'まだ押していない':input<.45?'弱い':input<.8?'中くらい':'強い';$('forceMeter').style.width=input*100+'%';
+ $('readings').hidden=!s.notes.length;
+ $('readings').replaceChildren(...s.notes.map(q=>{const l=document.createElement('li');l.textContent=lines[q];return l}));
+ $('shaftPassed').hidden=!s.won;document.documentElement.dataset.shaftOpen=String(s.won);
+ $('seal').setAttribute('aria-label',s.won?'上の階の扉が開きました':'上の階の扉は閉じています');
+}
+function sample(){
+ if(input<.5||s.won)return;
+ if(!s.linked){say('管がはずれていて、かごには力が届かない。');return;}
+ if(s.locked){
+  const q=M.atForce(s.material,input);
+  s.readings=[...s.readings.filter(v=>v.medium!==s.material||Math.abs(v.force-q.force)>.04),{medium:s.material,force:q.force}].slice(-12);
+  add(s.material);
+  if(M.paired(s.readings)){add('pair');say('同じ力でくらべられた。今度は止め金をはずしてみよう。');}
+  else say('同じ強さで、もう一方も押してくらべよう。');
+ }else{
+  const q=M.drive(s.material,input*M.STROKE,s);
+  if(q.gate&&M.paired(s.readings)){add('relay');s.won=true;say('かごが上の階に届いた！');}
+  else if(q.gate)say('上まで動いた！ 止め金をもう一度かけ、同じ力で空気と水をくらべよう。');
+  else say(q.out>0?'かごは動いたけれど、上の階には届かない。':'かごが動かない。押し棒の中をよく見てみよう。');
+ }
+ save();
+}
+function act(v,ended){input=M.clamp(v,0,1);if(ended)sample();render();}
+function medium(key){if(s.won)return;s.material=key;input=0;say((key==='air'?'空気':'水')+'を入れた。');save();render();}
+for(const k of ['air','water'])$(k).onclick=()=>medium(k);
+function latch(){if(s.won)return;s.locked=!s.locked;input=0;say(s.locked?'止め金でかごを固定した。':'止め金がはずれた。');save();render();}
+pin.onclick=latch;$('pin').onclick=latch;
+pin.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();latch();}};
+$('couple').onclick=()=>{if(s.won)return;s.linked=!s.linked;input=0;say(s.linked?'管がつながった。':'管をはずした。');save();render();};
+$('press').onclick=()=>act(1,true);
+$('release').onclick=()=>{const rebound=s.material==='air'&&input>.25&&!s.won;act(0,false);if(rebound)say('手をはなすと、ちぢんだ空気がもどった。');};
+function point(e){const p=stage.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(stage.getScreenCTM().inverse());}
+plunger.onpointerdown=e=>{if(drag||e.button!==0)return;e.preventDefault();drag={id:e.pointerId,y:point(e).y,v:input};plunger.setPointerCapture(e.pointerId);};
+plunger.onpointermove=e=>{if(e.pointerId===drag?.id)act(drag.v+(point(e).y-drag.y)/68,false);};
+for(const name of ['pointerup','pointercancel','lostpointercapture'])plunger.addEventListener(name,e=>{
+ if(e.pointerId!==drag?.id)return;const q=drag;drag=null;if(name==='pointerup')act(input,true);
+ else if(name==='pointercancel')act(q.v,false);
+});
+plunger.onkeydown=e=>{
+ const n={ArrowDown:input+.17,ArrowUp:input-.17,End:1,Home:0,Enter:input}[e.key];
+ if(n!==undefined){e.preventDefault();act(n,true);}
+};
+$('shaftReset').onclick=()=>{if(!confirm('第3の神殿をやり直す？'))return;s=clean();input=0;say('中身をえらび、押し棒を下へ動かそう。');save();render();};
+render();
+})();

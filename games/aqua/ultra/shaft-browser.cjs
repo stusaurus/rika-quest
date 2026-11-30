@@ -1,0 +1,34 @@
+const A=require('node:assert/strict'),{join}=require('node:path'),{pathToFileURL}=require('node:url'),{mkdirSync}=require('node:fs');
+const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
+(async()=>{
+ const eng=process.env.ENGINE||'chromium',b=await pw[eng].launch();
+ try{for(const width of [834,390]){
+  const p=await b.newPage({viewport:{width,height:width===834?1112:844},hasTouch:true});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.goto(pathToFileURL(join(__dirname,'shaft.html')).href);
+  const click=id=>p.locator('#'+id).click(),input=p.locator('#shaftPlunger'),svg=p.locator('#shaft'),won=p.locator('#shaftPassed');
+  const gel=p.locator('#mediumFill'),cage=p.locator('#shaftCage'),notes=p.locator('#readings');
+  async function drag(a,bv){
+   await svg.scrollIntoViewIfNeeded();
+   const [u,v]=await svg.evaluate((s,ps)=>ps.map(([x,y])=>{const o=s.createSVGPoint();o.x=x;o.y=y;const w=o.matrixTransform(s.getScreenCTM());return [w.x,w.y]}),[a,bv]);
+   if(eng==='chromium'){
+    const d=await p.context().newCDPSession(p);await d.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:u[0],y:u[1]}]});
+    for(let j=1;j<=18;j++)await d.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:u[0]+(v[0]-u[0])*j/18,y:u[1]+(v[1]-u[1])*j/18}]});
+    await d.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await d.detach();
+   }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps:18});await p.mouse.up();}
+  }
+  const shot=async n=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'.png'),animations:'disabled'});}};
+  A.equal(await notes.isVisible(),false);
+  await drag([220,180],[220,262]);A.equal(await input.getAttribute('aria-valuenow'),'100');A.ok(+await gel.getAttribute('height')<90);A.match(await notes.textContent(),/空気/);
+  const c0=await cage.getAttribute('transform');await shot('shaft-air');
+  await click('release');A.equal(await gel.getAttribute('height'),'118');A.match(await p.locator('#observe').textContent(),/もどった/);
+  await click('pin');await click('press');A.equal(await won.isVisible(),false);A.notEqual(await cage.getAttribute('transform'),c0);
+  await click('water');await click('couple');await click('press');A.equal(await cage.getAttribute('transform'),c0);
+  await click('couple');await click('press');A.equal(await won.isVisible(),false);
+  await click('pin');await click('press');A.ok(+await gel.getAttribute('height')>115);A.match(await notes.textContent(),/同じ力/);
+  await click('pin');await input.focus();await p.keyboard.press('End');A.equal(await won.isVisible(),true);await shot('shaft-landing');
+  await p.reload();A.equal(await won.isVisible(),true);A.match(await notes.textContent(),/かごまで伝えた/);
+  p.once('dialog',d=>d.accept());await click('shaftReset');A.equal(await won.isVisible(),false);A.equal(await notes.isVisible(),false);
+  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);A.deepEqual(errors,[]);
+  console.log(eng,width,'shaft offline same force, rebound, disconnected, loaded lift, save and reset');await p.close();
+ }}finally{await b.close();}
+})().catch(e=>{console.error(e);process.exit(1)});
