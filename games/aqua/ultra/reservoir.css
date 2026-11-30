@@ -52,3 +52,9 @@ html[data-reservoir-linked=true] #chute5{transform:none}
 @media(prefers-reduced-motion:reduce){.bubbles,#flow5{animation:none}#gate5,#chute5{transition:none}}
 
 #reservoir .ventOpen circle:first-child{fill:#173842;stroke:#e6efb6;stroke-width:4}
+
+#flow5,#bubbles5,#inlet5{pointer-events:none}
+#reservoir [aria-disabled=true]{cursor:default}
+#reservoir [aria-disabled=true] .largeTap{pointer-events:none}
+.controls button:disabled{cursor:default;color:#aebfbb;background:#1b363c;border-color:#44615e}
+.controls button.primary:disabled{background:#2b4550;color:#ead49e;border-color:#887756}

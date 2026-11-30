@@ -26,7 +26,9 @@ function draw(){
  $('ventHigh5').classList.toggle('ventOpen',vent==='high');$('ventLow5').classList.toggle('ventOpen',vent==='low');
  for(const v of ['sealed','low','high'])$(v).setAttribute('aria-pressed',String(vent===v));
  $('waterRoute').setAttribute('aria-pressed',String(aligned));$('waterRoute').textContent=aligned?'水路をはずす':'水路をつなぐ';
- $('outlet').setAttribute('aria-pressed',String(open));$('outlet').textContent=open?'出口を閉じる':'出口を開ける';
+ $('outlet').setAttribute('aria-pressed',String(open));$('outlet').textContent=s.won?'水がとどいた':open?'出口を閉じる':'出口を開ける';
+ for(const id of ['sealed','low','high','waterRoute','outlet','refill'])$(id).disabled=s.won;
+ for(const id of ['ventHigh5','ventLow5','valve5','chute5']){const target=$(id);target.setAttribute('aria-disabled',String(s.won));target.setAttribute('tabindex',s.won?'-1':'0');}
  document.documentElement.dataset.reservoirLinked=String(aligned);
  document.documentElement.dataset.reservoirWon=String(s.won);$('reservoirWon').hidden=!s.won;
 }
