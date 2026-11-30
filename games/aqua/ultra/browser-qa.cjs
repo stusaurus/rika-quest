@@ -17,6 +17,7 @@ const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple
   A.equal(await p.locator('#sound').getAttribute('aria-pressed'),'false');
   await p.locator('#actor img').evaluate(e=>e.decode());
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  A.equal(await p.locator('#nextCistern').isVisible(),false);
   await click('noteBtn');A.match(await p.locator('#findings').textContent(),/まだ発見/);await click('noteBtn');
   await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
   await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
@@ -83,6 +84,15 @@ const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple
   A.ok(await p.locator('#world').evaluate(x=>x.classList.contains('restored')));
   A.equal(await p.locator('#actor').getAttribute('data-state'),'delight');
   await shot('temple-awakens');
+  A.equal(await p.locator('#nextCistern').isVisible(),true);
+  if(offline){
+   await p.locator('#nextCistern').click();
+   await p.locator('#hoseConnect').waitFor();
+   A.match(p.url(),/cistern[.]html$/);
+   A.equal(await p.locator('#vesselState').getAttribute('data-air'),'0');
+   await p.locator('.brand').click();await p.locator('#nextCistern').waitFor();
+   A.equal(await p.locator('#count').textContent(),'3');
+  }
   await p.reload();await p.locator('#findPlug').waitFor();A.equal(await p.locator('#findPlug').getAttribute('data-found'),'true');A.equal(await p.locator('#count').textContent(),'3');
   A.match(await p.locator('#task').textContent(),/古文書を守れた/);
   await click('noteBtn');A.match(await p.locator('#findings').textContent(),/同じ深さ/);await click('noteBtn');

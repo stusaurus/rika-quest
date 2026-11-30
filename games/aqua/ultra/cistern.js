@@ -27,6 +27,8 @@ function film(){
  $('effects2').replaceChildren(...state.bubbles.map(p=>{const n=document.createElementNS(NS,'circle');n.setAttribute('cx',p.x);n.setAttribute('cy',p.y);n.setAttribute('r','4');n.setAttribute('fill','none');n.setAttribute('stroke','#d9fcf7');n.setAttribute('stroke-width','1.4');return n;}));
  document.documentElement.dataset.open=String(state.won);
  $('gateLeaf').style.transform=state.won?'translateY(-195px)':'';
+ const rope=state.won?'M599 190L610 187h180q17 0 17 16v54':'M599 225V199q0-12 13-12h178q17 0 17 16v28';
+ for(const a of ['gateRope','gateRopeShadow'])$(a).setAttribute('d',rope);
  $('liftCup').style.transform=state.won?'translateY(-35px)':'';
  $('gateCounter').style.transform=state.won?'translateY(26px)':'';
  $('stageSeal').setAttribute('aria-label',state.won?'水門は開いています':'水門は閉まっています');$('passed').hidden=!state.won;
@@ -40,7 +42,7 @@ function advance(time){
 function pump(v,end){
  const a=M.handle(handle,v,end);handle=a.state;
  if(a.discharge&&!state.won){
-  state=M.pump(state,tip);
+  state=M.pump(state,{...tip,x:tip.x+13,y:tip.y-9});
   if(!tip.linked)msg('空気はポンプの口から出た。ホースはつながっているかな？');
   else if(!state.bubbles.length)msg('ホースの先から空気が出た。でも、水そうにあわは見えない。');
   else{msg('あわがどこへ行くか見てみよう。');if(!raf){last=performance.now();raf=requestAnimationFrame(advance);}}

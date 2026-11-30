@@ -46,6 +46,7 @@ function display(){
  $('task').textContent=st.won?'古文書を守れた！':st.parts.includes('cup')?'工房と水そうを行き来して、古文書を守ろう。':'工房で道具を見つけよう。';
  $('count').textContent=st.seen.length;
  $('runeReward').hidden=!st.won;
+ $('nextCistern').hidden=!st.won;
  $('world').classList.toggle('restored',st.won);$('experiment').classList.toggle('restored',st.won);
  $('findings').replaceChildren(...(st.seen.length?st.seen.map(q=>observations[q]).filter(Boolean):['まだ発見はないよ。']).map(q=>{const n=document.createElement('li');n.textContent=q;return n}));
 }

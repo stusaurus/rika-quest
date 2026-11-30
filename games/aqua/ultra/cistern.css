@@ -40,3 +40,16 @@ html[data-open=true] .cisternTyranon{left:11%}
 .cisternMotes{pointer-events:none;animation:cisternFlow 5s ease-in-out infinite alternate}
 @keyframes cisternFlow{to{transform:translate(12px,-6px);opacity:.47}}
 @media(prefers-reduced-motion:reduce){#gateLeaf,#liftCup,#gateCounter,.cisternTyranon{transition:none}.cisternMotes{animation:none}}
+
+body{min-height:100dvh}
+#hoseConnect[aria-pressed=true]{color:#fff0c7;background:#315447}
+#hoseTip:focus-visible .focusRing,#pumpHandle:focus-visible .focusRing{visibility:visible}
+.cisternJoy{display:none;position:absolute;left:11%;bottom:4%;width:13%;aspect-ratio:1;background:url("assets/tyranon-react.webp") 100% 0/300% 100% no-repeat;pointer-events:none;z-index:2;filter:drop-shadow(0 4px 7px #142021be)}
+html[data-open=true] .cisternJoy{display:block;animation:joy-entrance .65s ease-out both}
+html[data-open=true] .cisternTyranon{visibility:hidden}
+@keyframes joy-entrance{from{transform:translate(-7%,-7%);opacity:.5}to{transform:none;opacity:1}}
+#gateTunnel,.farGlow{pointer-events:none}
+html[data-open=true] .farGlow{animation:gate-glow 1.3s ease-out both}
+@keyframes gate-glow{0%{opacity:.14}55%{opacity:.74}100%{opacity:.44}}
+@media(max-width:530px){.pumpHit{height:118px;y:-58px;width:120px;x:149px}.hoseHit{r:59}}
+@media(prefers-reduced-motion:reduce){html[data-open=true] .cisternJoy,html[data-open=true] .farGlow{animation:none}}

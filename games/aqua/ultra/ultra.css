@@ -96,3 +96,7 @@ header .headerControls{gap:6px;justify-content:flex-end;letter-spacing:0}
 .silt{pointer-events:none;opacity:.35;animation:silt-drift 5s ease-in-out infinite alternate}
 @keyframes silt-drift{to{transform:translate(12px,-7px);opacity:.61}}
 @media(max-width:480px){header>div:first-child{gap:6px;letter-spacing:.07em;font-size:.75rem}.headerControls button{font-size:.78rem;padding-inline:7px}}
+
+#nextCistern{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:6px 12px;color:#ffe7a7;background:linear-gradient(#3e6152,#24423b);border:1px solid #dfba71;border-radius:10px;font-weight:750;text-decoration:none}
+#nextCistern:focus-visible{outline:3px solid #ffdf8b;outline-offset:3px}
+@media(max-width:485px){#nextCistern{font-size:.75rem;padding-inline:7px}}
