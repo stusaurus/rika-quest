@@ -1,0 +1,25 @@
+(function(root,make){if(typeof module==='object'&&module.exports)module.exports=make();else root.AquaReservoir=make();})(globalThis,()=>{
+ 'use strict';
+ const MAX=24,ENOUGH=20;
+ const vents=Object.freeze({sealed:null,low:6,high:26});
+ const fresh=()=>({water:MAX,channel:0,spill:0,cycle:0,priorSlow:false,upperObserved:false,steady:0,phase:'idle',won:false});
+ function tick(s,{vent='sealed',open=false,aligned=true}={}){
+  if(!Object.hasOwn(vents,vent))throw new RangeError('missing seal');
+  if(!s.water)return s;
+  const connected=vents[vent]!==null&&vents[vent]>s.water;
+  const spillAtSide=vent==='low'&&s.water>vents.low?Math.min(2,s.water-vents.low):0;
+  const c=s.cycle+1;
+  // With only the wide bottom mouth, the cutaway alternates water-out
+  // and an air bubble in. A dry upper hole gives air a separate path.
+  const pulse=(!open?0:connected?Math.min(3,s.water-spillAtSide):c%5===1?Math.min(1,s.water-spillAtSide):0);
+  const glug=open&&!connected&&c%5===3;
+  const steady=open&&connected&&vent==='high'&&aligned&&pulse>0?s.steady+1:0;
+  const water=s.water-spillAtSide-pulse,channel=s.channel+(aligned?pulse:0),spill=s.spill+spillAtSide+(aligned?0:pulse);
+  const upperObserved=s.upperObserved||(steady>=2);
+  return {...s,water,channel,spill,cycle:c,steady,phase:glug?'bubble':pulse?(aligned?'stream':'spill'):spillAtSide?'side':'idle',
+   priorSlow:s.priorSlow||(glug&&vent==='sealed'),upperObserved,
+   won:s.won||(water===0&&channel>=ENOUGH&&upperObserved&&s.priorSlow)};
+ }
+ const valid=s=>s&&Number.isInteger(s.water)&&Number.isInteger(s.channel)&&Number.isInteger(s.spill)&&[s.water,s.channel,s.spill].every(x=>x>=0&&x<=MAX)&&s.water+s.channel+s.spill===MAX;
+ return {MAX,ENOUGH,vents,fresh,tick,valid};
+});
