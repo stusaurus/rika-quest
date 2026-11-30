@@ -6,7 +6,7 @@ const {join}=require('node:path');
 const {playStage3}=require('./stage3-scenario.cjs');
 (async()=>{
 const server=createServer((q,r)=>{
- const files={'/':'index.html','/index.html':'index.html','/motion.js':'motion.js','/stage2.html':'stage2.html','/stage2.js':'stage2.js','/stage2.css':'stage2.css','/stage2-model.js':'stage2-model.js','/stage3.html':'stage3.html','/stage3.js':'stage3.js','/stage3-model.js':'stage3-model.js','/stage4-model.js':'stage4-model.js','/stage4.js':'stage4.js','/stage4.html':'stage4.html','/stage4.css':'stage4.css','/stage5-model.js':'stage5-model.js','/stage5.js':'stage5.js','/stage5.html':'stage5.html','/stage5.css':'stage5.css'},file=files[q.url];
+ const files={'/':'index.html','/index.html':'index.html','/motion.js':'motion.js','/stage2.html':'stage2.html','/stage2.js':'stage2.js','/stage2.css':'stage2.css','/stage2-model.js':'stage2-model.js','/stage3.html':'stage3.html','/stage3.js':'stage3.js','/stage3-model.js':'stage3-model.js','/stage4-model.js':'stage4-model.js','/stage4.js':'stage4.js','/stage4.html':'stage4.html','/stage4.css':'stage4.css','/stage5-model.js':'stage5-model.js','/stage5.js':'stage5.js','/stage5.html':'stage5.html','/stage5.css':'stage5.css','/stage6-model.js':'stage6-model.js','/stage6.html':'stage6.html','/stage6.css':'stage6.css','/stage6.js':'stage6.js'},file=files[q.url];
  if(!file){r.writeHead(404);r.end();return}
  r.setHeader('Content-Type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'application/javascript');
  r.end(readFileSync(join(__dirname,file)));
@@ -140,7 +140,7 @@ try{
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await capture('reset');
  A.deepEqual(errors,[]);
- console.log(engine,width,'same-depth captured pair, plug drag/cancel/keyboard, five-stage route, air chamber, compression + lift, two switches, inlet and drain, wrong try/save/reset PASS',touch?'(CDP touch drag)':'(mouse drag)');
+ console.log(engine,width,'same-depth captured pair, plug drag/cancel/keyboard, six-stage route, air chamber, lift, switches, drain, bulb and mixing, wrong try/save/reset PASS',touch?'(CDP touch drag)':'(mouse drag)');
  await p.close();
  }
  }finally{await b.close()}

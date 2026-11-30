@@ -1,4 +1,5 @@
 const A=require('node:assert/strict');
+const {playStage6}=require('./stage6-scenario.cjs');
 async function playStage5({p,swipe,capture,width}){
  await p.waitForURL('**/stage5.html');
  const val=key=>p.locator('#waterInfo5').getAttribute('data-'+key).then(Number);
@@ -26,6 +27,8 @@ async function playStage5({p,swipe,capture,width}){
  A.equal(await p.locator('#waterWin').isVisible(),true);A.equal(await val('spill'),0);
  await capture('stage5-waterwheel');
  await p.reload();await p.locator('#waterWin').waitFor({state:'visible'});
+ await p.locator('#stage6Continue').click();await playStage6({p,swipe,capture,width});
+ await p.locator('a.brand').click();await p.waitForURL('**/stage5.html');await p.locator('#waterWin').waitFor({state:'visible'});
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await p.locator('#reset5').click();
  A.equal(await val('tank'),18);A.equal(await val('basin'),0);A.equal(await p.locator('#waterWin').isHidden(),true);
