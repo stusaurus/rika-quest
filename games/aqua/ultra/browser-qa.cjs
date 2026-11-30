@@ -31,15 +31,47 @@ const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple
   await click('fromBench');
   const tank=p.locator('#tank');
   await tank.scrollIntoViewIfNeeded();
-  const [a,b]=await tank.evaluate(s=>[[174,145],[343,301]].map(([x,y])=>{const m=s.createSVGPoint();m.x=x;m.y=y;const d=m.matrixTransform(s.getScreenCTM());return [d.x,d.y]}));
-  if(width<900&&process.env.ENGINE==='chromium'){
-   const cd=await p.context().newCDPSession(p);await cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:a[0],y:a[1]}]});
-   for(let i=1;i<=17;i++)await cd.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:a[0]+(b[0]-a[0])*i/17,y:a[1]+(b[1]-a[1])*i/17}]});
-   await cd.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-  }else{await p.mouse.move(...a);await p.mouse.down();await p.mouse.move(...b,{steps:17});await p.mouse.up()}
-  await p.waitForFunction(()=>document.querySelector('#count').textContent==='1');A.match(await p.locator('#observation').textContent(),/水面/);
-  if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'tank.png'),animations:'disabled'});
-  await p.reload();await p.locator('#findPlug').waitFor();A.equal(await p.locator('#findPlug').getAttribute('data-found'),'true');A.equal(await p.locator('#count').textContent(),'1');
-  A.deepEqual(errors,[]);console.log(process.env.ENGINE,width,'exploration/parts/water drag/observation/save');await p.close();
+  const touch=width<900&&process.env.ENGINE==='chromium'?await p.context().newCDPSession(p):null;
+  async function drag(start,end,steps=17){
+   await tank.scrollIntoViewIfNeeded();
+   const [a,b]=await tank.evaluate((s,pts)=>pts.map(([x,y])=>{const m=s.createSVGPoint();m.x=x;m.y=y;const d=m.matrixTransform(s.getScreenCTM());return [d.x,d.y]}),[start,end]);
+   if(touch){
+    await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:a[0],y:a[1]}]});
+    for(let i=1;i<=steps;i++)await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:a[0]+(b[0]-a[0])*i/steps,y:a[1]+(b[1]-a[1])*i/steps}]});
+    await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   }else{await p.mouse.move(...a);await p.mouse.down();await p.mouse.move(...b,{steps});await p.mouse.up();}
+  }
+  const shot=async name=>{if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,name+'.png'),animations:'disabled'});};
+  async function fit(id){
+   await p.locator('[data-close=experiment]').click();
+   await p.locator('[data-part='+id+']').click();
+   await click('socket-port');await click('fromBench');
+  }
+  await drag([174,145],[343,301]);
+  await p.waitForFunction(()=>document.querySelector('#count').textContent==='1');
+  A.equal(await tank.getAttribute('data-wet'),'false');A.equal(await tank.getAttribute('data-matched'),'false');
+  await shot('tank');
+  await drag([343,301],[662,301],1);
+  A.match(await p.locator('#observation').textContent(),/石の壁/);
+  A.doesNotMatch(await p.locator('#task').textContent(),/古文書を守れた/);
+  await fit('plug'); // same part again opens the existing hole.
+  await drag([174,145],[343,301]);
+  A.equal(await tank.getAttribute('data-wet'),'true');
+  A.equal(await tank.getAttribute('data-matched'),'true');
+  await shot('flooded');
+  await drag([343,301],[343,328]);await drag([343,328],[659,328]);
+  A.doesNotMatch(await p.locator('#task').textContent(),/古文書を守れた/);
+  await fit(width===390?'tape':'plug');
+  await drag([174,145],[343,328]);await drag([343,328],[659,328]);
+  await p.waitForFunction(()=>document.querySelector('#task').textContent.includes('古文書を守れた'));
+  A.equal(await tank.getAttribute('data-wet'),'false');
+  A.equal(await p.locator('#count').textContent(),'3');
+  await shot('restored');
+  await p.reload();await p.locator('#findPlug').waitFor();A.equal(await p.locator('#findPlug').getAttribute('data-found'),'true');A.equal(await p.locator('#count').textContent(),'3');
+  A.match(await p.locator('#task').textContent(),/古文書を守れた/);
+  await click('noteBtn');A.match(await p.locator('#findings').textContent(),/同じ深さ/);await click('noteBtn');
+  p.once('dialog',d=>d.accept());await click('reset');await p.reload();
+  A.equal(await p.locator('#findPlug').getAttribute('data-found'),'false');A.equal(await p.locator('#count').textContent(),'0');
+  A.deepEqual(errors,[]);console.log(process.env.ENGINE,width,'exploration/assembly, fair comparison, wall collision, wet failure, dry route, notes, save and reset');await p.close();
  }}finally{await browser.close();s.close();}
 })().catch(e=>{console.error(e);process.exit(1)});

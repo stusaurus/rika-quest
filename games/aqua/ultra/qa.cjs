@@ -18,3 +18,10 @@ test('a direct fast swipe or near-wall rotation cannot tunnel while a deep route
  const deep=M.traverse({...a,y:326},{x:662,y:326,a:0});A.equal(deep.blocked,false);A.equal(deep.x,662);
  const turned=M.traverse({...a,x:405},{x:405,y:203,a:50});A.equal(turned.blocked,true);
 });
+test('observe matched depths rather than treating any dry and wet trials as a fair comparison',()=>{
+ let s=M.init();
+ function record(fit,y,a=0){s.fit=fit;s=M.trial(s,M.sim({...M.fresh(),x:343,y,a},fit));}
+ record('plug',287);record('open',306);A.equal(!!s.matched,false);
+ record('plug',305,12);A.equal(!!s.matched,false);
+ record('tape',305);A.equal(s.matched,true);
+});

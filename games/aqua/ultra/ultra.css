@@ -51,3 +51,12 @@ button:focus-visible{outline:3px solid #f9de98;outline-offset:3px}button:hover{f
 .lab-caustics{pointer-events:none;animation:caustics 4s ease-in-out infinite}
 @keyframes caustics{0%,100%{transform:translateX(-15px);opacity:.64}50%{transform:translateX(14px);opacity:.96}}
 .discovery[data-found=true]{transform:translate(-50%,-73%)}.discovery[data-found=true] b{opacity:.77}
+
+.actor{z-index:5}.discovery[data-found=true]:not(:focus-visible){border-color:#a3b896aa;background:#0d3936e5;min-width:44px}.discovery[data-found=true]:not(:focus-visible) b{display:none}.discovery[data-found=true]:not(:focus-visible) span{margin:0;color:#adefc9}
+.discovery:not(#launch){top:calc(var(--y) - 8%)}
+.depthGauge{pointer-events:none}
+#runeReward{display:none}
+.restored #runeReward{display:block;text-align:center;font-weight:800;letter-spacing:.14em;color:#ffe3a2;text-shadow:0 0 17px #f7a758;font-size:1.15em;padding:9px 0 4px;animation:restored-reveal .68s ease-out both}
+.restored #dockLight{filter:drop-shadow(0 0 10px #fcf6a5);animation:rune-light 1.2s ease-in-out infinite alternate}
+.world.restored .rays{opacity:.95;background:conic-gradient(from 135deg at 64% -1%,transparent 0deg,#ffe99990 17deg,#ffe99918 33deg,transparent 45deg)}
+@keyframes rune-light{to{r:10;opacity:.76}}@keyframes restored-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}

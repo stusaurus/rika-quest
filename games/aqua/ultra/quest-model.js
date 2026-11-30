@@ -1,6 +1,6 @@
 'use strict';
 const AquaUltra=(()=>{
- const TOP=222, init=()=>({version:1,actor:12,parts:[],fit:'plain',handle:false,seen:[],won:false});
+ const TOP=222, init=()=>({version:1,actor:12,parts:[],fit:'plain',handle:false,seen:[],trials:[],won:false});
  const options=['plain','open','plug','tape','tube'];
  const copy=s=>({...s,parts:[...s.parts],seen:[...s.seen]});
  function take(s,p){const q=copy(s);if(!q.parts.includes(p))q.parts.push(p);return q}
@@ -47,18 +47,32 @@ const AquaUltra=(()=>{
   const left=Math.min(...q.map(x=>x[0])),right=Math.max(...q.map(x=>x[0]));
   return right<=WALL.left||left>=WALL.right;
  }
- function traverse(a,b){
+ function traverse(a,b,fit){
   const n=Math.max(1,Math.ceil(Math.max(Math.abs(b.x-a.x)/3,Math.abs(b.y-a.y)/3,Math.abs(b.a-a.a)/2.5)));
-  let pos=a;
+  let pos=a,loss=0;
   for(let k=1;k<=n;k++){
    const t=k/n,tryP={...a,x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,a:a.a+(b.a-a.a)*t};
-   if(!fits(tryP))return {...pos,blocked:true};
-   pos=tryP;
+   if(!fits(tryP))return {...pos,lost:loss,blocked:true};
+   pos=fit ? sim({...pos,x:tryP.x,y:tryP.y,a:tryP.a},fit) : tryP;
+   loss+=pos.lost||0;
   }
-  return {...pos,blocked:false};
+  return {...pos,lost:loss,blocked:false};
+ }
+ // Compare like with like: upright, submerged at nearly the same depth, and beside the gauge.
+ function trial(st,r) {
+  if(st.won||r.x<272||r.x>395||Math.abs(r.a)>4||r.top<TOP+9||r.y>320)return st;
+  const kind=['plug','tape','plain'].includes(st.fit)&&!r.wet&&r.water<full*.14?'dry':
+   ['open','tube'].includes(st.fit)&&r.wet&&r.water>full*.75?'wet':null;
+  if(!kind)return st;
+  const trials=(st.trials??[]).filter(t=>t.kind!==kind||Math.abs(t.depth-r.y)>1);
+  if((st.trials??[]).some(t=>t.kind===kind&&t.fit===st.fit&&Math.abs(t.depth-r.y)<1))return st;
+  trials.push({kind,depth:r.y,fit:st.fit});
+  const paired=trials.filter(a=>a.kind==='dry'&&trials.some(b=>b.kind==='wet'&&Math.abs(a.depth-b.depth)<=4));
+  const matched=paired.length>0, repair=paired.some(t=>t.fit!=='plain');
+  return {...st,trials:trials.slice(-32),matched:!!st.matched||matched,repair:!!st.repair||repair};
  }
  const safe=s=>s&&s.version===1&&Number.isFinite(s.actor)&&Array.isArray(s.parts)&&Array.isArray(s.seen)&&options.includes(s.fit)&&typeof s.handle==='boolean'&&typeof s.won==='boolean';
- return {TOP,init,options,take,add,world,area,clip,fresh,sim,safe,full,fits,traverse};
+ return {TOP,init,options,take,add,world,area,clip,fresh,sim,safe,full,fits,traverse,trial};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;
