@@ -7,7 +7,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await p.goto(pathToFileURL(join(__dirname,'mix.html')).href);
   const e=id=>p.locator('#'+id),tap=id=>e(id).tap(),scene=e('mixroom');
   const shot=async n=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'.png'),animations:'disabled'});}};
-  A.equal(await scene.getAttribute('data-ready'),'true');
+  A.equal(await scene.getAttribute('data-ready'),'true');A.equal(await e('nextFromMix').isVisible(),false);
   await tap('handle6');await tap('handle6');A.match(await e('note6').textContent(),/空気が入った/);A.equal(await e('liquid6').isVisible(),false);
   await tap('handle6');A.equal(await e('handle6').getAttribute('aria-pressed'),'true');await scene.scrollIntoViewIfNeeded();
   const [u,v]=await scene.evaluate(s=>[[310,124],[208,239]].map(([x,y])=>{const q=s.createSVGPoint();q.x=x;q.y=y;const c=q.matrixTransform(s.getScreenCTM());return [c.x,c.y]}));
@@ -26,6 +26,8 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   for(const k of ['water6','gold6']){await tap(k);await tap('handle6');await tap('cup6');await tap('handle6');}
   A.equal(await e('recipe6').getAttribute('data-water'),'2');A.equal(await e('recipe6').getAttribute('data-gold'),'1');
   await tap('inspect6');A.equal(await e('mixWon').isVisible(),true);await shot('mix-won');
+  await tap('nextFromMix');await p.waitForURL(/restore\.html$/);A.equal(await e('cityRoom').getAttribute('data-ready'),'true');
+  await p.locator('a.brand').tap();await p.waitForURL(/mix\.html$/);A.equal(await e('mixWon').isVisible(),true);
   await p.reload();A.equal(await e('mixWon').isVisible(),true);
   p.once('dialog',d=>d.accept());await tap('reset6');A.equal(await e('mixWon').isVisible(),false);
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);A.deepEqual(errors,[]);await p.close();

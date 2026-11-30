@@ -24,6 +24,7 @@ jobs:
           node --test games/aqua/ultra/relay-qa.cjs
           node --test games/aqua/ultra/reservoir-qa.cjs
           node --test games/aqua/ultra/mix-qa.cjs
+          node --test games/aqua/ultra/restore-qa.cjs
           node scripts/check-game.mjs
       - name: Pilot movement, touch and screenshot
         env:
@@ -38,6 +39,7 @@ jobs:
           PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/relay-browser.cjs
           PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/reservoir-browser.cjs
           PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/mix-browser.cjs
+          PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/restore-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

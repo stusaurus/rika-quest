@@ -1,0 +1,30 @@
+(function(r,f){if(typeof module==='object'&&module.exports)module.exports=f();else r.AquaRestore=f()})(globalThis,()=>{
+'use strict';
+// Screen states for the fictional water city. No quantitative fluid model is implied.
+const INITIAL=Object.freeze({seal:false,vent:false,hose:'none',flow:false,reservoir:9,turbine:0,libraryDry:true,city:false,attempted:false,status:'ready'});
+const HOSES=Object.freeze(['none','garden','wheel']);
+function act(prior,input,value){
+ if(prior.city)return prior;
+ const s={...prior};
+ if(input==='plug'){s.seal=!!value;return s;}
+ if(input==='vent'){s.vent=!!value;return s;}
+ if(input==='hose'){if(HOSES.includes(value))s.hose=value;return s;}
+ if(input==='flow'){s.flow=!!value;if(s.flow)s.attempted=true;return s;}
+ if(input==='newWater'){return {...INITIAL,seal:s.seal,vent:s.vent,hose:s.hose}}
+ if(input==='tick'){
+  if(!s.flow)return s;
+  if(!s.reservoir){s.flow=false;s.status='empty';return s;}
+  if(!s.vent){s.status='noAir';return s;}
+  s.reservoir--;if(s.hose==='wheel')s.turbine++;else if(s.hose==='garden')s.status='garden';else s.status='spill';
+  if(!s.seal){s.libraryDry=false;s.status='bookWet';}
+  if(s.turbine>=5&&s.libraryDry){s.flow=false;s.city=true;s.status='restored';}
+  else if(s.hose==='wheel'&&s.libraryDry)s.status='turning';
+  return s;
+ }
+ return prior;
+}
+const valid=s=>s&&Object.keys(INITIAL).every(k=>typeof s[k]===typeof INITIAL[k])&&
+ HOSES.includes(s.hose)&&Number.isInteger(s.reservoir)&&s.reservoir>=0&&s.reservoir<=9&&Number.isInteger(s.turbine)&&s.turbine>=0&&s.turbine<=9&&s.reservoir+s.turbine<=9&&
+ ['ready','noAir','garden','spill','bookWet','turning','empty','restored'].includes(s.status)&&(!s.city||s.status==='restored'&&s.libraryDry&&s.turbine>=5);
+return {INITIAL,HOSES,act,valid};
+});

@@ -1,0 +1,38 @@
+(()=>{'use strict';
+const M=window.AquaRestore,$=x=>document.getElementById(x),room=$('cityRoom'),key='rika-quest.aqua.ultra7.v1';
+let s={...M.INITIAL},last='';
+try{const q=JSON.parse(localStorage.getItem(key));if(M.valid(q))s=q;}catch{}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(s));}catch{}};
+const text={ready:'水はどこに流れるかな。',noAir:'ふたの閉じた水そうでは、水の流れが続かない。',garden:'水は庭の方へ流れた。水車はまだ回らない。',spill:'つぎ手がつながっていない。水が下にこぼれた。',bookWet:'ふたが開いていたので、古文書がぬれた。水を入れ直して、もう一度。',turning:'空気が入り、水が水車に届いた。',empty:'水がなくなった。つぎ手や空気口を見直そう。',restored:'水車が回り、あかりが町へ広がった！'};
+const names={none:'なし',garden:'庭',wheel:'水車'};
+const paths={none:'M454 331H505q18 0 29 27l11 24',garden:'M454 331h55q28 0 54 29l13 12h38',wheel:'M454 331h55q28 0 58 10h132'};
+function paint(){
+ room.dataset.ready='true';room.dataset.city=String(s.city);room.dataset.water=String(s.reservoir);room.dataset.status=s.status;
+ const moving=(s.flow&&s.vent&&s.reservoir>0)||s.city;
+ room.dataset.runningWheel=String(moving&&s.hose==='wheel');
+ const h=78*s.reservoir/9;$('tank7').setAttribute('y',380-h);$('tank7').setAttribute('height',h);
+ for(const id of ['lid7','lidMark7']) $(id).setAttribute('transform',s.seal?'': 'translate(0 -17) rotate(-7 240 299)');
+ $('shutter7').setAttribute('transform',s.vent?'translate(27 0)':'');
+ $('breath7').toggleAttribute('hidden',!(moving&&s.vent));
+ $('bookWet7').toggleAttribute('hidden',s.libraryDry);
+ $('selector7').setAttribute('transform',s.hose==='garden'?'rotate(44 535 335)':s.hose==='none'?'rotate(-90 535 335)':'');
+ $('lever7').setAttribute('transform',s.flow||s.city?'rotate(45 477 314)':'');
+ $('routeStream7').setAttribute('d',moving?paths[s.hose]:'');
+ $('meter7').textContent=Math.min(5,s.turbine)+' / 5';
+ for(const [group,button,state] of [['bookCase7','plug7',s.seal],['mouth7','vent7',s.vent],['sluice7','gate7',s.flow]]){
+  $(group).setAttribute('aria-pressed',String(state));$(button).setAttribute('aria-pressed',String(state));}
+ $('gate7').textContent=s.flow?'水の出口を閉じる':'水の出口を開ける';
+ $('hose7').textContent='つぎ手：'+names[s.hose];
+ $('branch7').setAttribute('aria-label','分かれ道のつぎ手：'+names[s.hose]);
+ for(const id of ['plug7','vent7','hose7','gate7','resetWater7'])$(id).disabled=s.city;
+ if(s.status!==last){$('note7').textContent=text[s.status];last=s.status;}
+ $('cityWon').hidden=!s.city;
+}
+function act(cmd,v){const q=M.act(s,cmd,v);if(q===s)return;s=q;paint();save();}
+function direct(id,fn){const o=$(id);o.onclick=fn;o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}}}
+const actions=[['bookCase7','plug7',()=>act('plug',!s.seal)],['mouth7','vent7',()=>act('vent',!s.vent)],['branch7','hose7',()=>act('hose',M.HOSES[(M.HOSES.indexOf(s.hose)+1)%M.HOSES.length])],['sluice7','gate7',()=>act('flow',!s.flow)]];
+for(const [g,b,f] of actions){direct(g,f);$(b).onclick=f;}
+$('resetWater7').onclick=()=>act('newWater');
+$('reset7').onclick=()=>{if(confirm('最後の神殿をやり直す？')){s={...M.INITIAL};paint();save();}};
+setInterval(()=>{if(s.flow&&!s.city)act('tick')},400);paint();
+})();
