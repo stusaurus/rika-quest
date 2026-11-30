@@ -1,4 +1,4 @@
-const {strict:A}=require('node:assert'),{join}=require('node:path'),{pathToFileURL}=require('node:url'),{mkdirSync,readFileSync}=require('node:fs'),{createServer}=require('node:http');
+const {strict:A}=require('node:assert'),{join}=require('node:path'),{pathToFileURL}=require('node:url'),{mkdirSync,readFileSync,writeFileSync}=require('node:fs'),{createServer}=require('node:http');
 const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
 const types={html:'text/html; charset=utf-8',css:'text/css',js:'text/javascript; charset=utf-8',webp:'image/webp'};
 const server=createServer((req,res)=>{
@@ -11,7 +11,7 @@ const server=createServer((req,res)=>{
  const eng=process.env.ENGINE||'chromium';
  await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await pw[eng].launch();
  try{for(const [width,offline] of [[834,true],[390,false]]){
-  const p=await b.newPage({viewport:{width,height:width===834?1112:844},hasTouch:true});const errors=[],missing=[];
+  const p=await b.newPage({viewport:{width,height:width===834?1112:844},hasTouch:true});const errors=[],missing=[],timing=[];
   p.on('pageerror',e=>errors.push(e.message));p.on('requestfailed',q=>missing.push(q.url()));
   p.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/favicon.ico'))missing.push(r.url());});
   const e=id=>p.locator('#'+id),click=id=>e(id).click(),f=sel=>p.locator(sel);
@@ -27,7 +27,26 @@ const server=createServer((req,res)=>{
   const ready=async id=>{await e(id).waitFor();A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);};
   const stat=async(id,k,v)=>p.waitForFunction(([id,k,v])=>document.getElementById(id)?.dataset[k]===v,[id,k,String(v)],{timeout:4000}).catch(async cause=>{throw Error(p.url()+' #'+id+' data-'+k+' expected '+v+' saw '+await e(id).getAttribute('data-'+k),{cause});});
   const vis=async id=>e(id).waitFor();
-  const shot=async n=>{if(process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'campaign-'+width+'-'+n+'.png'),animations:'disabled'});}};
+  const shot=async n=>{
+   if(!process.env.ULTRA_SHOTS)return;
+   mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});
+   await p.screenshot({path:join(process.env.ULTRA_SHOTS,'campaign-'+width+'-'+n+'.png'),animations:'disabled'});
+   const times=await p.evaluate(()=>new Promise(resolve=>{
+    const rows=[];let last=0,count=0,active=true;
+    const end=()=>{if(active){active=false;clearTimeout(limit);resolve(rows);}};
+    const limit=setTimeout(end,1700);
+    const f=t=>{
+     if(!active)return;
+     if(last)rows.push(t-last);
+     last=t;
+     if(++count>=29)end();else requestAnimationFrame(f);
+    };
+    requestAnimationFrame(f);
+   }));
+   const samples=times.slice().sort((a,b)=>a-b);
+   const q=k=>samples.length?Math.round(samples[Math.floor((samples.length-1)*k)]*100)/100:null;
+   timing.push({stage:n,headlessCallbackCount:samples.length,medianMs:q(.5),p95Ms:q(.95),maxMs:q(1),over50ms:samples.filter(t=>t>50).length});
+  };
   async function drag(id,a,z,steps=19){
    const scene=e(id);await scene.scrollIntoViewIfNeeded();
    const [u,v]=await scene.evaluate((s,ps)=>ps.map(([x,y])=>{const a=s.createSVGPoint();a.x=x;a.y=y;const b=a.matrixTransform(s.getScreenCTM());return [b.x,b.y]}),[a,z]);
@@ -82,6 +101,9 @@ const server=createServer((req,res)=>{
   const checkpoints=[['mix','mixWon'],['reservoir','reservoirWon'],['relay','relayWon'],['shaft','shaftPassed'],['cistern','passed'],['index','nextCistern']];
   for(const [name,win] of checkpoints){await f('a.brand').click();await p.waitForURL(url(name));await vis(win);}
   A.match(await e('task').textContent(),/古文書を守れた/);A.deepEqual(errors,[]);A.deepEqual(missing,[]);
+  if(process.env.ULTRA_SHOTS)writeFileSync(join(process.env.ULTRA_SHOTS,'campaign-frame-sample-'+width+'.json'),JSON.stringify({
+   browser:eng,width,delivery:offline?'file':'http',scope:'headless CI requestAnimationFrame scheduling after stage completion; not GPU FPS or physical-device results',timing
+  },null,2));
   console.log(eng,width,offline?'file':'http','7 contiguous levels, 6 routes forward, 6 checkpoints revisited, no data seeding');
   await p.close();
  }}finally{await b.close();}
