@@ -55,9 +55,15 @@ $('couple').onclick=()=>{if(s.won)return;s.linked=!s.linked;input=0;say(s.linked
 $('press').onclick=()=>act(1,true);
 $('release').onclick=()=>{const rebound=s.material==='air'&&input>.25&&!s.won;act(0,false);if(rebound)say('手をはなすと、ちぢんだ空気がもどった。');};
 function point(e){const p=stage.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(stage.getScreenCTM().inverse());}
-plunger.onpointerdown=e=>{if(drag||e.button!==0)return;e.preventDefault();drag={id:e.pointerId,y:point(e).y,v:input};plunger.setPointerCapture(e.pointerId);};
-plunger.onpointermove=e=>{if(e.pointerId===drag?.id)act(drag.v+(point(e).y-drag.y)/68,false);};
-for(const name of ['pointerup','pointercancel','lostpointercapture'])plunger.addEventListener(name,e=>{
+stage.addEventListener('pointerdown',e=>{
+ if(drag||(e.pointerType==='mouse'&&e.button!==0))return;
+ const q=point(e),localY=q.y-(s.locked&&s.linked?M.atForce(s.material,input).compressed:input*M.STROKE);
+ if(!e.target.closest('#shaftPlunger')&&(q.x<158||q.x>280||localY<137||localY>224))return;
+ e.preventDefault();drag={id:e.pointerId,y:q.y,v:input};
+ try{stage.setPointerCapture(e.pointerId);}catch{}
+});
+document.addEventListener('pointermove',e=>{if(e.pointerId===drag?.id)act(drag.v+(point(e).y-drag.y)/68,false);});
+for(const name of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(name,e=>{
  if(e.pointerId!==drag?.id)return;const q=drag;drag=null;if(name==='pointerup')act(input,true);
  else if(name==='pointercancel')act(q.v,false);
 });
@@ -67,4 +73,5 @@ plunger.onkeydown=e=>{
 };
 $('shaftReset').onclick=()=>{if(!confirm('第3の神殿をやり直す？'))return;s=clean();input=0;say('中身をえらび、押し棒を下へ動かそう。');save();render();};
 render();
+stage.dataset.ready='true';
 })();

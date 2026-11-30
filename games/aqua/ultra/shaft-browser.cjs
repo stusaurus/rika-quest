@@ -17,8 +17,10 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps:18});await p.mouse.up();}
   }
   const shot=async n=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'.png'),animations:'disabled'});}};
+  A.deepEqual(errors,[]);A.equal(await svg.getAttribute('data-ready'),'true');
   A.equal(await notes.isVisible(),false);
-  await drag([220,180],[220,262]);A.equal(await input.getAttribute('aria-valuenow'),'100');A.ok(+await gel.getAttribute('height')<90);A.match(await notes.textContent(),/空気/);
+  await shot('shaft-initial');
+  await drag([220,180],[220,262]);A.equal(await input.getAttribute('aria-valuenow'),'100',JSON.stringify({eng,width,errors}));A.ok(+await gel.getAttribute('height')<90);A.match(await notes.textContent(),/空気/);
   const c0=await cage.getAttribute('transform');await shot('shaft-air');
   await click('release');A.equal(await gel.getAttribute('height'),'118');A.match(await p.locator('#observe').textContent(),/もどった/);
   await click('pin');await click('press');A.equal(await won.isVisible(),false);A.notEqual(await cage.getAttribute('transform'),c0);
