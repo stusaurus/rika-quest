@@ -19,6 +19,7 @@ try{
  try{
  for(const [width,height] of [[1280,900],[834,1112],[390,844]]){
  const p=await b.newPage({viewport:{width,height},hasTouch:width<900});
+ if(width===390)await p.emulateMedia({reducedMotion:'reduce'});
  const touch=width<900&&engine==='chromium'?await p.context().newCDPSession(p):null;
  const errors=[];p.on('pageerror',x=>errors.push(x.message));
  await p.goto('http://127.0.0.1:'+server.address().port);
@@ -49,6 +50,8 @@ try{
   mkdirSync(process.env.AQUA_SCREEN_DIR,{recursive:true});
   await p.screenshot({path:join(process.env.AQUA_SCREEN_DIR,engine+'-'+tag+'.png'),animations:'disabled'});
  }
+ const both=()=>p.waitForFunction(()=>['sealed','open'].every(k=>document.getElementById(k+'Card')?.dataset.sample==='true'));
+ const sample=k=>p.waitForFunction(k=>document.getElementById(k+'Card')?.dataset.sample==='true',k);
  const objective=p.locator('#objective');
  const wanted=x=>p.waitForFunction(t=>document.querySelector('#objective').textContent.includes(t),x);
  await drag(180,336,16);await wanted('空気をにがす');
@@ -62,27 +65,38 @@ try{
  await capture('closed-workshop');
  await p.locator('#runTest').click();await drag(180,341,18);await p.waitForTimeout(1600);
  A.match(await p.locator('#paperStatus').textContent(),/かわいている/);
+ await sample('sealed');
+ A.equal(await p.locator('#openCard').getAttribute('data-sample'),'false');
+ await capture('sealed-dry-controlled');
  await p.locator('#workshop').click();await waitPeg(true);await dragPeg(.198,.70);await waitPeg(false);
  await capture('open-workshop');
  await p.locator('#runTest').click();await drag(180,341,18);
  await p.waitForFunction(()=>document.getElementById('paperStatus').textContent.includes('ぬれた'));
- await capture('water-entered');
+ await both();
+ A.match(await p.locator('#sealedResult').textContent(),/かわいた/);
+ A.match(await p.locator('#openResult').textContent(),/ぬれた/);
+ A.match(await p.locator('#labConclusion').textContent(),/穴の開け閉め/);
+ const surface=await p.locator('#surface').getAttribute('d');
+ if(width===390){await p.waitForTimeout(80);A.equal(await p.locator('#surface').getAttribute('d'),surface);}
+ await capture('water-entered-controlled');
  await p.locator('#workshop').click();await waitPeg(false);await dragPeg(.658,.30);await waitPeg(true);
  await p.locator('#runTest').click();
  await drag(851,145);A.ok((await pose())[0]<500);
  await drag(387,390,20);await drag(850,390,50);
  A.ok((await pose())[0]>780,JSON.stringify(await pose()));
  await p.reload();
- await wanted('古文書をとびら');
+ await wanted('古文書をとびら');await both();
  A.ok((await pose())[0]>780);
  await p.locator('#lift').click();await wanted('救い出した');
- await p.reload();await wanted('救い出した');
+ await p.reload();await wanted('救い出した');await both();
  await p.locator('#reset').click();await wanted('ぬらしてはいけない');
+ A.equal(await p.locator('#lab').isHidden(),true);
+ for(const k of ['sealed','open'])A.equal(await p.locator('#'+k+'Card').getAttribute('data-sample'),'false');
  A.ok((await pose())[0]<200);
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await capture('reset');
  A.deepEqual(errors,[]);
- console.log(engine,width,'sealed/open water, plug drag/cancel/keyboard, full stage, wall, reload, win, reset PASS',touch?'(CDP touch drag)':'(mouse drag)');
+ console.log(engine,width,'same-depth captured pair, plug drag/cancel/keyboard, full stage, wall, reload, win, reset PASS',touch?'(CDP touch drag)':'(mouse drag)');
  await p.close();
  }
  }finally{await b.close()}
