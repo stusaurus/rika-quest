@@ -3,9 +3,10 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
 const {createServer}=require('node:http');
 const {readFileSync,mkdirSync}=require('node:fs');
 const {join}=require('node:path');
+const {playStage3}=require('./stage3-scenario.cjs');
 (async()=>{
 const server=createServer((q,r)=>{
- const files={'/':'index.html','/index.html':'index.html','/motion.js':'motion.js','/stage2.html':'stage2.html','/stage2.js':'stage2.js','/stage2.css':'stage2.css','/stage2-model.js':'stage2-model.js'},file=files[q.url];
+ const files={'/':'index.html','/index.html':'index.html','/motion.js':'motion.js','/stage2.html':'stage2.html','/stage2.js':'stage2.js','/stage2.css':'stage2.css','/stage2-model.js':'stage2-model.js','/stage3.html':'stage3.html','/stage3.js':'stage3.js','/stage3-model.js':'stage3-model.js'},file=files[q.url];
  if(!file){r.writeHead(404);r.end();return}
  r.setHeader('Content-Type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'application/javascript');
  r.end(readFileSync(join(__dirname,file)));
@@ -122,8 +123,13 @@ try{
  await capture('stage2-watergate');
  if(width===390)A.equal(await p.locator('#effects2 circle').count(),0);
  await p.reload();await p.locator('#passed').waitFor({state:'visible'});
+ await p.locator('#stage3Continue').click();
+ await playStage3({p,swipe,capture,width});
+ await p.locator('a.brand').click();await p.waitForURL('**/stage2.html');
+ await p.locator('#passed').waitFor({state:'visible'});A.equal(await amount(),16);
  await p.locator('#stageReset').click();A.equal(await amount(),0);
  A.equal(await p.locator('#passed').isHidden(),true);
+ A.equal(await p.locator('#stage3Continue').isHidden(),true);
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await p.locator('a.brand').click();await p.waitForURL('**/index.html');await wanted('救い出した');await both();
  await p.locator('#reset').click();await wanted('ぬらしてはいけない');
@@ -134,7 +140,7 @@ try{
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await capture('reset');
  A.deepEqual(errors,[]);
- console.log(engine,width,'same-depth captured pair, plug drag/cancel/keyboard, two-stage route, hose drag + plunger, wrong try/excess/save/reset PASS',touch?'(CDP touch drag)':'(mouse drag)');
+ console.log(engine,width,'same-depth captured pair, plug drag/cancel/keyboard, three-stage route, hose + plunger, compression + lift, wrong try/excess/save/reset PASS',touch?'(CDP touch drag)':'(mouse drag)');
  await p.close();
  }
  }finally{await b.close()}

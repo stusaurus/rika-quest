@@ -24,6 +24,7 @@ button.primary{background:#efd092;border-color:#ffe0a7;color:#1e352f;min-width:1
 .discover h2,.arrival h2{color:#f1d497;font-size:.83rem;margin-bottom:6px}.discover p,.arrival p{font-size:.9rem;line-height:1.55}
 .meter{height:6px;margin-top:8px;background:#2783a0;border-radius:5px;overflow:hidden}.meter i{display:block;width:0;height:100%;background:#d4efd5;transition:width .3s}
 .arrival{margin-top:10px;border-color:#9f9361;background:#234239}.arrival[hidden]{display:none}.arrival a{display:inline-flex;align-items:center;text-decoration:none;margin-top:8px}
+.arrival a.primaryLink{background:#ebcf91;color:#243b34;border-color:#f7dba4}.arrival a.primaryLink:hover{background:#ffe5ac}
 .tip{color:#adc5bf;text-align:center;font-size:.74rem;margin:8px 0}
 @media(max-width:690px){main{padding:8px}.brand{font-size:.97rem;gap:7px}.brand b{width:32px;height:32px}.mission{padding:8px 10px}h1{font-size:1.1rem}.mission p{font-size:.75rem}.discover{gap:5px}.discover article{padding:8px}.discover p{font-size:.78rem}.controls{padding:6px;gap:6px}.controls button{padding:7px;min-width:44px;font-size:.82rem}.movePad{gap:3px}button.primary{min-width:104px}}
 @media(prefers-reduced-motion:reduce){#gateLeaf,#gateCounter,.meter i{transition:none}}

@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate new and existing game source
         run: |
-          node --test games/aqua/motion.test.cjs games/aqua/stage2-model.test.cjs
+          node --test games/aqua/motion.test.cjs games/aqua/stage2-model.test.cjs games/aqua/stage3-model.test.cjs
           node scripts/check-game.mjs
       - name: Run isolated Aqua browser tests
         env:
@@ -31,11 +31,11 @@ jobs:
         run: |
           npm install --prefix /tmp/aqua-test --no-audit --no-fund playwright@1.56.1
           PLAYWRIGHT_PACKAGE=/tmp/aqua-test/node_modules/playwright node games/aqua/browser-test.cjs
-      - name: Keep actual Stage 1 browser evidence
+      - name: Keep actual Aqua Quest browser evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: aqua-stage1-${{ matrix.engine }}
+          name: aqua-campaign-${{ matrix.engine }}
           path: aqua-screens/
           if-no-files-found: ignore
           retention-days: 5
