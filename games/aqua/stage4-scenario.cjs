@@ -1,4 +1,5 @@
 const A=require('node:assert/strict');
+const {playStage5}=require('./stage5-scenario.cjs');
 async function playStage4({p,swipe,capture,width}){
  await p.waitForURL('**/stage4.html');
  const stat=n=>p.locator('#relayRecord').getAttribute('data-'+n);const tip=()=>p.locator('#relayHint').textContent();
@@ -19,6 +20,8 @@ async function playStage4({p,swipe,capture,width}){
  await push(6);await send();A.equal(await stat('far'),'true');await p.locator('#relayWin').waitFor({state:'visible'});
  await capture('stage4-relays');
  await p.reload();await p.locator('#relayWin').waitFor({state:'visible'});
+ await p.locator('#stage5Continue').click();await playStage5({p,swipe,capture,width});
+ await p.locator('a.brand').click();await p.waitForURL('**/stage4.html');await p.locator('#relayWin').waitFor({state:'visible'});
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await p.locator('#reset4').click();A.equal(await stat('near'),'false');A.equal(await stat('far'),'false');
  A.equal(await p.locator('#relayWin').isHidden(),true);
