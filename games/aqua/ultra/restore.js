@@ -5,7 +5,7 @@ try{const q=JSON.parse(localStorage.getItem(key));if(M.valid(q))s=q;}catch{}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(s));}catch{}};
 const text={ready:'水はどこに流れるかな。',noAir:'ふたの閉じた水そうでは、水の流れが続かない。',garden:'水は庭の方へ流れた。水車はまだ回らない。',spill:'つぎ手がつながっていない。水が下にこぼれた。',bookWet:'ふたが開いていたので、古文書がぬれた。水を入れ直して、もう一度。',turning:'空気が入り、水が水車に届いた。',empty:'水がなくなった。つぎ手や空気口を見直そう。',restored:'水車が回り、あかりが町へ広がった！'};
 const names={none:'なし',garden:'庭',wheel:'水車'};
-const paths={none:'M454 331H505q18 0 29 27l11 24',garden:'M454 331h55q28 0 54 29l13 12h38',wheel:'M454 331h55q28 0 58 10h132'};
+const paths={none:'M454 331H529q18 0 31 27l11 24',garden:'M454 331h70q30 0 58 9q20 1 40 23l13 12h27',wheel:'M454 331h70q30 0 58 9h117'};
 function paint(){
  room.dataset.ready='true';room.dataset.city=String(s.city);room.dataset.water=String(s.reservoir);room.dataset.status=s.status;
  const moving=(s.flow&&s.vent&&s.reservoir>0)||s.city;
@@ -15,8 +15,8 @@ function paint(){
  $('shutter7').setAttribute('transform',s.vent?'translate(27 0)':'');
  $('breath7').toggleAttribute('hidden',!(moving&&s.vent));
  $('bookWet7').toggleAttribute('hidden',s.libraryDry);
- $('selector7').setAttribute('transform',s.hose==='garden'?'rotate(44 535 335)':s.hose==='none'?'rotate(-90 535 335)':'');
- $('lever7').setAttribute('transform',s.flow||s.city?'rotate(45 477 314)':'');
+ $('selector7').setAttribute('transform',s.hose==='garden'?'rotate(44 593 337)':s.hose==='none'?'rotate(-90 593 337)':'');
+ $('lever7').setAttribute('transform',s.flow||s.city?'rotate(45 508 308)':'');
  $('routeStream7').setAttribute('d',moving?paths[s.hose]:'');
  $('meter7').textContent=Math.min(5,s.turbine)+' / 5';
  for(const [group,button,state] of [['bookCase7','plug7',s.seal],['mouth7','vent7',s.vent],['sluice7','gate7',s.flow]]){
@@ -25,6 +25,7 @@ function paint(){
  $('hose7').textContent='つぎ手：'+names[s.hose];
  $('branch7').setAttribute('aria-label','分かれ道のつぎ手：'+names[s.hose]);
  for(const id of ['plug7','vent7','hose7','gate7','resetWater7'])$(id).disabled=s.city;
+ for(const id of ['bookCase7','mouth7','branch7','sluice7']){const target=$(id);target.setAttribute('aria-disabled',String(s.city));target.setAttribute('tabindex',s.city?'-1':'0');}
  if(s.status!==last){$('note7').textContent=text[s.status];
   const poses={restored:'delight',turning:'inspect',bookWet:'surprise',ready:'idle'};if(poses[s.status])window.AquaCompanion?.(poses[s.status],s.city);last=s.status;}
  $('cityWon').hidden=!s.city;

@@ -51,3 +51,7 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 @media(prefers-reduced-motion:reduce){#cityLights7,#canals7{transition:none}#cityRoom *,#routeStream7{animation:none!important}}
 
 .controls button:disabled{cursor:default;background:#1b363c;color:#acc2be;border-color:#415d61;box-shadow:none}.controls button.primary:disabled{color:#ecd79d;border-color:#7d7256;background:#2a4349}
+
+#cityScene [role=button]:focus-visible .cityTap{stroke:#fff0a0;stroke-width:3;stroke-dasharray:6 4}
+#cityScene [aria-disabled=true]{cursor:default}
+#cityScene [aria-disabled=true] .cityTap{pointer-events:none}

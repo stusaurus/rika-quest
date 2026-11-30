@@ -48,7 +48,7 @@ html[data-reservoir-linked=true] #chute5{transform:none}
 .reservoirActor{position:absolute;left:4%;bottom:9%;width:13%;pointer-events:none;filter:drop-shadow(0 4px 6px #162a22c1)}
 .ventChoices{display:flex;gap:4px}.controls button[aria-pressed=true]{border-color:#dcb977;color:#ffe7a6;background:#355349}
 #reservoirReset{margin-left:auto}
-@media(max-width:530px){#reservoir circle.largeTap{r:54}.controls button{font-size:.78rem;padding-inline:7px}}
+@media(max-width:530px){.controls button{font-size:.78rem;padding-inline:7px}}
 @media(prefers-reduced-motion:reduce){.bubbles,#flow5{animation:none}#gate5,#chute5{transition:none}}
 
 #reservoir .ventOpen circle:first-child{fill:#173842;stroke:#e6efb6;stroke-width:4}
