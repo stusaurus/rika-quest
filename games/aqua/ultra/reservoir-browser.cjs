@@ -17,7 +17,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await shot('reservoir-glug');
   await tap('ventHigh5');await test(()=>document.querySelector('#note5').textContent.includes('流れが続いた'));
   A.equal(await e('inlet5').isVisible(),true);
-  await e('reservoirWon').waitFor();A.ok(+await e('basin5').getAttribute('data-channel')>=20);
+  await e('reservoirWon').waitFor();A.equal(await p.locator('.companion').getAttribute('data-companion'),'delight');A.ok(+await e('basin5').getAttribute('data-channel')>=20);
   A.equal(await e('reservoir').getAttribute('data-water'),'0');A.equal(await e('flow5').getAttribute('d'),'');await shot('reservoir-flow-won');
   await tap('nextFromReservoir');await p.waitForURL(/mix\.html$/);A.equal(await e('mixroom').getAttribute('data-ready'),'true');
   await p.locator('a.brand').tap();await p.waitForURL(/reservoir\.html$/);A.equal(await e('reservoirWon').isVisible(),true);

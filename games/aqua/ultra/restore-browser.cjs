@@ -13,7 +13,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await tap('hose7');await tap('vent7');await tap('gate7');await state('bookWet');A.equal(await e('bookWet7').isVisible(),true);A.match(await e('note7').textContent(),/ぬれた/);A.equal(await e('meter7').textContent(),'0 / 5');
   await tap('resetWater7');await tap('plug7');await tap('gate7');await state('garden');A.equal(await e('meter7').textContent(),'0 / 5');
   await tap('resetWater7');await tap('hose7');await tap('gate7');await state('turning');A.equal(await room.getAttribute('data-running-wheel'),'true');A.equal(await e('breath7').isVisible(),true);A.equal(await e('bookWet7').isVisible(),false);
-  await won.waitFor();A.equal(await room.getAttribute('data-city'),'true');A.equal(await e('meter7').textContent(),'5 / 5');await p.waitForFunction(()=>Number(getComputedStyle(document.querySelector('#cityLights7')).opacity)>.9);await shot('city-restored');
+  await won.waitFor();A.equal(await p.locator('.companion').getAttribute('data-companion'),'delight');A.equal(await room.getAttribute('data-city'),'true');A.equal(await e('meter7').textContent(),'5 / 5');await p.waitForFunction(()=>Number(getComputedStyle(document.querySelector('#cityLights7')).opacity)>.9);await shot('city-restored');
   await p.reload();A.equal(await won.isVisible(),true);
   p.once('dialog',d=>d.accept());await tap('reset7');A.equal(await won.isVisible(),false);A.equal(await room.getAttribute('data-water'),'9');A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   A.deepEqual(errors,[]);await p.close();console.log(eng,width,'city exact offline, no vent, wet relic, wrong branch, restoration animation, reload/reset');

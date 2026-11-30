@@ -28,12 +28,12 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await e('handle6').getAttribute('aria-pressed'),'true','drag must never release the bulb');
   await tap('handle6');
   await p.waitForFunction(()=>document.getElementById('liquid6').dataset.liquid==='water',null,{timeout:2000}).catch(async ex=>{throw Error('Release after drag: '+await e('note6').textContent()+' / '+await e('handle6').getAttribute('aria-pressed'),{cause:ex})});
-  await e('liquid6').waitFor({state:'visible',timeout:2000});await shot('mix-draw');
+  await e('liquid6').waitFor({state:'visible',timeout:2000});A.equal(await p.locator('.companion').getAttribute('data-companion'),'inspect');await shot('mix-draw');
   await tap('cup6');await tap('handle6');A.equal(await e('recipe6').getAttribute('data-water'),'1');
   await tap('inspect6');A.equal(await e('mixWon').isVisible(),false);
   for(const k of ['water6','gold6']){await tap(k);await tap('handle6');await tap('cup6');await tap('handle6');}
   A.equal(await e('recipe6').getAttribute('data-water'),'2');A.equal(await e('recipe6').getAttribute('data-gold'),'1');
-  await tap('inspect6');A.equal(await e('mixWon').isVisible(),true);await shot('mix-won');
+  await tap('inspect6');A.equal(await e('mixWon').isVisible(),true);A.equal(await p.locator('.companion').getAttribute('data-companion'),'delight');await shot('mix-won');
   await tap('nextFromMix');await p.waitForURL(/restore\.html$/);A.equal(await e('cityRoom').getAttribute('data-ready'),'true');
   await p.locator('a.brand').tap();await p.waitForURL(/mix\.html$/);A.equal(await e('mixWon').isVisible(),true);
   await p.reload();A.equal(await e('mixWon').isVisible(),true);

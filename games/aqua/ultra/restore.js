@@ -25,7 +25,8 @@ function paint(){
  $('hose7').textContent='つぎ手：'+names[s.hose];
  $('branch7').setAttribute('aria-label','分かれ道のつぎ手：'+names[s.hose]);
  for(const id of ['plug7','vent7','hose7','gate7','resetWater7'])$(id).disabled=s.city;
- if(s.status!==last){$('note7').textContent=text[s.status];last=s.status;}
+ if(s.status!==last){$('note7').textContent=text[s.status];
+  const poses={restored:'delight',turning:'inspect',bookWet:'surprise',ready:'idle'};if(poses[s.status])window.AquaCompanion?.(poses[s.status],s.city);last=s.status;}
  $('cityWon').hidden=!s.city;
 }
 function act(cmd,v){const q=M.act(s,cmd,v);if(q===s)return;s=q;paint();save();}

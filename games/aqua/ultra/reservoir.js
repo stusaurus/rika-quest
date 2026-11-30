@@ -34,11 +34,11 @@ function step(){
  if(!s.water){open=false;clearInterval(job);job=0;draw();return;}
  const before=s;s=M.tick(s,{vent,open,aligned});
  const observe=(id,line)=>{if(!noted.has(id)){noted.add(id);msg(line);}};
- if(s.spill>before.spill&&vent==='low')observe('low','下の口が水につかっていると、そこから水がもれた。');
+ if(s.spill>before.spill&&vent==='low'){if(!noted.has('low'))window.AquaCompanion?.('surprise');observe('low','下の口が水につかっていると、そこから水がもれた。');}
  if(s.phase==='spill')observe('spill','水は流れたけれど、水路を外れてしまった。');
  if(s.priorSlow&&!before.priorSlow)observe('slow','同じ口から水が出たり、空気が入ったりして、流れがとぎれた。');
- if(s.upperObserved&&!before.upperObserved)observe('upper','上の口から空気が入り、下の出口の流れが続いた。');
- if(s.won&&!before.won)msg('流れがつづいて、水路に必要な水がとどいた！');
+ if(s.upperObserved&&!before.upperObserved){window.AquaCompanion?.('inspect');observe('upper','上の口から空気が入り、下の出口の流れが続いた。');}
+ if(s.won&&!before.won){window.AquaCompanion?.('delight',true);msg('流れがつづいて、水路に必要な水がとどいた！');}
  if(!s.water){if(!s.won)msg('水そうが空になった。水を入れ直して、ちがうやり方を試そう。');open=false;clearInterval(job);job=0;}
  draw();save();
 }
@@ -56,7 +56,7 @@ $('outlet').onclick=toggle;$('waterRoute').onclick=route;
 function button(id,fn){const e=$(id);e.onclick=fn;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();fn();}}}
 button('ventHigh5',()=>choose(vent==='high'?'sealed':'high'));button('ventLow5',()=>choose(vent==='low'?'sealed':'low'));button('valve5',toggle);button('chute5',route);
 function refill(all){
- if(job)clearInterval(job);job=0;open=false;
+ if(job)clearInterval(job);job=0;open=false;window.AquaCompanion?.('idle',true);
  s={...M.fresh(),priorSlow:!all&&s.priorSlow};
  if(all){aligned=false;vent='sealed';noted.clear();}
  else {if(vent==='low')vent='sealed';noted.delete('upper');}
@@ -64,6 +64,6 @@ function refill(all){
 }
 $('refill').onclick=()=>{if(!s.won)refill(false);};
 $('reservoirReset').onclick=()=>{if(confirm('第5の神殿をやり直す？'))refill(true);};
-if(s.won)msg('流れがつづいて、水路に必要な水がとどいた！');
+if(s.won){window.AquaCompanion?.('delight',true);msg('流れがつづいて、水路に必要な水がとどいた！');}
 draw();$('reservoir').dataset.ready='true';
 })();
