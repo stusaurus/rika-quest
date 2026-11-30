@@ -27,6 +27,15 @@ jobs:
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
           ENGINES: ${{ matrix.engine }}
+          AQUA_SCREEN_DIR: aqua-screens
         run: |
           npm install --prefix /tmp/aqua-test --no-audit --no-fund playwright@1.56.1
           PLAYWRIGHT_PACKAGE=/tmp/aqua-test/node_modules/playwright node games/aqua/browser-test.cjs
+      - name: Keep actual Stage 1 browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: aqua-stage1-${{ matrix.engine }}
+          path: aqua-screens/
+          if-no-files-found: ignore
+          retention-days: 5
