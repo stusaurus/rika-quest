@@ -24,13 +24,15 @@ try{
  await p.goto('http://127.0.0.1:'+server.address().port);
  const pose=()=>p.locator('#cupLocal').evaluate(n=>[...n.getAttribute('transform').matchAll(/-?\d+(?:\.\d+)?/g)].map(x=>+x[0]));
  async function drag(x,y,steps=1){
+ await p.locator('#scene').scrollIntoViewIfNeeded();
+ await p.waitForFunction(()=>document.querySelector('#cupLocal')?.hasAttribute('transform'));
  let [u,v]=await pose();
  const [a,z]=await p.locator('#scene').evaluate((s,q)=>q.map(([x,y])=>{let pt=s.createSVGPoint();pt.x=x;pt.y=y;pt=pt.matrixTransform(s.getScreenCTM());return [pt.x,pt.y]}),[[u,v],[x,y]]);
  if(touch){
   await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:a[0],y:a[1]}]});
   for(let i=1;i<=steps;i++)await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:a[0]+(z[0]-a[0])*i/steps,y:a[1]+(z[1]-a[1])*i/steps}]});
   await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
- }else{await p.mouse.move(...a);await p.mouse.down();await p.mouse.move(...z,{steps});await p.mouse.up();}
+ }else{await p.mouse.move(...a);await p.mouse.down();await p.mouse.move(...z,{steps});await p.waitForTimeout(100);await p.mouse.move(z[0]-.1,z[1]);await p.mouse.up();}
  }
  const objective=p.locator('#objective');
  const wanted=x=>p.waitForFunction(t=>document.querySelector('#objective').textContent.includes(t),x);
@@ -38,7 +40,7 @@ try{
  await p.locator('#right').click();
  await p.locator('[data-vent="0"]').click();
  await drag(851,145);A.ok((await pose())[0]<500);
- await drag(390,384,20);await drag(850,384,36);
+ await drag(387,390,20);await drag(850,390,50);
  A.ok((await pose())[0]>780,JSON.stringify(await pose()));
  await p.reload();
  await wanted('古文書をとびら');
