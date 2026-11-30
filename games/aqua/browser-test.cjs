@@ -5,9 +5,9 @@ const {readFileSync,mkdirSync}=require('node:fs');
 const {join}=require('node:path');
 (async()=>{
 const server=createServer((q,r)=>{
- const files={'/':'index.html','/motion.js':'motion.js'},file=files[q.url];
+ const files={'/':'index.html','/index.html':'index.html','/motion.js':'motion.js','/stage2.html':'stage2.html','/stage2.js':'stage2.js','/stage2.css':'stage2.css','/stage2-model.js':'stage2-model.js'},file=files[q.url];
  if(!file){r.writeHead(404);r.end();return}
- r.setHeader('Content-Type',file.endsWith('.html')?'text/html; charset=utf-8':'application/javascript');
+ r.setHeader('Content-Type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'application/javascript');
  r.end(readFileSync(join(__dirname,file)));
 });
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
@@ -89,14 +89,49 @@ try{
  A.ok((await pose())[0]>780);
  await p.locator('#lift').click();await wanted('救い出した');
  await p.reload();await wanted('救い出した');await both();
+ A.equal(await p.locator('#stage2Continue').isVisible(),true);
+ await p.locator('#stage2Continue').click();
+ await p.waitForURL('**/stage2.html');await p.locator('#hoseTip').waitFor({state:'visible'});
+ const amount=()=>p.locator('#vesselState').getAttribute('data-air').then(Number);
+ const waterRect=()=>p.locator('#cupWater2').getAttribute('height').then(Number);
+ const state=()=>p.locator('#clue').textContent();
+ const doPump=()=>p.locator('#pumpPress').click();
+ async function drag2(a,b){
+  await p.locator('#stageScene').scrollIntoViewIfNeeded();
+  const [start,end]=await p.locator('#stageScene').evaluate((s,q)=>q.map(([x,y])=>{let pt=s.createSVGPoint();pt.x=x;pt.y=y;pt=pt.matrixTransform(s.getScreenCTM());return [pt.x,pt.y]}),[a,b]);
+  await swipe(start,end,18);
+ }
+ A.equal(await amount(),0);A.ok(await waterRect()>100);A.equal(await p.locator('#passed').isHidden(),true);
+ if(width===1280){
+  await p.locator('#hoseTip').focus();await p.keyboard.press('ArrowRight');await p.keyboard.press('ArrowLeft');
+  await p.locator('#pumpHandle').focus();await p.keyboard.press('ArrowUp');await p.keyboard.press('ArrowDown');
+ }else{await doPump();await doPump();}
+ A.equal(await amount(),0);A.match(await state(),/外を通った/);
+ await drag2([426,326],[586,356]);
+ await drag2([209,205],[209,122]);
+ await drag2([209,122],[209,205]);
+ A.equal(await amount(),8);A.ok(await waterRect()<60);A.equal(await p.locator('#passed').isHidden(),true);
+ await p.reload();
+ await p.locator('#hoseTip').waitFor({state:'visible'});
+ A.equal(await amount(),8);
+ await doPump();await doPump();
+ A.equal(await amount(),16);A.equal(await waterRect(),0);A.equal(await p.locator('#passed').isVisible(),true);
+ await doPump();await doPump();A.equal(await amount(),16);A.match(await state(),/入りきらない/);
+ await capture('stage2-watergate');
+ await p.reload();await p.locator('#passed').waitFor({state:'visible'});
+ await p.locator('#stageReset').click();A.equal(await amount(),0);
+ A.equal(await p.locator('#passed').isHidden(),true);
+ A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await p.locator('a.brand').click();await p.waitForURL('**/index.html');await wanted('救い出した');await both();
  await p.locator('#reset').click();await wanted('ぬらしてはいけない');
  A.equal(await p.locator('#lab').isHidden(),true);
  for(const k of ['sealed','open'])A.equal(await p.locator('#'+k+'Card').getAttribute('data-sample'),'false');
  A.ok((await pose())[0]<200);
+ A.equal(await p.locator('#stage2Continue').isHidden(),true);
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await capture('reset');
  A.deepEqual(errors,[]);
- console.log(engine,width,'same-depth captured pair, plug drag/cancel/keyboard, full stage, wall, reload, win, reset PASS',touch?'(CDP touch drag)':'(mouse drag)');
+ console.log(engine,width,'same-depth captured pair, plug drag/cancel/keyboard, two-stage route, hose drag + plunger, wrong try/excess/save/reset PASS',touch?'(CDP touch drag)':'(mouse drag)');
  await p.close();
  }
  }finally{await b.close()}

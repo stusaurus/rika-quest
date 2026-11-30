@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate new and existing game source
         run: |
-          node --test games/aqua/motion.test.cjs
+          node --test games/aqua/motion.test.cjs games/aqua/stage2-model.test.cjs
           node scripts/check-game.mjs
       - name: Run isolated Aqua browser tests
         env:
