@@ -9,7 +9,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   const shot=async n=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'.png'),animations:'disabled'});}};
   A.equal(await scene.getAttribute('data-ready'),'true');
   await tap('handle6');await tap('handle6');A.match(await e('note6').textContent(),/空気が入った/);A.equal(await e('liquid6').isVisible(),false);
-  await tap('handle6');await scene.scrollIntoViewIfNeeded();
+  await tap('handle6');A.equal(await e('handle6').getAttribute('aria-pressed'),'true');await scene.scrollIntoViewIfNeeded();
   const [u,v]=await scene.evaluate(s=>[[310,124],[208,239]].map(([x,y])=>{const q=s.createSVGPoint();q.x=x;q.y=y;const c=q.matrixTransform(s.getScreenCTM());return [c.x,c.y]}));
   if(eng==='chromium'){
    const d=await p.context().newCDPSession(p);await d.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:u[0],y:u[1]}]});
@@ -17,7 +17,10 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    await d.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await d.detach();
   }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps:16});await p.mouse.up();}
   A.equal(await e('grip6').getAttribute('aria-valuetext'),'水');
-  await tap('handle6');A.equal(await e('liquid6').isVisible(),true);await shot('mix-draw');
+  A.equal(await e('handle6').getAttribute('aria-pressed'),'true','drag must never release the bulb');
+  await tap('handle6');
+  await p.waitForFunction(()=>document.getElementById('liquid6').dataset.liquid==='water',null,{timeout:2000}).catch(async ex=>{throw Error('Release after drag: '+await e('note6').textContent()+' / '+await e('handle6').getAttribute('aria-pressed'),{cause:ex})});
+  await e('liquid6').waitFor({state:'visible',timeout:2000});await shot('mix-draw');
   await tap('cup6');await tap('handle6');A.equal(await e('recipe6').getAttribute('data-water'),'1');
   await tap('inspect6');A.equal(await e('mixWon').isVisible(),false);
   for(const k of ['water6','gold6']){await tap(k);await tap('handle6');await tap('cup6');await tap('handle6');}

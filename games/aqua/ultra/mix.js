@@ -15,7 +15,8 @@ function site(){
 function draw(){
  $('pipette6').setAttribute('transform',`translate(${p.x} ${p.y})`);
  $('bulb6').firstElementChild.setAttribute('ry',s.pressed?14:23);
- $('liquid6').toggleAttribute('hidden',!s.contents);$('liquid6').setAttribute('fill',s.contents==='gold'?'#ffd887':'#76dce2');
+ $('liquid6').style.display=s.contents?'inline':'none';$('liquid6').dataset.liquid=s.contents??'';$('liquid6').setAttribute('fill',s.contents==='gold'?'#ffd887':'#76dce2');
+ $('handle6').setAttribute('aria-pressed',String(s.pressed));$('bulb6').setAttribute('aria-pressed',String(s.pressed));
  $('handle6').textContent=s.pressed?'ゴムをはなす':'ゴムを押す';
  $('grip6').setAttribute('aria-valuenow',String(Object.keys(bays).indexOf(site())));
  $('grip6').setAttribute('aria-valuetext',({air:'空中',water:'水',gold:'金色の水',cup:'調合びん'})[site()]);
