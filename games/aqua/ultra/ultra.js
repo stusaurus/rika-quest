@@ -47,6 +47,7 @@ document.addEventListener('keydown',e=>{
 });
 function panel(n,show){
  $(n).hidden=!show;
+ if(n==='experiment'||n==='bench')document.querySelector('main').classList.toggle('closeup',!$('experiment').hidden||!$('bench').hidden);
  if(show)$(n).scrollIntoView({block:'nearest',behavior:'instant'});
  if(n==='notebook')$('noteBtn').setAttribute('aria-expanded',String(show));
 }
@@ -55,14 +56,47 @@ for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>{
  const n=b.dataset.close;
  panel(n,false);if(n==='experiment')openBench();
 };
-function openBench(){
- panel('experiment',false);panel('bench',true);
- const list=[['plain','穴なし'],['open','上に穴をあける'],...['plug','tape','tube','handle'].filter(i=>st.parts.includes(i)).map(i=>[i,labels[i]])];
- $('parts').replaceChildren(...list.map(([i,label])=>{
-  const b=document.createElement('button');b.textContent=label;b.dataset.part=i;b.setAttribute('aria-pressed',String(i==='handle'?st.handle:st.fit===i));
-  b.onclick=()=>{if(i==='handle')st.handle=!st.handle;else st.fit=i;save();openBench();$('parts').querySelector('[data-part="'+i+'"]')?.focus();};
+let chosen=null,partDrag=null;
+const partLabels={open:'穴をあける',plug:'せん',tape:'テープ',tube:'チューブ',handle:'取っ手'};
+const glyphs={open:'✦',plug:'◉',tape:'◎',tube:'∿',handle:'Ω'};
+const benchHint=text=>$('benchHint').textContent=text;
+function benchDraw(){
+ const elems=[['open',partLabels.open],...['plug','tape','tube','handle'].filter(i=>st.parts.includes(i)).map(i=>[i,labels[i]])];
+ $('parts').replaceChildren(...elems.map(([id,label])=>{
+  const b=document.createElement('button');b.textContent=glyphs[id]+' '+label;b.dataset.part=id;b.setAttribute('aria-pressed',String(chosen===id));
+  b.onclick=()=>{chosen=id;benchDraw();benchHint('金色の場所を選ぼう。');$('parts').querySelector('[data-part="'+chosen+'"]')?.focus();};
+  b.onpointerdown=e=>{if(e.button!==0||partDrag)return;partDrag={id,eid:e.pointerId,x:e.clientX,y:e.clientY,drag:false};b.setPointerCapture(e.pointerId);};
+  b.onpointermove=e=>{if(!partDrag||e.pointerId!==partDrag.eid)return;partDrag.drag ||=Math.hypot(e.clientX-partDrag.x,e.clientY-partDrag.y)>10;if(!partDrag.drag)return;$('bench').dataset.drag=id;b.style.transform='translate('+Math.min(80,Math.max(-80,e.clientX-partDrag.x))+'px, '+Math.min(100,Math.max(-100,e.clientY-partDrag.y))+'px)';};
+  b.onpointerup=e=>{
+   if(!partDrag||e.pointerId!==partDrag.eid)return;
+   const dragging=partDrag.drag;partDrag=null;b.style.transform='';delete $('bench').dataset.drag;
+   if(!dragging)return;
+   const hit=['port','grip'].find(s=>{const r=$('socket-'+s).getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
+   chosen=id;if(hit)attach(hit);else{benchDraw();benchHint('コップの金色の場所まで運ぼう。');}
+  };
+  for(const ev of ['pointercancel','lostpointercapture'])b.addEventListener(ev,e=>{if(e.pointerId===partDrag?.eid){partDrag=null;b.style.transform='';delete $('bench').dataset.drag;}});
   return b;
  }));
+ $('socket-port').textContent=({plain:'穴はない',open:'穴が開いた',plug:'せん付き',tape:'テープ付き',tube:'管がつながった'})[st.fit];
+ $('socket-port').dataset.fit=st.fit;
+ $('socket-grip').textContent=st.handle?'取っ手付き':'取っ手の場所';
+}
+function attach(place){
+ if(!chosen){benchHint('先に部品を選ぼう。');return;}
+ if(place==='grip'&&chosen==='handle'){
+  st.handle=!st.handle;benchHint(st.handle?'取っ手をつけた。':'取っ手をはずした。');
+ }else if(place==='port'&&chosen!=='handle'){
+  if(chosen==='open'){st.fit='open';benchHint('コップの上に穴が開いた。');}
+  else if(st.fit==='plain'){benchHint('その部品をつける穴が、まだないよ。');return;}
+  else{st.fit=st.fit===chosen?'open':chosen;benchHint(st.fit==='open'?'部品をはずした。':partLabels[chosen]+'をつけた。');}
+ }else{benchHint('部品が合う場所をさがそう。');return;}
+ chosen=null;save();benchDraw();$('socket-'+place).focus();
+}
+$('socket-port').onclick=()=>attach('port');$('socket-grip').onclick=()=>attach('grip');
+$('benchRestore').onclick=()=>{st.fit='plain';st.handle=false;chosen=null;save();benchDraw();benchHint('コップを元に戻した。');};
+function openBench(){
+ panel('experiment',false);panel('bench',true);
+ chosen=null;benchDraw();benchHint('部品を選ぶか、コップの金色の場所まで動かそう。');
 }
 function startTank(){if(!st.parts.includes('cup'))return;panel('bench',false);panel('experiment',true);r=M.fresh();lab(false);}
 $('workshop').onclick=openBench;$('fromBench').onclick=startTank;$('launch').onclick=()=>walk(73,startTank);

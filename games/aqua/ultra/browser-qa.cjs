@@ -19,7 +19,16 @@ const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple
   await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
   await click('findTube');await p.waitForFunction(()=>document.querySelector('#findTube').dataset.found==='true');
   if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'temple.png'),animations:'disabled'});}
-  await click('workshop');await p.locator('[data-part=plug]').click();await click('fromBench');
+  await click('workshop');
+  await p.locator('[data-part=plug]').click();await click('socket-port');A.match(await p.locator('#benchHint').textContent(),/まだない/);
+  await p.locator('[data-part=open]').click();await click('socket-port');A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
+  if(width===834){
+   const e=p.locator('[data-part=plug]'),f=p.locator('#socket-port'),a=await e.boundingBox(),b=await f.boundingBox();
+   await p.mouse.move(a.x+a.width/2,a.y+a.height/2);await p.mouse.down();await p.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:18});await p.mouse.up();
+  }else{await p.locator('[data-part=plug]').click();await click('socket-port');}
+  await p.waitForFunction(()=>document.getElementById('socket-port').dataset.fit==='plug');
+  if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bench.png'),animations:'disabled'});
+  await click('fromBench');
   const tank=p.locator('#tank');
   await tank.scrollIntoViewIfNeeded();
   const [a,b]=await tank.evaluate(s=>[[174,145],[343,301]].map(([x,y])=>{const m=s.createSVGPoint();m.x=x;m.y=y;const d=m.matrixTransform(s.getScreenCTM());return [d.x,d.y]}));

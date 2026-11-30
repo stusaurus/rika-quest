@@ -18,7 +18,22 @@
  </section>
  <section class="bar"><button id="left" aria-label="左に歩く">◂</button><button id="right" aria-label="右に歩く">▸</button><button id="workshop" disabled>発明工房</button><button id="hint">ヒント</button><button id="reset">やり直す</button></section>
  <aside class="panel" id="notebook" hidden><h2>はっけんノート</h2><ul id="findings"></ul><button data-close="notebook">閉じる</button></aside>
- <section class="panel" id="bench" hidden><h2>発明工房</h2><p>部品をコップにつないで、水そうでためそう。</p><div class="inventory" id="parts"></div><div class="benchBottom"><button data-close="bench">戻る</button><button id="fromBench">水そうへ</button></div></section>
+ <section class="panel" id="bench" hidden>
+ <div class="expHead"><h2>発明工房</h2><button data-close="bench">探索に戻る</button></div>
+ <p id="benchHint" role="status">部品を選ぶか、コップの金色の場所まで動かそう。</p>
+ <div class="inventory" id="parts" aria-label="工房の部品"></div>
+ <div class="benchScene">
+  <svg class="benchCup" viewBox="0 0 280 230" aria-hidden="true">
+   <defs><linearGradient id="benchGlass"><stop stop-color="#cef4ed" stop-opacity=".4"/><stop offset=".7" stop-color="#285461" stop-opacity=".12"/><stop offset="1" stop-color="#64b6ca" stop-opacity=".5"/></linearGradient></defs>
+   <path d="M62 190 78 82Q80 69 94 64H186Q200 69 202 82L218 190Z" fill="url(#benchGlass)" stroke="#d7f9ec" stroke-width="5"/>
+   <path d="M73 183 88 84q3-9 12-12m-42 123h166" fill="none" stroke="#b2d9c4" stroke-width="3"/>
+   <path d="M112 137h56v27h-56z" fill="#e5ca92" stroke="#99774f" stroke-width="2"/><path d="M120 144h40m-40 7h40" stroke="#b58650"/>
+  </svg>
+  <button class="socket port" id="socket-port" data-socket="port" aria-label="コップの上の穴">穴の場所</button>
+  <button class="socket grip" id="socket-grip" data-socket="grip" aria-label="取っ手を取りつける場所">取っ手</button>
+ </div>
+ <div class="benchBottom"><button id="benchRestore">コップを元に戻す</button><button id="fromBench">水そうへ</button></div>
+ </section>
  <section class="panel" id="experiment" hidden><div class="expHead"><h2>古文書の水そう</h2><button data-close="experiment">工房へ戻る</button></div>
  <svg id="tank" viewBox="0 0 760 435" role="group" aria-label="コップをドラッグして水にしずめる実験">
   <defs><linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#2ad2d2" stop-opacity=".58"/><stop offset="1" stop-color="#124367" stop-opacity=".95"/></linearGradient><linearGradient id="glass" x1="0" x2="1" y2="1"><stop stop-color="#bffaea" stop-opacity=".44"/><stop offset=".5" stop-color="#87d9e8" stop-opacity=".04"/><stop offset="1" stop-color="#a0e9ff" stop-opacity=".32"/></linearGradient></defs>

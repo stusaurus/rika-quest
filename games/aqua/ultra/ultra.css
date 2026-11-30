@@ -31,3 +31,14 @@ button:focus-visible{outline:3px solid #f9de98;outline-offset:3px}button:hover{f
 .expHead,.benchBottom{display:flex;align-items:center;justify-content:space-between;gap:10px}.experimentBar{border:0;background:none;padding:4px 0}#tank{display:block;width:100%;max-height:63vh;touch-action:none}#cup{cursor:grab;outline:none}#cup:focus-visible{outline:2px solid #ffe296}
 @media(max-width:650px){main{padding:6px}.world{aspect-ratio:4/3}.temple{background-size:100% 100%}.actor{width:28%}.bar button,.discovery{font-size:.75rem}.discovery{padding-inline:4px}.discovery b{font-size:.7rem}.panel{padding:9px}.panel p{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.closeup .world,.closeup .world+.bar{display:none}.closeup .panel{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
+#bench{background:linear-gradient(100deg,#30241bf0,#193b41e6),url("assets/temple.webp") 15% 54%/cover}
+.inventory{position:relative;z-index:4}.inventory button{touch-action:none;user-select:none;position:relative}.inventory button:active{z-index:3;cursor:grabbing}
+.benchScene{height:clamp(175px,25vh,255px);position:relative;display:grid;place-items:center;border:1px solid #967451;border-radius:12px;margin:11px 0;background:radial-gradient(ellipse at 50% 70%,#547369 1%,#2a3e36d2 45%,#271c12de 90%),url("assets/temple.webp") left center/cover}
+.benchCup{height:100%;width:auto;max-width:100%;display:block}
+.socket{position:absolute;top:24%;padding:5px 7px;border:2px dashed #e1bd68;background:#222c25e8;font-size:clamp(.7rem,2vw,.86rem)}
+.socket.port{left:calc(50% - 46px)}.socket.grip{left:calc(50% + 62px);top:36%}
+#bench[data-drag] .socket{outline:2px solid #ffdb8e;outline-offset:4px}
+.socket[data-fit=plug],.socket[data-fit=tape],.socket[data-fit=tube]{border-style:solid;background:#43553d}
+#experiment{background:linear-gradient(135deg,#112935f0,#102c38fc),url("assets/temple.webp") 82% 54%/cover}
+#tank{background:radial-gradient(ellipse at 50% 65%,#24687338,transparent 74%);border-radius:10px}
