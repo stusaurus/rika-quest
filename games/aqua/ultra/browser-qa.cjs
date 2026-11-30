@@ -20,7 +20,17 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   A.equal(await p.locator('#nextCistern').isVisible(),false);
   A.equal(await p.locator('#world').getAttribute('data-first-tool'),'true');
   A.match(await p.locator('#task').textContent(),/コップ/);
-  if(width===390&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'first-journey-390.png'),animations:'disabled'});}
+  if(width===390){
+   const markers=await p.evaluate(()=>['findCup','findPlug','findTube'].map(id=>{
+    const q=document.getElementById(id).getBoundingClientRect(),hit=document.elementFromPoint(q.x+q.width/2,q.y+q.height/2)?.closest('button')?.id;
+    return {id,hit,l:q.left,r:q.right,t:q.top,b:q.bottom};
+   }));
+   for(const [i,a] of markers.entries()){
+    A.equal(a.id,a.hit,JSON.stringify(markers));
+    for(const b of markers.slice(i+1))A.ok(a.r<=b.l||b.r<=a.l||a.b<=b.t||b.b<=a.t,JSON.stringify(markers));
+   }
+   if(process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'first-journey-390.png'),animations:'disabled'});}
+  }
 
   await click('noteBtn');A.match(await p.locator('#findings').textContent(),/まだ発見/);await click('noteBtn');
   await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');

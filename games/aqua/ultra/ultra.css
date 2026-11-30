@@ -110,3 +110,11 @@ header .headerControls{gap:6px;justify-content:flex-end;letter-spacing:0}
 #tiltWheel:focus-visible .dial-hit,#cup:focus-visible .cup-hit{stroke:#f7d682;stroke-width:2.5;stroke-dasharray:5 4}
 @media(max-width:430px){.expHead{align-items:flex-start}.expActions button{font-size:.7rem;padding-inline:6px}.expHead h2{max-width:46%}}
 @media(prefers-reduced-motion:reduce){.world[data-first-tool=true] #findCup{animation:none}}
+
+@media(max-width:500px){
+ .world .discovery{z-index:6}
+ .world #findCup{left:17%;top:36%}
+ .world #findPlug{left:36%;top:46%}
+ .world #findTube{left:61%;top:39%}
+ .world #launch{left:81%;top:62%}
+}

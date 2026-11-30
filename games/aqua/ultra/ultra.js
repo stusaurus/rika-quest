@@ -50,7 +50,11 @@ function discover(at,parts){
   display();save();
  });
 }
-$('findCup').onclick=()=>discover(16,['cup']);$('findPlug').onclick=()=>discover(28,['plug','tape']);$('findTube').onclick=()=>discover(42,['tube','handle']);
+function spot(id,n){
+ const world=$('world').getBoundingClientRect(),p=$(id).getBoundingClientRect();
+ return world.width&&p.width?(p.left+p.width/2-world.left)/world.width*100:n;
+}
+$('findCup').onclick=()=>discover(spot('findCup',16),['cup']);$('findPlug').onclick=()=>discover(spot('findPlug',28),['plug','tape']);$('findTube').onclick=()=>discover(spot('findTube',42),['tube','handle']);
 $('walkSurface').onclick=e=>{const box=$('world').getBoundingClientRect();walk((e.clientX-box.left)/box.width*100);say('')};
 $('left').onclick=()=>walk(st.actor-12);$('right').onclick=()=>walk(st.actor+12);
 document.addEventListener('keydown',e=>{
@@ -125,7 +129,7 @@ function showLabHelp(show){
 $('labHint').onclick=()=>showLabHelp($('labHelp').hidden);
 function startTank(){if(!st.parts.includes('cup'))return;showLabHelp(false);panel('bench',false);panel('experiment',true);r=M.fresh();lab(false);}
 $('returnTemple').onclick=()=>{panel('experiment',false);panel('bench',false);say('水路に光がもどった！');actorState('delight');$('launch').focus()};
-$('workshop').onclick=openBench;$('fromBench').onclick=startTank;$('launch').onclick=()=>walk(73,startTank);
+$('workshop').onclick=openBench;$('fromBench').onclick=startTank;$('launch').onclick=()=>walk(spot('launch',73),startTank);
 $('hint').onclick=()=>say(!st.parts.length?'工房の印をタップしてみよう。':$('experiment').hidden?'見つけた部品は発明工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
 $('reset').onclick=()=>{if(!window.confirm('第1の神殿をやり直す？'))return;cancelAnimationFrame(frame);frame=0;callback=null;st=M.init();r=M.fresh();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);display();try{localStorage.removeItem(K)}catch{}};
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
