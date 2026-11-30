@@ -25,7 +25,7 @@ const server=createServer((req,res)=>{
   const url=name=>new RegExp('/'+name+'\\.html$');
   const gate=async(id,name)=>{A.equal(await e(id).isVisible(),true);await click(id);await p.waitForURL(url(name));};
   const ready=async id=>{await e(id).waitFor();A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);};
-  const stat=async(id,k,v)=>p.waitForFunction(([id,k,v])=>document.getElementById(id)?.dataset[k]===v,[id,k,String(v)]);
+  const stat=async(id,k,v)=>p.waitForFunction(([id,k,v])=>document.getElementById(id)?.dataset[k]===v,[id,k,String(v)],{timeout:4000}).catch(async cause=>{throw Error(p.url()+' #'+id+' data-'+k+' expected '+v+' saw '+await e(id).getAttribute('data-'+k),{cause});});
   const vis=async id=>e(id).waitFor();
   const shot=async n=>{if(process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'campaign-'+width+'-'+n+'.png'),animations:'disabled'});}};
   async function drag(id,a,z,steps=19){
@@ -41,11 +41,12 @@ const server=createServer((req,res)=>{
   // Stage 1: explore, compare at equal depth, and retrieve the paper dry.
   await ready('findCup');A.equal(await e('nextCistern').isVisible(),false);
   for(const id of ['findCup','findPlug','findTube']){await click(id);await stat(id,'found',true);}
-  await click('workshop');await f('[data-part=plug]').click();await click('socket-port');await click('fromBench');
+  await click('workshop');await f('[data-part=open]').click();await click('socket-port');await stat('socket-port','fit','open');
+  await f('[data-part=plug]').click();await click('socket-port');await stat('socket-port','fit','plug');await click('fromBench');
   await drag('tank',[174,145],[343,301]);await stat('tank','wet',false);
   const fit=async id=>{await f('[data-close=experiment]').click();await f('[data-part='+id+']').click();await click('socket-port');await click('fromBench');};
-  await fit('plug');await drag('tank',[174,145],[343,301]);await stat('tank','matched',true);await stat('tank','wet',true);
-  await fit('tape');await drag('tank',[174,145],[343,328]);await drag('tank',[343,328],[659,328]);await stat('tank','wet',false);
+  await fit('plug');await stat('socket-port','fit','open');await drag('tank',[174,145],[343,301]);await stat('tank','matched',true);await stat('tank','wet',true);
+  await fit('tape');await stat('socket-port','fit','tape');await drag('tank',[174,145],[343,328]);await drag('tank',[343,328],[659,328]);await stat('tank','wet',false);
   A.match(await e('task').textContent(),/古文書を守れた/);await click('returnTemple');await shot('01');await gate('nextCistern','cistern');
   // Stage 2: connect hose, aim at the submerged vessel and pump.
   await ready('hoseConnect');A.equal(await e('nextShaft').isVisible(),false);await click('hoseConnect');
