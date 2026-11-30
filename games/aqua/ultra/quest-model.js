@@ -1,0 +1,44 @@
+'use strict';
+const AquaUltra=(()=>{
+ const TOP=222, init=()=>({version:1,actor:12,parts:[],fit:'plain',handle:false,seen:[],won:false});
+ const options=['plain','open','plug','tape','tube'];
+ const copy=s=>({...s,parts:[...s.parts],seen:[...s.seen]});
+ function take(s,p){const q=copy(s);if(!q.parts.includes(p))q.parts.push(p);return q}
+ function add(s,key){const q=copy(s);if(!q.seen.includes(key))q.seen.push(key);return q}
+ function world(x,y,a,points){const r=a*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return points.map(([u,v])=>[x+c*u-s*v,y+s*u+c*v]);}
+ function clip(poly,line,above){const out=[];for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length],a=above?p[1]<=line:p[1]>=line,b=above?q[1]<=line:q[1]>=line;if(a)out.push(p);if(a!==b){const t=(line-p[1])/(q[1]-p[1]);out.push([p[0]+(q[0]-p[0])*t,line]);}}return out;}
+ function area(p){return Math.abs(p.reduce((n,v,i)=>{const w=p[(i+1)%p.length];return n+v[0]*w[1]-w[0]*v[1]},0))/2;}
+ const local=[[-42,-56],[42,-56],[50,61],[-50,61]];
+ const full=area(local);
+ const fresh=()=>({x:174,y:145,a:0,gas:full,wet:false});
+ const press=l=>1+Math.max(0,l-TOP)*.00042;
+ function sim(prior,fit){
+  let {x,y,a,gas,wet}=prior;
+  const poly=world(x,y,a,local),paper=world(x,y,a,[[-29,-42],[-24,-23],[26,-24],[26,-42]]),mouth=poly.slice(2),edge=Math.min(...mouth.map(q=>q[1]));let lost=0;
+  const top=Math.min(...poly.map(q=>q[1])),bottom=Math.max(...poly.map(q=>q[1]));
+  let line=bottom;
+  const vent=world(x,y,a,[[0,-56]])[0];
+  if(edge<=TOP){
+   line=Math.max(top,Math.min(bottom,TOP));gas=area(clip(poly,line,true));
+  }else if((fit==='open'||fit==='tube')&&vent[1]<=TOP){
+   line=Math.max(top,Math.min(bottom,TOP));
+   const old=gas;gas=area(clip(poly,line,true));lost=Math.max(0,old-gas);
+  }else{
+   const lim=((fit==='open'||fit==='tube')?Math.min(edge,vent[1]):edge);
+   const cap=area(clip(poly,lim,true))*press(lim);
+   const old=gas;gas=Math.min(gas,cap);lost=Math.max(0,old-gas);
+   let lo=top,hi=bottom;
+   for(let k=0;k<24;k++){const p=(lo+hi)/2;if(area(clip(poly,p,true))*press(p)<gas)lo=p;else hi=p;}
+   line=(lo+hi)/2;
+  }
+  const wetPoly=clip(poly,line,false),water=area(wetPoly);
+  wet ||= water>25&&paper.some(q=>q[1]>line+1);
+  const intersections=[];
+  for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%4];if((p[1]-line)*(q[1]-line)<0)intersections.push([p[0]+(q[0]-p[0])*(line-p[1])/(q[1]-p[1]),line]);}
+  return {x,y,a,gas,wet,water,wetPoly,intersections,lost,edge,top,vent};
+ }
+ const safe=s=>s&&s.version===1&&Number.isFinite(s.actor)&&Array.isArray(s.parts)&&Array.isArray(s.seen)&&options.includes(s.fit)&&typeof s.handle==='boolean'&&typeof s.won==='boolean';
+ return {TOP,init,options,take,add,world,area,clip,fresh,sim,safe,full};
+})();
+if(typeof module!=='undefined')module.exports=AquaUltra;
+else window.AquaUltra=AquaUltra;

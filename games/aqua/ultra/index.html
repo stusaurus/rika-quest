@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ja">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>アクアクエスト｜ぬらしてはいけない古文書</title><link rel="stylesheet" href="ultra.css"><script src="quest-model.js" defer></script><script src="ultra.js" defer></script></head>
+<body><main>
+ <header><div><span class="rune" aria-hidden="true">◇</span><span>AQUA QUEST<small>アクアクエスト</small></span></div><button id="noteBtn" aria-expanded="false" aria-controls="notebook">はっけんノート <span id="count">0</span></button></header>
+ <section class="mission"><p>第一の神殿</p><h1>ぬらしてはいけない古文書</h1><p id="task">工房で道具を見つけよう。</p></section>
+ <section class="world" id="world" aria-label="ティラノンが歩く古代神殿">
+  <div class="temple" aria-hidden="true"></div><div class="rays" aria-hidden="true"></div>
+  <div class="fall fl" aria-hidden="true"></div><div class="fall fr" aria-hidden="true"></div><div class="ripples" aria-hidden="true"></div>
+  <svg class="footpath" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 Q140 20 235 32 T470 32 Q610 16 796 30L829 57Q493 90 0 76" fill="#22190e" opacity=".17"/></svg>
+  <button id="findCup" class="discovery" style="--x:16%;--y:47%" aria-label="コップをしらべる"><span aria-hidden="true">◈</span><b>コップ</b></button>
+  <button id="findPlug" class="discovery" style="--x:28%;--y:51%" aria-label="ふたの部品をしらべる"><span aria-hidden="true">◈</span><b>せん</b></button>
+  <button id="findTube" class="discovery" style="--x:42%;--y:55%" aria-label="チューブと取っ手をしらべる"><span aria-hidden="true">◈</span><b>空気の道具</b></button>
+  <button id="launch" class="discovery" style="--x:73%;--y:59%" aria-label="水そうを調べる"><span aria-hidden="true">◇</span><b>水そうへ</b></button>
+  <div class="actor" id="actor" data-state="idle" aria-label="ティラノン"><div class="oval"></div><img src="assets/tyranon-idle.webp" alt=""></div>
+  <button id="walkSurface" aria-label="この場所へ歩く" tabindex="-1"></button>
+  <span class="sceneHint" id="speech" role="status"></span>
+ </section>
+ <section class="bar"><button id="left" aria-label="左に歩く">◂</button><button id="right" aria-label="右に歩く">▸</button><button id="workshop" disabled>発明工房</button><button id="hint">ヒント</button><button id="reset">やり直す</button></section>
+ <aside class="panel" id="notebook" hidden><h2>はっけんノート</h2><ul id="findings"></ul><button data-close="notebook">閉じる</button></aside>
+ <section class="panel" id="bench" hidden><h2>発明工房</h2><p>部品をコップにつないで、水そうでためそう。</p><div class="inventory" id="parts"></div><div class="benchBottom"><button data-close="bench">戻る</button><button id="fromBench">水そうへ</button></div></section>
+ <section class="panel" id="experiment" hidden><div class="expHead"><h2>古文書の水そう</h2><button data-close="experiment">工房へ戻る</button></div>
+ <svg id="tank" viewBox="0 0 760 435" role="group" aria-label="コップをドラッグして水にしずめる実験">
+  <defs><linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#2ad2d2" stop-opacity=".58"/><stop offset="1" stop-color="#124367" stop-opacity=".95"/></linearGradient><linearGradient id="glass" x1="0" x2="1" y2="1"><stop stop-color="#bffaea" stop-opacity=".44"/><stop offset=".5" stop-color="#87d9e8" stop-opacity=".04"/><stop offset="1" stop-color="#a0e9ff" stop-opacity=".32"/></linearGradient></defs>
+  <rect x="23" y="56" width="714" height="345" rx="18" fill="#122e3b" fill-opacity=".68" stroke="#b9a477" stroke-width="6"/>
+  <path id="tankWater" d="M26 222Q98 215 170 222T316 222T462 222T606 222T734 222V395H26Z" fill="url(#ocean)" stroke="#a3fbf1" stroke-width="3"/>
+  <g id="bubbleFx" aria-hidden="true"></g>
+  <polygon id="insideWater" fill="#2096b6" opacity=".62"/>
+  <line id="boundary" stroke="#d5fff7" stroke-width="2" hidden/>
+  <g id="cup" role="button" tabindex="0" aria-label="古文書の入ったコップ">
+   <path d="M-50 61-42-54Q-39-61-28-61H28Q39-61 42-54L50 61" stroke="#d1f9f7" stroke-width="4" linejoin="round" fill="url(#glass)"/>
+   <path d="M-41 48-34-49Q-30-53-20-53M-52 61h104" fill="none" stroke="#fff" opacity=".49" stroke-width="3"/>
+   <g id="paper"><path d="M-29-42Q-35-27-24-23L26-24Q31-32 26-42Z" fill="#efd49d" stroke="#9b774b" stroke-width="2"/><path d="M-21-38h38m-38 6h29" stroke="#9c7550"/><circle cx="20" cy="-31" r="5" fill="#813f3b"/></g>
+   <path id="plugVisual" d="M-10-64H10l-4 9H-6Z" fill="#b98d59" stroke="#f1d1a1" hidden/>
+   <path id="tubeVisual" d="M0-62v-20q30-46 62-24v-18" fill="none" stroke="#d9ad64" stroke-width="6" hidden/>
+   <path id="handleVisual" d="M-22-63v-11q22-18 44 0v11" fill="none" stroke="#e9c17c" stroke-width="5" hidden/>
+   <rect x="-53" y="-65" width="106" height="132" fill="transparent" pointer-events="all"/>
+  </g>
+ </svg>
+ <div class="bar experimentBar"><button id="tiltL">左にかたむける</button><button id="tiltR">右にかたむける</button><button id="upright">まっすぐ</button><button id="lift">水から出す</button><button id="retry">古文書を入れ直す</button></div>
+ <p id="observation" role="status">コップをつかんで水へ。</p>
+ </section>
+</main></body></html>

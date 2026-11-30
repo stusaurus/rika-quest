@@ -1,0 +1,36 @@
+const A=require('node:assert/strict'),{readFileSync,mkdirSync}=require('node:fs'),{createServer}=require('node:http'),{join}=require('node:path');
+const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
+const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple.webp','assets/tyranon-idle.webp'];
+(async()=>{
+ const s=createServer((q,r)=>{
+  const n=q.url==='/ '?'index.html':q.url==='/'?'index.html':q.url.slice(1);
+  if(!names.includes(n)){r.writeHead(404);r.end();return;}
+  const types={html:'text/html',js:'text/javascript',css:'text/css',webp:'image/webp'};
+  r.setHeader('Content-Type',types[n.split('.').at(-1)]);r.end(readFileSync(join(__dirname,n)));
+ });
+ await new Promise(x=>s.listen(0,'127.0.0.1',x));const browser=await pw[process.env.ENGINE||'chromium'].launch();
+ try{for(const [width,height] of [[1280,900],[834,1112],[390,844]]){
+  const p=await browser.newPage({viewport:{width,height},hasTouch:width<900});const errors=[];p.on('pageerror',x=>errors.push(x.message));
+  await p.goto('http://127.0.0.1:'+s.address().port);const click=id=>p.locator('#'+id).click();
+  await p.locator('#actor img').evaluate(e=>e.decode());
+  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await click('noteBtn');A.match(await p.locator('#findings').textContent(),/まだ発見/);await click('noteBtn');
+  await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
+  await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
+  await click('findTube');await p.waitForFunction(()=>document.querySelector('#findTube').dataset.found==='true');
+  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'temple.png'),animations:'disabled'});}
+  await click('workshop');await p.locator('[data-part=plug]').click();await click('fromBench');
+  const tank=p.locator('#tank');
+  await tank.scrollIntoViewIfNeeded();
+  const [a,b]=await tank.evaluate(s=>[[174,145],[343,301]].map(([x,y])=>{const m=s.createSVGPoint();m.x=x;m.y=y;const d=m.matrixTransform(s.getScreenCTM());return [d.x,d.y]}));
+  if(width<900&&process.env.ENGINE==='chromium'){
+   const cd=await p.context().newCDPSession(p);await cd.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:a[0],y:a[1]}]});
+   for(let i=1;i<=17;i++)await cd.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:a[0]+(b[0]-a[0])*i/17,y:a[1]+(b[1]-a[1])*i/17}]});
+   await cd.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+  }else{await p.mouse.move(...a);await p.mouse.down();await p.mouse.move(...b,{steps:17});await p.mouse.up()}
+  await p.waitForFunction(()=>document.querySelector('#count').textContent==='1');A.match(await p.locator('#observation').textContent(),/水面/);
+  if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'tank.png'),animations:'disabled'});
+  await p.reload();await p.locator('#findPlug').waitFor();A.equal(await p.locator('#findPlug').getAttribute('data-found'),'true');A.equal(await p.locator('#count').textContent(),'1');
+  A.deepEqual(errors,[]);console.log(process.env.ENGINE,width,'exploration/parts/water drag/observation/save');await p.close();
+ }}finally{await browser.close();s.close();}
+})().catch(e=>{console.error(e);process.exit(1)});
