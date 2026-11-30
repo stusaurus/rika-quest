@@ -5,16 +5,24 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  try{for(const width of [834,390]){
   const p=await b.newPage({viewport:{width,height:width===834?1112:844},hasTouch:true});const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(pathToFileURL(join(__dirname,'mix.html')).href);
-  const e=id=>p.locator('#'+id),tap=id=>e(id).tap(),scene=e('mixroom');
+  const d=eng==='chromium'?await p.context().newCDPSession(p):null;
+  const e=id=>p.locator('#'+id),scene=e('mixroom');
+  const send=(type,coords)=>d.send('Input.dispatchTouchEvent',{type,touchPoints:coords});
+  const tap=async id=>{
+   if(!d||id==='nextFromMix'||id==='reset6')return e(id).tap();
+   await e(id).scrollIntoViewIfNeeded();
+   const z=await e(id).boundingBox();if(!z)throw Error('No tap target: '+id);
+   await send('touchStart',[{x:z.x+z.width/2,y:z.y+z.height/2}]);await send('touchEnd',[]);
+  };
   const shot=async n=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'.png'),animations:'disabled'});}};
   A.equal(await scene.getAttribute('data-ready'),'true');A.equal(await e('nextFromMix').isVisible(),false);
   await tap('handle6');await tap('handle6');A.match(await e('note6').textContent(),/空気が入った/);A.equal(await e('liquid6').isVisible(),false);
   await tap('handle6');A.equal(await e('handle6').getAttribute('aria-pressed'),'true');await scene.scrollIntoViewIfNeeded();
   const [u,v]=await scene.evaluate(s=>[[310,124],[208,239]].map(([x,y])=>{const q=s.createSVGPoint();q.x=x;q.y=y;const c=q.matrixTransform(s.getScreenCTM());return [c.x,c.y]}));
   if(eng==='chromium'){
-   const d=await p.context().newCDPSession(p);await d.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:u[0],y:u[1]}]});
-   for(let i=1;i<=16;i++)await d.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:u[0]+(v[0]-u[0])*i/16,y:u[1]+(v[1]-u[1])*i/16}]});
-   await d.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await d.detach();
+   await send('touchStart',[{x:u[0],y:u[1]}]);
+   for(let i=1;i<=16;i++)await send('touchMove',[{x:u[0]+(v[0]-u[0])*i/16,y:u[1]+(v[1]-u[1])*i/16}]);
+   await send('touchEnd',[]);
   }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps:16});await p.mouse.up();}
   A.equal(await e('grip6').getAttribute('aria-valuetext'),'水');
   A.equal(await e('handle6').getAttribute('aria-pressed'),'true','drag must never release the bulb');
