@@ -8,7 +8,7 @@ const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple
   const types={html:'text/html',js:'text/javascript',css:'text/css',webp:'image/webp'};
   r.setHeader('Content-Type',types[n.split('.').at(-1)]);r.end(readFileSync(join(__dirname,n)));
  });
- await new Promise(x=>s.listen(0,'127.0.0.1',x));const browser=await pw[process.env.ENGINE||'chromium'].launch();
+ await new Promise(x=>s.listen(0,'127.0.0.1',x));const browser=await pw[process.env.ENGINE||'chromium'].launch(process.env.ULTRA_BROWSER_PATH?{executablePath:process.env.ULTRA_BROWSER_PATH}:{});
  try{for(const [width,height] of [[1280,900],[834,1112],[390,844]]){
   const p=await browser.newPage({viewport:{width,height},hasTouch:width<900});const errors=[];p.on('pageerror',x=>errors.push(x.message));
   await p.goto('http://127.0.0.1:'+s.address().port);const click=id=>p.locator('#'+id).click();

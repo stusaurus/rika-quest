@@ -121,7 +121,7 @@ function lab(record=true,settle=false){
  $('plugVisual').toggleAttribute('hidden',!['plug','tape'].includes(st.fit));$('plugVisual').setAttribute('fill',st.fit==='tape'?'#dbb575':'#bb895b');
  $('tubeVisual').toggleAttribute('hidden',st.fit!=='tube');$('handleVisual').toggleAttribute('hidden',!st.handle);
  const shallow=r.edge>M.TOP+10;
- $('tank').dataset.wet=String(r.wet);$('tank').dataset.matched=String(!!st.matched);
+ $('tank').dataset.wet=String(r.wet);
  if(record){
   if(r.edge>M.TOP+2&&r.gas<M.full*.78&&r.water>M.full*.1)st=M.add(st,'escape');
   if(r.lost>M.full*.012&&r.exit[1]>M.TOP+2)puff();
@@ -133,6 +133,7 @@ function lab(record=true,settle=false){
   }
   display();save();
  }
+ $('tank').dataset.matched=String(!!st.matched);
  $('dockLight').setAttribute('fill',st.won?'#e8f7b2':'#cfa95b');
  $('observation').textContent=st.won?'古文書はぬれていない。扉の印がひかった！':r.wet?'古文書がぬれた。何がコップの中に入った？':shallow?(st.matched?'同じ深さでくらべられた。奥の印を目指そう。':'コップの中の水面を見てみよう。'):'コップをつかんで水へ。';
 }
