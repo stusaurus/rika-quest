@@ -3,27 +3,29 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
 const {createServer}=require('node:http');
 const {readFileSync,mkdirSync}=require('node:fs');
 const {join}=require('node:path');
+const {pathToFileURL}=require('node:url');
 const {playStage3}=require('./stage3-scenario.cjs');
 (async()=>{
 const server=createServer((q,r)=>{
- const files={'/':'index.html','/index.html':'index.html','/motion.js':'motion.js','/stage2.html':'stage2.html','/stage2.js':'stage2.js','/stage2.css':'stage2.css','/stage2-model.js':'stage2-model.js','/stage3.html':'stage3.html','/stage3.js':'stage3.js','/stage3-model.js':'stage3-model.js','/stage4-model.js':'stage4-model.js','/stage4.js':'stage4.js','/stage4.html':'stage4.html','/stage4.css':'stage4.css','/stage5-model.js':'stage5-model.js','/stage5.js':'stage5.js','/stage5.html':'stage5.html','/stage5.css':'stage5.css','/stage6-model.js':'stage6-model.js','/stage6.html':'stage6.html','/stage6.css':'stage6.css','/stage6.js':'stage6.js'},file=files[q.url];
+ const files={'/':'index.html','/index.html':'index.html','/motion.js':'motion.js','/stage2.html':'stage2.html','/stage2.js':'stage2.js','/stage2.css':'stage2.css','/stage2-model.js':'stage2-model.js','/stage3.html':'stage3.html','/stage3.js':'stage3.js','/stage3-model.js':'stage3-model.js','/stage4-model.js':'stage4-model.js','/stage4.js':'stage4.js','/stage4.html':'stage4.html','/stage4.css':'stage4.css','/stage5-model.js':'stage5-model.js','/stage5.js':'stage5.js','/stage5.html':'stage5.html','/stage5.css':'stage5.css','/stage6-model.js':'stage6-model.js','/stage6.html':'stage6.html','/stage6.css':'stage6.css','/stage6.js':'stage6.js','/stage7-model.js':'stage7-model.js','/stage7.html':'stage7.html','/stage7.css':'stage7.css','/stage7.js':'stage7.js'},file=files[q.url];
  if(!file){r.writeHead(404);r.end();return}
  r.setHeader('Content-Type',file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.css')?'text/css; charset=utf-8':'application/javascript');
  r.end(readFileSync(join(__dirname,file)));
 });
 await new Promise(ok=>server.listen(0,'127.0.0.1',ok));
 try{
+ const offline=process.env.AQUA_FILE_PREVIEW==='1';
  const types=process.env.ENGINES?.split(',')||['chromium','webkit'];
  for(const engine of types){
  const args=engine==='chromium'&&process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}; 
  const b=await pw[engine].launch(args);
  try{
- for(const [width,height] of [[1280,900],[834,1112],[390,844]]){
+ for(const [width,height] of (offline?[[834,1112]]:[[1280,900],[834,1112],[390,844]])){
  const p=await b.newPage({viewport:{width,height},hasTouch:width<900});
  if(width===390)await p.emulateMedia({reducedMotion:'reduce'});
  const touch=width<900&&engine==='chromium'?await p.context().newCDPSession(p):null;
  const errors=[];p.on('pageerror',x=>errors.push(x.message));
- await p.goto('http://127.0.0.1:'+server.address().port);
+ await p.goto(offline?pathToFileURL(join(__dirname,'index.html')).href:'http://127.0.0.1:'+server.address().port);
  const pose=()=>p.locator('#cupLocal').evaluate(n=>[...n.getAttribute('transform').matchAll(/-?\d+(?:\.\d+)?/g)].map(x=>+x[0]));
  async function drag(x,y,steps=1){
  await p.locator('#scene').scrollIntoViewIfNeeded();
@@ -140,7 +142,7 @@ try{
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await capture('reset');
  A.deepEqual(errors,[]);
- console.log(engine,width,'same-depth captured pair, plug drag/cancel/keyboard, six-stage route, air chamber, lift, switches, drain, bulb and mixing, wrong try/save/reset PASS',touch?'(CDP touch drag)':'(mouse drag)');
+ console.log(engine,width,'same-depth captured pair, plug drag/cancel/keyboard, seven-stage route, air chamber, lift, switches, drain, bulb, mixing and city restoration, wrong try/save/reset PASS',offline?'file URL':'HTTP',touch?'(CDP touch drag)':'(mouse drag)');
  await p.close();
  }
  }finally{await b.close()}

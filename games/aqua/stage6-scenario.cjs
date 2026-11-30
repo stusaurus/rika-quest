@@ -1,4 +1,5 @@
 const A=require('node:assert/strict');
+const {playStage7}=require('./stage7-scenario.cjs');
 async function playStage6({p,swipe,capture,width}){
  await p.waitForURL('**/stage6.html');await p.locator('#pipette6').waitFor({state:'visible'});
  const q=n=>p.locator('#recipe6').getAttribute('data-'+n).then(Number);
@@ -28,6 +29,10 @@ async function playStage6({p,swipe,capture,width}){
  await capture('stage6-rune');
  await p.reload();await p.locator('#mixWin').waitFor({state:'visible'});
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+ await p.locator('#next7').click();
+ await playStage7({p,swipe,capture,width});
+ await p.locator('a.brand').click();await p.waitForURL('**/stage6.html');
+ await p.locator('#mixWin').waitFor({state:'visible'});A.equal(await q('amber'),2);
  await p.locator('#reset6').click();A.equal(await q('blue'),0);A.equal(await p.locator('#mixWin').isHidden(),true);
 }
 module.exports={playStage6};
