@@ -32,12 +32,12 @@ button:focus-visible{outline:3px solid #f9de98;outline-offset:3px}button:hover{f
 @media(max-width:650px){main{padding:6px}.world{aspect-ratio:4/3}.temple{background-size:100% 100%}.actor{width:28%}.bar button,.discovery{font-size:.75rem}.discovery{padding-inline:4px}.discovery b{font-size:.7rem}.panel{padding:9px}.panel p{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 .closeup .world,.closeup .world+.bar{display:none}.closeup .panel{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
-#bench{background:linear-gradient(100deg,#30241bf0,#193b41e6),url("assets/temple.webp") 15% 54%/cover}
+#bench{background:linear-gradient(115deg,#31251e,#15333a)}
 .inventory{position:relative;z-index:4}.inventory button{touch-action:none;user-select:none;position:relative}.inventory button:active{z-index:3;cursor:grabbing}
-.benchScene{height:clamp(175px,25vh,255px);position:relative;display:grid;place-items:center;border:1px solid #967451;border-radius:12px;margin:11px 0;background:radial-gradient(ellipse at 50% 70%,#547369 1%,#2a3e36d2 45%,#271c12de 90%),url("assets/temple.webp") left center/cover}
+.benchScene{height:clamp(212px,35vh,365px);position:relative;display:grid;place-items:center;border:1px solid #967451;border-radius:12px;margin:11px 0;background:url("assets/workbench.webp") center center/cover,linear-gradient(145deg,#39271b,#163638)}
 .benchCup{height:100%;width:auto;max-width:100%;display:block}
 .socket{position:absolute;top:24%;padding:5px 7px;border:2px dashed #e1bd68;background:#222c25e8;font-size:clamp(.7rem,2vw,.86rem)}
-.socket.port{left:calc(50% - 46px)}.socket.grip{left:calc(50% + 62px);top:36%}
+.socket.port{left:50%;transform:translateX(-50%);top:15%}.socket.grip{left:calc(50% + clamp(56px,13%,117px));top:36%}
 #bench[data-drag] .socket{outline:2px solid #ffdb8e;outline-offset:4px}
 .socket[data-fit=plug],.socket[data-fit=tape],.socket[data-fit=tube]{border-style:solid;background:#43553d}
 #experiment{background:linear-gradient(135deg,#112935f0,#102c38fc),url("assets/temple.webp") 82% 54%/cover}
@@ -60,3 +60,13 @@ button:focus-visible{outline:3px solid #f9de98;outline-offset:3px}button:hover{f
 .restored #dockLight{filter:drop-shadow(0 0 10px #fcf6a5);animation:rune-light 1.2s ease-in-out infinite alternate}
 .world.restored .rays{opacity:.95;background:conic-gradient(from 135deg at 64% -1%,transparent 0deg,#ffe99990 17deg,#ffe99918 33deg,transparent 45deg)}
 @keyframes rune-light{to{r:10;opacity:.76}}@keyframes restored-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+.benchCup{filter:drop-shadow(0 9px 12px #142217bd);pointer-events:none}
+.inventory button{display:flex;align-items:center;gap:8px;box-shadow:inset 0 1px 0 #ffe09d26,0 3px 5px #111a17}
+.partIcon{display:block;position:relative;width:21px;height:17px;pointer-events:none;filter:drop-shadow(0 2px 1px #020f10)}
+[data-part=open] .partIcon{clip-path:polygon(0 80%,19% 67%,71% 13%,92% 10%,100% 32%,32% 85%);background:linear-gradient(141deg,#fff0bb,#a0b4a3 57%,#c58442 60%,#ffe1a1)}
+[data-part=plug] .partIcon{clip-path:polygon(3% 7%,97% 7%,77% 88%,23% 88%);background:linear-gradient(0deg,#64432a,#bd8a51 24%,#d3a674 65%,#faf0c2 71%,#97623f 88%)}
+[data-part=tape] .partIcon{border:5px solid #d0a470;border-top-color:#f6d8a2;border-radius:50%;box-shadow:inset 0 0 3px #3a1b14;background:#152f36}
+[data-part=tube] .partIcon{border:4px double #e0ae68;border-top-left-radius:14px;border-bottom-right-radius:13px;border-right-color:transparent;border-bottom-color:transparent;transform:rotate(-25deg)}
+[data-part=handle] .partIcon{width:17px;margin-inline:2px;border:3px solid #b4834d;border-top-color:#f7d693;border-bottom-color:#f1c583;border-radius:4px 8px 8px 4px}
+@media(max-width:480px){.socket.grip{left:calc(50% + 50px)}.inventory button{padding-inline:8px;gap:5px}}

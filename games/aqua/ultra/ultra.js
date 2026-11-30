@@ -60,12 +60,12 @@ for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>{
 };
 let chosen=null,partDrag=null;
 const partLabels={open:'穴をあける',plug:'せん',tape:'テープ',tube:'チューブ',handle:'取っ手'};
-const glyphs={open:'✦',plug:'◉',tape:'◎',tube:'∿',handle:'Ω'};
 const benchHint=text=>$('benchHint').textContent=text;
 function benchDraw(){
  const elems=[['open',partLabels.open],...['plug','tape','tube','handle'].filter(i=>st.parts.includes(i)).map(i=>[i,labels[i]])];
  $('parts').replaceChildren(...elems.map(([id,label])=>{
-  const b=document.createElement('button');b.textContent=glyphs[id]+' '+label;b.dataset.part=id;b.setAttribute('aria-pressed',String(chosen===id));
+  const b=document.createElement('button'), icon=document.createElement('span');
+  icon.className='partIcon';icon.setAttribute('aria-hidden','true');b.append(icon,label);b.dataset.part=id;b.setAttribute('aria-pressed',String(chosen===id));
   b.onclick=()=>{chosen=id;benchDraw();benchHint('金色の場所を選ぼう。');$('parts').querySelector('[data-part="'+chosen+'"]')?.focus();};
   b.onpointerdown=e=>{if(e.button!==0||partDrag)return;partDrag={id,eid:e.pointerId,x:e.clientX,y:e.clientY,drag:false};b.setPointerCapture(e.pointerId);};
   b.onpointermove=e=>{if(!partDrag||e.pointerId!==partDrag.eid)return;partDrag.drag ||=Math.hypot(e.clientX-partDrag.x,e.clientY-partDrag.y)>10;if(!partDrag.drag)return;$('bench').dataset.drag=id;b.style.transform='translate('+Math.min(80,Math.max(-80,e.clientX-partDrag.x))+'px, '+Math.min(100,Math.max(-100,e.clientY-partDrag.y))+'px)';};

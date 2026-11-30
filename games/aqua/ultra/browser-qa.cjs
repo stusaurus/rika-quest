@@ -1,6 +1,6 @@
 const A=require('node:assert/strict'),{readFileSync,mkdirSync}=require('node:fs'),{createServer}=require('node:http'),{join}=require('node:path');
 const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
-const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple.webp','assets/tyranon-idle.webp','assets/tyranon-walk.webp','assets/lab-alcove.webp'];
+const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple.webp','assets/tyranon-idle.webp','assets/tyranon-walk.webp','assets/lab-alcove.webp','assets/workbench.webp'];
 (async()=>{
  const s=createServer((q,r)=>{
   const n=q.url==='/ '?'index.html':q.url==='/'?'index.html':q.url.slice(1);
