@@ -9,7 +9,34 @@ try{const q=JSON.parse(localStorage.getItem(K));if(M.safe(q))st=q;}catch{}
 target=st.actor;
 if(!st.trials){st.trials=[];st.seen=st.seen.filter(q=>q!=='repair');st.won=false;}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
-const actorState=s=>$('actor').dataset.state=s;const say=s=>$('speech').textContent=s;
+let poseTimer=0,wetReaction=false,ac=null,audio=false;
+try{audio=localStorage.getItem(K+'.audio')==='on'}catch{}
+function showSound(){
+ $('sound').textContent=audio?'音：入':'音：切';$('sound').setAttribute('aria-pressed',String(audio));
+ const label=audio?'効果音を消す':'効果音をつける';$('sound').setAttribute('aria-label',label);$('sound').title=label;
+}
+function enableAudio(){
+ if(!audio)return;
+ try{const Audio=window.AudioContext||window.webkitAudioContext;if(!ac&&Audio)ac=new Audio();if(ac?.state==='suspended')ac.resume().catch(()=>{});}catch{}
+}
+function cue(name){
+ if(!audio||ac?.state!=='running')return;
+ const sequence={item:[659,784],win:[392,523.25,659.25,783.99,1046.50]}[name];if(!sequence)return;
+ try{
+  sequence.forEach((hz,i)=>{const t=ac.currentTime+i*(name==='win'?.11:.055),o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=hz;
+   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(name==='win'?.047:.032,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+.23);
+   o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.24);});
+ }catch{}
+}
+$('sound').onclick=()=>{audio=!audio;try{localStorage.setItem(K+'.audio',audio?'on':'off')}catch{}showSound();if(audio){enableAudio();setTimeout(()=>cue('item'),100);}};
+document.addEventListener('pointerdown',enableAudio,{passive:true});document.addEventListener('keydown',enableAudio);
+showSound();
+function actorState(s){
+ clearTimeout(poseTimer);
+ $('actor').dataset.state=s;
+ if(['inspect','surprise','delight'].includes(s))poseTimer=setTimeout(()=>{if($('actor').dataset.state===s)$('actor').dataset.state='idle'},s==='delight'?1750:1450);
+}
+const say=s=>$('speech').textContent=s;
 function display(){
  $('actor').style.setProperty('--at',st.actor+'%');
  for(const [id,key] of [['findCup','cup'],['findPlug','plug'],['findTube','tube']]){
@@ -36,7 +63,7 @@ function discover(at,parts){
  walk(at,()=>{
   const newParts=parts.filter(p=>!st.parts.includes(p));
   for(const p of parts)st=M.take(st,p);
-  actorState(newParts.length?'delight':'inspect');
+  actorState(newParts.length?'delight':'inspect');if(newParts.length)cue('item');
   say(newParts.length?newParts.map(p=>labels[p]).join('、')+'を見つけた！':'ここはもう調べたよ。');
   display();save();
  });
@@ -58,6 +85,7 @@ $('noteBtn').onclick=()=>panel('notebook',$('notebook').hidden);
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>{
  const n=b.dataset.close;
  panel(n,false);if(n==='experiment')openBench();
+ if(n==='bench'&&wetReaction){wetReaction=false;actorState('surprise');say('古文書がぬれた。水はどこから入ったかな？');}
 };
 let chosen=null,partDrag=null;
 const partLabels={open:'穴をあける',plug:'せん',tape:'テープ',tube:'チューブ',handle:'取っ手'};
@@ -105,7 +133,7 @@ function startTank(){if(!st.parts.includes('cup'))return;panel('bench',false);pa
 $('returnTemple').onclick=()=>{panel('experiment',false);panel('bench',false);say('水路に光がもどった！');actorState('delight');$('launch').focus()};
 $('workshop').onclick=openBench;$('fromBench').onclick=startTank;$('launch').onclick=()=>walk(73,startTank);
 $('hint').onclick=()=>say(!st.parts.length?'工房の印をタップしてみよう。':$('experiment').hidden?'見つけた部品は発明工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
-$('reset').onclick=()=>{if(!window.confirm('第1の神殿をやり直す？'))return;cancelAnimationFrame(frame);frame=0;callback=null;st=M.init();r=M.fresh();gateReadyAt=0;say('');for(const i of ['notebook','experiment','bench'])panel(i,false);display();try{localStorage.removeItem(K)}catch{}};
+$('reset').onclick=()=>{if(!window.confirm('第1の神殿をやり直す？'))return;cancelAnimationFrame(frame);frame=0;callback=null;st=M.init();r=M.fresh();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);display();try{localStorage.removeItem(K)}catch{}};
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
 function puff(){
  if(reduced.matches)return;
@@ -129,13 +157,14 @@ function lab(record=true,settle=false){
  const shallow=r.edge>M.TOP+10;
  $('tank').dataset.wet=String(r.wet);
  if(record){
+  if(r.wet)wetReaction=true;
   if(r.edge>M.TOP+2&&r.gas<M.full*.78&&r.water>M.full*.1)st=M.add(st,'escape');
   if(r.lost>M.full*.012&&r.exit[1]>M.TOP+2)puff();
   if(shallow&&r.water<M.full*.14&&!r.wet)st=M.add(st,'pocket');
   if(settle)st=M.trial(st,r);
   if(st.matched&&!st.won&&r.x>598&&r.y>255&&Math.abs(r.a)<15&&!r.wet&&st.seen.includes('pocket')&&st.seen.includes('escape')&&['plain','plug','tape'].includes(st.fit)){
    if(st.repair)st=M.add(st,'repair');
-   st.won=true;gateReadyAt=performance.now()+(reduced.matches?0:900);say('神殿に光がもどった！');
+   st.won=true;wetReaction=false;cue('win');gateReadyAt=performance.now()+(reduced.matches?0:900);say('神殿に光がもどった！');
   }
   display();save();
  }

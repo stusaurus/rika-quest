@@ -1,6 +1,6 @@
-const A=require('node:assert/strict'),{readFileSync,mkdirSync}=require('node:fs'),{createServer}=require('node:http'),{join}=require('node:path');
+const A=require('node:assert/strict'),{readFileSync,mkdirSync}=require('node:fs'),{createServer}=require('node:http'),{join}=require('node:path'),{pathToFileURL}=require('node:url');
 const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
-const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple.webp','assets/tyranon-idle.webp','assets/tyranon-walk.webp','assets/lab-alcove.webp','assets/workbench.webp'];
+const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple.webp','assets/tyranon-idle.webp','assets/tyranon-walk.webp','assets/lab-alcove.webp','assets/workbench.webp','assets/tyranon-react.webp'];
 (async()=>{
  const s=createServer((q,r)=>{
   const n=q.url==='/ '?'index.html':q.url==='/'?'index.html':q.url.slice(1);
@@ -9,16 +9,21 @@ const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple
   r.setHeader('Content-Type',types[n.split('.').at(-1)]);r.end(readFileSync(join(__dirname,n)));
  });
  await new Promise(x=>s.listen(0,'127.0.0.1',x));const browser=await pw[process.env.ENGINE||'chromium'].launch(process.env.ULTRA_BROWSER_PATH?{executablePath:process.env.ULTRA_BROWSER_PATH}:{});
- try{for(const [width,height] of [[1280,900],[834,1112],[390,844]]){
+ try{for(const [width,height,offline] of [[1280,900,false],[834,1112,false],[390,844,false],[834,1112,true]]){
   const p=await browser.newPage({viewport:{width,height},hasTouch:width<900});const errors=[];p.on('pageerror',x=>errors.push(x.message));
-  await p.goto('http://127.0.0.1:'+s.address().port);const click=id=>p.locator('#'+id).click();
+  await p.goto(offline?pathToFileURL(join(__dirname,'index.html')).href:'http://127.0.0.1:'+s.address().port);const click=id=>p.locator('#'+id).click();
+  A.equal(await p.locator('#sound').getAttribute('aria-pressed'),'false');
+  await click('sound');A.equal(await p.locator('#sound').getAttribute('aria-pressed'),'true');await click('sound');
+  A.equal(await p.locator('#sound').getAttribute('aria-pressed'),'false');
   await p.locator('#actor img').evaluate(e=>e.decode());
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await click('noteBtn');A.match(await p.locator('#findings').textContent(),/まだ発見/);await click('noteBtn');
   await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
   await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
   await click('findTube');await p.waitForFunction(()=>document.querySelector('#findTube').dataset.found==='true');
-  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'temple.png'),animations:'disabled'});}
+  if(width===834&&!offline&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'temple.png'),animations:'disabled'});}
+  await p.waitForFunction(()=>document.querySelector('#actor').dataset.state==='delight');
+  A.match(await p.locator('.reactionSprite').evaluate(e=>getComputedStyle(e).backgroundPosition),/^100%\s/);
   await click('workshop');
   await p.locator('[data-part=plug]').click();await click('socket-port');A.match(await p.locator('#benchHint').textContent(),/まだない/);
   await p.locator('[data-part=open]').click();await click('socket-port');A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
@@ -27,7 +32,7 @@ const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple
    await p.mouse.move(a.x+a.width/2,a.y+a.height/2);await p.mouse.down();await p.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:18});await p.mouse.up();
   }else{await p.locator('[data-part=plug]').click();await click('socket-port');}
   await p.waitForFunction(()=>document.getElementById('socket-port').dataset.fit==='plug');
-  if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bench.png'),animations:'disabled'});
+  if(width===834&&!offline&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bench.png'),animations:'disabled'});
   await click('fromBench');
   const tank=p.locator('#tank');
   await tank.scrollIntoViewIfNeeded();
@@ -41,7 +46,7 @@ const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple
     await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
    }else{await p.mouse.move(...a);await p.mouse.down();await p.mouse.move(...b,{steps});await p.mouse.up();}
   }
-  const shot=async name=>{if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,name+'.png'),animations:'disabled'});};
+  const shot=async name=>{if(width===834&&!offline&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,name+'.png'),animations:'disabled'});};
   async function fit(id){
    await p.locator('[data-close=experiment]').click();
    await p.locator('[data-part='+id+']').click();
@@ -76,12 +81,13 @@ const names=['index.html','ultra.css','ultra.js','quest-model.js','assets/temple
   await shot('restored');
   await click('returnTemple');A.match(await p.locator('#speech').textContent(),/水路に光/);
   A.ok(await p.locator('#world').evaluate(x=>x.classList.contains('restored')));
+  A.equal(await p.locator('#actor').getAttribute('data-state'),'delight');
   await shot('temple-awakens');
   await p.reload();await p.locator('#findPlug').waitFor();A.equal(await p.locator('#findPlug').getAttribute('data-found'),'true');A.equal(await p.locator('#count').textContent(),'3');
   A.match(await p.locator('#task').textContent(),/古文書を守れた/);
   await click('noteBtn');A.match(await p.locator('#findings').textContent(),/同じ深さ/);await click('noteBtn');
   p.once('dialog',d=>d.accept());await click('reset');await p.reload();
   A.equal(await p.locator('#findPlug').getAttribute('data-found'),'false');A.equal(await p.locator('#count').textContent(),'0');
-  A.deepEqual(errors,[]);console.log(process.env.ENGINE,width,'exploration/assembly, fair comparison, wall collision, wet failure, dry route, notes, save and reset');await p.close();
+  A.deepEqual(errors,[]);console.log(process.env.ENGINE,width,offline?'file':'http','exploration/assembly, fair comparison, wall collision, wet failure, dry route, notes, save and reset');await p.close();
  }}finally{await browser.close();s.close();}
 })().catch(e=>{console.error(e);process.exit(1)});

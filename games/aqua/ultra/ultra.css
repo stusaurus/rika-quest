@@ -82,3 +82,17 @@ button:focus-visible{outline:3px solid #f9de98;outline-offset:3px}button:hover{f
 .world.restored .templeAwake{opacity:.84;animation:awaken 2.5s ease-out both}
 @keyframes awaken{0%{opacity:.05;transform:scale(.86)}62%{opacity:1}100%{opacity:.84;transform:scale(1)}}
 @media(max-width:480px){#tiltWheel .dial-hit{r:50}}
+
+header .headerControls{gap:6px;justify-content:flex-end;letter-spacing:0}
+#sound{padding-inline:9px;font-size:.82rem;color:#c8d8cc}
+#sound[aria-pressed=true]{color:#ffe5a2;border-color:#e4c280}
+.reactionSprite{position:absolute;inset:0;display:none;background:url("assets/tyranon-react.webp") 0 0/300% 100% no-repeat;transform-origin:50% 89%;transform:scaleX(var(--face,1));filter:drop-shadow(0 3px 6px #102019b6)}
+.actor:is([data-state=inspect],[data-state=surprise],[data-state=delight]) .reactionSprite{display:block}
+.actor:is([data-state=inspect],[data-state=surprise],[data-state=delight]) img{visibility:hidden}
+.actor[data-state=inspect] .reactionSprite{background-position:0 0;animation:peek .68s ease-out}
+.actor[data-state=surprise] .reactionSprite{background-position:50% 0;animation:surprise .43s ease-out}
+.actor[data-state=delight] .reactionSprite{background-position:100% 0;animation:joy .52s ease-out}
+@keyframes surprise{36%{transform:scaleX(var(--face,1)) rotate(-8deg) translateY(-5%)}}
+.silt{pointer-events:none;opacity:.35;animation:silt-drift 5s ease-in-out infinite alternate}
+@keyframes silt-drift{to{transform:translate(12px,-7px);opacity:.61}}
+@media(max-width:480px){header>div:first-child{gap:6px;letter-spacing:.07em;font-size:.75rem}.headerControls button{font-size:.78rem;padding-inline:7px}}
