@@ -873,7 +873,30 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await drag([343,301],[386,301]);
    A.equal(await trace.isVisible(),false,'old port witness must not follow a later motion without new observed loss');
    await click('backWorkshop');await p.locator('[data-part=plug]').click();await click('socket-port');
-   await click('fromBench');await p.locator('#experiment').waitFor();await drag([174,145],[343,301]);
+   await click('fromBench');await p.locator('#experiment').waitFor();
+   if(width===834){
+    // Rotate the actual circular control by about 3°, not a scripted save
+    // edit. A small angle is still a recorded trial but not a fair A/B.
+    const [centre,dial]=await p.evaluate(()=>['cup','tiltWheel'].map(id=>{
+     const m=document.getElementById(id).transform.baseVal.getItem(0).matrix;
+     return [m.e,m.f];
+    }));
+    const a=3*Math.PI/180,dx=dial[0]-centre[0],dy=dial[1]-centre[1];
+    await drag(dial,[centre[0]+dx*Math.cos(a)-dy*Math.sin(a),centre[1]+dx*Math.sin(a)+dy*Math.cos(a)],4);
+    A.ok(Math.abs(Number(await p.locator('#tiltWheel').getAttribute('aria-valuenow'))-3)<=1);
+    await drag([174,145],[343,301]);
+    A.equal(await tank.getAttribute('data-wet'),'false');
+    await click('noteBtn');await p.locator('#pairReview').waitFor();
+    A.match(await p.locator('#pairLimits').textContent(),/向きも少しちがう/);
+    A.equal(await p.locator('#pairLimits').isVisible(),true);
+    const first=await p.evaluate(()=>AquaUltra.repairComparison(JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).trials));
+    A.ok(first.angle==='changed'&&!first.controlled&&Math.abs(first.dry.angle)>1,JSON.stringify(first));
+    if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'comparison-angle-confound-834.png'),animations:'disabled'});
+    await click('noteBtn');await p.locator('#tiltWheel').focus();await p.keyboard.press('Home');
+    A.equal(await p.locator('#tiltWheel').getAttribute('aria-valuenow'),'0');
+    const straight=await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).trials.filter(t=>t.kind==='dry').map(t=>t.angle));
+    A.ok(straight.includes(0)&&straight.some(a=>Math.abs(a)>1),JSON.stringify(straight));
+   }else await drag([174,145],[343,301]);
    A.equal(await tank.getAttribute('data-wet'),'false');
    A.equal(await trace.isVisible(),false);
    A.equal(await tank.getAttribute('data-matched'),'true');

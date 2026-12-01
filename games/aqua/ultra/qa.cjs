@@ -203,3 +203,22 @@ test('contact witness uses the real interior waterline even when tilted, and cle
  const lifted=M.sim({...early,y:145},'open');
  A.equal(lifted.wet,true);A.equal(M.paperContact(lifted),null);
 });
+
+test('dry and wet at different angles cannot pass as a one-variable comparison',()=>{
+ const p={...M.fresh(),x:343,y:301,a:0};
+ const straight=M.trial({...M.init(),fit:'open'},M.sim(p,'open'));
+ const angled={...p,a:3};
+ const both=M.trial({...straight,fit:'open'},M.sim(angled,'open'));
+ A.deepEqual(both.trials.map(t=>t.angle),[0,3]);
+ const dry=M.trial({...both,fit:'plug'},M.sim(p,'plug'));
+ const fair=M.repairComparison(dry.trials);
+ A.equal(fair.angle,'same');A.equal(fair.wet.angle,0);A.equal(fair.controlled,true);
+ const conflict=M.repairComparison(dry.trials.filter(t=>t.kind==='dry'||t.angle===3));
+ A.equal(conflict.angle,'changed');A.equal(conflict.controlled,false);
+ const old=dry.trials.map(({angle,...t})=>t);
+ A.equal(M.repairComparison(old).angle,'same');
+ A.equal(M.repairComparison(old).controlled,true);
+ const textOnly=old.map(({view,...t})=>t);
+ A.equal(M.repairComparison(textOnly).angle,'unknown');
+ A.equal(M.repairComparison(textOnly).controlled,false);
+});

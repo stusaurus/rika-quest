@@ -114,17 +114,33 @@ const AquaUltra=(()=>{
   }
   return {...pos,lost:loss,blocked:false,contact:null};
  }
+ // Recover the angle of a legacy observation only from two intact,
+ // independent horizontal edges of the saved rigid cup silhouette.
+ function measuredAngle(t){
+  if(Number.isFinite(t?.angle)&&Math.abs(t.angle)<=4)return t.angle;
+  const e=t?.view?.edge;
+  if(!Array.isArray(e)||e.length!==8||!e.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))return null;
+  function tilt(i,j,length){
+   const dx=e[j][0]-e[i][0],dy=e[j][1]-e[i][1];
+   return Math.abs(Math.hypot(dx,dy)-length)<=.04&&dx>0?Math.atan2(dy,dx)*180/Math.PI:null;
+  }
+  const a=tilt(3,4,68),b=tilt(0,7,104);
+  return a!==null&&b!==null&&Math.abs(a-b)<=.025&&Math.abs(a)<=4.02?a:null;
+ }
  // Compare like with like: upright, submerged at nearly the same depth, and beside the gauge.
  function trial(st,r) {
   if(r.blocked||r.x<272||r.x>395||Math.abs(r.a)>4||r.top<TOP+9||r.y>320)return st;
   const kind=['plug','tape','plain'].includes(st.fit)&&!r.wet&&r.water<full*.14?'dry':
    ['open','tube'].includes(st.fit)&&r.wet&&r.water>full*.75?'wet':null;
   if(!kind)return st;
-  const handle=st.handle===true;
-  const sameSetup=t=>t.kind===kind&&t.fit===st.fit&&(typeof t.handle!=='boolean'||t.handle===handle)&&Math.abs(t.depth-r.y)<=1;
+  const handle=st.handle===true,angle=Math.round(r.a*100)/100;
+  const sameSetup=t=>{
+   if(t.kind!==kind||t.fit!==st.fit||(typeof t.handle==='boolean'&&t.handle!==handle)||Math.abs(t.depth-r.y)>1)return false;
+   const prev=measuredAngle(t);return prev===null||Math.abs(prev-angle)<=.5;
+  };
   const trials=(st.trials??[]).filter(t=>!sameSetup(t));
-  if((st.trials??[]).some(t=>sameSetup(t)&&t.handle===handle&&validTurnViews([t.view,t.view])))return st;
-  trials.push({kind,depth:r.y,fit:st.fit,handle,view:observedView(r,r.x)});
+  if((st.trials??[]).some(t=>sameSetup(t)&&t.handle===handle&&Number.isFinite(t.angle)&&validTurnViews([t.view,t.view])))return st;
+  trials.push({kind,depth:r.y,fit:st.fit,handle,angle,view:observedView(r,r.x)});
   const paired=trials.filter(a=>a.kind==='dry'&&trials.some(b=>b.kind==='wet'&&Math.abs(a.depth-b.depth)<=4));
   const matched=paired.length>0, repair=paired.some(t=>t.fit!=='plain');
   return {...st,trials:trials.slice(-32),matched:!!st.matched||matched,repair:!!st.repair||repair};
@@ -170,10 +186,13 @@ const AquaUltra=(()=>{
     const delta=Math.abs(dry.depth-wet.depth), evidence=validTurnViews([dry.view,wet.view]);
     if(delta>4)continue;
     const grip=typeof dry.handle==='boolean'&&typeof wet.handle==='boolean'?(dry.handle===wet.handle?'same':'changed'):'unknown';
-    const controlled=evidence&&delta<=.5&&grip==='same';
+    const dryAngle=measuredAngle(dry),wetAngle=measuredAngle(wet);
+    const angle=dryAngle!==null&&wetAngle!==null?(Math.abs(dryAngle-wetAngle)<=.5?'same':'changed'):'unknown';
+    const controlled=evidence&&delta<=.5&&grip==='same'&&angle==='same';
     if(!best||(controlled&&!best.controlled)||(controlled===best.controlled&&
-      (delta<best.delta||delta===best.delta&&(evidence&&!best.evidence||evidence===best.evidence&&grip==='same'&&best.grip!=='same'))))
-     best={dry,wet,delta,evidence,grip,controlled};
+      (delta<best.delta||delta===best.delta&&(evidence&&!best.evidence||
+        evidence===best.evidence&&((grip==='same')+(angle==='same')>(best.grip==='same')+(best.angle==='same'))))))
+     best={dry,wet,delta,evidence,grip,angle,controlled};
    }
   }
   return best;

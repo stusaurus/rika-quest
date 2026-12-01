@@ -76,14 +76,17 @@ function display(){
  const pair=M.repairComparison(st.trials);
  $('pairReview').hidden=!pair;
  if(pair){
-  const {dry,wet,evidence,delta,grip}=pair;
+  const {dry,wet,evidence,delta,grip,angle}=pair;
   const sameGrip=dry.handle===true&&wet.handle===true;
   $('pairHeading').textContent=delta<=.5?'同じくらいの深さで比べた記録':'少しだけ深さがちがう二つの記録';
   $('pairSameGrip').hidden=!sameGrip;
   const limits=$('pairLimits');
-  limits.hidden=grip==='same';
+  limits.hidden=grip==='same'&&angle==='same';
   limits.textContent=grip==='changed'?'取っ手も変わっているね。穴だけ変えて、もう一度くらべられるかな？':
-   grip==='unknown'?'この記録では、取っ手が同じだったか分からないよ。':'';
+   angle==='changed'?'コップの向きも少しちがうよ。どちらもまっすぐにして、もう一度くらべよう。':
+   grip==='unknown'?'この記録では、取っ手が同じだったか分からないよ。':
+   angle==='unknown'?'この記録には、コップの向きがのこっていないよ。':'';
+
 
   const title={plain:'穴のないコップ',plug:'せんをつけたとき',tape:'テープをはったとき',open:'穴が開いているとき',tube:'管をつないだとき'};
   $('keptFit').textContent=title[dry.fit]+(!sameGrip&&dry.handle===true?'（取っ手つき）':'');
