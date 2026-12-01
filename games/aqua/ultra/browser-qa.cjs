@@ -23,11 +23,21 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.match(await p.locator('#task').textContent(),/コップ/);
   A.equal(await p.locator('#findCup .toolIcon').isVisible(),true);
   const cupTarget=await p.locator('#findCup').boundingBox();A.ok(cupTarget.width>=44&&cupTarget.height>=44);
+  const vessel=p.locator('#findCup');
+  const place=await vessel.evaluate(x=>{
+   const r=x.getBoundingClientRect(),w=x.closest('.world').getBoundingClientRect(),css=getComputedStyle(x);
+   return {fraction:(r.y+r.height/2-w.y)/w.height,plain:css.backgroundImage==='none',
+    hit:document.elementFromPoint(r.x+r.width/2,r.y+r.height*.46)?.closest('button')===x,
+    physical:!!x.querySelector('.cupPedestal')?.getBBox().width};
+  });
+  A.ok(place.fraction>.56&&place.fraction<.65&&place.plain&&place.hit&&place.physical,JSON.stringify(place));
   A.equal(await p.locator('#findCup .toolTick').isVisible(),false);
   for(const id of ['findPlug','findTube','workshop','workshopDoor','scout'])A.equal(await p.locator('#'+id).isVisible(),false);
   if(width===390&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'first-journey-390.png'),animations:'disabled'});}
   await click('noteBtn');A.match(await p.locator('#findings').textContent(),/まだ発見/);A.equal(await p.locator('#pairReview').isVisible(),false);await click('noteBtn');
-  await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
+  if(width===390)await vessel.tap();else await click('findCup');
+  await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
+  A.equal(await vessel.locator('.toolTick').isVisible(),true);
   A.equal(await p.locator('#scout').isVisible(),true);
   await click('launch');await p.locator('#experiment').waitFor();
   A.equal(await p.locator('#leaveWater').isVisible(),true);
