@@ -1,10 +1,10 @@
 (() => {
 'use strict';
 const M=window.AquaUltra,$=id=>document.getElementById(id),K='rika-quest.aqua.ultra1.v1',S='http://www.w3.org/2000/svg';
-const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const reduced=matchMedia('(prefers-reduced-motion:reduce)'),stage=document.querySelector('main');
 const labels={cup:'コップ',plug:'せん',tape:'テープ',tube:'チューブ',handle:'取っ手'};
 const observations={pocket:'コップをしずめても、空気がいる場所には水が入らなかった。',escape:'空気がにげた場所に、水が入ってきた。',delivery:'コップに空気を残したまま運ぶと、古文書を水の中でもぬらさずに届けられた。',pumped:'ポンプで空気を送ると、入っていた水がコップの口から押し出された。',repair:'同じ深さでくらべた。穴が開いていると水が入り、空気のにげ道をふさぐと古文書はぬれなかった。'};
-let st=M.init(),r=M.fresh(),target=12,frame=0,callback=null,prev=0,drag=null,gateReadyAt=0;
+let st=M.init(),r=M.fresh(),target=12,frame=0,callback=null,prev=0,drag=null,gateReadyAt=0,walkPace=45;
 try{const q=JSON.parse(localStorage.getItem(K));if(M.safe(q))st=q;}catch{}
 target=st.actor;
 if(!Array.isArray(st.trials)){st.trials=[];st.seen=st.seen.filter(q=>q!=='repair');st.won=false;}
@@ -59,14 +59,15 @@ function display(){
   $('wetFit').textContent=title[wet.fit]??'空気がにげたとき';
  }
 }
-function walk(to,after=null){
- callback=after;target=Math.max(6,Math.min(79,to));
+function walk(to,after=null,journey=''){
+ if(journey)stage.dataset.journey=journey;else delete stage.dataset.journey;
+ walkPace=journey?82:45;callback=after;target=Math.max(6,Math.min(79,to));
  if(Math.abs(target-st.actor)>.3)$('actor').style.setProperty('--face',target>st.actor?'1':'-1');
  if(!frame){prev=performance.now();frame=requestAnimationFrame(walking)}
 }
 function walking(t){
- const dx=target-st.actor,step=Math.min(.09,Math.max(.001,(t-prev)/1000))*45;prev=t;
- if(Math.abs(dx)<=step+.03||reduced.matches){st.actor=target;frame=0;actorState('idle');const done=callback;callback=null;display();save();done?.();return;}
+ const dx=target-st.actor,step=Math.min(.09,Math.max(.001,(t-prev)/1000))*walkPace;prev=t;
+ if(Math.abs(dx)<=step+.03||reduced.matches){st.actor=target;frame=0;actorState('idle');const done=callback,arrival=stage.dataset.journey;callback=null;delete stage.dataset.journey;if(arrival)stage.dataset.arrival=arrival;display();save();done?.();return;}
  st.actor+=Math.sign(dx)*step;actorState('walk');$('actor').style.setProperty('--at',st.actor+'%');frame=requestAnimationFrame(walking);
 }
 function discover(at,parts){
@@ -87,15 +88,18 @@ $('findCup').onclick=()=>discover(spot('findCup',16),['cup']);$('findPlug').oncl
 $('walkSurface').onclick=e=>{const box=$('world').getBoundingClientRect();walk((e.clientX-box.left)/box.width*100);say('')};
 $('left').onclick=()=>walk(st.actor-12);$('right').onclick=()=>walk(st.actor+12);
 document.addEventListener('keydown',e=>{
- if(e.target.closest('#cup,#feedPump,button,input')||!$('experiment').hidden)return;
+ if(e.target.closest('#cup,#feedPump,button,input')||!$('experiment').hidden||!$('bench').hidden)return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();walk(st.actor+(e.key==='ArrowRight'?12:-12))}
 });
 function panel(n,show){
  $(n).hidden=!show;
- if(n==='experiment'||n==='bench')document.querySelector('main').classList.toggle('closeup',!$('experiment').hidden||!$('bench').hidden);
+ if(n==='experiment'||n==='bench'){
+  const room=!$('experiment').hidden?'water':!$('bench').hidden?'workshop':'hall';
+  stage.classList.toggle('closeup',room!=='hall');stage.dataset.room=room;
+ }
  if(show){
   const scene=$(n).querySelector('.labScene,.benchScene');
-  if(scene&&!reduced.matches)scene.animate([{opacity:.78},{opacity:1}],{duration:220,easing:'ease-out'});
+  if(scene&&!reduced.matches)scene.animate([{opacity:.74},{opacity:1}],{duration:250,easing:'ease-out'});
   $(n).scrollIntoView({block:'nearest',behavior:'instant'});
  }
  if(n==='notebook')$('noteBtn').setAttribute('aria-expanded',String(show));
@@ -103,7 +107,8 @@ function panel(n,show){
 $('noteBtn').onclick=()=>panel('notebook',$('notebook').hidden);
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>{
  const n=b.dataset.close;
- panel(n,false);if(n==='experiment')openBench();
+ if(n==='experiment'){goWorkshop();return;}
+ panel(n,false);
  if(n==='bench'&&wetReaction){wetReaction=false;actorState('surprise');say('古文書がぬれた。水はどこから入ったかな？');}
 };
 let chosen=null,partDrag=null;
@@ -221,10 +226,17 @@ function searchTemple(){
 }
 $('findTools').onclick=searchTemple;$('scout').onclick=searchTemple;
 $('leaveWater').onclick=()=>{returnToTemple('水辺で試すか、神殿を見回せるよ。');$('launch').focus({preventScroll:true});};
-const goWorkshop=()=>walk(spot('workshopDoor',16),openBench);
- $('workshopDoor').onclick=goWorkshop;$('workshop').onclick=goWorkshop;$('fromBench').onclick=startTank;$('launch').onclick=()=>walk(spot('launch',73),startTank);
+function travel(room,id,to,enter){
+ if(stage.dataset.journey===room)return;
+ panel('experiment',false);panel('bench',false);say('');
+ const destination=$(id);destination.focus({preventScroll:true});
+ walk(spot(id,to),enter,room);
+}
+const goWorkshop=()=>{if(haveTools())travel('workshop','workshopDoor',16,openBench);};
+const goWater=()=>{if(st.parts.includes('cup'))travel('water','launch',73,startTank);};
+$('workshopDoor').onclick=goWorkshop;$('workshop').onclick=goWorkshop;$('fromBench').onclick=goWater;$('launch').onclick=goWater;
 $('hint').onclick=()=>say(!st.parts.length?'台の上のコップをタップしてみよう。':!canSearch()?'そのまま水辺で試しても、神殿のものを調べてもいいよ。':!haveTools()?'神殿の台や水辺のそばを見てみよう。':$('experiment').hidden?'見つけた部品は工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
-$('reset').onclick=()=>{if(!window.confirm('第1の神殿をやり直す？'))return;cancelAnimationFrame(frame);frame=0;callback=null;st=M.init();r=M.fresh();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);display();try{localStorage.removeItem(K)}catch{}};
+$('reset').onclick=()=>{if(!window.confirm('第1の神殿をやり直す？'))return;cancelAnimationFrame(frame);frame=0;callback=null;delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);display();try{localStorage.removeItem(K)}catch{}};
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
 function puff(){
  if(reduced.matches)return;

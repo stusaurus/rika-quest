@@ -108,3 +108,21 @@ main.closeup #experiment,main.closeup #bench{padding:0;background:none;border:0;
 #bench.swapping .spareVessel{z-index:8;cursor:grabbing}
 #bench.swapping .benchCup{filter:drop-shadow(0 0 8px #f7dda58a)}
 @media(max-width:440px){#bench .spareVessel{right:8px;bottom:54px}}
+
+/* Shared room axis: west lanterns belong to the workshop, east reflections to water. */
+main.closeup .mission{
+ padding:6px 2px 4px;margin:0;border:0;border-bottom:1px solid #aa885c69;border-radius:0;
+ background:transparent;box-shadow:none
+}
+main.closeup .mission h1{color:#edddb5;font-size:clamp(.8rem,2.1vw,1.04rem);margin:0}
+main.closeup .mission p{display:none}
+.world::after{
+ content:'';position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+ background:radial-gradient(ellipse at var(--entry-x,75%) 58%,var(--entry-glow,#99e8ed66),transparent 27%);
+ transition:opacity .24s ease;
+}
+main[data-journey=workshop] #world{--entry-x:16%;--entry-glow:#ffe0a47a}
+main[data-journey] #world::after{opacity:1}
+main[data-journey=water] #world #launch,main[data-journey=workshop] #world #workshopDoor{
+ outline:2px solid #f9e3a1;outline-offset:3px
+}

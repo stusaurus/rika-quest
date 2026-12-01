@@ -117,6 +117,8 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   }));
   await shot('story-workshop-door');
   await click('workshopDoor');await p.locator('#bench').waitFor();
+  A.equal(await p.locator('main').getAttribute('data-arrival'),'workshop');
+  A.ok(await p.locator('#actor').evaluate(el=>parseFloat(el.style.getPropertyValue('--at'))<22));
   A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
   A.equal(await p.locator('.benchScene #parts').isVisible(),true);
   A.equal(await p.locator('.benchScene #fromBench').isVisible(),true);
@@ -131,6 +133,14 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   await p.waitForFunction(()=>document.getElementById('socket-port').dataset.fit==='plug');
   if(width===834&&!offline&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bench.png'),animations:'disabled'});
   await click('fromBench');
+  const stage=p.locator('main');
+  A.equal(await stage.getAttribute('data-journey'),'water');
+  A.equal(await p.locator('#world').isVisible(),true);
+  await p.locator('#experiment').waitFor();
+  A.equal(await stage.getAttribute('data-room'),'water');
+  A.equal(await stage.getAttribute('data-arrival'),'water');
+  A.ok(await p.locator('#actor').evaluate(el=>parseFloat(el.style.getPropertyValue('--at'))>68));
+  A.equal(await p.locator('#task').isVisible(),false);
   async function fit(id){
    await p.locator('[data-close=experiment]').click();
    await p.locator('[data-part='+id+']').click();
