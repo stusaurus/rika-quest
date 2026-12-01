@@ -108,6 +108,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await p.waitForFunction(()=>document.querySelector('#tank').dataset.wet==='false');
    A.equal(await p.locator('#findTools').isVisible(),false);
    A.equal(await tank.getAttribute('data-escape-medium'),null);
+   A.equal(await p.locator('#firstVentTrace').isVisible(),false);
    A.equal(await p.locator('#cupEntryWaves > g').count(),0);
    A.equal(await p.locator('#cupSurfaceContact').isVisible(),false);
    A.equal(await p.locator('#count').textContent(),'0');
@@ -122,6 +123,14 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await route.waitFor();
    A.equal(await tank.getAttribute('data-escape-medium'),'air');
    A.equal(await p.locator('#bubbleFx circle').count(),0);
+   const probe=p.locator('#firstVentTrace');
+   A.equal(await probe.isVisible(),true);
+   const witness=await probe.evaluate(n=>{
+    const target=n.transform.baseVal.getItem(0).matrix,pose=n.ownerSVGElement.querySelector('#cup').transform.baseVal.getItem(0).matrix;
+    return {d:Math.hypot(target.e-pose.e,target.f-(pose.f-56)),medium:n.dataset.medium,pass:getComputedStyle(n).pointerEvents};
+   });
+   A.ok(witness.d<=16.1&&witness.medium==='air'&&witness.pass==='none',JSON.stringify(witness));
+   A.match(await p.locator('#observation').textContent(),/空気が出た場所/);
    A.equal(await route.locator('svg.lanternPlaque').count(),1);
    A.equal(await route.getAttribute('aria-label'),'神殿で道具をさがす');
    const plaque=await route.boundingBox();
