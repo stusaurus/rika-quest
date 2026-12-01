@@ -59,6 +59,8 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
    A.equal(await p.locator('#firstDrag7').isVisible(),false);
    const route=p.locator('.labScene #findTools');
    await route.waitFor();
+   A.equal(await tank.getAttribute('data-escape-medium'),'air');
+   A.equal(await p.locator('#bubbleFx circle').count(),0);
    const plaque=await route.boundingBox();
    A.ok(plaque.height>=44&&plaque.width>=44);
    A.ok(await route.evaluate(el=>{
@@ -145,6 +147,7 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
    await p.locator('[data-close=experiment]').click();
    await p.locator('[data-part='+id+']').click();
    await click('socket-port');await click('fromBench');
+   await p.locator('#experiment').waitFor();
   }
   const dial=p.locator('#tiltWheel');
   await drag([269,117],[181,219],22);
@@ -157,6 +160,7 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   A.match(await p.locator('#labCoachText').textContent(),/右の台/);
   await p.waitForFunction(()=>Number(document.querySelector('#count').textContent)>=1);
   A.equal(await tank.getAttribute('data-wet'),'false');A.equal(await tank.getAttribute('data-matched'),'false');
+  A.equal(await tank.getAttribute('data-escape-medium'),null);
   await shot('tank');
   await drag([343,301],[662,301],1);
   A.match(await p.locator('#observation').textContent(),/石の壁/);
@@ -231,6 +235,7 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
     for(const id of ['findCup','findTube'])A.equal(await p.locator('#'+id+' .toolTick').isVisible(),true);
     A.equal(await p.locator('#findPlug .toolTick').isVisible(),false);
     await click('workshop');await p.locator('[data-part=tube]').click();await click('socket-port');await click('fromBench');
+    await p.locator('#experiment').waitFor();
     A.equal(await p.locator('#feedConnect').isEnabled(),false);
     await drag([174,145],[343,241]);
     A.equal(await tank.getAttribute('data-wet'),'false');

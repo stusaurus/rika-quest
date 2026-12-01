@@ -213,7 +213,7 @@ function showLabHelp(show){
 }
 $('labHint').onclick=()=>showLabHelp($('labHelp').hidden);
 let movedCup=false;
-function startTank(){if(!st.parts.includes('cup'))return;showLabHelp(false);panel('bench',false);panel('experiment',true);r=M.fresh();movedCup=false;fed=false;lastLabWet=false;lastLabWon=st.won;labPose('idle');lab(false);}
+function startTank(){if(!st.parts.includes('cup'))return;showLabHelp(false);panel('bench',false);panel('experiment',true);r=M.fresh();movedCup=false;fed=false;lastLabWet=false;lastLabWon=st.won;resetEscapeClue();labPose('idle');lab(false);}
 $('returnTemple').onclick=()=>{panel('experiment',false);panel('bench',false);say('水路に光がもどった！');actorState('delight');$('launch').focus()};
 function returnToTemple(message){
  panel('experiment',false);panel('bench',false);say(message);display();
@@ -238,9 +238,22 @@ $('workshopDoor').onclick=goWorkshop;$('workshop').onclick=goWorkshop;$('fromBen
 $('hint').onclick=()=>say(!st.parts.length?'台の上のコップをタップしてみよう。':!canSearch()?'そのまま水辺で試しても、神殿のものを調べてもいいよ。':!haveTools()?'神殿の台や水辺のそばを見てみよう。':$('experiment').hidden?'見つけた部品は工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
 $('reset').onclick=()=>{if(!window.confirm('第1の神殿をやり直す？'))return;cancelAnimationFrame(frame);frame=0;callback=null;delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);display();try{localStorage.removeItem(K)}catch{}};
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
-function puff(){
- if(reduced.matches)return;
- const c=document.createElementNS(S,'circle');c.setAttribute('cx',r.exit[0]);c.setAttribute('cy',Math.max(M.TOP+6,r.exit[1]));c.setAttribute('r',3.6);c.setAttribute('fill','none');c.setAttribute('stroke','#e6fff4');$('bubbleFx').append(c);
+let escapeTimer=0,lastPuff=-999;
+function resetEscapeClue(){
+ clearTimeout(escapeTimer);$('escapeFocus').setAttribute('hidden','');
+ delete svg.dataset.escapeMedium;$('bubbleFx').replaceChildren();lastPuff=-999;
+}
+function showEscape(mark){
+ svg.dataset.escapeMedium=mark.medium;
+ const guide=$('escapeFocus');
+ if(mark.medium==='air'){
+  guide.setAttribute('transform','translate('+mark.x+' '+mark.y+')');
+  guide.removeAttribute('hidden');clearTimeout(escapeTimer);
+  escapeTimer=setTimeout(()=>guide.setAttribute('hidden',''),700);
+  return;
+ }
+ const now=performance.now();if(reduced.matches||now-lastPuff<110)return;lastPuff=now;
+ const c=document.createElementNS(S,'circle');c.setAttribute('cx',mark.x);c.setAttribute('cy',mark.y);c.setAttribute('r',3.6);c.setAttribute('fill','none');c.setAttribute('stroke','#e6fff4');$('bubbleFx').append(c);
  c.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-37px)',opacity:0}],{duration:720}).onfinish=()=>c.remove();
 }
 function lab(record=true,settle=false){
@@ -288,7 +301,7 @@ function lab(record=true,settle=false){
  if(record){
   if(r.wet){wetReaction=true;st.introWet=true;}
   if(r.edge>M.TOP+2&&r.gas<M.full*.78&&r.water>M.full*.1)st=M.add(st,'escape');
-  if(r.lost>M.full*.012&&r.exit[1]>M.TOP+2)puff();
+  const clue=M.escapeClue(r);if(clue)showEscape(clue);
   if(shallow&&r.water<M.full*.14&&!r.wet)st=M.add(st,'pocket');
   if(settle&&!fed){st=M.trial(st,r);if(st.repair)st=M.add(st,'repair');}
   if(settle&&!st.won&&M.canDeliver(r)){
@@ -347,7 +360,7 @@ tilt.onkeydown=e=>{
 for(const control of [cup,tilt])for(const name of ['pointerup','pointercancel','lostpointercapture'])control.addEventListener(name,e=>{if(e.pointerId===drag?.id){const a=drag;drag=null;if(name==='pointercancel'){r=a.start;movedCup=a.priorMove;lab(false)}else if(name==='pointerup'){const wasBlocked=r.blocked;lab(true,true);if(wasBlocked&&!st.won)$('observation').textContent='石の壁に当たった。水の中に通り道があるよ。';}else{lab(false);}}});
 cup.onkeydown=e=>{const keys={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]};if(keys[e.key]){e.preventDefault();const [x,y]=keys[e.key];move(r.x+x,r.y+y)}};
 $('tiltL').onclick=()=>move(r.x,r.y,-72);$('tiltR').onclick=()=>move(r.x,r.y,72);$('upright').onclick=()=>move(r.x,r.y,0);
-$('lift').onclick=()=>move(r.x,145,0);$('retry').onclick=()=>{r=M.fresh();movedCup=false;fed=false;lastLabWet=false;labPose('idle');lab(false)};
+$('lift').onclick=()=>move(r.x,145,0);$('retry').onclick=()=>{r=M.fresh();movedCup=false;fed=false;lastLabWet=false;resetEscapeClue();labPose('idle');lab(false)};
 $('feedConnect').onclick=()=>{if(st.fit!=='tube'||fed||!M.canConnectFeed(r))return;fed=true;lab(false);cue('item');};
 function stroke(){
  if($('feedStroke').disabled)return;

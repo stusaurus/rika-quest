@@ -148,7 +148,11 @@
     <path id="craneCableShadow" stroke="#183239" stroke-width="3" fill="none"/><path id="craneCable" stroke="#f0d6a0" stroke-width="1.25" stroke-dasharray="3 1" fill="none"/>
     <g id="craneClamp"><path d="M-29 2V-5L0-16 29-5V2" fill="none" stroke="#493325" stroke-width="5"/><path d="M-29 2V-5L0-16 29-5V2" fill="none" stroke="url(#beamGold)" stroke-width="3"/></g>
   </g>
-  <g id="bubbleFx" aria-hidden="true"></g>
+  <g id="bubbleFx" aria-hidden="true" pointer-events="none"></g>
+  <g id="escapeFocus" hidden aria-hidden="true" pointer-events="none">
+   <circle r="15" fill="none" stroke="#122d31" stroke-opacity=".84" stroke-width="4"/>
+   <path d="M-7-12A14 14 0 0 1 7-12M12-7A14 14 0 0 1 12 7M7 12A14 14 0 0 1-7 12M-12 7A14 14 0 0 1-12-7" fill="none" stroke="#ffdb88" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
   <polygon id="insideAir" fill="#122f37" fill-opacity=".78" pointer-events="none" aria-hidden="true"/>
   <polygon id="insideWater" fill="#2096b6" opacity=".62"/>
   <line id="boundary" stroke="#d5fff7" stroke-width="2" hidden/>

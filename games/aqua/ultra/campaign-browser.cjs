@@ -65,7 +65,7 @@ const server=createServer((req,res)=>{
   await click('workshop');await f('[data-part=open]').click();await click('socket-port');await stat('socket-port','fit','open');
   await f('[data-part=plug]').click();await click('socket-port');await stat('socket-port','fit','plug');await click('fromBench');
   await drag('tank',[174,145],[343,301]);await stat('tank','wet',false);
-  const fit=async id=>{await f('[data-close=experiment]').click();await f('[data-part='+id+']').click();await click('socket-port');await click('fromBench');};
+  const fit=async id=>{await f('[data-close=experiment]').click();await f('[data-part='+id+']').click();await click('socket-port');await click('fromBench');await vis('tank');};
   await fit('plug');await stat('socket-port','fit','open');await drag('tank',[174,145],[343,301]);await stat('tank','matched',true);await stat('tank','wet',true);
   await fit('tape');await stat('socket-port','fit','tape');await drag('tank',[174,145],[343,328]);await drag('tank',[343,328],[659,328]);await stat('tank','wet',false);
   A.match(await e('task').textContent(),/水門が開いた/);await click('returnTemple');await shot('01');await gate('nextCistern','cistern');

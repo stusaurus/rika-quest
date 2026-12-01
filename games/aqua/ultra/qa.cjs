@@ -66,3 +66,13 @@ test('a check-valved air supply can expel water, but cannot make wet parchment d
  A.equal(M.pump({...shallow,wet:true}).wet,true);
  const noHose=M.traverse(third,{x:343,y:327,a:0},'tube');A.equal(noHose.wet,true);
 });
+
+test('escape focus distinguishes dry air from underwater bubbles without marking a sealed vessel',()=>{
+ const open=M.traverse(M.fresh(),{x:320,y:253,a:0},'open');
+ A.deepEqual(M.escapeClue(open),{x:320,y:197,medium:'air'});
+ const closed=M.traverse(M.fresh(),{x:320,y:253,a:0},'plug');
+ A.equal(M.escapeClue(closed),null);
+ A.equal(M.escapeClue({...open,exit:[300,M.TOP+8]}).medium,'water');
+ A.equal(M.escapeClue({...closed,edge:M.TOP,lost:M.full*.3}),null);
+ A.equal(M.escapeClue({...open,lost:0}),null);
+});
