@@ -360,3 +360,13 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 #world[data-first-tool=true] #findCup .cupFlare{animation:foundVesselGlow 2.05s ease-in-out infinite alternate}
 @keyframes foundVesselGlow{from{opacity:.42}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){#world[data-first-tool=true] #findCup .cupFlare{animation:none}}
+
+/* Pick up the object itself. The tray label and button stay on the bench. */
+#bench #benchCarryProp{
+ position:absolute;z-index:12;left:var(--carry-x);top:var(--carry-y);width:var(--carry-w);height:auto;
+ transform:translate(-50%,-50%);overflow:visible;pointer-events:none;
+ filter:drop-shadow(0 4px 5px #140e0988)
+}
+#bench #benchCarryProp[hidden]{display:none}
+#bench[data-drag] .benchTray [data-carry-source] .benchProp{opacity:.24}
+#benchAttached > :not([hidden]){transform-box:fill-box;transform-origin:center}

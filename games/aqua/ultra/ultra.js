@@ -125,6 +125,7 @@ document.addEventListener('keydown',e=>{
 function panel(n,show){
  $(n).hidden=!show;
  if(n==='experiment'&&!show){stopTide(true);closeBell(false);if($('notebook').dataset.compare){panel('notebook',false);notebookMode('');}}
+ if(n==='bench'&&!show){partDrag=null;hideCarry();delete $('bench').dataset.drag;delete $('bench').dataset.seat;}
  if(n==='experiment'||n==='bench'){
   const room=!$('experiment').hidden?'water':!$('bench').hidden?'workshop':'hall';
   stage.classList.toggle('closeup',room!=='hall');stage.dataset.room=room;
@@ -188,7 +189,29 @@ function fitAlly(){const compact=matchMedia('(max-width:650px)').matches;$('tank
 matchMedia('(max-width:650px)').addEventListener('change',fitAlly);fitAlly();
 const partLabels={open:'穴をあける',plug:'せん',tape:'テープ',tube:'チューブ',handle:'取っ手'};
 const benchHint=text=>$('benchHint').textContent=text;
-const benchScene=$('benchVessel').closest('.benchScene');
+const benchScene=$('benchVessel').closest('.benchScene'),carry=$('benchCarryProp');
+let carryMotion=null;
+function hideCarry(){
+ carryMotion?.cancel();carryMotion=null;carry.setAttribute('hidden','');delete carry.dataset.part;
+}
+function placeCarry(g,x,y){
+ const frame=benchScene.getBoundingClientRect();
+ carry.querySelector('use').setAttribute('href','#prop-'+g.id);
+ carry.dataset.part=g.id;
+ carry.style.setProperty('--carry-x',x+g.grabX-frame.left-benchScene.clientLeft+'px');
+ carry.style.setProperty('--carry-y',y+g.grabY-frame.top-benchScene.clientTop+'px');
+ carry.style.setProperty('--carry-w',Math.max(44,g.width*1.19)+'px');
+ carry.removeAttribute('hidden');
+}
+function returnCarry(g,x,y){
+ if(reduced.matches){hideCarry();return;}
+ placeCarry(g,x,y);
+ const dx=g.x-x,dy=g.y-y;
+ carryMotion=carry.animate(
+  [{transform:'translate(-50%,-50%)',opacity:.95},{transform:'translate(calc(-50% + '+dx+'px),calc(-50% + '+dy+'px)) scale(.82)',opacity:.05}],
+  {duration:180,easing:'cubic-bezier(.2,.75,.35,1)'});
+ carryMotion.onfinish=hideCarry;
+}
 function alignBenchSockets(){
  const svg=$('benchVessel'),ctm=svg.getScreenCTM(),frame=benchScene.getBoundingClientRect();
  if(!ctm||!frame.width||!frame.height)return;
@@ -215,8 +238,8 @@ function benchDraw(){
   }
   b.onpointerdown=e=>{
    if(e.button!==0||partDrag||swapDrag)return;
-   const r=icon.getBoundingClientRect();
-   partDrag={id,eid:e.pointerId,x:e.clientX,y:e.clientY,grabX:r.x+r.width/2-e.clientX,grabY:r.y+r.height/2-e.clientY,drag:false};
+   hideCarry();const r=icon.getBoundingClientRect();
+   partDrag={id,width:r.width,eid:e.pointerId,x:e.clientX,y:e.clientY,grabX:r.x+r.width/2-e.clientX,grabY:r.y+r.height/2-e.clientY,drag:false};
    b.setPointerCapture(e.pointerId);
   };
   b.onpointermove=e=>{
@@ -224,19 +247,22 @@ function benchDraw(){
    const dx=e.clientX-partDrag.x,dy=e.clientY-partDrag.y;
    partDrag.drag||=Math.hypot(dx,dy)>7;if(!partDrag.drag)return;
    const hit=seatAt(e,partDrag);
-   $('bench').dataset.drag=id;b.style.transform='translate('+dx+'px,'+dy+'px)';
+   $('bench').dataset.drag=id;b.dataset.carrySource='';placeCarry(partDrag,e.clientX,e.clientY);
    $('bench').dataset.seat=String(!!hit);
   };
   b.onpointerup=e=>{
    if(!partDrag||e.pointerId!==partDrag.eid)return;
-   const dragging=partDrag.drag||Math.hypot(e.clientX-partDrag.x,e.clientY-partDrag.y)>7;
-   const hit=dragging?seatAt(e,partDrag):null;
+   const held=partDrag,dragging=held.drag||Math.hypot(e.clientX-held.x,e.clientY-held.y)>7;
+   const hit=dragging?seatAt(e,held):null;
    clearPartDrag();
    if(!dragging)return;
-   chosen=id;if(hit)attach(hit);else{benchDraw();benchHint('道具をコップの金色の場所まで運ぼう。');}
+   chosen=id;if(hit)attach(hit);else{
+    benchDraw();returnCarry(held,e.clientX,e.clientY);
+    benchHint('道具をコップの金色の場所まで運ぼう。');
+   }
   };
   function clearPartDrag(){
-   partDrag=null;b.style.transform='';delete $('bench').dataset.drag;delete $('bench').dataset.seat;
+   partDrag=null;hideCarry();delete b.dataset.carrySource;delete $('bench').dataset.drag;delete $('bench').dataset.seat;
   }
   for(const ev of ['pointercancel','lostpointercapture'])b.addEventListener(ev,e=>{if(e.pointerId===partDrag?.eid)clearPartDrag();});
   return b;
@@ -262,7 +288,13 @@ function attach(place){
  }else{benchHint('部品が合う場所をさがそう。');return;}
  chosen=null;save();benchDraw();benchPose('delight');
  const target=$('socket-'+place);target.focus({preventScroll:true});cue('metal');
- if(!reduced.matches)target.animate([{boxShadow:'0 0 0 0 #ffe39ba8'},{boxShadow:'0 0 0 9px #ffe39b00'}],{duration:235,easing:'ease-out'});
+ if(!reduced.matches){
+  target.animate([{boxShadow:'0 0 0 0 #ffe39ba8'},{boxShadow:'0 0 0 9px #ffe39b00'}],{duration:235,easing:'ease-out'});
+  const mounted=place==='grip'?$('benchHandle'):$(({plug:'benchPlug',tape:'benchTape',tube:'benchTube',open:'benchVent'})[st.fit]);
+  if(mounted&&!mounted.hasAttribute('hidden'))mounted.animate([
+   {transform:'translateY(-3px) scale(1.06)'},{transform:'translateY(.8px) scale(.98)',offset:.64},{transform:'none'}
+  ],{duration:150,easing:'ease-out'});
+ }
 
 }
 $('socket-port').onclick=()=>attach('port');$('socket-grip').onclick=()=>attach('grip');

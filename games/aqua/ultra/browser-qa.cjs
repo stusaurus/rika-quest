@@ -269,10 +269,15 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bench-discovery-390.png'),animations:'disabled'});
   await p.locator('[data-part=open]').click();await click('socket-port');A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
   if(width===834){
-   const e=p.locator('[data-part=plug]'),f=p.locator('#socket-port'),a=await e.boundingBox(),b=await f.boundingBox();
+   const e=p.locator('[data-part=plug] .benchProp'),f=p.locator('#socket-port'),a=await e.boundingBox(),b=await f.boundingBox();
+   const carry=p.locator('#benchCarryProp');
    await p.mouse.move(a.x+a.width/2,a.y+a.height/2);await p.mouse.down();await p.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:18});
-   const held=await e.boundingBox();
+   const held=await carry.boundingBox();
    A.ok(Math.abs(held.x+held.width/2-(b.x+b.width/2))<1.2&&Math.abs(held.y+held.height/2-(b.y+b.height/2))<1.2);
+   A.deepEqual(await e.boundingBox(),a,'tray stays in place while carrying');
+   A.equal(await carry.locator('use').getAttribute('href'),'#prop-plug');
+   A.equal(await carry.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
+   await shot('workshop-carry-834');
    A.equal(await p.locator('#bench').getAttribute('data-seat'),'true');
    A.equal(await f.getAttribute('data-fit'),'open');
    await p.mouse.up();A.equal(await p.locator('#bench').getAttribute('data-seat'),null);
@@ -286,12 +291,15 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
      await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
      for(let i=1;i<=14;i++)await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+(endX-x)*i/14,y:y+(endY-y)*i/14}]});
     }else{await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(endX,endY,{steps:14});}
-    const moved=await part.boundingBox(),center=moved.x+moved.width/2;
+    const carry=p.locator('#benchCarryProp'),moved=await carry.boundingBox(),center=moved.x+moved.width/2;
+    A.deepEqual(await part.boundingBox(),a,'only the art moves, not the source slot');
+    A.equal(await carry.locator('use').getAttribute('href'),'#prop-plug');
     A.ok(Math.abs(center-(endX-offset))<1.5);
     A.equal(center>=b.x&&center<=b.x+b.width,expected);
     A.equal(await bench.getAttribute('data-seat'),String(expected));
     A.equal(await f.getAttribute('data-fit'),'open');
     A.equal(await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra1.v1')),old);
+    if(expected&&finish==='release'&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'workshop-carry-390.png'),animations:'disabled'});
     if(touch)await touch.send('Input.dispatchTouchEvent',{type:finish==='cancel'?'touchCancel':'touchEnd',touchPoints:[]});
     else await p.mouse.up();
     A.equal(await bench.getAttribute('data-seat'),null);
@@ -307,6 +315,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await tryOffset(-17,-6,true);
   }else{await p.locator('[data-part=plug]').click();await click('socket-port');}
   await p.waitForFunction(()=>document.getElementById('socket-port').dataset.fit==='plug');
+  A.equal(await p.locator('#benchCarryProp').isVisible(),false);
   if(width===834&&!offline&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bench.png'),animations:'disabled'});
   await click('fromBench');
   const stage=p.locator('main');
