@@ -324,17 +324,23 @@
    <svg viewBox="0 0 560 240" aria-hidden="true">
     <defs>
      <linearGradient id="bellMetal" x2="0" y2="1"><stop stop-color="#dcb680"/><stop offset=".27" stop-color="#956039"/><stop offset=".6" stop-color="#c99754"/><stop offset="1" stop-color="#4e3524"/></linearGradient>
+     <linearGradient id="bellCable" x2="1" y2="0"><stop stop-color="#262422"/><stop offset=".34" stop-color="#92744a"/><stop offset=".56" stop-color="#e0ba77"/><stop offset="1" stop-color="#5e4735"/></linearGradient>
+     <radialGradient id="bellWheelBrass" cx=".33" cy=".22" r=".85"><stop stop-color="#f5d494"/><stop offset=".32" stop-color="#bb8249"/><stop offset=".69" stop-color="#63412d"/><stop offset=".86" stop-color="#c19661"/><stop offset="1" stop-color="#412d23"/></radialGradient>
      <linearGradient id="bellSea" x2="0" y2="1"><stop stop-color="#67c6c4" stop-opacity=".5"/><stop offset="1" stop-color="#0a3553" stop-opacity=".9"/></linearGradient>
      <linearGradient id="bellGlass"><stop stop-color="#b7ffef" stop-opacity=".63"/><stop offset=".14" stop-color="#73ccd4" stop-opacity=".24"/><stop offset=".49" stop-color="#e4fff4" stop-opacity=".02"/><stop offset=".86" stop-color="#a8fcf0" stop-opacity=".27"/><stop offset="1" stop-color="#ddfff0" stop-opacity=".67"/></linearGradient>
      <linearGradient id="bellFill"><stop stop-color="#479bad"/><stop offset=".6" stop-color="#46a7b6"/><stop offset="1" stop-color="#237491"/></linearGradient>
      <clipPath id="bellOutsideWater"><rect x="0" y="49" width="560" height="191"/></clipPath>
      <clipPath id="glassBellClip"><path d="M225 183l15-91q4-25 40-25t40 25l15 91Z"/></clipPath>
     </defs>
+    <g id="bellCamera">
     <path d="M0 49H560V240H0Z" fill="url(#bellSea)"/>
     <path d="M0 49H560" stroke="#c1efcf" stroke-opacity=".8" stroke-width="2"/>
     <path d="M69 38H491M177 38V216m206-178v178" fill="none" stroke="#211d18" stroke-width="10"/>
     <path d="M69 38H491M177 38V216m206-178v178" fill="none" stroke="url(#bellMetal)" stroke-width="5"/>
     <path d="M198 215h165l-10 14H208Z" fill="url(#bellMetal)" stroke="#3a3025" stroke-width="2"/>
+    <path id="bellHoist" d="M248 0V152m64-152V152" stroke="url(#bellCable)" stroke-width="3" opacity=".78"/>
+    <g id="bellCarriage">
+    <path d="M248 152l-6 10m70-10 6 10" stroke="#c49a62" stroke-width="4" stroke-linecap="round"/>
     <path d="M225 183l15-91q4-25 40-25t40 25l15 91Z" fill="#193c42" stroke="#0f313c" stroke-width="5"/>
     <g clip-path="url(#glassBellClip)"><rect x="220" y="68" width="120" height="120" fill="url(#bellFill)" id="bellWater"/><path id="bellLine" stroke="#dcfff1" stroke-width="2" d="M225 0H335"/></g>
     <path d="M225 183l15-91q4-25 40-25t40 25l15 91Z" fill="url(#bellGlass)" stroke="#cdf7df" stroke-width="3"/>
@@ -342,10 +348,22 @@
     <ellipse cx="280" cy="184" rx="56" ry="7" fill="none" stroke="#d8fbe0" stroke-width="2.5"/>
     <path d="M239 191h82m-68 7h52" fill="none" stroke="#c9ebe5" stroke-opacity=".5" stroke-linecap="round"/>
     <path d="M276 67V58h8v9" fill="url(#bellMetal)" stroke="#efe0a7"/>
+    <g id="bellHandwheel" transform="translate(280 57)">
+     <circle r="17" fill="#2e332b" stroke="#35291d" stroke-width="4"/>
+     <g id="bellSpokes">
+      <circle r="15" fill="none" stroke="url(#bellWheelBrass)" stroke-width="5"/>
+      <path d="M-12 0H12M0-12V12m-8-8L8 8m0-16L-8 8" stroke="url(#bellWheelBrass)" stroke-width="2.7"/>
+      <circle r="5" fill="url(#bellWheelBrass)" stroke="#e3b979" stroke-width="1"/>
+      <path d="M-12-8a15 15 0 0 1 15-6" fill="none" stroke="#ffeac0" stroke-opacity=".72"/>
+     </g>
+    </g>
+    <path id="bellDrain" d="M260 190l-2 12m16-11-1 16m17-14 2 11m11-14 3 8" fill="none" stroke="#99dede" stroke-width="2" stroke-linecap="round" visibility="hidden"/>
+    </g>
     <path d="M340 116h11m-9-11h8m-8 21h8m-13 12h16m-12 11h9m-9 11h9" fill="none" stroke="#bdd5c2" opacity=".65" stroke-linecap="round"/>
     <g clip-path="url(#bellOutsideWater)"><g id="bellBubbles" fill="none" stroke="#ddfff3" stroke-width="1.2" hidden><circle cx="280" cy="59" r="3.5"/><circle cx="286" cy="53" r="2.2"/><circle cx="275" cy="55" r="1.5"/></g></g>
+    </g>
    </svg>
-   <button type="button" id="bellValve" aria-label="ベルの上のせんを開ける" class="bellValve"><span aria-hidden="true">✥</span></button>
+   <button type="button" id="bellValve" aria-label="ベルの上のせんを開ける" class="bellValve"></button>
   </div>
   <div class="bellPredict" id="bellPredict"><span>せんを開けると、中の水は？ <small>予想はのこしても、すぐ試してもいいよ。</small></span><div role="group" aria-label="水の高さを予想">
    <button type="button" data-bell-predict="up" aria-pressed="false">上がる</button><button type="button" data-bell-predict="same" aria-pressed="false">そのまま</button><button type="button" data-bell-predict="down" aria-pressed="false">下がる</button>

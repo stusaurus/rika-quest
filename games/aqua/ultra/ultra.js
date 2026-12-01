@@ -614,22 +614,73 @@ function stroke(){
 $('feedStroke').onclick=stroke;
 $('feedPump').onclick=stroke;
 $('feedPump').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stroke()}};
-let bellOpened=false,bellPrediction=null,bellSequence=0,bellTimer=0;
+let bellOpened=false,bellPrediction=null,bellSequence=0,bellTimer=0,bellLift=false,bellFrame=0;
 const bellButtons=[...document.querySelectorAll('[data-bell-predict]')];
-function drawBell(){
- const model=M.bellTrial(bellOpened), y=Math.max(68,Math.min(183,65+model.waterline));
- const w=$('bellWater');w.style.setProperty('y',y+'px');
- const line=$('bellLine');line.style.transform='translateY('+y+'px)';
- $('bellTrial').dataset.open=String(bellOpened);
+const bellLevel=open=>Math.max(68,Math.min(183,65+M.bellTrial(open).waterline));
+function bellWaterline(y){
+ $('bellWater').style.setProperty('y',y+'px');
+ $('bellLine').style.transform='translateY('+y+'px)';
  $('bellTrial').dataset.waterline=String(y);
- $('bellValve').disabled=bellOpened;
- $('bellRestart').hidden=!bellOpened;$('bellOutcome').hidden=!bellOpened;$('bellPredict').hidden=bellOpened;
+}
+function poseBell(lift=0,level=bellLevel(bellOpened),drain=false){
+ $('bellCamera').setAttribute('transform','translate(0 '+(lift*.74).toFixed(2)+')');
+ $('bellCarriage').setAttribute('transform','translate(0 '+(-lift).toFixed(2)+')');
+ $('bellHoist').setAttribute('d',`M248 -105V${152-lift}m64 ${lift-257}V${152-lift}`);
+ $('bellDrain').setAttribute('visibility',drain?'visible':'hidden');
+ $('bellTrial').dataset.rim=String(183-lift);
+ bellWaterline(level);
+}
+function drawBell(){
+ if(!bellLift)bellWaterline(bellLevel(bellOpened));
+ const scene=$('bellTrial');
+ scene.dataset.open=String(bellOpened);
+ $('bellValve').disabled=bellOpened||bellLift;
+ $('bellRestart').disabled=bellLift;
+ $('bellRestart').hidden=!bellOpened&&!bellLift;
+ $('bellOutcome').hidden=!bellOpened&&!bellLift;
+ $('bellPredict').hidden=bellOpened||bellLift;
  for(const b of bellButtons)b.setAttribute('aria-pressed',String(bellPrediction===b.dataset.bellPredict));
 }
 function resetBell(){
- clearTimeout(bellTimer);++bellSequence;
+ clearTimeout(bellTimer);cancelAnimationFrame(bellFrame);++bellSequence;bellLift=false;
  bellOpened=false;bellPrediction=null;$('bellBubbles').setAttribute('hidden','');
- $('bellOutcome').textContent='';drawBell();
+ $('bellTrial').dataset.phase='reset';poseBell();
+ $('bellTrial').dataset.phase='ready';$('bellOutcome').textContent='';drawBell();
+}
+function runBellLift(){
+ if(!bellOpened||bellLift||$('bellTrial').hidden)return;
+ clearTimeout(bellTimer);$('bellBubbles').setAttribute('hidden','');
+ bellLift=true;
+ const seq=++bellSequence,scene=$('bellTrial');
+ scene.dataset.phase='rising';drawBell();
+ $('bellOutcome').textContent='ベルを水から引き上げる。';
+ const noSweep=reduced.matches, asc=noSweep?0:520, rest=noSweep?570:580, desc=noSweep?0:530;
+ const start=performance.now(), top=154;
+ let surfaced=false, lowering=false;
+ const smooth=t=>t*t*(3-2*t);
+ function tick(now){
+  if(seq!==bellSequence)return;
+  const elapsed=Math.max(0,now-start);
+  if(elapsed<asc){
+   const lift=top*smooth(elapsed/asc);
+   poseBell(lift,Math.max(bellLevel(true),Math.min(183,49+lift)),lift>135);
+  }else if(elapsed<asc+rest||!surfaced){
+   if(!surfaced){
+    // Reset gas contact only after the open rim clears the external surface (y=49).
+    surfaced=true;scene.dataset.phase='air';poseBell(top,183,!noSweep);
+    bellOpened=false;bellPrediction=null;drawBell();
+    $('bellOutcome').textContent='口が水の外に出て、水がぬけた。中には空気が入る。';
+   }else if(elapsed>asc+200)$('bellDrain').setAttribute('visibility','hidden');
+  }else if(elapsed<asc+rest+desc){
+   if(!lowering){lowering=true;scene.dataset.phase='lowering';$('bellOutcome').textContent='せんを閉じて、水にもどす。';}
+   const lift=top*(1-smooth((elapsed-asc-rest)/desc));
+   poseBell(lift,183-(183-bellLevel(false))*Math.pow(Math.max(0,1-lift/134),1.3));
+  }else{
+   resetBell();$('bellValve').focus({preventScroll:true});return;
+  }
+  bellFrame=requestAnimationFrame(tick);
+ }
+ bellFrame=requestAnimationFrame(tick);
 }
 function closeBell(focus=true){
  if($('bellTrial').hidden)return;
@@ -644,9 +695,9 @@ $('bellEntry').onclick=()=>{
  $('bellTrial').scrollIntoView({block:'nearest',behavior:'instant'});
 };
 $('bellClose').onclick=()=>closeBell();
-for(const b of bellButtons)b.onclick=()=>{if(!bellOpened){bellPrediction=b.dataset.bellPredict;drawBell();}};
+for(const b of bellButtons)b.onclick=()=>{if(!bellOpened&&!bellLift){bellPrediction=b.dataset.bellPredict;drawBell();}};
 $('bellValve').onclick=()=>{
- if(!st.won||bellOpened||$('bellTrial').hidden)return;
+ if(!st.won||bellOpened||bellLift||$('bellTrial').hidden)return;
  bellOpened=true;drawBell();
  const y=bellPrediction?({'up':'予想：上がる。','same':'予想：そのまま。','down':'予想：下がる。'})[bellPrediction]+'　':'';
  $('bellOutcome').textContent=y+'観察：上から空気の泡が出て、中の水が上がった。';
@@ -657,7 +708,7 @@ $('bellValve').onclick=()=>{
  bellTimer=setTimeout(()=>{if(seq===bellSequence)bubbles.setAttribute('hidden','');},reduced.matches?1250:780);
  $('bellRestart').focus({preventScroll:true});
 };
-$('bellRestart').onclick=()=>{resetBell();$('bellValve').focus({preventScroll:true});};
+$('bellRestart').onclick=runBellLift;
 
 display();
 })();

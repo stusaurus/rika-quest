@@ -558,12 +558,56 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.ok(Number(await bell.getAttribute('data-waterline'))<old-90);
    await shot('bell-result');
    if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bell-result-390.png'),animations:'disabled'});
-   await click('bellRestart');
+   await p.locator('#bellOutcome').evaluate(e=>{e.scrollIntoView({block:'nearest'});});
+   await p.evaluate(()=>{
+    const exhibit=document.querySelector('#bellTrial');
+    window.bellPoses=[];
+    new MutationObserver(()=>{
+     const d=exhibit.dataset;
+     if(d.phase==='ready'||!d.rim)return;
+     window.bellPoses.push({phase:d.phase,open:d.open,rim:Number(d.rim),level:Number(d.waterline)});
+    }).observe(exhibit,{attributes:true,attributeFilter:['data-phase','data-rim']});
+   });
+   if(width===390)await p.locator('#bellRestart').tap();else await p.locator('#bellRestart').press('Enter');
+   await p.locator('#bellTrial[data-phase=air]').waitFor();
+   A.ok(Number(await bell.getAttribute('data-rim'))<49);
+   A.equal(Number(await bell.getAttribute('data-waterline')),183);
+   A.equal(await valve.isVisible(),false);
+   A.match(await p.locator('#bellOutcome').textContent(),/水の外.*水がぬけた.*空気/);
+   if(process.env.ULTRA_SHOTS&&width===390)await p.locator('.bellScene').screenshot({path:join(process.env.ULTRA_SHOTS,'bell-lift-cleared-390.png')});
+   await p.locator('#bellTrial[data-phase=ready]').waitFor({timeout:5500});
+   const frames=await p.evaluate(()=>window.bellPoses);
+   A.ok(frames.some(f=>f.phase==='air'&&f.rim<49&&f.level===183));
+   if(await p.evaluate(()=>matchMedia('(prefers-reduced-motion:reduce)').matches)){
+    A.ok(!frames.some(f=>f.phase==='rising'&&f.rim<183&&f.rim>49));
+   }else{
+    A.ok(frames.some(f=>f.phase==='rising'&&f.rim>49&&f.open==='true'));
+    A.ok(frames.some(f=>f.phase==='lowering'&&f.rim>49&&f.open==='false'));
+   }
    A.equal(await p.locator('#bellOutcome').isVisible(),false);
    A.equal(Number(await bell.getAttribute('data-waterline')),old);
+   A.equal(await valve.evaluate(e=>e===document.activeElement),true);
    await click('bellValve');await p.locator('#bellOutcome').waitFor();
    A.doesNotMatch(await p.locator('#bellOutcome').textContent(),/予想：/);
+   // A cancelled motion can never reopen the close-up or leave the valve disabled.
+   await click('bellRestart');
    await click('bellClose');A.equal(await bell.isVisible(),false);
+   await click('bellEntry');await bell.waitFor();
+   A.equal(await bell.getAttribute('data-phase'),'ready');
+   A.equal(await valve.isEnabled(),true);
+   A.equal(Number(await bell.getAttribute('data-waterline')),old);
+   if(width===834){
+    await p.emulateMedia({reducedMotion:'reduce'});
+    await p.evaluate(()=>{window.bellPoses.length=0;});
+    await click('bellValve');await click('bellRestart');
+    await p.locator('#bellTrial[data-phase=air]').waitFor();
+    await p.locator('#bellTrial[data-phase=ready]').waitFor();
+    const reducedFrames=await p.evaluate(()=>window.bellPoses);
+    A.ok(reducedFrames.some(f=>f.phase==='air'&&f.rim<49&&f.level===183));
+    A.ok(!reducedFrames.some(f=>f.rim<183&&f.rim>=49));
+    await p.emulateMedia({reducedMotion:'no-preference'});
+   }
+   await click('bellClose');
    A.equal(await tank.isVisible(),true);
    A.equal(await tank.getAttribute('data-dock-seat'),'true');
    await click('returnTemple');await p.locator('#nextCistern').waitFor();
