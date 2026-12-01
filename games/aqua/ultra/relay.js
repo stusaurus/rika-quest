@@ -28,7 +28,11 @@ function paint(){
  $('relaySeal').textContent=s.seal?'空気の口を開ける':'空気の口を閉じる';$('relaySeal').setAttribute('aria-pressed',String(s.seal));
  for(const i of ['first','second'])$(i).setAttribute('aria-pressed',String(s.lane===i));
  $('nearSeal').classList.toggle('lit',s.active.includes('first'));$('farSeal').classList.toggle('lit',s.active.includes('second'));
- document.documentElement.dataset.relayWon=String(s.active.length===2);$('relayWon').hidden=s.active.length<2;
+ const bridgeOpen=s.active.length===2;
+ $('nearCable').classList.toggle('live',s.active.includes('first'));
+ $('farCable').classList.toggle('live',s.active.includes('second'));
+ document.documentElement.dataset.relayWon=String(bridgeOpen);$('relayWon').hidden=!bridgeOpen;
+ $('bridgeExit').setAttribute('aria-hidden',String(!bridgeOpen));$('bridgeExit').setAttribute('tabindex',bridgeOpen?'0':'-1');
  $('relayFire').disabled=running;$('forceUp').disabled=running;$('forceDown').disabled=running;
 }
 function move(n){if(running||s.active.length===2)return;rear=clamp(n);mark=dock();outcome='';

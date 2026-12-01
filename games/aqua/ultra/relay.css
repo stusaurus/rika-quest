@@ -61,3 +61,15 @@ html[data-relay-won=true] .bridgeArm{transform:none}
 #gateValve:focus-visible .valveHit{stroke:#ffdf89;stroke-dasharray:5 4;stroke-width:1.5;}
 #pocketTag{pointer-events:none;paint-order:stroke;stroke:#253b33;stroke-width:3px;stroke-linejoin:round;}
 #pocketTag[hidden]{display:none;}
+
+.signalCable{fill:none;stroke:#795e48;stroke-width:3;stroke-linecap:round;opacity:.46;}
+.signalCable.live{stroke:#edcb81;opacity:.92;stroke-dasharray:4 3;animation:relay-path-light .7s linear 2;}
+@keyframes relay-path-light{to{stroke-dashoffset:-21;}}
+#bridgeCog{transform-origin:685px 363px;transition:transform .9s ease;}
+html[data-relay-won=true] #bridgeCog{transform:rotate(133deg);}
+#bridgeLanterns{opacity:0;transition:opacity .6s ease .55s;}
+html[data-relay-won=true] #bridgeLanterns{opacity:1;}
+#bridgeExit[aria-hidden=true]{visibility:hidden;pointer-events:none;}
+#bridgeExit{cursor:pointer;outline:none;}
+#bridgeExit:hover rect,#bridgeExit:focus-visible rect{stroke:#fff0b1;stroke-width:1.7;stroke-dasharray:5 4;}
+@media(prefers-reduced-motion:reduce){.signalCable.live{animation:none;}#bridgeCog,#bridgeLanterns{transition:none;}}
