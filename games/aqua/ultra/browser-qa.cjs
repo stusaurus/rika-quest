@@ -114,6 +114,25 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await p.locator('#count').textContent(),'0');
    A.equal(await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra1.v1')),before);
   }
+  if(width===834&&!offline){
+   // Real browser orientation media change during an active cup drag.
+   const cp=p.locator('#cup'),before=await cp.getAttribute('transform');
+   const saved=await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra1.v1'));
+   const [start,end]=await tank.evaluate(el=>[[174,145],[343,278]].map(([x,y])=>{
+    const pt=el.createSVGPoint();pt.x=x;pt.y=y;const p=pt.matrixTransform(el.getScreenCTM());return [p.x,p.y];
+   }));
+   await p.mouse.move(...start);await p.mouse.down();await p.mouse.move(...end,{steps:16});
+   A.equal(await tank.getAttribute('data-wet'),'true');
+   await p.setViewportSize({width:1112,height:834});
+   await p.waitForFunction(()=>matchMedia('(orientation: landscape)').matches&&document.querySelector('#tank').dataset.operating==='false');
+   await p.mouse.up();A.equal(await cp.getAttribute('transform'),before);
+   A.equal(await p.locator('#firstVentTrace').isVisible(),false);
+   A.equal(await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra1.v1')),saved);
+   A.ok(await tank.evaluate(el=>el.getBoundingClientRect().width<=innerWidth));
+   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'lab-landscape-restored.png'),animations:'disabled'});
+   await p.setViewportSize({width,height});
+   await p.waitForFunction(()=>matchMedia('(orientation: portrait)').matches);
+  }
   const shot=async name=>{if(width===834&&!offline&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,name+'.png'),animations:'disabled'});}};
   async function wetToTools(){
    await drag([174,145],[343,278]);
@@ -284,6 +303,27 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   const off=await p.locator('#bench').evaluate(el=>el.scrollWidth>el.clientWidth+2);A.equal(off,false);
   if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bench-discovery-390.png'),animations:'disabled'});
   await p.locator('[data-part=open]').click();await click('socket-port');A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
+  if(width===834&&!offline){
+   const part=p.locator('[data-part=plug] .benchProp'),port=p.locator('#socket-port'),carry=p.locator('#benchCarryProp');
+   const a=await part.boundingBox(),b=await port.boundingBox();
+   const saved=await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra1.v1'));
+   await p.mouse.move(a.x+a.width/2,a.y+a.height/2);await p.mouse.down();await p.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:16});
+   A.equal(await carry.isVisible(),true);
+   A.equal(await p.locator('#bench').getAttribute('data-seat'),'true');
+   await p.setViewportSize({width:1112,height:834});
+   await carry.waitFor({state:'hidden'});await p.mouse.up();
+   A.equal(await p.locator('#bench').getAttribute('data-seat'),null);
+   A.equal(await port.getAttribute('data-fit'),'open');
+   A.equal(await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra1.v1')),saved);
+   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'workshop-landscape-restored.png'),animations:'disabled'});
+   await p.setViewportSize({width,height});
+   await p.waitForFunction(()=>matchMedia('(orientation: portrait)').matches);
+   await p.waitForFunction(()=>{
+    const sp=document.querySelector('#socket-port'),svg=document.querySelector('#benchVessel'),m=svg.createSVGPoint();m.x=140;m.y=58;
+    const q=m.matrixTransform(svg.getScreenCTM()),r=sp.getBoundingClientRect();
+    return Math.hypot(r.x+r.width/2-q.x,r.y+r.height/2-q.y)<1.6;
+   });
+  }
   if(width===834){
    const e=p.locator('[data-part=plug] .benchProp'),f=p.locator('#socket-port'),a=await e.boundingBox(),b=await f.boundingBox();
    const carry=p.locator('#benchCarryProp');

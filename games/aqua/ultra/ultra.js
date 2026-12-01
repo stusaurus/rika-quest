@@ -232,7 +232,7 @@ function benchDraw(){
   const b=document.createElement('button'),icon=document.createElementNS(S,'svg'),use=document.createElementNS(S,'use'),caption=document.createElement('span');
   icon.setAttribute('viewBox','0 0 60 42');icon.setAttribute('aria-hidden','true');icon.classList.add('benchProp');use.setAttribute('href','#prop-'+id);icon.append(use);
   caption.textContent=id==='open'?'穴あけ':label;b.append(icon,caption);b.dataset.part=id;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(chosen===id));
-  b.onclick=()=>{chosen=id;benchPose('inspect');benchDraw();benchHint(id==='handle'?'コップの横で光ったところをタップ。':'コップの上で光ったところをタップ。');$('parts').querySelector('[data-part="'+chosen+'"]')?.focus();};
+  b.onclick=e=>{if(e.detail&&canceledPartButton===b){canceledPartButton=null;return;}chosen=id;benchPose('inspect');benchDraw();benchHint(id==='handle'?'コップの横で光ったところをタップ。':'コップの上で光ったところをタップ。');$('parts').querySelector('[data-part="'+chosen+'"]')?.focus();};
   function seatAt(e,gesture){
    const name=id==='handle'?'grip':'port',r=$('socket-'+name).getBoundingClientRect();
    const x=e.clientX+gesture.grabX,y=e.clientY+gesture.grabY;
@@ -241,6 +241,7 @@ function benchDraw(){
   }
   b.onpointerdown=e=>{
    if(e.button!==0||partDrag||swapDrag)return;
+   if(canceledPartButton===b)canceledPartButton=null;
    hideCarry();const r=icon.getBoundingClientRect();
    partDrag={id,width:r.width,eid:e.pointerId,x:e.clientX,y:e.clientY,grabX:r.x+r.width/2-e.clientX,grabY:r.y+r.height/2-e.clientY,drag:false};
    b.setPointerCapture(e.pointerId);
@@ -303,6 +304,7 @@ function attach(place){
 $('socket-port').onclick=()=>attach('port');$('socket-grip').onclick=()=>attach('grip');
 const spareVessel=$('benchRestore'),spareArt=spareVessel.querySelector('.spareGlass'),carriedGlass=$('spareCarryGlass');
 let swapDrag=null,skipSpareClick=false;
+let canceledPartButton=null;
 function swapVessel(){
  st.fit='plain';st.handle=false;chosen=null;save();benchDraw();benchPose('delight');cue('metal');
  benchHint('予備のコップを台に置いた。穴は見当たらない。');
@@ -793,6 +795,23 @@ hoseConnector.onpointerup=e=>{
 };
 for(const type of ['pointercancel','lostpointercapture'])hoseConnector.addEventListener(type,e=>{
  if(e.pointerId===hoseDrag?.id){clearHoseDrag();lab(false);}
+});
+// Turning the screen changes SVG and bench coordinates. Roll back only
+// the unfinished pointer gesture; saved observations and tool choices stay.
+const orientation=matchMedia('(orientation: portrait)');
+function abandonPointer(target,id){
+ if(!target||!Number.isInteger(id))return;
+ target.dispatchEvent(new PointerEvent('pointercancel',{pointerId:id,bubbles:false}));
+ try{if(target.hasPointerCapture(id))target.releasePointerCapture(id);}catch{}
+}
+orientation.addEventListener('change',()=>{
+ if(drag)abandonPointer(drag.spin?tilt:cup,drag.id);
+ if(hoseDrag)abandonPointer(hoseConnector,hoseDrag.id);
+ if(partDrag){
+  const source=$('parts').querySelector('[data-part="'+partDrag.id+'"]');
+  const id=partDrag.eid;canceledPartButton=source;abandonPointer(source,id);
+ }
+ if(swapDrag){skipSpareClick=true;abandonPointer(spareVessel,swapDrag.id);}
 });
 hoseConnector.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(connectFeed())$('feedPump').focus({preventScroll:true});}};
 function stroke(){
