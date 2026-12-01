@@ -317,7 +317,9 @@
   <div class="bar experimentBar"><button id="tiltL">左にかたむける</button><button id="tiltR">右にかたむける</button><button id="upright">まっすぐ</button><button id="lift">水から出す</button><button id="restartAssist">古文書を入れ直す</button></div>
  </details>
  <section id="bellTrial" class="bellTrial" aria-labelledby="bellTitle" hidden>
-  <div class="bellHead"><h3 id="bellTitle">水門わきのガラスベル</h3><button id="bellClose" type="button">もどる</button></div>
+  <div class="bellHead"><h3 id="bellTitle">水門わきのガラスベル</h3><nav aria-label="水門の行き先">
+   <button id="bellClose" type="button">〈 古文書の水辺</button><a id="bellNext" href="cistern.html">地下の水路へ →</a>
+  </nav></div>
   <div class="bellScene">
    <svg viewBox="0 0 560 240" aria-hidden="true">
     <defs>
@@ -334,7 +336,7 @@
     <path d="M69 38H491M177 38V216m206-178v178" fill="none" stroke="url(#bellMetal)" stroke-width="5"/>
     <path d="M198 215h165l-10 14H208Z" fill="url(#bellMetal)" stroke="#3a3025" stroke-width="2"/>
     <path d="M225 183l15-91q4-25 40-25t40 25l15 91Z" fill="#193c42" stroke="#0f313c" stroke-width="5"/>
-    <g clip-path="url(#glassBellClip)"><rect x="220" y="68" width="120" height="120" fill="url(#bellFill)" id="bellWater"/><path id="bellLine" stroke="#dcfff1" stroke-width="2" d="M225 177H335"/></g>
+    <g clip-path="url(#glassBellClip)"><rect x="220" y="68" width="120" height="120" fill="url(#bellFill)" id="bellWater"/><path id="bellLine" stroke="#dcfff1" stroke-width="2" d="M225 0H335"/></g>
     <path d="M225 183l15-91q4-25 40-25t40 25l15 91Z" fill="url(#bellGlass)" stroke="#cdf7df" stroke-width="3"/>
     <path d="M235 169l13-74q4-19 19-20m44 13 13 78" fill="none" stroke="#d9fff2" stroke-opacity=".66" stroke-width="1.65" stroke-linecap="round"/>
     <ellipse cx="280" cy="184" rx="56" ry="7" fill="none" stroke="#d8fbe0" stroke-width="2.5"/>
@@ -345,7 +347,7 @@
    </svg>
    <button type="button" id="bellValve" aria-label="ベルの上のせんを開ける" class="bellValve"><span aria-hidden="true">✥</span></button>
   </div>
-  <div class="bellPredict" id="bellPredict"><span>せんを開けると、中の水は？</span><div role="group" aria-label="水の高さを予想">
+  <div class="bellPredict" id="bellPredict"><span>せんを開けると、中の水は？ <small>予想はのこしても、すぐ試してもいいよ。</small></span><div role="group" aria-label="水の高さを予想">
    <button type="button" data-bell-predict="up" aria-pressed="false">上がる</button><button type="button" data-bell-predict="same" aria-pressed="false">そのまま</button><button type="button" data-bell-predict="down" aria-pressed="false">下がる</button>
   </div></div>
   <p id="bellOutcome" role="status" hidden></p><button type="button" id="bellRestart" hidden>ベルを水から出してやり直す</button>

@@ -539,6 +539,9 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await bell.isVisible(),false);
    A.equal(await p.locator('#runeReward .questExit').isVisible(),true);
    await click('bellEntry');await bell.waitFor();
+   A.equal(await tank.isVisible(),false);
+   A.equal(await p.locator('#bellNext').isVisible(),true);
+   A.equal(await p.locator('#bellNext').getAttribute('href'),'cistern.html');
    A.equal(await p.locator('#bellOutcome').isVisible(),false);
    const old=Number(await bell.getAttribute('data-waterline'));
    A.ok(old>155);
@@ -561,6 +564,8 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await click('bellValve');await p.locator('#bellOutcome').waitFor();
    A.doesNotMatch(await p.locator('#bellOutcome').textContent(),/予想：/);
    await click('bellClose');A.equal(await bell.isVisible(),false);
+   A.equal(await tank.isVisible(),true);
+   A.equal(await tank.getAttribute('data-dock-seat'),'true');
    await click('returnTemple');await p.locator('#nextCistern').waitFor();
    await p.reload();await p.locator('#nextCistern').waitFor();await click('noteBtn');
    A.match(await p.locator('#findings').textContent(),/ガラスベル.*空気/);

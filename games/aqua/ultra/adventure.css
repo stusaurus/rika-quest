@@ -292,7 +292,15 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 .tideTrial button:focus-visible{outline:2px solid #ffeeae;outline-offset:0}
 @media(max-width:500px){.tideTrial button{min-width:71px;padding-inline:3px}.tideTrial:not([hidden])~.waterRoutes{inset:4px 4px auto auto}}
 
-#bellTrial{margin:12px 0 2px;color:#efd8ac;border:1px solid #777152;border-radius:8px;padding:8px 10px;background:#102e36}
+#experiment.bellOpen > :not(#bellTrial){display:none!important}
+#bellTrial{margin:4px 0 2px;color:#efd8ac}
+.bellHead{padding-bottom:3px}
+.bellHead nav{display:flex;gap:5px;flex-wrap:wrap}
+.bellHead :is(button,a){
+ display:inline-flex;align-items:center;min-height:44px;font-size:.77rem;padding:5px 9px;
+ border:1px solid #a98e63;border-radius:5px;background:#15343a;color:#f2dda6;text-decoration:none
+}
+.bellHead a:hover,.bellHead a:focus-visible{outline:1px solid #ebcd8a}
 .bellHead,.bellPredict{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
 .bellHead h3{font-size:.9rem;margin:0}
 .bellScene{position:relative;background:#123743 url("assets/submerged-ruins.webp") center 58%/cover;border:1px solid #947752;margin:5px 0 9px;overflow:hidden}
@@ -305,9 +313,11 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 .bellValve:active span{display:inline-block;transform:rotate(40deg)}
 .bellPredict,.bellPredict button,#bellOutcome{font-size:.82rem}
 .bellPredict>div{display:flex;flex-wrap:wrap;gap:4px}
+.bellPredict small{display:block;color:#c6d5c3;font-size:.73rem}
 .bellPredict button{min-height:44px;padding:5px 9px}
 .bellPredict button[aria-pressed=true]{border-color:#fdeaa8;background:#4c5544}
 #bellOutcome{margin:7px 0;color:#e5d5b3}
 #bellTrial .bellValve:focus-visible{outline:2px solid #ffefab;outline-offset:2px}
 #bellWater{transition:y .52s ease-out}
-@media(prefers-reduced-motion:reduce){#bellWater{transition:none}}
+#bellLine{transition:transform .52s ease-out}
+@media(prefers-reduced-motion:reduce){#bellWater,#bellLine{transition:none}}

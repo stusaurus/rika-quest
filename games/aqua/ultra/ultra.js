@@ -619,7 +619,7 @@ const bellButtons=[...document.querySelectorAll('[data-bell-predict]')];
 function drawBell(){
  const model=M.bellTrial(bellOpened), y=Math.max(68,Math.min(183,65+model.waterline));
  const w=$('bellWater');w.style.setProperty('y',y+'px');
- const line=$('bellLine');line.setAttribute('d','M225 '+y+'H335');
+ const line=$('bellLine');line.style.transform='translateY('+y+'px)';
  $('bellTrial').dataset.open=String(bellOpened);
  $('bellTrial').dataset.waterline=String(y);
  $('bellValve').disabled=bellOpened;
@@ -633,13 +633,13 @@ function resetBell(){
 }
 function closeBell(focus=true){
  if($('bellTrial').hidden)return;
- $('bellTrial').hidden=true;$('bellEntry').setAttribute('aria-expanded','false');resetBell();
+ $('bellTrial').hidden=true;$('experiment').classList.remove('bellOpen');$('bellEntry').setAttribute('aria-expanded','false');resetBell();
  if(focus)$('bellEntry').focus({preventScroll:true});
 }
 $('bellEntry').onclick=()=>{
  if(!st.won)return;
  if(!$('bellTrial').hidden){closeBell();return;}
- resetBell();$('bellTrial').hidden=false;$('bellEntry').setAttribute('aria-expanded','true');
+ resetBell();$('bellTrial').hidden=false;$('experiment').classList.add('bellOpen');$('bellEntry').setAttribute('aria-expanded','true');
  $('bellTitle').setAttribute('tabindex','-1');$('bellTitle').focus({preventScroll:true});
  $('bellTrial').scrollIntoView({block:'nearest',behavior:'instant'});
 };
