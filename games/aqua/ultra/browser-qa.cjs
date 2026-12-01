@@ -163,6 +163,8 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await p.locator('#firstDrag7').isVisible(),false);
    const route=p.locator('.labScene #findTools');
    await route.waitFor();
+   A.equal(await p.locator('#bellEntry').isVisible(),true,'the first wet attempt reveals the bell before collecting tools');
+   A.equal(await p.locator('#handleVisual').isVisible(),false);
    A.equal(await tank.getAttribute('data-escape-medium'),'air');
    A.equal(await p.locator('#bubbleFx circle').count(),0);
    const probe=p.locator('#firstVentTrace');
@@ -308,13 +310,13 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.ok(await p.locator('#actor').evaluate(el=>parseFloat(el.style.getPropertyValue('--at'))<22));
   A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
   A.equal(await p.locator('.benchScene #parts').isVisible(),true);
-  const jointProof=await p.locator('#benchVessel').evaluate(svg=>[['port',140,58],['grip',191,56]].map(([id,x,y])=>{
+  const jointProof=await p.locator('#benchVessel').evaluate(svg=>[['port',140,58]].map(([id,x,y])=>{
    const r=document.getElementById('socket-'+id).getBoundingClientRect(),p=svg.createSVGPoint();p.x=x;p.y=y;
    const a=p.matrixTransform(svg.getScreenCTM());
    return {err:Math.hypot(r.x+r.width/2-a.x,r.y+r.height/2-a.y),width:r.width,height:r.height,cx:r.x+r.width/2};
   }));
   A.ok(jointProof.every(v=>v.err<1.6&&v.width>=44&&v.height>=44),JSON.stringify({width,jointProof}));
-  A.ok(Math.abs(jointProof[1].cx-jointProof[0].cx)>24,'the two joints must have distinct hit centers');
+  A.equal(await p.locator('#socket-grip').isVisible(),false,'new games show only the relevant fitting socket');
 
   for(const [i,n] of (await p.locator('#parts button').all()).entries()){
    const b=await n.boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({width,i,b}));
@@ -970,10 +972,12 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
    await click('launch');await p.locator('#experiment').waitFor();
    await drag([174,145],[343,301]);A.equal(await tank.getAttribute('data-wet'),'true');
-   await click('backWorkshop');await p.locator('[data-part=handle]').click();await click('socket-grip');
+   await click('backWorkshop');
+   A.equal(await p.locator('[data-part=handle]').count(),0);
+   A.equal(await p.locator('#socket-grip').isVisible(),false);
    await click('fromBench');await p.locator('#experiment').waitFor();
-   A.equal(await p.locator('#handleVisual').isVisible(),true);
-   A.equal(await p.locator('#bellEntry').isVisible(),false,'fitting a handle is not yet an observation');
+   A.equal(await p.locator('#handleVisual').isVisible(),false);
+   A.equal(await p.locator('#bellEntry').isVisible(),true,'the first wet observation remains available after a workshop visit');
    await drag([174,145],[343,253]);
    const contact=p.locator('#paperContact'),mark=p.locator('#paperContactEdge');
    A.equal(await contact.isVisible(),true,'water-contact area should show');
@@ -992,10 +996,10 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await click('retry');
    await drag([174,145],[343,301]);
    A.equal(await tank.getAttribute('data-wet'),'true');
-   A.match(await p.locator('#observation').textContent(),/取っ手をつけたのに、ぬれた/);
+   A.match(await p.locator('#observation').textContent(),/古文書がぬれた/);
    A.equal(await p.locator('#labHelp').isVisible(),false);
    await click('labHint');
-   A.match(await p.locator('#labHelp').textContent(),/取っ手をつけた前と後.*空気の出る場所/);
+   A.match(await p.locator('#labHelp').textContent(),/ぬれる前.*どこから空気/);
    A.doesNotMatch(await p.locator('#labHelp').textContent(),/ふさ|栓/);
    await click('labHint');
    await tank.scrollIntoViewIfNeeded();
@@ -1007,9 +1011,9 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
     const m=n.transform.baseVal.getItem(0).matrix,c=n.ownerSVGElement.querySelector('#cup').transform.baseVal.getItem(0).matrix;
     return Math.hypot(m.e-c.e,m.f-c.f+56)<.2;
    }),'static marker must be attached to the actual port on the parked cup');
-   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'handle-only-wet-'+width+'.png'),animations:'disabled'});
+   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'open-hole-wet-'+width+'.png'),animations:'disabled'});
    const earlyBell=p.locator('#bellEntry');
-   A.equal(await earlyBell.isVisible(),true,'the failed handle suggests another device to investigate');
+   A.equal(await earlyBell.isVisible(),true,'the wet scroll suggests another device to investigate');
    A.equal(await p.locator('#sceneWaterGate').isVisible(),false);
    const savedPose=await p.locator('#cup').getAttribute('transform');
    const beforeBell=await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')));
@@ -1078,18 +1082,17 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await p.locator('#turnRead').click();await p.locator('#pairReview').waitFor();
    A.equal(await p.locator('#wetFit').textContent(),'穴が開いているとき');
    A.equal(await p.locator('#keptFit').textContent(),'せんをつけたとき');
-   A.equal(await p.locator('#pairSameGrip').isVisible(),true);
+   A.equal(await p.locator('#pairSameGrip').isVisible(),false);
    A.equal(await p.locator('#pairLimits').isVisible(),false);
    A.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).seen.includes('repair')),true);
    const savedWet=await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).trials.filter(t=>t.kind==='wet'&&t.fit==='open').map(({handle,depth})=>({handle,depth})));
-   A.ok(savedWet.some(plain=>plain.handle===false&&savedWet.some(grip=>grip.handle===true&&Math.abs(grip.depth-plain.depth)<=.5)),JSON.stringify(savedWet));
-   A.match(await p.locator('#pairSameGrip').textContent(),/取っ手はどちらも/);
+   A.ok(savedWet.length>0&&savedWet.every(trial=>trial.handle===false),JSON.stringify(savedWet));
    A.match(await p.locator('#pairEvidenceCaption').textContent(),/点線.*水面.*明るい青/);
    const referenceLines=await p.locator('#pairEvidence .traceOutside').evaluateAll(es=>es.map(el=>({y:el.getBBox().y,dash:getComputedStyle(el).strokeDasharray,drawnLast:el===el.parentNode.lastElementChild})));
    A.equal(referenceLines.length,2);
    A.ok(referenceLines.every(n=>n.y===34&&n.dash!=='none'&&n.drawnLast),JSON.stringify(referenceLines));
    A.equal(await p.locator('#pairEvidence').getAttribute('data-evidence'),'true');
-   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'handle-held-constant-'+width+'.png'),animations:'disabled'});
+   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'hole-only-comparison-'+width+'.png'),animations:'disabled'});
   }
   A.deepEqual(errors,[]);console.log(process.env.ENGINE,width,offline?'file':'http','exploration/assembly, fair comparison, wall collision, wet failure, dry route, notes, save and reset');await p.close();
  }}finally{await browser.close();s.close();}

@@ -14,11 +14,8 @@ st.trials=st.trials.filter(t=>t&&['dry','wet'].includes(t.kind)&&Number.isFinite
 // Keep workshops available to older saves that already found a tool or observed water ingress.
 const haveTools=()=>st.parts.some(k=>k!=='cup');
 const canSearch=()=>st.searched===true||st.introWet===true||haveTools()||st.won;
-// Let a real handle-only failure lead to investigation, not to a recipe.
-const canObserveBell=()=>st.won||haveTools()&&(
- st.handle===true&&st.fit==='open'&&r.wet||
- st.trials.some(t=>t.kind==='wet'&&t.fit==='open'&&t.handle===true)
-);
+// A real wet attempt is enough to investigate; no part needs fitting first.
+const canObserveBell=()=>st.won||st.introWet===true;
 st.introWet=st.introWet===true||st.seen.includes('escape')||st.trials.some(t=>t.kind==='wet');
 
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
@@ -162,7 +159,7 @@ function spot(id,n){
  const world=$('world').getBoundingClientRect(),p=$(id).getBoundingClientRect();
  return world.width&&p.width?(p.left+p.width/2-world.left)/world.width*100:n;
 }
-$('findCup').onclick=()=>discover(spot('findCup',16),['cup']);$('findPlug').onclick=()=>discover(spot('findPlug',28),['plug','tape']);$('findTube').onclick=()=>discover(spot('findTube',42),['tube','handle']);
+$('findCup').onclick=()=>discover(spot('findCup',16),['cup']);$('findPlug').onclick=()=>discover(spot('findPlug',28),['plug','tape']);$('findTube').onclick=()=>discover(spot('findTube',42),['tube']);
 $('walkSurface').onclick=e=>{const box=$('world').getBoundingClientRect();walk((e.clientX-box.left)/box.width*100);say('')};
 $('left').onclick=()=>walk(st.actor-12);$('right').onclick=()=>walk(st.actor+12);
 document.addEventListener('keydown',e=>{
@@ -271,7 +268,7 @@ function alignBenchSockets(){
 }
 new ResizeObserver(alignBenchSockets).observe(benchScene);
 function benchDraw(){
- const elems=[['open',partLabels.open],...['plug','tape','tube','handle'].filter(i=>st.parts.includes(i)).map(i=>[i,labels[i]])];
+ const elems=[['open',partLabels.open],...['plug','tape','tube'].filter(i=>st.parts.includes(i)).map(i=>[i,labels[i]])];
  $('parts').style.setProperty('--pieces',String(elems.length));
  $('parts').replaceChildren(...elems.map(([id,label])=>{
   const b=document.createElement('button'),icon=document.createElementNS(S,'svg'),use=document.createElementNS(S,'use'),caption=document.createElement('span');
@@ -323,6 +320,7 @@ function benchDraw(){
  $('socket-port').title=!chosen&&mountedPort?'ついている部品をはずす':'';
  $('socket-port').dataset.fit=st.fit;
  $('socket-port').classList.toggle('suggestTarget',!!chosen&&chosen!=='handle');
+ $('socket-grip').hidden=!st.handle;
  $('socket-grip').classList.toggle('suggestTarget',chosen==='handle');
  $('socket-grip').textContent=st.handle?'取っ手付き':'取っ手の場所';
  $('socket-grip').setAttribute('aria-label',$('socket-grip').textContent+(!chosen&&st.handle?'。タップではずす':''));
@@ -419,9 +417,7 @@ function showLabHelp(show){
  const line=st.won?'運び方を変えて試したり、はっけんノートで見つけたことを読み返したりできるよ。':
   st.turnComparison?'向きと深さ。どちらを変えると、ぬらさず壁の向こうへ運べるかな？':
   st.matched?'コップを動かして、奥の印へ。石の壁の下も見てみよう。':
-  r.wet&&st.fit==='open'?(st.handle
-   ?'取っ手をつけた前と後で、空気の出る場所は変わったかな？'
-   :'ぬれる前、コップのどこから空気が出たかな？'):
+  r.wet&&st.fit==='open'?'ぬれる前、コップのどこから空気が出たかな？':
   st.seen.includes('pocket')&&st.seen.includes('escape')?'ぬれたときと、ぬれなかったときの深さをそろえて比べよう。':
   st.seen.includes('pocket')?'次は同じ深さで、水の入り方が変わるやり方を試そう。':
   'まず水にしずめて、コップの中に何が入るか見よう。';
@@ -620,7 +616,7 @@ function lab(record=true,settle=false,observed=undefined){
   if(r.edge>M.TOP+2&&r.gas<M.full*.78&&r.water>M.full*.1)remember('escape');
   const clue=observed===undefined?M.escapeClue(r):observed;if(clue){
    showEscape(clue);
-   const sameVent=!st.won&&!fed&&(!haveTools()||st.handle===true)&&st.fit==='open'&&(clue.port==='top'||clue.port===undefined&&r.vent&&Math.hypot(r.vent[0]-clue.x,r.vent[1]-clue.y)<.1);
+   const sameVent=!st.won&&!fed&&st.fit==='open'&&(clue.port==='top'||clue.port===undefined&&r.vent&&Math.hypot(r.vent[0]-clue.x,r.vent[1]-clue.y)<.1);
    if(sameVent){if(drag)drag.firstVent=clue;else firstVent=clue;}
   }
   if(shallow&&r.water<M.full*.14&&!r.wet)remember('pocket');
@@ -676,13 +672,12 @@ function lab(record=true,settle=false,observed=undefined){
  else older.setAttribute('transform',`translate(${r.x} ${oldWater})`);
  $('firstDrag7').toggleAttribute('hidden',movedCup||st.won||!!drag);
  const searchNow=!st.won&&r.wet&&canSearch()&&!haveTools();
- // The first broken cup and the handle-only attempt both reveal the
- // *observed* escape point. Never invent bubbles or reuse a stale location.
- const handleTrial=!st.won&&r.wet&&st.handle===true&&st.fit==='open';
+ // Only mark a witnessed escape from the still-open top hole.
+ const openWet=!st.won&&r.wet&&st.fit==='open';
  const leak=$('firstVentTrace');
- const parked=handleTrial&&r.exit===r.vent&&firstVent?.settled&&r.vent&&Math.hypot(firstVent.settled[0]-r.vent[0],firstVent.settled[1]-r.vent[1])<=1.25;
+ const parked=openWet&&r.exit===r.vent&&firstVent?.settled&&r.vent&&Math.hypot(firstVent.settled[0]-r.vent[0],firstVent.settled[1]-r.vent[1])<=1.25;
  const nearby=firstVent&&r.vent&&Math.hypot(firstVent.x-r.vent[0],firstVent.y-r.vent[1])<=16;
- const ventAround=(searchNow||handleTrial)&&!drag&&!tide&&!fed&&st.fit==='open'&&(parked||nearby);
+ const ventAround=openWet&&!drag&&!tide&&!fed&&st.fit==='open'&&(parked||nearby);
  leak.toggleAttribute('hidden',!ventAround);
  if(ventAround){
   // A static ring labels the same physical port after this completed drag.
@@ -699,12 +694,12 @@ function lab(record=true,settle=false,observed=undefined){
  $('tideTrial').hidden=!routeChoiceSeen||!canTryTide()||!!drag;
  if(drag||tide)$('turnRead').hidden=true;
  else if(!record)display();
- const coach=st.won?'光った水門から、次の神殿へ。':r.wet?(haveTools()?'工房に戻るか、入れ直してもう一度。':'ぬれてしまった。神殿に使える道具はないかな？'):!movedCup?'コップを指でつかんで、水まで動かそう。':shallow?'ぬらさず、右の台へ運ぼう。':'コップはつかんで動かせる。丸い取っ手で回せるよ。';
+ const coach=st.won?'光った水門から、次の神殿へ。':r.wet?(haveTools()?'工房に戻るか、入れ直してもう一度。':'ぬれてしまった。神殿に使える道具はないかな？'):!movedCup?'コップを指でつかんで、水まで動かそう。':shallow?'ぬらさず、右の台へ運ぼう。':'コップはつかんで動かせる。丸いつまみで回せるよ。';
  if($('labCoachText').textContent!==coach)$('labCoachText').textContent=coach;
  svg.dataset.dockReady=String(!!drag&&!st.won&&M.canDeliver(r));
  svg.dataset.dockSeat=String(st.won&&M.canDeliver(r));
  $('dockLight').setAttribute('fill',st.won?'#e8f7b2':'#cfa95b');
- $('observation').textContent=st.won?'古文書が台に届いた。水門が開いた！':r.wet?(turnJustObserved?'同じコップなのに、向きだけで結果が変わった。気づいたことをノートに記録したよ。':handleTrial&&!drag?(ventAround?'取っ手をつけたのに、ぬれた。空気が出た穴に目印をつけたよ。':'取っ手をつけたのに、ぬれた。空気はどこから出たかな？'):ventAround?'古文書がぬれた。空気が出た場所はどこだった？':'古文書がぬれた。何がコップの中に入った？'):oldWater!==null?'前は金色の線の高さまで水が入っていた。今はどうかな？':shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':'コップをつかんで水へ。';
+ $('observation').textContent=st.won?'古文書が台に届いた。水門が開いた！':r.wet?(turnJustObserved?'同じコップなのに、向きだけで結果が変わった。気づいたことをノートに記録したよ。':ventAround?'古文書がぬれた。空気が出た場所はどこだった？':'古文書がぬれた。何がコップの中に入った？'):oldWater!==null?'前は金色の線の高さまで水が入っていた。今はどうかな？':shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':'コップをつかんで水へ。';
 }
 function move(x,y,a=r.a,preview=false){
  if(tide&&!preview)return;
@@ -847,7 +842,7 @@ for(const control of [cup,tilt])for(const name of ['pointerup','pointercancel','
  // Only a completed drag can add experiments to a student's notebook.
  for(const k of a.seen)st=M.add(st,k);
  if(a.wet){wetReaction=true;st.introWet=true;}
- if(a.firstVent&&r.wet)firstVent=st.handle===true&&st.fit==='open'&&r.exit===r.vent?{...a.firstVent,settled:r.vent}:a.firstVent;
+ if(a.firstVent&&r.wet)firstVent=st.fit==='open'&&r.exit===r.vent?{...a.firstVent,settled:r.vent}:a.firstVent;
  const wasBlocked=r.blocked;lab(true,true);
  if(wasBlocked&&!st.won)showWallChoice();
 });
