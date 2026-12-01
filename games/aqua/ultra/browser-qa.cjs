@@ -813,8 +813,14 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await trace.isVisible(),false);
    A.equal(await tank.getAttribute('data-matched'),'true');
    await p.locator('#turnRead').click();await p.locator('#pairReview').waitFor();
-   A.match(await p.locator('#wetFit').textContent(),/穴が開いているとき.*取っ手つき/);
-   A.match(await p.locator('#keptFit').textContent(),/せんをつけたとき.*取っ手つき/);
+   A.equal(await p.locator('#wetFit').textContent(),'穴が開いているとき');
+   A.equal(await p.locator('#keptFit').textContent(),'せんをつけたとき');
+   A.equal(await p.locator('#pairSameGrip').isVisible(),true);
+   A.match(await p.locator('#pairSameGrip').textContent(),/取っ手はどちらも/);
+   A.match(await p.locator('#pairEvidenceCaption').textContent(),/点線.*水面.*明るい青/);
+   const referenceLines=await p.locator('#pairEvidence .traceOutside').evaluateAll(es=>es.map(el=>({y:el.getBBox().y,dash:getComputedStyle(el).strokeDasharray,drawnLast:el===el.parentNode.lastElementChild})));
+   A.equal(referenceLines.length,2);
+   A.ok(referenceLines.every(n=>n.y===34&&n.dash!=='none'&&n.drawnLast),JSON.stringify(referenceLines));
    A.equal(await p.locator('#pairEvidence').getAttribute('data-evidence'),'true');
    if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'handle-held-constant-'+width+'.png'),animations:'disabled'});
   }

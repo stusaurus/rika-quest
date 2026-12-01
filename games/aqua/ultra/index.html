@@ -69,30 +69,34 @@
  </section>
  <section class="bar"><button id="left" aria-label="左に歩く">◂</button><button id="right" aria-label="右に歩く">▸</button><button id="scout" hidden>まわりを調べる</button><button id="workshop" disabled hidden>工房で使う</button><button id="hint">ヒント</button><a id="nextCistern" href="cistern.html" hidden>地下の水路へ →</a></section>
  <aside class="panel" id="notebook" aria-labelledby="notebookTitle" hidden><h2 id="notebookTitle">はっけんノート</h2><p id="comparePrompt" hidden></p><ul id="findings"></ul>
- <section id="pairReview" class="pairReview" hidden><h3>深さをそろえて比べた記録</h3><div class="pairCards" id="pairEvidence" data-evidence="false">
+ <section id="pairReview" class="pairReview" hidden><h3 id="pairHeading">深さをそろえて比べた記録</h3><p id="pairSameGrip" class="sameGrip" hidden>取っ手はどちらもつけたまま</p><div class="pairCards" id="pairEvidence" data-evidence="false">
   <figure class="sampleCard"><svg class="traceArt" viewBox="0 -20 200 250" aria-hidden="true" focusable="false">
-    <path class="tracePool" d="M0 34H200V230H0z"/><path class="traceOutside" d="M0 34H200"/>
+    <path class="tracePool" d="M0 34H200V230H0z"/>
     <polygon data-trace="edge" class="traceGlass"/><polygon data-trace="inside" class="traceFill"/>
     <polyline data-trace="level" class="traceSurface"/><polygon data-trace="scroll" class="tracePaper"/>
+    <path class="traceOutside" d="M0 34H200"/>
    </svg><figcaption><b>ぬれなかった</b><small id="keptFit"></small></figcaption></figure>
   <figure class="sampleCard wet"><svg class="traceArt" viewBox="0 -20 200 250" aria-hidden="true" focusable="false">
-    <path class="tracePool" d="M0 34H200V230H0z"/><path class="traceOutside" d="M0 34H200"/>
+    <path class="tracePool" d="M0 34H200V230H0z"/>
     <polygon data-trace="edge" class="traceGlass"/><polygon data-trace="inside" class="traceFill"/>
     <polyline data-trace="level" class="traceSurface"/><polygon data-trace="scroll" class="tracePaper"/>
+    <path class="traceOutside" d="M0 34H200"/>
    </svg><figcaption><b>ぬれた</b><small id="wetFit"></small></figcaption></figure>
  </div><p class="diagramNote" id="pairEvidenceCaption"></p></section>
  <section id="turnReview" class="pairReview" hidden>
   <h3>同じコップ、同じ深さ</h3>
   <div class="pairCards" id="turnEvidence" hidden>
    <figure class="sampleCard"><svg class="traceArt" viewBox="0 -20 200 250" aria-hidden="true" focusable="false">
-    <path class="tracePool" d="M0 34H200V230H0z"/><path class="traceOutside" d="M0 34H200"/>
+    <path class="tracePool" d="M0 34H200V230H0z"/>
     <polygon data-trace="edge" class="traceGlass"/><polygon data-trace="inside" class="traceFill"/>
     <polyline data-trace="level" class="traceSurface"/><polygon data-trace="scroll" class="tracePaper"/>
+    <path class="traceOutside" d="M0 34H200"/>
    </svg><figcaption><b>まっすぐ</b><small>古文書はぬれなかった</small></figcaption></figure>
    <figure class="sampleCard wet"><svg class="traceArt" viewBox="0 -20 200 250" aria-hidden="true" focusable="false">
-    <path class="tracePool" d="M0 34H200V230H0z"/><path class="traceOutside" d="M0 34H200"/>
+    <path class="tracePool" d="M0 34H200V230H0z"/>
     <polygon data-trace="edge" class="traceGlass"/><polygon data-trace="inside" class="traceFill"/>
     <polyline data-trace="level" class="traceSurface"/><polygon data-trace="scroll" class="tracePaper"/>
+    <path class="traceOutside" d="M0 34H200"/>
    </svg><figcaption><b>かたむけた</b><small>古文書はぬれた</small></figcaption></figure>
   </div><p id="turnNote"></p><p class="diagramNote" id="turnEvidenceCaption"></p>
  </section>

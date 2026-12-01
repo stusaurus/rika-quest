@@ -64,7 +64,7 @@ function display(){
    $('turnNote').textContent=name+'で、動かしたのは向きだけ。かたむけると、口から空気が出て、水が入った。';
    const verified=M.validTurnViews(turn.views);
    $('turnEvidence').hidden=!verified;
-   $('turnEvidenceCaption').textContent=verified?'水そうの水面は両方で同じ高さ。コップの中の青いところに注目。':'この記録には、コップの形や水の高さは残っていません。';
+   $('turnEvidenceCaption').textContent=verified?'点線は水そうの水面。コップの中の明るい青は水。':'この記録には、コップの形や水の高さは残っていません。';
    if(verified)paintEvidence($('turnEvidence'),turn.views);
   }
  }
@@ -76,13 +76,16 @@ function display(){
  const pair=M.repairComparison(st.trials);
  $('pairReview').hidden=!pair;
  if(pair){
-  const {dry,wet,evidence}=pair;
+  const {dry,wet,evidence,delta}=pair;
+  const sameGrip=dry.handle===true&&wet.handle===true;
+  $('pairHeading').textContent=delta<=.5?'同じくらいの深さで比べた記録':'少しだけ深さがちがう二つの記録';
+  $('pairSameGrip').hidden=!sameGrip;
   const title={plain:'穴のないコップ',plug:'せんをつけたとき',tape:'テープをはったとき',open:'穴が開いているとき',tube:'管をつないだとき'};
-  $('keptFit').textContent=title[dry.fit]+(dry.handle===true?'（取っ手つき）':'');
-  $('wetFit').textContent=title[wet.fit]+(wet.handle===true?'（取っ手つき）':'');
+  $('keptFit').textContent=title[dry.fit]+(!sameGrip&&dry.handle===true?'（取っ手つき）':'');
+  $('wetFit').textContent=title[wet.fit]+(!sameGrip&&wet.handle===true?'（取っ手つき）':'');
   $('pairEvidence').dataset.evidence=String(evidence);
   if(evidence)paintEvidence($('pairEvidence'),[dry.view,wet.view]);
-  $('pairEvidenceCaption').textContent=evidence?'水そうの水面をそろえた実験の記録。青いところは水。':'この記録には、コップの中の水の位置は残っていません。';
+  $('pairEvidenceCaption').textContent=evidence?'点線は水そうの水面。コップの中の明るい青は水。':'この記録には、コップの中の水の位置は残っていません。';
  }
 }
 function walk(to,after=null,journey=''){

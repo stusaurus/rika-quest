@@ -300,7 +300,8 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 #notebook .pairReview h3{color:#ffe4aa}
 #notebook .pairReview .traceArt{display:block;width:100%;height:clamp(104px,24vw,172px);background:#163640;border-bottom:1px solid #a980514a}
 #notebook .pairReview .tracePool{fill:#31738c;opacity:.66}
-#notebook .pairReview .traceOutside{fill:none;stroke:#a9ded8;stroke-width:1.6;opacity:.58}
+#notebook .pairReview .traceOutside{fill:none;stroke:#d1fff4;stroke-width:1.5;stroke-dasharray:4 3;opacity:.72;pointer-events:none}
+#notebook .pairReview .sameGrip{margin:.32rem 0 .42rem;color:#f1d6a3;font-size:.74rem}
 #notebook .pairReview .traceGlass{fill:#d3f8ed24;stroke:#bcf4e8;stroke-width:2.6;stroke-linejoin:round}
 #notebook .pairReview .traceFill{fill:#63bed1;stroke:none;opacity:.83}
 #notebook .pairReview .traceSurface{fill:none;stroke:#d4fff4;stroke-width:2}
