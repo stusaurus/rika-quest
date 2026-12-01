@@ -8,7 +8,7 @@ let st=M.init(),r=M.fresh(),target=12,frame=0,callback=null,prev=0,drag=null,gat
 try{const q=JSON.parse(localStorage.getItem(K));if(M.safe(q))st=q;}catch{}
 target=st.actor;
 if(!st.turnComparison||!['plain','plug','tape'].includes(st.turnComparison.fit)||!Number.isFinite(st.turnComparison.angle)||Math.abs(st.turnComparison.angle)<55||Math.abs(st.turnComparison.angle)>84)delete st.turnComparison;
-let turnBaseline=null,turnJustObserved=false,routeChoiceSeen=false;
+let turnBaseline=null,turnJustObserved=false,pairJustObserved=false,routeChoiceSeen=false;
 if(!Array.isArray(st.trials)){st.trials=[];st.seen=st.seen.filter(q=>q!=='repair');st.won=false;}
 st.trials=st.trials.filter(t=>t&&['dry','wet'].includes(t.kind)&&Number.isFinite(t.depth)&&M.options.includes(t.fit)).slice(-32);
 // Keep workshops available to older saves that already found a tool or observed water ingress.
@@ -68,7 +68,10 @@ function display(){
    if(verified)paintEvidence($('turnEvidence'),turn.views);
   }
  }
- $('turnRead').hidden=!(turn&&turnJustObserved&&r.wet&&!st.won);
+ const compare=$('turnRead'),atGauge=r.x>=272&&r.x<=395&&Math.abs(r.a)<=4&&r.top>=M.TOP+9&&r.y<=320;
+ const review=!st.won&&!drag&&(turn&&turnJustObserved&&r.wet?'turnReview':pairJustObserved&&atGauge?'pairReview':'');
+ compare.hidden=!review;
+ if(review)compare.dataset.review=review;else delete compare.dataset.review;
  if(lastReview===st.trials)return;lastReview=st.trials;
  const pair=M.repairComparison(st.trials);
  $('pairReview').hidden=!pair;
@@ -136,8 +139,10 @@ function panel(n,show){
 $('noteBtn').onclick=()=>panel('notebook',$('notebook').hidden);
 $('turnRead').onclick=()=>{
  panel('notebook',true);
- $('turnReview').setAttribute('tabindex','-1');$('turnReview').focus({preventScroll:true});
- $('turnReview').scrollIntoView({block:'nearest',behavior:'instant'});
+ const review=$($('turnRead').dataset.review);
+ if(!review||review.hidden)return;
+ review.setAttribute('tabindex','-1');review.focus({preventScroll:true});
+ review.scrollIntoView({block:'nearest',behavior:'instant'});
 };
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>{
  const n=b.dataset.close;
@@ -316,7 +321,7 @@ window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callb
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
 let escapeTimer=0,lastPuff=-999;
 function resetEscapeClue(){
- turnBaseline=null;turnJustObserved=false;
+ turnBaseline=null;turnJustObserved=false;pairJustObserved=false;
  clearTimeout(escapeTimer);$('escapeFocus').setAttribute('hidden','');
  clearSurfaceWave();delete svg.dataset.escapeMedium;$('bubbleFx').replaceChildren();lastPuff=-999;
 }
@@ -442,7 +447,10 @@ function lab(record=true,settle=false){
   if(shallow&&r.water<M.full*.14&&!r.wet)remember('pocket');
   if(settle&&!fed){
    if(r.blocked&&canTryTide())routeChoiceSeen=true;
-   st=M.trial(st,r);if(st.repair)st=M.add(st,'repair');
+   const earlier=st.trials;
+   st=M.trial(st,r);
+   if(st.trials!==earlier&&M.repairComparison(st.trials)?.evidence)pairJustObserved=true;
+   if(st.repair)st=M.add(st,'repair');
    if(turnBaseline&&Math.hypot(r.x-turnBaseline.x,r.y-turnBaseline.y)>2)turnBaseline=null;
    if(turnBaseline&&!st.won){
     const trial=M.turnComparison(turnBaseline,r,st.fit);
@@ -490,6 +498,8 @@ function lab(record=true,settle=false){
  $('leaveWater').hidden=st.won||haveTools()||(searchNow&&!drag);
  $('retry').hidden=st.won||!r.wet||!!drag;
  $('tideTrial').hidden=!routeChoiceSeen||!canTryTide()||!!drag;
+ if(drag)$('turnRead').hidden=true;
+ else if(!record)display();
  const coach=st.won?'光った水門から、次の神殿へ。':r.wet?(haveTools()?'工房に戻るか、入れ直してもう一度。':'ぬれてしまった。神殿に使える道具はないかな？'):!movedCup?'コップを指でつかんで、水まで動かそう。':shallow?'ぬらさず、右の台へ運ぼう。':'コップはつかんで動かせる。丸い取っ手で回せるよ。';
  if($('labCoachText').textContent!==coach)$('labCoachText').textContent=coach;
  svg.dataset.dockReady=String(!!drag&&!st.won&&M.canDeliver(r));
@@ -567,7 +577,7 @@ for(const [id,kind] of [['trialTurn','turn'],['trialDepth','depth']]){
   tryTide(kind); // preserve keyboard, screen reader, click and mouse.
  });
 }
-const currentGesture=()=>({start:r,priorMove:movedCup,seen:new Set(),wet:false,clue:svg.dataset.escapeMedium,turnBaseline,turnJustObserved});
+const currentGesture=()=>({start:r,priorMove:movedCup,seen:new Set(),wet:false,clue:svg.dataset.escapeMedium,turnBaseline,turnJustObserved,pairJustObserved});
 cup.onpointerdown=e=>{if(e.button!==0||drag||hoseDrag)return;e.preventDefault();const p=px(e);drag={id:e.pointerId,dx:p.x-r.x,dy:p.y-r.y,last:p,...currentGesture()};cup.setPointerCapture(e.pointerId);lab(false)};
 function sampleCup(e,release=false){
  const p=px(e);
@@ -594,7 +604,7 @@ for(const control of [cup,tilt])for(const name of ['pointerup','pointercancel','
  drag=null;
  if(name!=='pointerup'){
   r=a.start;movedCup=a.priorMove;resetEscapeClue();
-  turnBaseline=a.turnBaseline;turnJustObserved=a.turnJustObserved;
+  turnBaseline=a.turnBaseline;turnJustObserved=a.turnJustObserved;pairJustObserved=a.pairJustObserved;
   if(a.clue)svg.dataset.escapeMedium=a.clue;
   lastLabWet=r.wet;labPose('idle');lab(false);return;
  }

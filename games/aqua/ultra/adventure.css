@@ -265,17 +265,17 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 #bench .benchScene .socket[data-fit]:not([data-fit=open]):not(.suggestTarget)::before{opacity:.55}
 
 /* The picture summarizes only a comparison that the player actually made. */
-#notebook #turnReview h3{color:#ffe4aa}
-#turnReview .traceArt{display:block;width:100%;height:clamp(104px,24vw,172px);background:#163640;border-bottom:1px solid #a980514a}
-#turnReview .tracePool{fill:#31738c;opacity:.66}
-#turnReview .traceOutside{fill:none;stroke:#a9ded8;stroke-width:1.6;opacity:.58}
-#turnReview .traceGlass{fill:#d3f8ed24;stroke:#bcf4e8;stroke-width:2.6;stroke-linejoin:round}
-#turnReview .traceFill{fill:#63bed1;stroke:none;opacity:.83}
-#turnReview .traceSurface{fill:none;stroke:#d4fff4;stroke-width:2}
-#turnReview .tracePaper{fill:#e9c78a;stroke:#805432;stroke-width:1.3}
-#turnReview .wet .tracePaper{fill:#aa8964}
+#notebook .pairReview h3{color:#ffe4aa}
+#notebook .pairReview .traceArt{display:block;width:100%;height:clamp(104px,24vw,172px);background:#163640;border-bottom:1px solid #a980514a}
+#notebook .pairReview .tracePool{fill:#31738c;opacity:.66}
+#notebook .pairReview .traceOutside{fill:none;stroke:#a9ded8;stroke-width:1.6;opacity:.58}
+#notebook .pairReview .traceGlass{fill:#d3f8ed24;stroke:#bcf4e8;stroke-width:2.6;stroke-linejoin:round}
+#notebook .pairReview .traceFill{fill:#63bed1;stroke:none;opacity:.83}
+#notebook .pairReview .traceSurface{fill:none;stroke:#d4fff4;stroke-width:2}
+#notebook .pairReview .tracePaper{fill:#e9c78a;stroke:#805432;stroke-width:1.3}
+#notebook .pairReview .wet .tracePaper{fill:#aa8964}
 #turnRead{margin:5px 0 3px;font-size:.85rem;min-height:44px}
-#turnReview .diagramNote{margin-top:4px;color:#c3d4c6;font-size:.68rem}
+#notebook .pairReview .diagramNote{margin-top:4px;color:#c3d4c6;font-size:.68rem}
 
 /* Two equally presented physical moves, not a correct-answer menu. */
 #experiment .tideTrial{
@@ -333,4 +333,4 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 [data-phase]:not([data-phase=ready]) :is(#bellWater,#bellLine){transition:none}
 @media(prefers-reduced-motion:reduce){#bellWater,#bellLine,#bellSpokes{transition:none}}
 
-#pairEvidence[data-evidence="false"] .traceArt{display:none}
+#notebook #pairEvidence[data-evidence="false"] .traceArt{display:none}

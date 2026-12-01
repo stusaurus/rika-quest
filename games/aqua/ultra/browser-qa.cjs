@@ -333,6 +333,18 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   await p.waitForFunction(()=>+getComputedStyle(document.querySelector('.paperSoak')).opacity>.98);
   A.equal(await tank.getAttribute('data-dock-seat'),'false');
   await shot('flooded');
+  const compareNow=p.locator('#turnRead');
+  A.equal(await compareNow.getAttribute('data-review'),'pairReview');
+  if(width===390)await compareNow.tap();else await compareNow.click();
+  A.equal(await p.evaluate(()=>document.activeElement.id),'pairReview');
+  const picture=p.locator('#pairEvidence svg').first();
+  A.ok(await picture.evaluate(e=>e.getBoundingClientRect().height<=174));
+  A.equal(await picture.locator('.traceFill').evaluate(e=>getComputedStyle(e).fill),'rgb(99, 190, 209)');
+  A.equal(await picture.locator('.traceGlass').evaluate(e=>getComputedStyle(e).stroke),'rgb(188, 244, 232)');
+  if(width===390&&!offline&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'notebook-match-390.png'),animations:'disabled'});
+  await click('noteBtn');
+  A.equal(await p.locator('#notebook').isVisible(),false);
+  A.equal(await tank.getAttribute('data-wet'),'true'); // closing notes does not restart the experiment.
   await drag([343,301],[343,328]);await drag([343,328],[659,328]);
   A.doesNotMatch(await p.locator('#task').textContent(),/水門が開いた/);
   await fit(width===390?'tape':'plug');
