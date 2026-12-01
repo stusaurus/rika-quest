@@ -369,6 +369,23 @@
    <g id="crankMotion" opacity="0" fill="none" stroke="#ffdb84" stroke-width="2" stroke-linecap="round"><path d="M108-40q12 3 17 15m-1-20 7 6"/></g><g id="labSignal" opacity="0"><path d="M80-91l6-8m4 15 10-3" stroke="#ffda76" stroke-width="3" stroke-linecap="round"/></g>
  </g>
  </svg>
+ <button id="bellEntry" class="bellEntryDevice" type="button" aria-label="水門わきのガラスベルを調べる" aria-expanded="false" aria-controls="bellTrial" hidden>
+  <svg viewBox="0 0 72 80" aria-hidden="true" focusable="false">
+   <defs>
+    <linearGradient id="smallBellBrass" x1=".12" x2="1" y1="0" y2="1"><stop stop-color="#fff1b7"/><stop offset=".23" stop-color="#ceb276"/><stop offset=".58" stop-color="#826042"/><stop offset="1" stop-color="#ddac63"/></linearGradient>
+    <linearGradient id="smallBellGlass"><stop stop-color="#b0f1db" stop-opacity=".76"/><stop offset=".32" stop-color="#c0f1e7" stop-opacity=".36"/><stop offset=".71" stop-color="#3a9b96" stop-opacity=".44"/><stop offset="1" stop-color="#b9edc9" stop-opacity=".88"/></linearGradient>
+    <radialGradient id="smallBellLight"><stop stop-color="#dcffc3" stop-opacity=".55"/><stop offset="1" stop-color="#d5f28a" stop-opacity="0"/></radialGradient>
+   </defs>
+   <ellipse class="bellEntryAureole" cx="36" cy="32" rx="32" ry="30" fill="url(#smallBellLight)"/>
+   <path d="M10 57h52l-5 7H15Z" fill="#143232" stroke="#88a58a" stroke-width="1.2"/>
+   <path d="M22 55V25q0-10 14-10t14 10v30Z" fill="url(#smallBellGlass)" stroke="#d0efca" stroke-width="1.5"/>
+   <path d="M26 29c-.5-7 4-10 9-10m10 13v17" fill="none" stroke="#e3ffee" stroke-width="1.2" stroke-linecap="round" opacity=".82"/>
+   <path d="M30 17v-5h12v5M29 10h14M20 53h32v4H20Z" fill="url(#smallBellBrass)" stroke="#f9d990" stroke-width="1.4" stroke-linejoin="round"/>
+   <circle cx="36" cy="9" r="5" fill="none" stroke="url(#smallBellBrass)" stroke-width="2"/>
+   <path d="M36 6v6m-3-3h6" stroke="#fbe0a4" stroke-width=".8"/>
+   <path d="M12 66l3-3h42l3 3-3 11H15Z" fill="#2e473e" stroke="#d8ad6a" stroke-width="1.2"/>
+  </svg><span class="bellEntryLabel" aria-hidden="true">ガラスベル</span>
+ </button>
  <div class="sceneRoutes retryRoute"><button id="retry" class="scenePlaque" type="button" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 4h11v13H8a3 3 0 0 1 0-6h9M8 17a2 2 0 1 1 0 4h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> 古文書を入れ直す</button></div>
  <div class="tideTrial" id="tideTrial" hidden role="group" aria-label="コップの動かし方を試す">
   <button id="trialTurn" type="button"><svg aria-hidden="true" viewBox="0 0 26 26"><path d="M8 7a8 8 0 1 1-1 12m1-12V3M8 7h4M12 12l5 2-2 6-5-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>向きを変える</span></button>
@@ -395,7 +412,7 @@
  </div>
  <button type="button" id="turnRead" hidden>今の観察をくらべる</button>
  <p class="pumpClue" id="feedRead" role="status" hidden></p>
- <div id="runeReward" hidden><span>水門が開いた！</span><a class="questExit" href="cistern.html">地下の水路へ →</a><button id="bellEntry" type="button" aria-expanded="false" aria-controls="bellTrial">水門わきのベル</button><button id="returnTemple">神殿を見る</button></div>
+ <div id="runeReward" hidden><span>水門が開いた！</span><a class="questExit" href="cistern.html">地下の水路へ →</a><button id="returnTemple">神殿を見る</button></div>
  <p id="observation" role="status">コップをつかんで水へ。</p>
  <details class="labAssist" id="labControls">
   <summary id="assistToggle">操作の補助</summary>

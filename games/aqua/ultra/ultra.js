@@ -53,6 +53,7 @@ function display(){
  $('count').textContent=st.seen.length;
  $('tank').dataset.target=String(!st.won);
  $('runeReward').hidden=!st.won;
+ $('bellEntry').hidden=!st.won;
  $('nextCistern').hidden=!st.won;
  $('world').classList.toggle('restored',st.won);$('experiment').classList.toggle('restored',st.won);
  $('findings').replaceChildren(...(st.seen.length?st.seen.map(q=>observations[q]).filter(Boolean):['まだ発見はないよ。']).map(q=>{const n=document.createElement('li');n.textContent=q;return n}));

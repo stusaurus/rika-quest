@@ -65,6 +65,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
 
   A.equal(await p.locator('#paper .paperGrain').isVisible(),true);
   A.equal(await tank.getAttribute('data-dock-ready'),'false');
+  A.equal(await p.locator('#bellEntry').isVisible(),false);
   A.equal(await p.locator('#cupSurfaceContact').isVisible(),false);
   const wallBounds=await p.locator('#barrierSolid').evaluate(g=>{
    const dry=g.querySelector('rect').getBBox(),wet=g.querySelector('#wallSubmerged').getBBox();
@@ -720,6 +721,13 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    const bell=p.locator('#bellTrial'),valve=p.locator('#bellValve');
    A.equal(await bell.isVisible(),false);
    A.equal(await p.locator('#runeReward .questExit').isVisible(),true);
+   const inWorldBell=p.locator('#bellEntry');
+   A.ok(await inWorldBell.evaluate(e=>{
+    const p=e.getBoundingClientRect(),scene=e.closest('.labScene').getBoundingClientRect();
+    return p.width>=44&&p.height>=44&&p.left>scene.left&&p.right<scene.right&&p.top>scene.top&&p.bottom<scene.bottom&&
+     document.elementFromPoint(p.left+p.width/2,p.top+p.height/2)?.closest('button')===e;
+   }), 'bell is reachable at its natural scene position');
+   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'in-world-bell-'+width+'.png'),animations:'disabled'});
    await click('bellEntry');await bell.waitFor();
    A.equal(await tank.isVisible(),false);
    A.equal(await p.locator('#bellNext').isVisible(),true);
@@ -828,6 +836,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    }
    await click('bellClose');
    A.equal(await tank.isVisible(),true);
+   A.equal(await p.evaluate(()=>document.activeElement.id),'bellEntry');
    A.equal(await tank.getAttribute('data-dock-seat'),'true');
    await click('returnTemple');await p.locator('#nextCistern').waitFor();
    await p.reload();await p.locator('#nextCistern').waitFor();await click('noteBtn');
