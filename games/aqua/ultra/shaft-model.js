@@ -21,8 +21,20 @@
   const out=locked?0:travel-compressed;
   return {travel:compressed+out,out,compressed,force:compressed/k,gate:!locked&&out>=LANDING};
  }
- function paired(readings){
-  return readings.some(a=>a.medium==='air'&&a.force>=.5&&readings.some(b=>b.medium==='water'&&Math.abs(a.force-b.force)<=.08));
+ // The scales use 5% detents at release; compare the same detent only.
+ const detent=force=>Math.round(clamp(force,0,1)*20)/20;
+ function comparison(readings){
+  const known=new Map();
+  for(const r of readings){
+   if(!r||!Number.isFinite(r.force)||!['air','water'].includes(r.medium))continue;
+   const f=detent(r.force);if(f<.5)continue;
+   const f0=known.get(f)??new Set();known.set(f,f0);f0.add(r.medium);
+  }
+  const same=[...known].filter(([,parts])=>parts.size===2).sort((a,b)=>b[0]-a[0]);
+  if(!same.length)return null;
+  const force=same[0][0];
+  return {force,air:atForce('air',force),water:atForce('water',force)};
  }
- return {STROKE,LANDING,LOAD,atForce,drive,paired,clamp};
+ const paired=readings=>!!comparison(readings);
+ return {STROKE,LANDING,LOAD,atForce,drive,detent,comparison,paired,clamp};
 });

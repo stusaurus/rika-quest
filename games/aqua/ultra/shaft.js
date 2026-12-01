@@ -14,7 +14,7 @@ function render(){
  const moved=test?test.compressed:input*M.STROKE;
  plunger.setAttribute('transform',`translate(0 ${moved})`);plunger.setAttribute('aria-valuenow',String(Math.round(input*100)));
  const f=$('mediumFill');f.setAttribute('y',242+moved);f.setAttribute('height',Math.max(0,118-moved));f.setAttribute('fill',s.material==='water'?'url(#fluid3)':'transparent');
- const shift=Math.min(180,s.won?180:scale*3.2);
+ const shift=Math.min(180,s.won?180:scale*180/M.LANDING);
  $('shaftCage').setAttribute('transform',`translate(0 ${-shift})`);
  for(const id of ['shaftRam','shaftRamGlint'])$(id).setAttribute('y1',373-shift);
  const chain=s.linked?'M255 357H307Q335 357 335 382V413H471V374':'M255 357h50m22 1q8 8 8 24v31h136v-39';
@@ -24,7 +24,20 @@ function render(){
  $('pin').textContent=s.locked?'止め金をはずす':'止め金をかける';$('pin').setAttribute('aria-pressed',String(s.locked));
  $('couple').textContent=s.linked?'管をはずす':'管をつなぐ';$('couple').setAttribute('aria-pressed',String(s.linked));
  for(const i of ['air','water'])$(i).setAttribute('aria-pressed',String(s.material===i));
- $('force').textContent=input===0?'まだ押していない':input<.45?'弱い':input<.8?'中くらい':'強い';$('forceMeter').style.width=input*100+'%';
+ const compare=s.locked&&s.linked;
+ $('forceTitle').textContent=compare?'かけた力':'押し棒を動かした量';
+ plunger.setAttribute('aria-label',compare?'押し棒にかける力':'押し棒を動かす量');
+ $('force').textContent=input===0?'まだ押していない':input<.45?(compare?'弱い':'少し'):input<.8?'中くらい':compare?'強い':'大きい';$('forceMeter').style.width=input*100+'%';
+ const pair=M.comparison(s.readings);
+ $('sameForce').hidden=!pair;
+ if(pair){
+  $('sameDetent').textContent='力の目盛り '+Math.round(pair.force*100)+' でくらべた';
+  for(const k of ['air','water']){
+   const remaining=pair[k].remaining/M.STROKE;
+   $(k+'Remaining').style.setProperty('--held',(100*remaining)+'%');
+   $(k+'Remaining').dataset.ratio=String(remaining);
+  }
+ }
  $('readings').hidden=!s.notes.length;
  $('readings').replaceChildren(...s.notes.map(q=>{const l=document.createElement('li');l.textContent=lines[q];return l}));
  $('shaftPassed').hidden=!s.won;document.documentElement.dataset.shaftOpen=String(s.won);
@@ -48,7 +61,7 @@ function sample(){
  }
  save();
 }
-function act(v,ended){input=M.clamp(v,0,1);if(ended)sample();render();}
+function act(v,ended){input=ended&&s.locked&&s.linked?M.detent(v):M.clamp(v,0,1);if(ended)sample();render();}
 function medium(key){if(s.won)return;s.material=key;input=0;say((key==='air'?'空気':'水')+'を入れた。');save();render();}
 for(const k of ['air','water'])$(k).onclick=()=>medium(k);
 function latch(){if(s.won)return;s.locked=!s.locked;input=0;say(s.locked?'止め金でかごを固定した。':'止め金がはずれた。');save();render();}

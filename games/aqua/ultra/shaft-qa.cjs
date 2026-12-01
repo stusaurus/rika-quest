@@ -3,7 +3,8 @@ test('same force on locked output compresses air markedly more than water (unit 
  const a=M.atForce('air',.8),w=M.atForce('water',.8);
  A.equal(a.force,w.force);A.ok(a.compressed>25&&w.compressed<1.5);A.ok(w.remaining>a.remaining);
  A.equal(M.paired([{medium:'air',force:.9},{medium:'water',force:.2}]),false);
- A.equal(M.paired([{medium:'air',force:.72},{medium:'water',force:.76}]),true);
+ A.equal(M.comparison([{medium:'air',force:.74},{medium:'water',force:.76}]).force,.75);
+ A.equal(M.paired([{medium:'air',force:.72},{medium:'water',force:.76}]),false);
 });
 test('under lift load, air transmits some motion but cannot reach the landing; water makes it',()=>{
  const a=M.drive('air',56),w=M.drive('water',56);
@@ -20,7 +21,7 @@ test('the shipped controller can apply pointer input through the exported model'
  const fs=require('node:fs'),vm=require('node:vm'),p=require('node:path');
  const read=f=>fs.readFileSync(p.join(__dirname,f),'utf8'),events=new Map();
  const nodes=Object.fromEntries(Array.from(read('shaft.html').matchAll(/\bid="([\w-]+)"/g),m=>[m[1],node(m[1])]));
- function node(id){return {id,style:{},dataset:{},attr:{},classList:{toggle(){}},setAttribute(k,v){this.attr[k]=v},replaceChildren(){},addEventListener(n,f){events.set(id+':'+n,f);}}}
+ function node(id){return {id,style:{setProperty(){}},dataset:{},attr:{},classList:{toggle(){}},setAttribute(k,v){this.attr[k]=v},replaceChildren(){},addEventListener(n,f){events.set(id+':'+n,f);}}}
  const document={...node('doc'),getElementById:id=>nodes[id],documentElement:node('html'),createElement:node};
  vm.runInNewContext(read('shaft.js'),{window:{AquaShaft:M},document,localStorage:{getItem(){},setItem(){}},confirm:()=>true});
  A.equal(nodes.shaft.dataset.ready,'true');

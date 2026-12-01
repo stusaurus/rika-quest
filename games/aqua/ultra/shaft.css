@@ -78,3 +78,16 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 .sceneTools button{min-inline-size:53px;min-block-size:44px;padding:4px 6px;font-size:.745rem}
 .sceneTools button[aria-pressed=true]{border-color:#e3c98a;color:#ffe4a2}
 @media(max-width:420px){.sceneTools{gap:4px}.sceneTools .chapter{font-size:.69rem;padding-inline:6px}.brand small{display:none}}
+
+.shaftCompare {margin:12px 0;padding:10px 12px;border:1px solid #b38e58;border-radius:11px;background:linear-gradient(135deg,#3a302f,#233b43);color:#ffebbc;}
+.compareIntro{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+.compareIntro span{font-size:.78rem;color:#ddcda5;}
+.testVials{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.testVials figure{margin:0;display:flex;gap:8px;align-items:center;min-width:0;background:#122d33;padding:7px;border:1px solid #927552;border-radius:6px;}
+.testVials figcaption{font-weight:700;font-size:.89rem;}
+.testVials small{display:block;line-height:1.35;font-weight:500;font-size:.74rem;color:#e2d9bc;}
+.measure{flex:0 0 23px;height:44px;position:relative;border:1.5px solid #b4d5cc;border-radius:4px;background:linear-gradient(90deg,#bcf4e426,transparent 34%,transparent 77%,#98d6cf39);}
+.measure::before{content:"";position:absolute;inset:3px -2px auto;border-top:1px dashed #dbc897;z-index:2;}
+.measure i{position:absolute;inset:auto 2px 1px;height:var(--held,100%);}
+.measure i::before{content:"";position:absolute;inset:0 -2px auto;border-top:3px solid #dcab69;filter:drop-shadow(0 1px 0 #573b24);}
+.waterVolume i{background:linear-gradient(90deg,#2092ab,#40a8b8);}
