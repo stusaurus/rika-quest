@@ -329,12 +329,22 @@
      <linearGradient id="bellSea" x2="0" y2="1"><stop stop-color="#67c6c4" stop-opacity=".5"/><stop offset="1" stop-color="#0a3553" stop-opacity=".9"/></linearGradient>
      <linearGradient id="bellGlass"><stop stop-color="#b7ffef" stop-opacity=".63"/><stop offset=".14" stop-color="#73ccd4" stop-opacity=".24"/><stop offset=".49" stop-color="#e4fff4" stop-opacity=".02"/><stop offset=".86" stop-color="#a8fcf0" stop-opacity=".27"/><stop offset="1" stop-color="#ddfff0" stop-opacity=".67"/></linearGradient>
      <linearGradient id="bellFill"><stop stop-color="#479bad"/><stop offset=".6" stop-color="#46a7b6"/><stop offset="1" stop-color="#237491"/></linearGradient>
-     <clipPath id="bellOutsideWater"><rect x="0" y="49" width="560" height="191"/></clipPath>
+     <clipPath id="bellAboveWater"><rect x="0" y="-156" width="560" height="205"/></clipPath>
+     <clipPath id="bellOutsideWater"><rect x="0" y="49" width="560" height="230"/></clipPath>
+     <linearGradient id="bellDryShade" x2="0" y2="1"><stop stop-color="#112c2b" stop-opacity=".04"/><stop offset=".8" stop-color="#0d2b2c" stop-opacity=".27"/><stop offset="1" stop-color="#1e554f" stop-opacity=".48"/></linearGradient>
      <clipPath id="glassBellClip"><path d="M225 183l15-91q4-25 40-25t40 25l15 91Z"/></clipPath>
     </defs>
     <g id="bellCamera">
+    <g clip-path="url(#bellAboveWater)" id="bellAirBackdrop">
+     <rect x="0" y="-156" width="560" height="205" fill="#153536"/>
+     <image href="assets/lab-alcove.webp" x="0" y="-155" width="560" height="315" preserveAspectRatio="xMidYMin slice"/>
+     <rect x="0" y="-156" width="560" height="205" fill="url(#bellDryShade)"/>
+    </g>
+    <g clip-path="url(#bellOutsideWater)" id="bellWetBackdrop">
+     <image href="assets/submerged-ruins.webp" x="0" y="49" width="560" height="222" preserveAspectRatio="xMidYMin slice"/>
+    </g>
     <path d="M0 49H560V240H0Z" fill="url(#bellSea)"/>
-    <path d="M0 49H560" stroke="#c1efcf" stroke-opacity=".8" stroke-width="2"/>
+    <path d="M0 49H560" id="bellSurface" stroke="#c1efcf" stroke-opacity=".8" stroke-width="2"/>
     <path d="M69 38H491M177 38V216m206-178v178" fill="none" stroke="#211d18" stroke-width="10"/>
     <path d="M69 38H491M177 38V216m206-178v178" fill="none" stroke="url(#bellMetal)" stroke-width="5"/>
     <path d="M198 215h165l-10 14H208Z" fill="url(#bellMetal)" stroke="#3a3025" stroke-width="2"/>

@@ -623,9 +623,9 @@ function bellWaterline(y){
  $('bellTrial').dataset.waterline=String(y);
 }
 function poseBell(lift=0,level=bellLevel(bellOpened),drain=false){
- $('bellCamera').setAttribute('transform','translate(0 '+(lift*.74).toFixed(2)+')');
+ $('bellCamera').setAttribute('transform','translate(0 '+(lift*.83).toFixed(2)+')');
  $('bellCarriage').setAttribute('transform','translate(0 '+(-lift).toFixed(2)+')');
- $('bellHoist').setAttribute('d',`M248 -105V${152-lift}m64 ${lift-257}V${152-lift}`);
+ $('bellHoist').setAttribute('d',`M248 -140V${152-lift}m64 ${lift-292}V${152-lift}`);
  $('bellDrain').setAttribute('visibility',drain?'visible':'hidden');
  $('bellTrial').dataset.rim=String(183-lift);
  bellWaterline(level);

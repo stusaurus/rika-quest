@@ -571,6 +571,16 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    if(width===390)await p.locator('#bellRestart').tap();else await p.locator('#bellRestart').press('Enter');
    await p.locator('#bellTrial[data-phase=air]').waitFor();
    A.ok(Number(await bell.getAttribute('data-rim'))<49);
+   const exhibit=await p.locator('.bellScene').evaluate(e=>{
+    const rim=e.querySelector('#bellCarriage ellipse').getBoundingClientRect();
+    const surface=e.querySelector('#bellSurface').getBoundingClientRect();
+    const wheel=e.querySelector('#bellHandwheel').getBoundingClientRect();
+    const box=e.getBoundingClientRect();
+    return {bellyAbove:surface.top-rim.bottom,wholeWheel:wheel.top>box.top+2,
+     waterArtY:e.querySelector('#bellWetBackdrop image').y.baseVal.value,
+     chamber:e.querySelector('#bellAirBackdrop image').getAttribute('href')};
+   });
+   A.ok(exhibit.bellyAbove>4&&exhibit.wholeWheel&&exhibit.waterArtY===49&&exhibit.chamber.endsWith('lab-alcove.webp'),JSON.stringify(exhibit));
    A.equal(Number(await bell.getAttribute('data-waterline')),183);
    A.equal(await valve.isVisible(),false);
    A.match(await p.locator('#bellOutcome').textContent(),/水の外.*水がぬけた.*空気/);

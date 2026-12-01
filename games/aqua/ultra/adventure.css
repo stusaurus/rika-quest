@@ -303,7 +303,7 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 .bellHead a:hover,.bellHead a:focus-visible{outline:1px solid #ebcd8a}
 .bellHead,.bellPredict{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
 .bellHead h3{font-size:.9rem;margin:0}
-.bellScene{position:relative;background:#123743 url("assets/submerged-ruins.webp") center 58%/cover;border:1px solid #947752;margin:5px 0 9px;overflow:hidden}
+.bellScene{position:relative;background:#153536;border:1px solid #947752;margin:5px 0 9px;overflow:hidden}
 .bellScene svg{display:block;width:100%;height:auto}
 .bellScene .bellValve{
  position:absolute;box-sizing:border-box;left:50%;top:23.75%;transform:translate(-50%,-50%);
