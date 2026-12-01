@@ -65,6 +65,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.match(await p.locator('#labCoachText').textContent(),/コップ.*指.*動か/);
   A.equal(await p.locator('#firstDrag7').isVisible(),true);
   A.equal(await p.locator('#depthMemory').isVisible(),false);
+  A.equal(await p.locator('#priorWaterWitness').isVisible(),false);
   A.equal(await p.locator('#depthGuide').isVisible(),true);
   A.equal(await p.locator('[data-close=experiment]').isVisible(),false);
   A.equal(await p.locator('#labHelp').isVisible(),false);
@@ -1050,6 +1051,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
     A.equal(await p.locator('#pairLimits').isVisible(),true);
     const first=await p.evaluate(()=>AquaUltra.repairComparison(JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).trials));
     A.ok(first.angle==='changed'&&!first.controlled&&Math.abs(first.dry.angle)>1,JSON.stringify(first));
+    A.equal(await p.locator('#priorWaterWitness').getAttribute('hidden'),'','an angle mismatch never receives an in-scene water witness');
     A.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).seen.includes('repair')),false);
     A.match(await p.locator('#pairLimits').textContent(),/そろえて、穴だけ/);
     if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'comparison-angle-confound-834.png'),animations:'disabled'});
@@ -1061,6 +1063,18 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await tank.getAttribute('data-wet'),'false');
    A.equal(await trace.isVisible(),false);
    A.equal(await tank.getAttribute('data-matched'),'true');
+   const earlier=p.locator('#priorWaterWitness');
+   A.equal(await earlier.isVisible(),true);
+   A.ok(await earlier.evaluate(e=>{
+    const s=JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1'));
+    const p=AquaUltra.repairComparison(s.trials);
+    const pose=e.transform.baseVal.getItem(0).matrix,cup=document.querySelector('#cup').transform.baseVal.getItem(0).matrix;
+    const expected=AquaUltra.TOP-34+Math.min(...p.wet.view.inside.map(p=>p[1]));
+    return p.controlled&&Math.abs(pose.f-expected)<.05&&Math.abs(pose.e-cup.e)<.05&&
+     getComputedStyle(e).pointerEvents==='none'&&e.getBoundingClientRect().width>44;
+   }),'gold line is matched actual earlier internal water, not outside water or a blocker');
+   A.match(await p.locator('#observation').textContent(),/前は金色の線/);
+   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'previous-water-witness-'+width+'.png'),animations:'disabled'});
    await p.locator('#turnRead').click();await p.locator('#pairReview').waitFor();
    A.equal(await p.locator('#wetFit').textContent(),'穴が開いているとき');
    A.equal(await p.locator('#keptFit').textContent(),'せんをつけたとき');
