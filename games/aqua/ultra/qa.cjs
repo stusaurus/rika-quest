@@ -83,3 +83,15 @@ test('previous comparison depth points to the newest legitimate matching experim
  A.equal(M.comparisonDepth({...empty,fit:'tape',trials}),315);
  A.equal(M.comparisonDepth({...empty,fit:'open',trials}),300);
 });
+
+test('the exterior surface glints only where the real glass outline meets the surface',()=>{
+ const from=M.fresh(),at={...from,y:220};
+ A.equal(M.surfaceContact(from),null);
+ A.equal(M.surfaceContact({...at,y:300}),null);
+ const straight=M.surfaceContact(at);A.ok(straight[0]<174&&straight[1]>174);
+ A.ok(Math.abs(348-straight[0]-straight[1])<1e-7);
+ const tilted=M.surfaceContact({...at,a:35});
+ A.ok(tilted[0]<tilted[1]&&Math.abs(tilted[0]+tilted[1]-348)>1);
+ A.deepEqual(M.surfaceContact(M.sim(at,'plain')),M.surfaceContact(M.sim(at,'open')));
+ A.equal(M.surfaceContact({...at,y:157}),null);
+});

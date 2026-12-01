@@ -9,6 +9,17 @@ const AquaUltra=(()=>{
  function clip(poly,line,above){const out=[];for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%poly.length],a=above?p[1]<=line:p[1]>=line,b=above?q[1]<=line:q[1]>=line;if(a)out.push(p);if(a!==b){const t=(line-p[1])/(q[1]-p[1]);out.push([p[0]+(q[0]-p[0])*t,line]);}}return out;}
  function area(p){return Math.abs(p.reduce((n,v,i)=>{const w=p[(i+1)%p.length];return n+v[0]*w[1]-w[0]*v[1]},0))/2;}
  const local=[[-42,-56],[42,-56],[50,61],[-50,61]];
+ // Draw exterior surface contact on the glass silhouette. This never sets
+ // water inside the vessel, wet paper, gate state or the pressure calculation.
+ const glassOutline=[[-52,65],[-51,56],[-43,-53],[-34,-61],[34,-61],[43,-53],[51,56],[52,65]];
+ function surfaceContact(p) {
+  const outline=world(p.x,p.y,p.a,glassOutline);
+  if(!outline.some(q=>q[1]<TOP)||!outline.some(q=>q[1]>TOP))return null;
+  const xs=clip(outline,TOP,true).filter(q=>q[1]===TOP).map(q=>q[0]);
+  if(!xs.length)return null;
+  const left=Math.min(...xs),right=Math.max(...xs);
+  return right-left>=2?[left,right]:null;
+ }
  const full=area(local);
  const fresh=()=>({x:174,y:145,a:0,gas:full,wet:false});
  const press=l=>1+Math.max(0,l-TOP)*.00042;
@@ -107,7 +118,7 @@ const AquaUltra=(()=>{
   return Math.max(-84,Math.min(84,angle0+delta));
  }
  const safe=s=>s&&s.version===1&&Number.isFinite(s.actor)&&Array.isArray(s.parts)&&Array.isArray(s.seen)&&options.includes(s.fit)&&typeof s.handle==='boolean'&&typeof s.won==='boolean';
- return {TOP,init,options,take,add,world,area,clip,fresh,sim,safe,full,escapeClue,canConnectFeed,pump,fits,traverse,trial,comparisonDepth,canDeliver,tiltDelta};
+ return {TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,canConnectFeed,pump,fits,traverse,trial,comparisonDepth,canDeliver,tiltDelta};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;

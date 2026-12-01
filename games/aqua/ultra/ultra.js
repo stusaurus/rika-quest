@@ -281,12 +281,12 @@ const goWorkshop=()=>{if(haveTools())travel('workshop','workshopDoor',16,openBen
 const goWater=()=>{if(st.parts.includes('cup'))travel('water','launch',73,startTank);};
 $('workshopDoor').onclick=goWorkshop;$('workshop').onclick=goWorkshop;$('fromBench').onclick=goWater;$('launch').onclick=goWater;
 $('hint').onclick=()=>say(!st.parts.length?'台の上のコップをタップしてみよう。':!canSearch()?'そのまま水辺で試しても、神殿のものを調べてもいいよ。':!haveTools()?'神殿の台や水辺のそばを見てみよう。':$('experiment').hidden?'見つけた部品は工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
-window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);display();try{localStorage.removeItem(K)}catch{}});
+window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);display();try{localStorage.removeItem(K)}catch{}});
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
 let escapeTimer=0,lastPuff=-999;
 function resetEscapeClue(){
  clearTimeout(escapeTimer);$('escapeFocus').setAttribute('hidden','');
- delete svg.dataset.escapeMedium;$('bubbleFx').replaceChildren();lastPuff=-999;
+ clearSurfaceWave();delete svg.dataset.escapeMedium;$('bubbleFx').replaceChildren();lastPuff=-999;
 }
 function showEscape(mark){
  svg.dataset.escapeMedium=mark.medium;
@@ -301,9 +301,44 @@ function showEscape(mark){
  const c=document.createElementNS(S,'circle');c.setAttribute('cx',mark.x);c.setAttribute('cy',mark.y);c.setAttribute('r',3.6);c.setAttribute('fill','none');c.setAttribute('stroke','#e6fff4');$('bubbleFx').append(c);
  c.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-37px)',opacity:0}],{duration:720}).onfinish=()=>c.remove();
 }
+const surface=$('cupSurfaceContact'),waterWaves=$('cupEntryWaves');
+const fullShore='M-135 '+M.TOP+'H760';
+let lastEntry=-Infinity;
+function clearSurfaceWave(){
+ waterWaves.replaceChildren();lastEntry=-Infinity;
+}
+function drawSurface(){
+ const contact=M.surfaceContact(r),line=$('shoreWaterline'),y=M.TOP;
+ surface.toggleAttribute('hidden',!contact);
+ if(!contact){if(line.getAttribute('d')!==fullShore)line.setAttribute('d',fullShore);return;}
+ const x1=Number(contact[0].toFixed(2)),x2=Number(contact[1].toFixed(2));
+ const d='M-135 '+y+'H'+x1+'M'+x2+' '+y+'H760';
+ if(line.getAttribute('d')===d)return;
+ line.setAttribute('d',d);
+ $('cupSurfaceShade').setAttribute('d',`M${x1-21} ${y+3}q14 0 21-1M${x2} ${y+2}q10 2 21 1`);
+ $('cupSurfaceSilver').setAttribute('d',`M${x1-24} ${y}q20 1 24-3M${x2} ${y-3}q6 4 24 3`);
+ $('cupSurfaceFoam').setAttribute('d',`M${x1-30} ${y+5}h7m5 0h8M${x2+10} ${y+5}h8m5 0h7`);
+}
+function reactToEntry(contact,strength){
+ const now=performance.now();if(now-lastEntry<220)return;
+ lastEntry=now;cue('water');
+ if(reduced.matches)return;
+ for(const [i,x] of contact.entries()){
+  const dir=i?1:-1,g=document.createElementNS(S,'g'),y=M.TOP;
+  const wave=document.createElementNS(S,'path');
+  wave.setAttribute('d',`M${x+2*dir} ${y}q${11*dir} -3 ${26*dir} 0m${-18*dir} 4q${12*dir} 2 ${28*dir} 0`);
+  wave.setAttribute('stroke','#d9fff2');wave.setAttribute('stroke-width',strength>5?'1.85':'1.35');
+  wave.setAttribute('stroke-linecap','round');wave.setAttribute('fill','none');g.append(wave);
+  waterWaves.append(g);
+  const drift=dir*(16+Math.min(15,strength*1.6));
+  const animation=g.animate([{transform:'translateX(0px)',opacity:.84},{transform:'translateX('+drift+'px)',opacity:0}],{duration:385,easing:'cubic-bezier(.20,.61,.39,1)'});
+  animation.onfinish=()=>g.remove();
+ }
+}
 function lab(record=true,settle=false){
  const lost=r.lost||0,blocked=r.blocked;r=M.sim(r,effectiveFit());r.blocked=blocked;r.lost=Math.max(lost,r.lost);
  cup.setAttribute('transform',`translate(${r.x} ${r.y}) rotate(${r.a})`);
+ drawSurface();
  // Decorative crane follows the same cup coordinates and angle; no physics changes.
  const [[hookX,hookY]]=M.world(r.x,r.y,r.a,[[0,-77]]);
  const cable=`M${hookX} 36 V${hookY}`;
@@ -406,9 +441,9 @@ function lab(record=true,settle=false){
 function move(x,y,a=r.a){
  const q=M.traverse(r,{x:Math.max(80,Math.min(683,x)),y:Math.max(107,Math.min(333,y)),a},effectiveFit(),st.won&&performance.now()>=gateReadyAt);
  if(Math.hypot(q.x-r.x,q.y-r.y)>1)movedCup=true;
- if(drag&&!drag.skim&&r.edge<=M.TOP&&q.edge>M.TOP){
-  drag.skim=true;cue('water');
-  if(!reduced.matches)$('boundary').animate([{opacity:.56},{opacity:1}],{duration:170,easing:'ease-out'});
+ const contact=M.surfaceContact(q);
+ if(contact&&!M.surfaceContact(r)&&r.top<M.TOP&&q.y>=r.y){
+  reactToEntry(contact,Math.hypot(q.x-r.x,q.y-r.y));
  }
  r=q;lab(true,!drag);r.blocked=q.blocked;
  if(r.lost)r.lost=0;

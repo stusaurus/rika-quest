@@ -10,7 +10,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
  });
  await new Promise(x=>s.listen(0,'127.0.0.1',x));const browser=await pw[process.env.ENGINE||'chromium'].launch(process.env.ULTRA_BROWSER_PATH?{executablePath:process.env.ULTRA_BROWSER_PATH}:{});
  try{for(const [width,height,offline] of [[1280,900,false],[834,1112,false],[390,844,false],[834,1112,true]]){
-  const p=await browser.newPage({viewport:{width,height},hasTouch:width<900});const errors=[];p.on('pageerror',x=>errors.push(x.message));
+  const p=await browser.newPage({viewport:{width,height},hasTouch:width<900,reducedMotion:offline?'reduce':'no-preference'});const errors=[];p.on('pageerror',x=>errors.push(x.message));
   await p.addInitScript(()=>{window.confirm=()=>{throw Error('native dialogs disabled in this test')};});
   await p.goto(offline?pathToFileURL(join(__dirname,'index.html')).href:'http://127.0.0.1:'+s.address().port);const click=id=>p.locator('#'+id).click();
   A.equal(await p.locator('#sound').getAttribute('aria-pressed'),'false');
@@ -55,6 +55,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
 
   A.equal(await p.locator('#paper .paperGrain').isVisible(),true);
   A.equal(await tank.getAttribute('data-dock-ready'),'false');
+  A.equal(await p.locator('#cupSurfaceContact').isVisible(),false);
 
   await tank.scrollIntoViewIfNeeded();
   const touch=width<900&&process.env.ENGINE==='chromium'?await p.context().newCDPSession(p):null;
@@ -91,6 +92,8 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await p.waitForFunction(()=>document.querySelector('#tank').dataset.wet==='false');
    A.equal(await p.locator('#findTools').isVisible(),false);
    A.equal(await tank.getAttribute('data-escape-medium'),null);
+   A.equal(await p.locator('#cupEntryWaves > g').count(),0);
+   A.equal(await p.locator('#cupSurfaceContact').isVisible(),false);
    A.equal(await p.locator('#count').textContent(),'0');
    A.equal(await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra1.v1')),before);
   }
@@ -124,6 +127,21 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await p.locator('#count').textContent(),'0');
    A.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).introWet),false);
   }
+  // Compare the dry upper section against the water outside while the glass
+  // is half immersed. This ships no extra hints or rule changes.
+  await drag([174,145],[255,212],8);
+  A.equal(await p.locator('#cupSurfaceContact').isVisible(),true);
+  A.equal(await tank.getAttribute('data-wet'),'false');
+  A.equal(await tank.evaluate(t=>{
+   const line=t.querySelector('#shoreWaterline').getAttribute('d'),counts=line.match(/M/g);
+   return counts?.length===2&&line.includes(' 222H')&&!line.includes('NaN');
+  }),true);
+  if(offline)A.equal(await p.locator('#cupEntryWaves > g').count(),0);
+  await shot('water-contact-834');
+  if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'water-contact-390.png'),animations:'disabled'});
+  await drag([255,212],[174,145],8);
+  A.equal(await p.locator('#cupSurfaceContact').isVisible(),false);
+  A.equal(await p.locator('#shoreWaterline').getAttribute('d'),'M-135 222H760');
   await wetToTools();
   await shot('story-first-failure');
   if(width===390){
