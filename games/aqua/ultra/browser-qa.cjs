@@ -21,6 +21,21 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.equal(await p.locator('#nextCistern').isVisible(),false);
   A.equal(await p.locator('#world').getAttribute('data-first-tool'),'true');
   A.match(await p.locator('#task').textContent(),/コップ/);
+  if(!offline&&(width===390||width===834)){
+   const roomFrame=await p.evaluate(()=>{
+    const m=document.querySelector('.mission'),w=document.getElementById('world'),b=document.querySelector('#world+.bar');
+    const box=e=>e.getBoundingClientRect();
+    return {caption:box(m).bottom,scene:box(w).top,bottom:box(b).bottom,height:innerHeight,
+     objective:getComputedStyle(document.querySelector('#task')).color,
+     target:[...b.querySelectorAll('button:not([hidden])')].every(e=>box(e).height>=44&&box(e).width>=44)};
+   });
+   A.ok(Math.abs(roomFrame.caption-roomFrame.scene)<1&&roomFrame.bottom<roomFrame.height&&roomFrame.target,JSON.stringify(roomFrame));
+   A.equal(roomFrame.objective,'rgb(216, 235, 221)');
+   if(process.env.ULTRA_SHOTS){
+    mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});
+    await p.screenshot({path:join(process.env.ULTRA_SHOTS,'temple-frame-'+width+'.png'),animations:'disabled'});
+   }
+  }
   A.equal(await p.locator('#findCup .toolIcon').isVisible(),true);
   const cupTarget=await p.locator('#findCup').boundingBox();A.ok(cupTarget.width>=44&&cupTarget.height>=44);
   const vessel=p.locator('#findCup');
