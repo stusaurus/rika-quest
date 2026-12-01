@@ -20,6 +20,12 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   A.equal(await p.locator('#nextCistern').isVisible(),false);
   A.equal(await p.locator('#world').getAttribute('data-first-tool'),'true');
   A.match(await p.locator('#task').textContent(),/コップ/);
+  for(const id of ['findCup','findPlug','findTube']){
+   const target=p.locator('#'+id);const b=await target.boundingBox();
+   A.ok(b.width>=44&&b.height>=44);
+   A.equal(await target.locator('.toolIcon').isVisible(),true);
+   A.equal(await target.locator('.toolTick').isVisible(),false);
+  }
   if(width===390){
    const markers=await p.evaluate(()=>['findCup','findPlug','findTube'].map(id=>{
     const q=document.getElementById(id).getBoundingClientRect(),hit=document.elementFromPoint(q.x+q.width/2,q.y+q.height/2)?.closest('button')?.id;
@@ -36,6 +42,7 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
   await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
   await click('findTube');await p.waitForFunction(()=>document.querySelector('#findTube').dataset.found==='true');
+  for(const id of ['findCup','findPlug','findTube'])A.equal(await p.locator('#'+id+' .toolTick').isVisible(),true);
   if(width===834&&!offline&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'temple.png'),animations:'disabled'});}
   await p.waitForFunction(()=>document.querySelector('#actor').dataset.state==='delight');
   A.match(await p.locator('.reactionSprite').evaluate(e=>getComputedStyle(e).backgroundPosition),/^100%\s/);
@@ -137,6 +144,7 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
     p.once('dialog',d=>d.accept());await click('reset');
     await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
     await click('findTube');await p.waitForFunction(()=>document.querySelector('#findTube').dataset.found==='true');
+  for(const id of ['findCup','findPlug','findTube'])A.equal(await p.locator('#'+id+' .toolTick').isVisible(),true);
     await click('workshop');await p.locator('[data-part=tube]').click();await click('socket-port');await click('fromBench');
     A.equal(await p.locator('#feedConnect').isEnabled(),false);
     await drag([174,145],[343,241]);
