@@ -36,7 +36,7 @@
 #bench .suggestTarget{border:2px solid #fff0b1;box-shadow:0 0 0 3px #eccc8d4a,0 0 14px #efce7c91}
 @media(prefers-reduced-motion:reduce){.gestureGlow{animation:none}}
 
-#world .introNext,#experiment #findTools,#workshop.introNext{
+#world .introNext,#workshop.introNext{
  background:linear-gradient(#f4dba1,#dfaf68);color:#26342d;border-color:#ffedba;
  box-shadow:0 0 0 1px #2f4738,0 2px 9px #1019018f;
 }
@@ -84,7 +84,20 @@ main.closeup #experiment,main.closeup #bench{padding:0;background:none;border:0;
  color:#f7e7be;font-size:clamp(.70rem,1.75vw,.86rem);box-shadow:0 2px 5px #14241ee6
 }
 .scenePlaque span{color:#eed094;font-size:1.15em}
-.needsTools .scenePlaque.routeLit{color:#fff4c6;border-color:#ffe5a2;box-shadow:0 0 0 1px #f5c77d6f,0 0 19px #eec583b8;animation:temple-sign 1.65s ease-in-out 3}
+/* The return route is an engraved marker fixed to the arch, not a dialog CTA. */
+#experiment #findTools{
+ position:relative;display:grid;align-items:center;justify-items:start;width:clamp(111px,18vw,145px);
+ height:52px;padding:0 7px 0 clamp(30px,5.0vw,39px);color:#fff1c5;border:0;background:none;
+ box-shadow:none;isolation:isolate;text-align:left;text-shadow:0 1px 2px #152528;
+}
+#experiment #findTools[hidden]{display:none}
+#findTools .lanternPlaque{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 3px 3px #061b20b9);pointer-events:none}
+#findTools span{color:inherit;font-size:clamp(.68rem,1.65vw,.84rem);white-space:nowrap;pointer-events:none}
+#findTools .wayLampGlow{animation:wayfinding-light 1.65s ease-out 3}
+#findTools:hover .wayArrow,#findTools:focus-visible .wayArrow{stroke:#fff9db;stroke-width:3}
+#findTools:focus-visible{outline:2px solid #ffffd3;outline-offset:0}
+@keyframes wayfinding-light{0%,100%{opacity:.53}45%{opacity:1}}
+@media(max-width:500px){.needsTools .waterRoutes{top:29%;bottom:auto;left:3px}}
 #bench .benchScene{height:clamp(334px,47vh,472px);margin:0;background-position:center}
 #bench .benchCup{height:calc(100% - 96px);margin-top:23px}
 #bench .benchTray{

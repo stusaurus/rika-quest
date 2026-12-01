@@ -106,6 +106,8 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await route.waitFor();
    A.equal(await tank.getAttribute('data-escape-medium'),'air');
    A.equal(await p.locator('#bubbleFx circle').count(),0);
+   A.equal(await route.locator('svg.lanternPlaque').count(),1);
+   A.equal(await route.getAttribute('aria-label'),'神殿で道具をさがす');
    const plaque=await route.boundingBox();
    A.ok(plaque.height>=44&&plaque.width>=44);
    A.ok(await route.evaluate(el=>{
@@ -144,6 +146,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.equal(await p.locator('#shoreWaterline').getAttribute('d'),'M-135 222H760');
   await wetToTools();
   await shot('story-first-failure');
+  if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'failure-wayfinding-390.png'),animations:'disabled'});
   if(width===390){
    const replacement=p.locator('.labScene #retry');await replacement.waitFor();
    const b=await replacement.boundingBox();A.ok(b.width>=44&&b.height>=44);
@@ -282,8 +285,9 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   if(width===834&&!offline&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bench.png'),animations:'disabled'});
   await click('fromBench');
   const stage=p.locator('main');
-  A.equal(await stage.getAttribute('data-journey'),'water');
-  A.equal(await p.locator('#world').isVisible(),true);
+  // Reduced motion collapses the walk on its first frame, which WebKit
+  // can complete before click() returns.
+  if(!offline)A.ok(await stage.evaluate(e=>e.dataset.journey==='water'||e.dataset.arrival==='water'));
   await p.locator('#experiment').waitFor();
   A.equal(await stage.getAttribute('data-room'),'water');
   A.equal(await stage.getAttribute('data-arrival'),'water');
