@@ -54,3 +54,10 @@ html[data-relay-won=true] .bridgeArm{transform:none}
 .sceneTools button{min-inline-size:53px;min-block-size:44px;padding:4px 6px;font-size:.745rem}
 .sceneTools button[aria-pressed=true]{border-color:#e3c98a;color:#ffe4a2}
 @media(max-width:420px){.sceneTools{gap:4px}.sceneTools .chapter{font-size:.69rem;padding-inline:6px}.brand small{display:none}}
+
+.traceRail{stroke:#cdad74;stroke-width:1.6;stroke-opacity:.22;fill:none;pointer-events:none;}
+.traceRail.chosen{stroke:#ffe3a5;stroke-opacity:.9;stroke-dasharray:3 5;}
+#gateValve{cursor:pointer;outline:none;touch-action:manipulation;}
+#gateValve:focus-visible .valveHit{stroke:#ffdf89;stroke-dasharray:5 4;stroke-width:1.5;}
+#pocketTag{pointer-events:none;paint-order:stroke;stroke:#253b33;stroke-width:3px;stroke-linejoin:round;}
+#pocketTag[hidden]{display:none;}

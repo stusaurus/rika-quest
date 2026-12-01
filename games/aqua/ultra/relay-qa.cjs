@@ -11,3 +11,12 @@ test('two closed guide lanes respond to different strengths and provide proporti
  A.equal(M.cycle({rear:.52},'first').hit,true);A.equal(M.cycle({rear:.52},'second').note,'short');
  A.equal(M.cycle({rear:.78},'first').note,'over');A.equal(M.cycle({rear:.78},'second').hit,true);
 });
+
+test('front marker stays on closed track, branches only past the junction and cannot leave the corridor',()=>{
+ A.deepEqual(M.track(400,'second'),{x:400,y:219});
+ A.deepEqual(M.track(650,'second'),{x:650,y:184});
+ A.deepEqual(M.track(524,'first'),{x:524,y:219});
+ A.deepEqual(M.track(779,'first'),{x:700,y:239});
+ const middle=M.track(600,'second');
+ A.ok(middle.y<219&&middle.y>184);
+});

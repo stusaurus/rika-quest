@@ -18,5 +18,10 @@
   const hit=transfer>=region[0]&&transfer<=region[1];
   return {transfer,pulse:true,hit,note:hit?'hit':transfer<region[0]?'short':'over'};
  }
- return {compress,cycle};
+ // A world-space point on the enclosed guide. No projectile leaves the device.
+ function track(x,lane){
+  x=clamp(x,373,700);const q=clamp((x-567)/71,0,1),r=q*q*(3-2*q);
+  return {x,y:219+(lane==='second'?-35:20)*r};
+ }
+ return {compress,cycle,track};
 });
