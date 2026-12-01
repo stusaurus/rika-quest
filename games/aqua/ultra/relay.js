@@ -71,6 +71,6 @@ function switchValve(){if(running)return;s.seal=!s.seal;outcome='';msg(s.seal?'�
 $('relaySeal').onclick=switchValve;
 $('gateValve').onclick=switchValve;
 $('gateValve').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();switchValve()}};
-$('relayReset').onclick=()=>{if(!confirm('第4の神殿をやり直す？'))return;if(anim)cancelAnimationFrame(anim);running=false;drag=null;s=fresh();rear=0;mark=dock();outcome='';msg('後ろの玉を押して、間の空気を見よう。');paint();save();};
+window.AquaReplay.bind($('relayReset'),()=>{if(anim)cancelAnimationFrame(anim);running=false;drag=null;s=fresh();rear=0;mark=dock();outcome='';msg('後ろの玉を押して、間の空気を見よう。');paint();save();});
 paint();scene.dataset.ready='true';
 })();

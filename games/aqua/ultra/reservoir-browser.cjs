@@ -30,7 +30,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await tap('gateExit5');await p.waitForURL(/mix\.html$/);A.equal(await e('mixroom').getAttribute('data-ready'),'true');
   await p.locator('a.brand').tap();await p.waitForURL(/reservoir\.html$/);A.equal(await e('reservoirWon').isVisible(),true);
   await p.reload();A.equal(await e('reservoirWon').isVisible(),true);
-  p.once('dialog',d=>d.accept());await tap('reservoirReset');
+  await tap('reservoirReset');await p.locator('#aquaReplayYes').click();
   A.equal(await e('reservoirWon').isVisible(),false);A.equal(await e('gateExit5').isVisible(),false);A.equal(await e('reservoir').getAttribute('data-water'),'24');A.equal(await e('outlet').isDisabled(),false);
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);A.deepEqual(errors,[]);await p.close();
   console.log(eng,width,'reservoir offline pointer valve/sockets, side leakage, intermittent alternate and steady separate air/water, win/reset');

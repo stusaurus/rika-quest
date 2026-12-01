@@ -98,7 +98,7 @@ pressControl.onclick=e=>{
 bindPress($('handle6'));bindPress($('bulb6'),true);
 $('inspect6').onclick=()=>{const prior=s.won;s=M.check(s);if(s.won&&!prior)window.AquaSound?.('win');msg(s.won?'しるしが光った。ちょうどの量だ！':s.water>2||s.gold>1?'多く入れすぎた。びんを空けて試そう。':'まだ必要なしずくがそろっていない。');draw();save();};
 $('rinse6').onclick=()=>{if(!s.won){effectsStop();s=M.rinse(s);msg('調合びんを空けた。');draw();save();}};
-$('reset6').onclick=()=>{if(confirm('第6の神殿をやり直す？')){effectsStop();s=M.fresh();p={...bays.air};window.AquaCompanion?.('idle',true);msg('スポイトのゴムを押したり、はなしたりしてみよう。');draw();save();}};
+window.AquaReplay.bind($('reset6'),()=>{effectsStop();s=M.fresh();p={...bays.air};window.AquaCompanion?.('idle',true);msg('スポイトのゴムを押したり、はなしたりしてみよう。');draw();save();});
 function point(e){const a=scene.createSVGPoint();a.x=e.clientX;a.y=e.clientY;return a.matrixTransform(scene.getScreenCTM().inverse());}
 scene.addEventListener('pointerdown',e=>{if(s.won||drag||!e.target.closest('#grip6')||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();const q=point(e);drag={id:e.pointerId,dx:q.x-p.x,dy:q.y-p.y,old:p};try{scene.setPointerCapture(e.pointerId)}catch{}});
 document.addEventListener('pointermove',e=>{if(e.pointerId===drag?.id){const q=point(e);p={x:Math.max(100,Math.min(800,q.x-drag.dx)),y:Math.max(155,Math.min(324,q.y-drag.dy))};draw();}});

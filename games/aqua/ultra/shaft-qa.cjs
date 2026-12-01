@@ -23,7 +23,7 @@ test('the shipped controller can apply pointer input through the exported model'
  const nodes=Object.fromEntries(Array.from(read('shaft.html').matchAll(/\bid="([\w-]+)"/g),m=>[m[1],node(m[1])]));
  function node(id){return {id,style:{setProperty(){}},dataset:{},attr:{},classList:{toggle(){}},setAttribute(k,v){this.attr[k]=v},replaceChildren(){},addEventListener(n,f){events.set(id+':'+n,f);}}}
  const document={...node('doc'),getElementById:id=>nodes[id],documentElement:node('html'),createElement:node};
- vm.runInNewContext(read('shaft.js'),{window:{AquaShaft:M},document,localStorage:{getItem(){},setItem(){}},confirm:()=>true});
+ vm.runInNewContext(read('shaft.js'),{window:{AquaShaft:M,AquaReplay:{bind(b,fn){b.onclick=fn;}}},document,localStorage:{getItem(){},setItem(){}}});
  A.equal(nodes.shaft.dataset.ready,'true');
  nodes.shaft.createSVGPoint=()=>({matrixTransform(){return this;}});
  nodes.shaft.getScreenCTM=()=>({inverse(){}});

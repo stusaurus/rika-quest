@@ -148,3 +148,6 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 @media(max-width:500px){.waterRoutes{top:auto;bottom:7px}}
 #experiment .pumpClue{color:#ddcfb3;font-size:.78rem;margin:5px 0 2px}
 #feedPump:not([aria-disabled=true]){cursor:pointer}
+
+.headerControls #reset{min-width:44px;padding:4px;color:#f4dda1;font-size:1.35rem;line-height:1}
+@media(max-width:405px){.headerControls{gap:4px}.headerControls #noteBtn{font-size:.72rem;padding-inline:5px}.headerControls #sound{padding-inline:5px}}

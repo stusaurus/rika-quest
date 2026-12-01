@@ -40,7 +40,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  if(width===834)await entry.click();else await p.locator('#nextShaft').click();await p.waitForFunction(()=>document.querySelector('#shaft')?.dataset.ready==='true');
  A.match(p.url(),/shaft[.]html$/);await p.locator('.brand').click();await airIs(16);
  await p.reload();await airIs(16);A.equal(await h.getAttribute('aria-pressed'),'true');
- p.once('dialog',d=>d.accept());await p.locator('#stageReset').click();await airIs(0);A.equal(await h.getAttribute('aria-pressed'),'false');
+ await p.locator('#stageReset').click();await p.locator('#aquaReplayYes').click();await airIs(0);A.equal(await h.getAttribute('aria-pressed'),'false');
  A.deepEqual(errors,[]);console.log(engine,width,'cistern offline hose/piston drag, detached and missed, caught bubbles, gate, save/reset');await p.close();
  }}finally{await b.close();}
 })().catch(e=>{console.error(e);process.exit(1)});

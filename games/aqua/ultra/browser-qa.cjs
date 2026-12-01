@@ -1,6 +1,6 @@
 const A=require('node:assert/strict'),{readFileSync,mkdirSync}=require('node:fs'),{createServer}=require('node:http'),{join}=require('node:path'),{pathToFileURL}=require('node:url');
 const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
-const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','assets/temple.webp','assets/tyranon-idle.webp','assets/tyranon-walk.webp','assets/lab-alcove.webp','assets/workbench.webp','assets/tyranon-react.webp','polish.css','immersive.css','mechanism.css','shore.css','adventure.css','assets/shore-distant-hall.webp','assets/submerged-ruins.webp'];
+const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','quest-model.js','assets/temple.webp','assets/tyranon-idle.webp','assets/tyranon-walk.webp','assets/lab-alcove.webp','assets/workbench.webp','assets/tyranon-react.webp','polish.css','immersive.css','mechanism.css','shore.css','adventure.css','assets/shore-distant-hall.webp','assets/submerged-ruins.webp'];
 (async()=>{
  const s=createServer((q,r)=>{
   const n=q.url==='/ '?'index.html':q.url==='/'?'index.html':q.url.slice(1);
@@ -11,6 +11,7 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
  await new Promise(x=>s.listen(0,'127.0.0.1',x));const browser=await pw[process.env.ENGINE||'chromium'].launch(process.env.ULTRA_BROWSER_PATH?{executablePath:process.env.ULTRA_BROWSER_PATH}:{});
  try{for(const [width,height,offline] of [[1280,900,false],[834,1112,false],[390,844,false],[834,1112,true]]){
   const p=await browser.newPage({viewport:{width,height},hasTouch:width<900});const errors=[];p.on('pageerror',x=>errors.push(x.message));
+  await p.addInitScript(()=>{window.confirm=()=>{throw Error('native dialogs disabled in this test')};});
   await p.goto(offline?pathToFileURL(join(__dirname,'index.html')).href:'http://127.0.0.1:'+s.address().port);const click=id=>p.locator('#'+id).click();
   A.equal(await p.locator('#sound').getAttribute('aria-pressed'),'false');
   await click('sound');A.equal(await p.locator('#sound').getAttribute('aria-pressed'),'true');await click('sound');
@@ -214,7 +215,13 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   A.equal(await p.locator('#pairReview').isVisible(),true);A.match(await p.locator('#wetFit').textContent(),/穴をあけた/);
   A.match(await p.locator('#keptFit').textContent(),/せんをつけた/);await shot('notebook-match');
   await click('noteBtn');
-  p.once('dialog',d=>d.accept());await click('reset');await p.reload();
+  await click('launch');await p.locator('#experiment').waitFor();
+  A.equal(await p.locator('#reset').isVisible(),true);
+  await click('reset');await p.locator('#aquaReplay[open]').waitFor();
+  await click('aquaReplayCancel');
+  A.match(await p.locator('#task').textContent(),/水門が開いた/);
+  A.equal(await p.locator('#experiment').isVisible(),true);
+  await click('reset');await click('aquaReplayYes');await p.reload();
   A.equal(await p.locator('#findPlug').getAttribute('data-found'),'false');A.equal(await p.locator('#count').textContent(),'0');
   if(width<=834){
    await scoutBeforeWater({briefVisit:true,persist:!offline});await shot('before-water-search');await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
@@ -244,7 +251,7 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
    A.doesNotMatch(await p.locator('#findings').textContent(),/空気がにげた場所/);
    await shot('alternate-replacement');
    if(!offline){
-    p.once('dialog',d=>d.accept());await click('reset');
+    await click('reset');await click('aquaReplayYes');
     await scoutBeforeWater();
     await click('findTube');await p.waitForFunction(()=>document.querySelector('#findTube').dataset.found==='true');
     for(const id of ['findCup','findTube'])A.equal(await p.locator('#'+id+' .toolTick').isVisible(),true);

@@ -33,7 +33,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await room.getAttribute('data-water'),'4');A.equal(await room.getAttribute('data-lamp-phase'),'3');
   await p.waitForFunction(()=>Number(getComputedStyle(document.querySelector('.lampCrown7')).opacity)>.9);await checkComposition();await shot('city-restored');
   await p.reload();A.equal(await won.isVisible(),true);A.equal(await room.getAttribute('data-lamp-phase'),'3');A.equal(await e('routeStream7').getAttribute('d'),'');
-  p.once('dialog',d=>d.accept());await tap('reset7');A.equal(await won.isVisible(),false);A.equal(await room.getAttribute('data-water'),'9');A.equal(await room.getAttribute('data-lamp-phase'),'0');A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  await tap('reset7');await p.locator('#aquaReplayYes').click();A.equal(await won.isVisible(),false);A.equal(await room.getAttribute('data-water'),'9');A.equal(await room.getAttribute('data-lamp-phase'),'0');A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   A.deepEqual(errors,[]);await p.close();console.log(eng,width,'city exact offline, no vent, wet relic, wrong branch, restoration animation, reload/reset');
  }}finally{await b.close();}
 })().catch(e=>{console.error(e);process.exit(1)});

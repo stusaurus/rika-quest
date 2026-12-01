@@ -38,7 +38,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   if(width===834)await click('bridgeExit');else await click('nextReservoir');await p.waitForFunction(()=>document.querySelector('#reservoir')?.dataset.ready==='true');
   A.match(p.url(),/reservoir[.]html$/);await p.locator('.brand').click();await loc('relayWon').waitFor();
   await p.reload();A.equal(await loc('relayWon').isVisible(),true);
-  p.once('dialog',d=>d.accept());await click('relayReset');A.equal(await loc('relayWon').isVisible(),false);A.equal(await loc('sealedSpace').getAttribute('d'),init);
+  await click('relayReset');await p.locator('#aquaReplayYes').click();A.equal(await loc('relayWon').isVisible(),false);A.equal(await loc('sealedSpace').getAttribute('d'),init);
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);A.deepEqual(errors,[]);
   console.log(eng,width,'relay offline sealed pocket, missing marker and leak, physical slide, both goals, reload reset');await p.close();
  }}finally{await b.close();}

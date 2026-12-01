@@ -102,7 +102,19 @@ const server=createServer((req,res)=>{
   A.equal(await e('meter7').textContent(),'5 / 5');
   const checkpoints=[['mix','mixWon'],['reservoir','reservoirWon'],['relay','relayWon'],['shaft','shaftPassed'],['cistern','passed'],['index','nextCistern']];
   for(const [name,win] of checkpoints){await f('a.brand').click();await p.waitForURL(url(name));await vis(win);}
-  A.match(await e('task').textContent(),/水門が開いた/);A.deepEqual(errors,[]);A.deepEqual(missing,[]);
+  A.match(await e('task').textContent(),/水門が開いた/);
+  if(!offline){
+   const saved=()=>p.evaluate(()=>Array.from({length:7},(_,i)=>localStorage.getItem('rika-quest.aqua.ultra'+(i+1)+'.v1')));
+   const all=await saved();A.ok(all.every(Boolean));
+   await p.evaluate(()=>{localStorage.setItem('rika-quest.aqua.ultra.audio.v1','off');localStorage.setItem('unrelated-replay-guard','keep');});
+   await click('reset');await click('aquaReplayWhole');await click('aquaReplayCancel');A.deepEqual(await saved(),all);
+   await click('reset');await click('aquaReplayWhole');
+   await Promise.all([p.waitForNavigation(),click('aquaReplayYes')]);
+   await ready('findCup');
+   A.ok((await saved()).every(v=>v===null));A.equal(await e('nextCistern').isVisible(),false);
+   A.deepEqual(await p.evaluate(()=>[localStorage.getItem('rika-quest.aqua.ultra.audio.v1'),localStorage.getItem('unrelated-replay-guard')]),['off','keep']);
+  }
+  A.deepEqual(errors,[]);A.deepEqual(missing,[]);
   if(process.env.ULTRA_SHOTS)writeFileSync(join(process.env.ULTRA_SHOTS,'campaign-frame-sample-'+width+'.json'),JSON.stringify({
    browser:eng,width,delivery:offline?'file':'http',scope:'headless CI requestAnimationFrame scheduling after stage completion; not GPU FPS or physical-device results',timing
   },null,2));

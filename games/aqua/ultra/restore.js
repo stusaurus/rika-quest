@@ -41,6 +41,6 @@ function direct(id,fn){const o=$(id);o.onclick=fn;o.onkeydown=e=>{if(e.key==='En
 const actions=[['bookCase7','plug7',()=>act('plug',!s.seal)],['mouth7','vent7',()=>act('vent',!s.vent)],['branch7','hose7',()=>act('hose',M.HOSES[(M.HOSES.indexOf(s.hose)+1)%M.HOSES.length])],['sluice7','gate7',()=>act('flow',!s.flow)]];
 for(const [g,b,f] of actions){direct(g,f);$(b).onclick=f;}
 $('resetWater7').onclick=()=>act('newWater');
-$('reset7').onclick=()=>{if(confirm('最後の神殿をやり直す？')){s={...M.INITIAL};paint();save();}};
+window.AquaReplay.bind($('reset7'),()=>{s={...M.INITIAL};paint();save();});
 setInterval(()=>{if(s.flow&&!s.city)act('tick')},400);paint();
 })();

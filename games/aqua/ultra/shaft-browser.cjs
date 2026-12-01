@@ -37,7 +37,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   if(width===834)await click('liftExit');else await click('nextRelay');await p.waitForFunction(()=>document.querySelector('#relay')?.dataset.ready==='true');
   A.match(p.url(),/relay[.]html$/);await p.locator('.brand').click();await won.waitFor();
   await p.reload();A.equal(await won.isVisible(),true);A.match(await notes.textContent(),/かごまで伝えた/);
-  p.once('dialog',d=>d.accept());await click('shaftReset');A.equal(await won.isVisible(),false);A.equal(await notes.isVisible(),false);A.equal(await p.locator('#sameForce').isVisible(),false);
+  await click('shaftReset');await p.locator('#aquaReplayYes').click();A.equal(await won.isVisible(),false);A.equal(await notes.isVisible(),false);A.equal(await p.locator('#sameForce').isVisible(),false);
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);A.deepEqual(errors,[]);
   console.log(eng,width,'shaft offline same force, rebound, disconnected, loaded lift, save and reset');await p.close();
  }}finally{await b.close();}

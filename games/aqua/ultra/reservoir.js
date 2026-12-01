@@ -71,7 +71,7 @@ function refill(all){
  msg(all?'まず出口を開けて、流れ方を見よう。':'貯水そうを満たした。');draw();save();
 }
 $('refill').onclick=()=>{if(!s.won)refill(false);};
-$('reservoirReset').onclick=()=>{if(confirm('第5の神殿をやり直す？'))refill(true);};
+window.AquaReplay.bind($('reservoirReset'),()=>{refill(true);});
 if(s.won){window.AquaCompanion?.('delight',true);msg('流れがつづいて、水路に必要な水がとどいた！');}
 if(!s.won)s={...s,phase:'idle'};draw();$('reservoir').dataset.ready='true';
 })();

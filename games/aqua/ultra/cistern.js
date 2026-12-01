@@ -83,7 +83,7 @@ const arrows={left:[-17,0],right:[17,0],up:[0,-17],down:[0,17]};
 function step(n){const a=arrows[n];if(a){move(tip.x+a[0],tip.y+a[1]);save();}}
 nozzle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();step(e.key.slice(5).toLowerCase());}};
 for(const b of document.querySelectorAll('[data-move]'))b.onclick=()=>step(b.dataset.move);
-$('stageReset').onclick=()=>{if(!window.confirm('第2の神殿をやり直す？'))return;if(raf)cancelAnimationFrame(raf);
- raf=0;state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();};
+window.AquaReplay.bind($('stageReset'),()=>{if(raf)cancelAnimationFrame(raf);
+ raf=0;state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();});
 film();
 })();

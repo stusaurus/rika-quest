@@ -106,7 +106,7 @@ plunger.onkeydown=e=>{
  const n={ArrowDown:input+.17,ArrowUp:input-.17,End:1,Home:0,Enter:input}[e.key];
  if(n!==undefined){e.preventDefault();act(n,true);}
 };
-$('shaftReset').onclick=()=>{if(!confirm('第3の神殿をやり直す？'))return;cancelRebound();s=clean();input=0;say('中身をえらび、押し棒を下へ動かそう。');save();render();};
+window.AquaReplay.bind($('shaftReset'),()=>{cancelRebound();s=clean();input=0;say('中身をえらび、押し棒を下へ動かそう。');save();render();});
 render();
 stage.dataset.ready='true';
 })();
