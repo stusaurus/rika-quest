@@ -18,6 +18,9 @@ function film(){
  nozzle.setAttribute('transform',`translate(${tip.x} ${tip.y})`);
  const a=tip.linked?322:354,s=`M${a},310 C${a+70},335 ${tip.x-54},${tip.y+54} ${tip.x},${tip.y}`;
  for(const nm of ['hoseBack','hosePath'])$(nm).setAttribute('d',s);
+ $('hoseCoupler').setAttribute('transform',`translate(${a} 310)`);
+ $('hoseCoupler').setAttribute('aria-pressed',String(tip.linked));
+ $('hoseCoupler').setAttribute('aria-label',tip.linked?'ポンプからホースをはずす':'ポンプにホースをつなぐ');
  $('hoseConnect').setAttribute('aria-pressed',String(tip.linked));$('hoseConnect').textContent=tip.linked?'ホースをはずす':'ホースをつなぐ';
  const waterY=224+113*state.air/M.CAP;
  $('cupWater2').setAttribute('y',waterY);$('cupWater2').setAttribute('height',Math.max(0,337-waterY));
@@ -26,6 +29,8 @@ function film(){
  $('vesselState').dataset.air=String(state.air);$('vesselState').textContent=state.air===0?'水でいっぱい':state.water===0?'空気でいっぱい':'上に空気、下に水';
  $('effects2').replaceChildren(...state.bubbles.map(p=>{const n=document.createElementNS(NS,'circle');n.setAttribute('cx',p.x);n.setAttribute('cy',p.y);n.setAttribute('r','4');n.setAttribute('fill','none');n.setAttribute('stroke','#d9fcf7');n.setAttribute('stroke-width','1.4');return n;}));
  document.documentElement.dataset.open=String(state.won);
+ $('gateExit').setAttribute('tabindex',state.won?'0':'-1');
+ $('gateExit').setAttribute('aria-hidden',String(!state.won));
  $('gateLeaf').style.transform=state.won?'translateY(-195px)':'';
  const lift=M.rise(state.air), tipRoof=220-lift;
  const rope=`M599 ${tipRoof} L610 187 H790 Q807 187 807 203 V${231+26*lift/M.MAX_RISE}`;
@@ -68,7 +73,10 @@ for(const el of [piston,nozzle]){
   else if(name==='pointerup'){if(el===piston)pump(handle.travel,true);save();}
  });
 }
-$('hoseConnect').onclick=()=>{tip={...tip,linked:!tip.linked};msg(tip.linked?'ホースをつないだ。':'ホースをはずした。');film();save();};
+function toggleHose(){tip={...tip,linked:!tip.linked};msg(tip.linked?'ホースをつないだ。':'ホースをはずした。');film();save();}
+$('hoseConnect').onclick=toggleHose;
+$('hoseCoupler').onclick=toggleHose;
+$('hoseCoupler').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleHose()}};
 $('pumpPress').onclick=()=>pump(handle.primed?0:1,true);
 piston.onkeydown=e=>{if(['ArrowUp','ArrowDown','Enter',' '].includes(e.key)){e.preventDefault();pump(e.key==='ArrowUp'?1:e.key==='ArrowDown'?0:handle.primed?0:1,true);}};
 const arrows={left:[-17,0],right:[17,0],up:[0,-17],down:[0,17]};

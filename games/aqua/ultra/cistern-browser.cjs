@@ -11,7 +11,11 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  await airIs(0);
   for(const selector of ['.pumpHit', '.hoseHit']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}
  await stroke();A.match(await p.locator('#clue').textContent(),/ポンプの口/);
- await h.click();await stroke();await p.waitForFunction(()=>!document.querySelector('#effects2').childElementCount);await airIs(0);
+ const coupler=p.locator('#hoseCoupler'),entry=p.locator('#gateExit');
+ A.equal(await entry.isVisible(),false);
+ await coupler.focus();await p.keyboard.press('Enter');
+ A.equal(await h.getAttribute('aria-pressed'),'true');
+ await stroke();await p.waitForFunction(()=>!document.querySelector('#effects2').childElementCount);await airIs(0);
  A.equal(await p.locator('#nextShaft').isVisible(),false);
  const stage=p.locator('#stageScene');
  async function drag(a,b,steps=16){
@@ -31,7 +35,9 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  await stroke();await airIs(16);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'35');A.equal(await p.locator('#floatPulley').getAttribute('transform'),'rotate(143.5 610 198)');A.equal(await p.locator('#passed').isVisible(),true);A.match(await p.locator('#clue').textContent(),/縄/);
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-open.png'),animations:'disabled'});
- await p.locator('#nextShaft').click();await p.waitForFunction(()=>document.querySelector('#shaft')?.dataset.ready==='true');
+ await entry.waitFor();
+ await p.waitForFunction(()=>Number(getComputedStyle(document.getElementById('restoredCanal')).opacity)>.95);
+ if(width===834)await entry.click();else await p.locator('#nextShaft').click();await p.waitForFunction(()=>document.querySelector('#shaft')?.dataset.ready==='true');
  A.match(p.url(),/shaft[.]html$/);await p.locator('.brand').click();await airIs(16);
  await p.reload();await airIs(16);A.equal(await h.getAttribute('aria-pressed'),'true');
  p.once('dialog',d=>d.accept());await p.locator('#stageReset').click();await airIs(0);A.equal(await h.getAttribute('aria-pressed'),'false');

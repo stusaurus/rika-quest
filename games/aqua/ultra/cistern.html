@@ -20,6 +20,7 @@
  <linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d3fff3" stop-opacity=".63"/><stop offset=".06" stop-color="#effff7" stop-opacity=".76"/><stop offset=".16" stop-color="#71bdce" stop-opacity=".28"/><stop offset=".35" stop-color="#e7ffff" stop-opacity=".06"/><stop offset=".72" stop-color="#e7ffff" stop-opacity=".04"/><stop offset=".88" stop-color="#79b7c8" stop-opacity=".23"/><stop offset=".96" stop-color="#e5fff7" stop-opacity=".63"/><stop offset="1" stop-color="#9dd8df" stop-opacity=".40"/></linearGradient>
  <radialGradient id="beacon"><stop stop-color="#c7ffe3" stop-opacity=".7"/><stop offset="1" stop-color="#c7ffe3" stop-opacity="0"/></radialGradient>
  <pattern id="stones" width="125" height="61" patternUnits="userSpaceOnUse"><path d="M0 0H125M0 31H125M58 0V31M11 31v30" fill="none" stroke="#d6cda0" stroke-opacity=".11" stroke-width="2"/></pattern>
+ <linearGradient id="gateCurrent" x2="0" y2="1"><stop stop-color="#2d98a6" stop-opacity=".12"/><stop offset=".45" stop-color="#3cd1d8" stop-opacity=".64"/><stop offset="1" stop-color="#75ddd5" stop-opacity=".16"/></linearGradient>
  <clipPath id="gateOpening"><path d="M841 377V195q0-26 16-41l21-17 22 17q15 15 15 41v182Z"/></clipPath>
  <clipPath id="cupBody2"><path d="M542 337V244q0-20 20-20h71q22 0 22 20v93Z"/></clipPath>
 </defs>
@@ -41,6 +42,11 @@
   <g id="gateLeaf"><path d="M843 377V204q0-28 35-54 35 26 35 54v173Z" fill="#4a6f64" stroke="#c2ab79" stroke-width="3"/>
   <path d="M854 370V209q0-21 24-42 24 21 24 42v161Z" stroke="#203b3b" stroke-width="3" fill="#345758"/>
   <path d="M878 231l16 21-16 22-16-22z" fill="#ddcb88" opacity=".74"/><path d="M850 291h56m-56 35h56" stroke="#a0875c" stroke-width="3" opacity=".8"/></g></g>
+ <g id="restoredCanal" aria-hidden="true" pointer-events="none">
+  <path d="M853 353h49l10 33 32 64H684l93-29 63-27z" fill="url(#gateCurrent)"/>
+  <path d="M853 353h49m-64 42 22 1m-70 19 26-4m63-22 18 1m-12 19 30 6m-100 10 41-5m26 8 35 7" fill="none" stroke="#bbfff0" stroke-opacity=".57" stroke-width="2" stroke-linecap="round"/>
+  <path class="canalGlints" d="M879 362l4 17m-2 16-25 26m-10 4-44 13m86-53 6 26m4 3 21 23" fill="none" stroke="#a0ffed" stroke-opacity=".61" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 11"/>
+ </g>
  <path d="M647 197h179v14H647z" fill="url(#stone2)" stroke="#a58c64" stroke-width="2"/>
  <path id="gateRopeShadow" d="M599 225V199q0-12 13-12h178q17 0 17 16v28" fill="none" stroke="#423527" stroke-width="6"/>
  <path id="gateRope" d="M599 225V199q0-12 13-12h178q17 0 17 16v28" fill="none" stroke="#c6a472" stroke-width="2.6" stroke-dasharray="3 1"/>
@@ -63,6 +69,14 @@
 <path d="M250 318h47l10-9h15" fill="none" stroke="#c39561" stroke-width="10" stroke-linecap="round"/>
 <path id="hoseBack" d="" fill="none" stroke="#533e2c" stroke-width="12"/>
 <path id="hosePath" d="" fill="none" stroke="#c49765" stroke-width="6"/>
+<g id="hoseCoupler" role="button" tabindex="0" aria-label="ポンプにホースをつなぐ" aria-pressed="false">
+ <rect class="couplerTarget" x="-58" y="-58" width="116" height="116" rx="14" fill="transparent"/>
+ <g aria-hidden="true" pointer-events="none">
+  <path d="M-20-4h39v9h-39Z" fill="url(#pbronze)" stroke="#6e5338" stroke-width="1.6"/>
+  <path d="M-17-7h12v15h-12z" fill="#c9a677" stroke="#6f5033" stroke-width="1.6"/><path d="M-13-5v11m3-11v11m4-11v11" stroke="#ae7443" stroke-width="1.2"/>
+  <circle cx="9" cy="0" r="3" fill="#9fe2c4" opacity=".85" stroke="#694e31"/>
+ </g>
+</g>
 <g id="effects2" aria-hidden="true"></g>
 <g class="cisternMotes" fill="#bbe9dd" opacity=".25"><circle cx="372" cy="276" r="2"/><circle cx="435" cy="353" r="1.8"/><circle cx="697" cy="263" r="2"/><circle cx="769" cy="324" r="2"/></g>
 <g id="pumpHandle" role="button" tabindex="0" aria-label="ポンプの取っ手。矢印キーで引く、押す。">
@@ -71,6 +85,10 @@
 <g id="hoseTip" role="button" tabindex="0" aria-label="ホースの先。ドラッグか矢印キーで動かす。">
  <circle class="focusRing" r="26" fill="none" stroke="#f9dfa6" stroke-width="3"/><path d="M-11 6Q-5-12 13-9" fill="none" stroke="#dfb780" stroke-width="11" stroke-linecap="round"/><circle cx="13" cy="-9" r="5" fill="#433b2c" stroke="#f5d69c" stroke-width="2"/><circle class="hoseHit" r="59" fill="transparent" pointer-events="all"/>
 </g>
+<a id="gateExit" href="shaft.html" tabindex="-1" aria-label="開いた水門から上の階へ" aria-hidden="true">
+ <rect x="820" y="190" width="116" height="194" rx="26" fill="transparent"/>
+ <path d="M868 338h22m-7-7 7 7-7 7" fill="none" stroke="#e7ffe2" stroke-width="3" stroke-linecap="round" pointer-events="none"/>
+</a>
 </svg><img class="cisternTyranon" id="stage2Tyranon" src="assets/tyranon-idle.webp" alt="ティラノン"><span class="cisternJoy" aria-hidden="true"></span></section>
 <div class="controls">
  <button id="hoseConnect" aria-pressed="false" class="primary">ホースをつなぐ</button>

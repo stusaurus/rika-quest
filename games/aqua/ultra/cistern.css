@@ -58,3 +58,14 @@ html[data-open=true] .farGlow{animation:gate-glow 1.3s ease-out both}
 .sceneTools button{min-inline-size:53px;min-block-size:44px;padding:4px 6px;font-size:.745rem}
 .sceneTools button[aria-pressed=true]{border-color:#e3c98a;color:#ffe4a2}
 @media(max-width:420px){.sceneTools{gap:4px}.sceneTools .chapter{font-size:.69rem;padding-inline:6px}.brand small{display:none}}
+
+#hoseCoupler{cursor:pointer;outline:none;touch-action:manipulation;}
+#hoseCoupler:focus-visible .couplerTarget{stroke:#ffdf99;stroke-width:1.7;stroke-dasharray:5 4;}
+#restoredCanal{opacity:0;transition:opacity 1.05s ease;}
+html[data-open=true] #restoredCanal{opacity:1;}
+html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
+@keyframes cistern-current{to{stroke-dashoffset:-32;}}
+#gateExit[aria-hidden=true]{visibility:hidden;pointer-events:none;}
+#gateExit{cursor:pointer;outline:none;}
+#gateExit:hover rect,#gateExit:focus-visible rect{stroke:#f7d591;stroke-width:2;stroke-dasharray:6 4;}
+@media(prefers-reduced-motion:reduce){#restoredCanal{transition:none;}html[data-open=true] .canalGlints{animation:none;}}
