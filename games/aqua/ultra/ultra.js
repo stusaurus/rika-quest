@@ -310,17 +310,27 @@ function benchDraw(){
  }));
  const portName=({plain:'穴はない',open:'穴が開いた',plug:'せん付き',tape:'テープ付き',tube:'管がつながった'})[st.fit];
  $('socket-port').textContent=portName;
- $('socket-port').setAttribute('aria-label','コップの上：'+portName);
+ const mountedPort=['plug','tape','tube'].includes(st.fit);
+ $('socket-port').setAttribute('aria-label','コップの上：'+portName+(!chosen&&mountedPort?'。タップではずす':''));
+ $('socket-port').title=!chosen&&mountedPort?'ついている部品をはずす':'';
  $('socket-port').dataset.fit=st.fit;
  $('socket-port').classList.toggle('suggestTarget',!!chosen&&chosen!=='handle');
  $('socket-grip').classList.toggle('suggestTarget',chosen==='handle');
  $('socket-grip').textContent=st.handle?'取っ手付き':'取っ手の場所';
- $('socket-grip').setAttribute('aria-label',$('socket-grip').textContent);
+ $('socket-grip').setAttribute('aria-label',$('socket-grip').textContent+(!chosen&&st.handle?'。タップではずす':''));
+ $('socket-grip').title=!chosen&&st.handle?'取っ手をはずす':'';
  for(const [id,visible] of [['benchVent',st.fit==='open'],['benchPlug',st.fit==='plug'],['benchTape',st.fit==='tape'],['benchTube',st.fit==='tube'],['benchHandle',st.handle]])$(id).toggleAttribute('hidden',!visible);
 }
 function attach(place){
- if(!chosen){benchHint('先に部品を選ぼう。');return;}
- if(place==='grip'&&chosen==='handle'){
+ if(!chosen){
+  // A fitted piece is itself an interactive object. Removing one never
+  // changes the other fitting or collects an experimental finding.
+  if(place==='grip'&&st.handle){
+   st.handle=false;benchHint('取っ手をはずした。コップの上は変えていないよ。');
+  }else if(place==='port'&&['plug','tape','tube'].includes(st.fit)){
+   st.fit='open';benchHint('部品をはずした。コップの穴が開いた。');
+  }else {benchHint('台の上から部品を選んでみよう。');return;}
+ }else if(place==='grip'&&chosen==='handle'){
   st.handle=!st.handle;benchHint(st.handle?'取っ手をつけた。':'取っ手をはずした。');
  }else if(place==='port'&&chosen!=='handle'){
   if(chosen==='open'){st.fit='open';benchHint('コップの上に穴が開いた。');}

@@ -404,6 +404,19 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await tryOffset(-17,-6,true);
   }else{await p.locator('[data-part=plug]').click();await click('socket-port');}
   await p.waitForFunction(()=>document.getElementById('socket-port').dataset.fit==='plug');
+  if(width===390&&!offline){
+   const port=p.locator('#socket-port'),grip=p.locator('#socket-grip');
+   const count=await p.locator('#count').textContent();
+   const previousGrip=await grip.textContent();
+   A.match(await port.getAttribute('aria-label'),/タップではずす/);
+   await port.tap();
+   A.equal(await port.getAttribute('data-fit'),'open');
+   A.equal(await grip.textContent(),previousGrip);
+   A.equal(await p.locator('#count').textContent(),count);
+   A.match(await p.locator('#benchHint').textContent(),/穴が開いた/);
+   await p.locator('[data-part=plug]').click();await click('socket-port');
+   A.equal(await port.getAttribute('data-fit'),'plug');
+  }
   A.equal(await p.locator('#benchCarryProp').isVisible(),false);
   if(width===834&&!offline&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bench.png'),animations:'disabled'});
   await click('fromBench');
