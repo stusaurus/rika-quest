@@ -10,8 +10,10 @@
   <linearGradient id="backLight3" x2="1" y2="1"><stop stop-color="#e8bd79" stop-opacity=".82"/><stop offset="1" stop-color="#48394a" stop-opacity=".38"/></linearGradient>
   <clipPath id="liftGateClip"><path d="M672 193V86Q707 45 742 86V193Z"/></clipPath>
  </defs>
+ <ellipse cx="469" cy="408" rx="120" ry="13" fill="#1c1720" opacity=".55" pointer-events="none"/>
  <g fill="none" stroke="#c29248" stroke-opacity=".7"><path d="M371 55v350M585 55v350" stroke-width="5"/><path d="M380 61v342m196-342v342" stroke-width="2"/></g>
  <path d="M379 377h193v27H379zM580 188h190v12H580z" fill="url(#metal)" stroke="#8f765d" stroke-width="2"/>
+ <g pointer-events="none"><path d="M380 399h191m14-206h183m-167 8 4 13m150-13-4 13" stroke="#3a3035" stroke-width="3"/><path d="M389 385h174m34-197h155" stroke="#dfba7d" stroke-opacity=".52" stroke-width="2"/><path d="M365 60h22m-22 82h22m-22 81h22m-22 81h22m186-244h22m-22 82h22m-22 81h22m-22 81h22" stroke="#7c6348" stroke-width="4" stroke-linecap="round"/></g>
  <path d="M667 194V82Q707 38 747 82V194Z" fill="#1c3036" stroke="#a58859" stroke-width="5"/>
  <g clip-path="url(#liftGateClip)">
   <path d="M670 193V58h75v135Z" fill="url(#backLight3)"/>
@@ -29,6 +31,7 @@
   <path d="M390 302H562L570 373H384Z" fill="#352a35" fill-opacity=".85" stroke="#d3a779" stroke-width="4"/>
   <path d="M402 307v60m23-60v60m23-60v60m71-60v60m23-60v60" stroke="#86674c" stroke-width="4"/>
   <path d="M386 369h181v11H386z" fill="url(#metal)" stroke="#dfba84" stroke-width="2"/>
+  <path d="M392 372h168m-159 2v3m18-3v3m113-3v3m18-3v3" stroke="#faf1b1" stroke-opacity=".7" stroke-width="1.3" pointer-events="none"/>
   <path d="m475 307 12 17-12 18-12-18Z" fill="#b5925b" stroke="#332837" stroke-width="2"/>
  </g>
  <g id="shaftPin" role="button" tabindex="0" aria-label="かごの止め金" aria-pressed="true">
@@ -48,6 +51,10 @@
   <rect x="177" y="171" width="85" height="19" rx="7" fill="url(#metal)" stroke="#efc48b" stroke-width="2"/>
   <rect x="165" y="121" width="112" height="114" rx="11" class="plungerHit" fill="transparent" pointer-events="all"/>
  </g>
+ <a id="liftExit" href="relay.html" aria-hidden="true" tabindex="-1" aria-label="エレベーターの上の扉から空の連らく橋へ">
+  <rect x="652" y="55" width="111" height="143" rx="24" fill="transparent"/>
+  <path d="M695 175h22m-7-7 7 7-7 7" fill="none" stroke="#fff0b1" stroke-width="3" stroke-linecap="round" pointer-events="none"/>
+ </a>
  </svg><img class="shaftActor" src="assets/tyranon-idle.webp" alt="ティラノン"><span class="shaftWinPose" aria-hidden="true"></span></section>
  <div class="controls">
   <div class="mediumSet" role="group" aria-label="中につめるもの"><button id="air" type="button" aria-pressed="true">空気</button><button id="water" type="button" aria-pressed="false">水</button></div>

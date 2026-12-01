@@ -69,7 +69,7 @@ html[data-shaft-open=true] #shaftGate{transform:translateY(-125px)}
 .shaftWinPose{display:none;aspect-ratio:1;background:url("assets/tyranon-react.webp") 100% 0/300% 100% no-repeat}
 html[data-shaft-open=true] .shaftWinPose{display:block;left:74%;bottom:53%}
 html[data-shaft-open=true] .shaftActor{visibility:hidden}
-#readings{margin:7px 0 0;padding-left:1.15em;font-size:.86rem;color:#dfd8c1}
+#readings{margin:7px 0 0;padding-left:1.15em;font-size:.86rem;color:#4a3628}
 #shaftReset{margin-left:auto}
 @media(max-width:550px){.controls button{font-size:.79rem;padding-inline:7px}}
 @media(prefers-reduced-motion:reduce){#shaftGate,#circuitCore{transition:none}}
@@ -91,3 +91,7 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 .measure i{position:absolute;inset:auto 2px 1px;height:var(--held,100%);}
 .measure i::before{content:"";position:absolute;inset:0 -2px auto;border-top:3px solid #dcab69;filter:drop-shadow(0 1px 0 #573b24);}
 .waterVolume i{background:linear-gradient(90deg,#2092ab,#40a8b8);}
+
+#liftExit[aria-hidden=true]{visibility:hidden;pointer-events:none;}
+#liftExit{cursor:pointer;outline:none;}
+#liftExit:hover rect,#liftExit:focus-visible rect{stroke:#fff0ac;stroke-width:2;stroke-dasharray:6 4;}

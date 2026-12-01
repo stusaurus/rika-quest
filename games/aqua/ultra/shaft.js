@@ -2,7 +2,8 @@
 'use strict';
 const M=window.AquaShaft,$=id=>document.getElementById(id),stage=$('shaft'),plunger=$('shaftPlunger'),pin=$('shaftPin'),K='rika-quest.aqua.ultra3.v1';
 const clean=()=>({material:'air',locked:true,linked:true,notes:[],readings:[],won:false});
-let s=clean(),input=0,drag=null;
+let s=clean(),input=0,drag=null,reboundFrame=0;
+const cancelRebound=()=>{if(reboundFrame){window.cancelAnimationFrame(reboundFrame);reboundFrame=0;}};
 try{const v=JSON.parse(localStorage.getItem(K));if(v&&['air','water'].includes(v.material)&&Array.isArray(v.readings)&&Array.isArray(v.notes))s=v;}catch{}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
 const add=key=>{if(!s.notes.includes(key))s.notes.push(key)};
@@ -40,7 +41,9 @@ function render(){
  }
  $('readings').hidden=!s.notes.length;
  $('readings').replaceChildren(...s.notes.map(q=>{const l=document.createElement('li');l.textContent=lines[q];return l}));
- $('shaftPassed').hidden=!s.won;document.documentElement.dataset.shaftOpen=String(s.won);
+ $('shaftPassed').hidden=!s.won;
+ $('liftExit').setAttribute('aria-hidden',String(!s.won));
+ $('liftExit').setAttribute('tabindex',s.won?'0':'-1');document.documentElement.dataset.shaftOpen=String(s.won);
  $('seal').setAttribute('aria-label',s.won?'上の階の扉が開きました':'上の階の扉は閉じています');
 }
 function sample(){
@@ -61,21 +64,36 @@ function sample(){
  }
  save();
 }
-function act(v,ended){input=ended&&s.locked&&s.linked?M.detent(v):M.clamp(v,0,1);if(ended)sample();render();}
-function medium(key){if(s.won)return;s.material=key;input=0;say((key==='air'?'空気':'水')+'を入れた。');save();render();}
+function act(v,ended){cancelRebound();input=ended&&s.locked&&s.linked?M.detent(v):M.clamp(v,0,1);if(ended)sample();render();}
+function medium(key){if(s.won)return;cancelRebound();s.material=key;input=0;say((key==='air'?'空気':'水')+'を入れた。');save();render();}
 for(const k of ['air','water'])$(k).onclick=()=>medium(k);
-function latch(){if(s.won)return;s.locked=!s.locked;input=0;say(s.locked?'止め金でかごを固定した。':'止め金がはずれた。');save();render();}
+function latch(){if(s.won)return;cancelRebound();s.locked=!s.locked;input=0;say(s.locked?'止め金でかごを固定した。':'止め金がはずれた。');save();render();}
 pin.onclick=latch;$('pin').onclick=latch;
 pin.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();latch();}};
-$('couple').onclick=()=>{if(s.won)return;s.linked=!s.linked;input=0;say(s.linked?'管がつながった。':'管をはずした。');save();render();};
+$('couple').onclick=()=>{if(s.won)return;cancelRebound();s.linked=!s.linked;input=0;say(s.linked?'管がつながった。':'管をはずした。');save();render();};
 $('press').onclick=()=>act(1,true);
-$('release').onclick=()=>{const rebound=s.material==='air'&&input>.25&&!s.won;act(0,false);if(rebound){window.AquaSound?.('rebound');say('手をはなすと、ちぢんだ空気がもどった。');}};
+function release(){
+ const spring=s.material==='air'&&s.locked&&s.linked&&input>.25&&!s.won;
+ cancelRebound();
+ if(!spring){act(0,false);return;}
+ window.AquaSound?.('rebound');say('手をはなすと、ちぢんだ空気がもどった。');
+ if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches||!window.requestAnimationFrame){act(0,false);return;}
+ const from=input;let first;
+ const frame=t=>{
+  first??=t;const f=Math.min(1,(t-first)/310);
+  input=from*(1-f)**2.4;
+  render();
+  reboundFrame=f<1?window.requestAnimationFrame(frame):0;
+ };
+ reboundFrame=window.requestAnimationFrame(frame);
+}
+$('release').onclick=release;
 function point(e){const p=stage.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(stage.getScreenCTM().inverse());}
 stage.addEventListener('pointerdown',e=>{
  if(drag||(e.pointerType==='mouse'&&e.button!==0))return;
  const q=point(e),localY=q.y-(s.locked&&s.linked?M.atForce(s.material,input).compressed:input*M.STROKE);
  if(!e.target.closest('#shaftPlunger')&&(q.x<158||q.x>280||localY<137||localY>224))return;
- e.preventDefault();drag={id:e.pointerId,y:q.y,v:input};
+ e.preventDefault();cancelRebound();drag={id:e.pointerId,y:q.y,v:input};
  try{stage.setPointerCapture(e.pointerId);}catch{}
 });
 document.addEventListener('pointermove',e=>{if(e.pointerId===drag?.id)act(drag.v+(point(e).y-drag.y)/68,false);});
@@ -84,10 +102,11 @@ for(const name of ['pointerup','pointercancel','lostpointercapture'])document.ad
  else if(name==='pointercancel')act(q.v,false);
 });
 plunger.onkeydown=e=>{
+ if(e.key==='Home'){e.preventDefault();release();return;}
  const n={ArrowDown:input+.17,ArrowUp:input-.17,End:1,Home:0,Enter:input}[e.key];
  if(n!==undefined){e.preventDefault();act(n,true);}
 };
-$('shaftReset').onclick=()=>{if(!confirm('第3の神殿をやり直す？'))return;s=clean();input=0;say('中身をえらび、押し棒を下へ動かそう。');save();render();};
+$('shaftReset').onclick=()=>{if(!confirm('第3の神殿をやり直す？'))return;cancelRebound();s=clean();input=0;say('中身をえらび、押し棒を下へ動かそう。');save();render();};
 render();
 stage.dataset.ready='true';
 })();
