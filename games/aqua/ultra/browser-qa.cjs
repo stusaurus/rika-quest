@@ -795,13 +795,15 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await p.locator('#handleVisual').isVisible(),true);
    await drag([174,145],[343,253]);
    const contact=p.locator('#paperContact'),mark=p.locator('#paperContactEdge');
-   A.equal(await contact.isVisible(),true);A.equal(await mark.isVisible(),true);
-   const touch=await mark.evaluate(line=>{
-    const points=Array.from(line.points),cup=line.closest('#cup').transform.baseVal.getItem(0).matrix;
+   A.equal(await contact.isVisible(),true,'water-contact area should show');
+   A.equal(await mark.isVisible(),true,'non-zero-area waterline band should show');
+   const witness=await mark.evaluate(line=>{
+    const v=Array.from(line.points),cup=line.closest('#cup').transform.baseVal.getItem(0).matrix;
     const tankY=Math.min(...Array.from(line.ownerSVGElement.querySelector('#insideWater').points).map(x=>x.y));
-    return {n:points.length,drift:Math.max(...points.map(p=>Math.abs(p.y+cup.f-tankY)))};
+    const centers=[(v[0].y+v[3].y)/2,(v[1].y+v[2].y)/2];
+    return {n:v.length,thickness:line.getBBox().height,drift:Math.max(...centers.map(y=>Math.abs(y+cup.f-tankY)))};
    });
-   A.equal(touch.n,2);A.ok(touch.drift<.06,touch);
+   A.equal(witness.n,4);A.ok(witness.thickness>=1.96&&witness.drift<.06,JSON.stringify(witness));
    if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'paper-partial-wet-'+width+'.png'),animations:'disabled'});
    await drag([343,253],[343,158]);
    A.equal(await tank.getAttribute('data-wet'),'true');

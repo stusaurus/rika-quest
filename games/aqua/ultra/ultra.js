@@ -494,8 +494,17 @@ function lab(record=true,settle=false){
  $('paperContact').toggleAttribute('hidden',!touch);
  if(touch){
   $('paperWaterTint').setAttribute('points',touch.wet.map(p=>p.map(x=>x.toFixed(2)).join(',')).join(' '));
-  $('paperContactEdge').setAttribute('points',touch.edge.map(p=>p.map(x=>x.toFixed(2)).join(',')).join(' '));
-  $('paperContactEdge').toggleAttribute('hidden',touch.edge.length!==2);
+  const edge=$('paperContactEdge');
+  edge.toggleAttribute('hidden',touch.edge.length!==2);
+  if(touch.edge.length===2){
+   const [[ax,ay],[bx,by]]=touch.edge,length=Math.hypot(bx-ax,by-ay);
+   if(length>0){
+    // The visible band is 2 units thick, centered on the true waterline.
+    const dx=(ay-by)/length,dy=(bx-ax)/length;
+    const band=[[ax+dx,ay+dy],[bx+dx,by+dy],[bx-dx,by-dy],[ax-dx,ay-dy]];
+    edge.setAttribute('points',band.map(p=>p.map(x=>x.toFixed(2)).join(',')).join(' '));
+   }else edge.setAttribute('hidden','');
+  }
  }
 
  $('ventVisual').toggleAttribute('hidden',st.fit!=='open');
