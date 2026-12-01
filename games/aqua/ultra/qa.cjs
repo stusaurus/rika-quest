@@ -13,6 +13,17 @@ test('turning the cup loses air; discovery insertion is idempotent',()=>{
  const tilt=M.sim({...M.fresh(),y:260,a:72},'plain');A.ok(tilt.lost>0);
  const a=M.add(M.add(M.init(),'escape'),'escape');A.deepEqual(a.seen,['escape']);
 });
+test('collision gives a visible witness on the actual face without altering clearance',()=>{
+ const a={...M.fresh(),x:380,y:301}, right={...a,x:585}, under={...a,x:478,y:328};
+ const l=M.traverse(a,{...a,x:640},'plug'),r=M.traverse(right,{...right,x:300},'plug');
+ const u=M.traverse(under,{...under,y:270},'plug');
+ A.equal(l.contact.face,'left');A.equal(l.contact.x,458);
+ A.equal(r.contact.face,'right');A.equal(r.contact.x,507);
+ A.equal(u.contact.face,'bottom');A.equal(u.contact.y,252);
+ A.ok([l,r,u].every(q=>q.blocked&&q.contact.y>=55&&q.contact.y<=252));
+ A.equal(M.traverse(under,{...under,x:645},'plug').contact,null);
+ A.equal(M.traverse(a,{...a,x:640},'plug',true).contact,null);
+});
 test('a direct fast swipe or near-wall rotation cannot tunnel while a deep route can cross',()=>{
  const a={...M.fresh(),x:382,y:203};const at=M.traverse(a,{x:662,y:203,a:0});A.equal(at.blocked,true);A.ok(at.x<458);
  const deep=M.traverse({...a,y:326},{x:662,y:326,a:0});A.equal(deep.blocked,false);A.equal(deep.x,662);

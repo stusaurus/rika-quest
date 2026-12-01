@@ -488,6 +488,12 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await drag([174,145],[343,301]);await drag([343,301],[635,301],9);
    await trial.waitFor();
    A.match(await p.locator('#observation').textContent(),/どちらを変えて試す/);
+   const rock=p.locator('#stoneContact');
+   A.equal(await rock.getAttribute('data-face'),'left');
+   A.equal(await rock.evaluate(e=>!e.hasAttribute('hidden')&&e.getAttribute('pointer-events')==='none'),true);
+   A.equal(await rock.evaluate(e=>e.transform.baseVal.getItem(0).matrix.e),458);
+   A.ok(await rock.evaluate(e=>e.transform.baseVal.getItem(0).matrix.f<=252));
+
    for(const id of ['trialTurn','trialDepth']){
     const button=p.locator('#'+id),box=await button.boundingBox();
     A.ok(box.width>=44&&box.height>=44);
@@ -548,6 +554,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await drag([position.x,position.y],[659,328]);
    A.equal(await tank.getAttribute('data-dock-seat'),'true');
    A.equal(await tank.getAttribute('data-wet'),'false');
+   A.equal(await rock.getAttribute('hidden'),'');
    const bell=p.locator('#bellTrial'),valve=p.locator('#bellValve');
    A.equal(await bell.isVisible(),false);
    A.equal(await p.locator('#runeReward .questExit').isVisible(),true);

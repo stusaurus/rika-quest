@@ -15,6 +15,7 @@ const cues={
  water:[[392,0,.13,'sine'],[607,.06,.14,'sine']],
  splash:[[287,0,.076,'triangle'],[190,.03,.12,'sine'],[108,.08,.17,'sine']],
  pump:[[196,0,.1,'triangle'],[294,.026,.08,'sine']],
+ contact:[[158,0,.105,'triangle'],[247,.032,.064,'sine']],
  pressure:[[262,0,.12,'triangle'],[196,.08,.14,'sine']],
  rebound:[[260,0,.11,'sine'],[392,.057,.14,'sine']],
  relay:[[184,0,.1,'triangle'],[330,.05,.09,'sine']],

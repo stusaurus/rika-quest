@@ -362,8 +362,25 @@ function reactToEntry(contact,strength){
   animation.onfinish=()=>g.remove();
  }
 }
+let rockToneAt=-1000;
+function drawRockContact(contact,impact=false){
+ const n=$('stoneContact');
+ if(!contact||st.won){n.toggleAttribute('hidden',true);delete n.dataset.face;return;}
+ const {x,y,face}=contact;
+ const angle={left:0,right:180,bottom:270,top:90}[face];
+ const first=n.hasAttribute('hidden');
+ n.setAttribute('transform',`translate(${x} ${y}) rotate(${angle})`);
+ n.dataset.face=face;n.toggleAttribute('hidden',false);
+ if(first&&impact){
+  const now=performance.now();
+  if(now-rockToneAt>250){cue('contact');rockToneAt=now;}
+  if(!reduced.matches)$('stoneContactFlash').animate([{opacity:1},{opacity:.37}],{duration:280});
+ }
+}
 function lab(record=true,settle=false){
- const lost=r.lost||0,blocked=r.blocked;r=M.sim(r,effectiveFit());r.blocked=blocked;r.lost=Math.max(lost,r.lost);
+ const lost=r.lost||0,blocked=r.blocked,contact=r.contact;
+ r=M.sim(r,effectiveFit());r.blocked=blocked;r.contact=contact;r.lost=Math.max(lost,r.lost);
+ drawRockContact(blocked?contact:null,record);
  cup.setAttribute('transform',`translate(${r.x} ${r.y}) rotate(${r.a})`);
  drawSurface();
  // Decorative crane follows the same cup coordinates and angle; no physics changes.
@@ -493,7 +510,7 @@ function canTryTide(){
 function showWallChoice(){
  $('observation').textContent=routeChoiceSeen&&canTryTide()?
   '石の壁に当たった。向きか深さ、どちらを変えて試す？':
-  '石の壁に当たった。水の中に通り道があるよ。';
+  '石の壁に当たった。光った場所を見て、コップの動かし方を考えよう。';
 }
 function tryTide(kind,focusAfter=true){
  if(!routeChoiceSeen||!canTryTide()||drag||hoseDrag)return;

@@ -66,23 +66,40 @@ const AquaUltra=(()=>{
   return sim({...r,gas:r.gas+full*.28},'feed');
  }
  const WALL={left:458,right:507,top:55,bottom:252};
+ const hull=p=>world(p.x,p.y,p.a,[[-47,-61],[47,-61],[53,64],[-53,64]]);
+ const wallY=poly=>clip(clip(poly,WALL.top,false),WALL.bottom,true);
  function fits(p){
-  const poly=world(p.x,p.y,p.a,[[-47,-61],[47,-61],[53,64],[-53,64]]);
-  const q=clip(clip(poly,WALL.top,false),WALL.bottom,true);
+  const q=wallY(hull(p));
   if(q.length===0)return true;
   const left=Math.min(...q.map(x=>x[0])),right=Math.max(...q.map(x=>x[0]));
   return right<=WALL.left||left>=WALL.right;
+ }
+ // Locate the actual obstructing face in world coordinates. The cue is
+ // descriptive only: it does not change collision, angle or physics.
+ function wallContact(last,attempt){
+  const poly=hull(attempt),prev=wallY(hull(last));
+  const q=clip(clip(wallY(poly).map(([x,y])=>[y,x]),WALL.left,false),WALL.right,true).map(([y,x])=>[x,y]);
+  if(!q.length)return null;
+  const face=prev.length&&prev.every(p=>p[0]<=WALL.left)?'left':
+   prev.length&&prev.every(p=>p[0]>=WALL.right)?'right':
+   Math.min(...hull(last).map(p=>p[1]))>=WALL.bottom?'bottom':
+   Math.max(...hull(last).map(p=>p[1]))<=WALL.top?'top':attempt.x<((WALL.left+WALL.right)/2)?'left':'right';
+  const i=face==='left'||face==='right'?0:1, edge=WALL[face],j=1-i;
+  const dist=Math.min(...q.map(p=>Math.abs(p[i]-edge)));
+  const points=q.filter(p=>Math.abs(p[i]-edge)<dist+.25);
+  const v=points.reduce((sum,p)=>sum+p[j],0)/points.length;
+  return i===0?{face,x:edge,y:v}:{face,x:v,y:edge};
  }
  function traverse(a,b,fit,openGate=false){
   const n=Math.max(1,Math.ceil(Math.max(Math.abs(b.x-a.x)/3,Math.abs(b.y-a.y)/3,Math.abs(b.a-a.a)/2.5)));
   let pos=a,loss=0;
   for(let k=1;k<=n;k++){
    const t=k/n,tryP={...a,x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,a:a.a+(b.a-a.a)*t};
-   if(!openGate&&!fits(tryP))return {...pos,lost:loss,blocked:true};
+   if(!openGate&&!fits(tryP))return {...pos,lost:loss,blocked:true,contact:wallContact(pos,tryP)};
    pos=fit ? sim({...pos,x:tryP.x,y:tryP.y,a:tryP.a},fit) : tryP;
    loss+=pos.lost||0;
   }
-  return {...pos,lost:loss,blocked:false};
+  return {...pos,lost:loss,blocked:false,contact:null};
  }
  // Compare like with like: upright, submerged at nearly the same depth, and beside the gauge.
  function trial(st,r) {
