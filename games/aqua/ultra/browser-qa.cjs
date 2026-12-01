@@ -57,7 +57,13 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
    await drag([174,145],[343,278]);
    A.equal(await tank.getAttribute('data-wet'),'true');
    A.equal(await p.locator('#firstDrag7').isVisible(),false);
-   await p.locator('#findTools').waitFor();
+   const route=p.locator('.labScene #findTools');
+   await route.waitFor();
+   const plaque=await route.boundingBox();
+   A.ok(plaque.height>=44&&plaque.width>=44);
+   A.ok(await route.evaluate(el=>{
+    const r=el.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===el;
+   }));
   }
   async function scoutBeforeWater({briefVisit=false,persist=false}={}){
    await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
@@ -112,6 +118,11 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   await shot('story-workshop-door');
   await click('workshopDoor');await p.locator('#bench').waitFor();
   A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
+  A.equal(await p.locator('.benchScene #parts').isVisible(),true);
+  A.equal(await p.locator('.benchScene #fromBench').isVisible(),true);
+  A.equal(await p.locator('.benchScene #benchRestore').isVisible(),true);
+  const off=await p.locator('#bench').evaluate(el=>el.scrollWidth>el.clientWidth+2);A.equal(off,false);
+  if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bench-discovery-390.png'),animations:'disabled'});
   await p.locator('[data-part=open]').click();await click('socket-port');A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
   if(width===834){
    const e=p.locator('[data-part=plug]'),f=p.locator('#socket-port'),a=await e.boundingBox(),b=await f.boundingBox();

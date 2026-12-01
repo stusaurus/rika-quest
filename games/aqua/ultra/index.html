@@ -54,8 +54,8 @@
  <section class="panel" id="bench" hidden>
  <div class="expHead"><h2>発明工房</h2><button data-close="bench">探索に戻る</button></div>
  <p id="benchHint" role="status">部品を選ぶ。次に、コップの光った場所をタップ。</p>
- <div class="inventory" id="parts" aria-label="工房の部品"></div>
  <div class="benchScene">
+  <div class="inventory benchTray" id="parts" aria-label="工房の部品"></div>
   <svg class="benchCup" viewBox="0 0 280 230" aria-hidden="true">
    <defs>
     <linearGradient id="benchGlass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d3fff3" stop-opacity=".63"/><stop offset=".06" stop-color="#effff7" stop-opacity=".76"/><stop offset=".16" stop-color="#71bdce" stop-opacity=".28"/><stop offset=".35" stop-color="#e7ffff" stop-opacity=".06"/><stop offset=".72" stop-color="#e7ffff" stop-opacity=".04"/><stop offset=".88" stop-color="#79b7c8" stop-opacity=".23"/><stop offset=".96" stop-color="#e5fff7" stop-opacity=".63"/><stop offset="1" stop-color="#9dd8df" stop-opacity=".40"/></linearGradient>
@@ -90,13 +90,12 @@
   <div class="benchAlly sceneAlly" data-pose="idle" aria-hidden="true"><img src="assets/tyranon-idle.webp" alt=""><span></span></div>
   <button class="socket port" id="socket-port" data-socket="port" aria-label="コップの上の穴">穴の場所</button>
   <button class="socket grip" id="socket-grip" data-socket="grip" aria-label="取っ手を取りつける場所">取っ手</button>
+  <div class="sceneRoutes benchRoutes"><button id="benchRestore" class="scenePlaque"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="m6 5 2 15h8l2-15M5 5h14M8 13h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> 予備のコップ</button><button id="fromBench" class="scenePlaque"><span aria-hidden="true">≋</span> 水辺へ</button></div>
  </div>
- <div class="benchBottom"><button id="benchRestore">穴のないコップに交換</button><button id="fromBench">水辺へ</button></div>
  </section>
- <section class="panel" id="experiment" hidden><div class="expHead"><h2>古文書の水辺</h2><div class="expActions"><button id="labHint" class="quietAction" aria-expanded="false" aria-controls="labHelp">観察のヒント</button><button id="leaveWater" class="quietAction" hidden>神殿へ戻る</button><button id="findTools" class="introNext" hidden>道具をさがす</button><button id="backWorkshop" data-close="experiment" hidden>工房へ戻る</button></div></div>
- <p id="labCoach" class="labCoach"><b aria-hidden="true">手の動き</b><span id="labCoachText">コップを指でつかんで、水まで動かそう。</span></p>
+ <section class="panel" id="experiment" hidden><div class="expHead"><h2>古文書の水辺</h2><div class="expActions"><button id="labHint" class="quietAction" aria-expanded="false" aria-controls="labHelp">観察のヒント</button></div></div>
+ <span id="labCoachText" class="sceneSrOnly" role="status">コップを指でつかんで、水まで動かそう。</span>
  <p id="labHelp" class="labHelp" role="status" hidden></p>
- <div class="missionTrail" aria-label="冒険の進み具合"><span id="trailTest"><i>◉</i> くらべる（任意）</span><span id="trailDry"><i>◇</i> 古文書を運ぶ</span><span id="trailGate"><i>▥</i> 水門を開く</span></div>
  <div class="labScene"><svg id="tank" viewBox="0 0 760 435" role="group" aria-label="コップをドラッグして水にしずめる実験">
   <defs><linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#2ad2d2" stop-opacity=".36"/><stop offset="1" stop-color="#124367" stop-opacity=".55"/></linearGradient><linearGradient id="glass" x1="0" x2="1" y2="1"><stop stop-color="#bffaea" stop-opacity=".44"/><stop offset=".5" stop-color="#87d9e8" stop-opacity=".04"/><stop offset="1" stop-color="#a0e9ff" stop-opacity=".32"/></linearGradient><linearGradient id="frameGold" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f0d9a2"/><stop offset=".18" stop-color="#785432"/><stop offset=".47" stop-color="#bb9465"/><stop offset="1" stop-color="#382d2d"/></linearGradient><linearGradient id="gateStone" x2="1" y2="0"><stop stop-color="#374743"/><stop offset=".53" stop-color="#767369"/><stop offset="1" stop-color="#2f403c"/></linearGradient><pattern id="cutstone" width="54" height="37" patternUnits="userSpaceOnUse"><path d="M0 1h54M0 18h54M31 1v18M17 18v19" fill="none" stroke="#102831" stroke-opacity=".7" stroke-width="2"/></pattern><clipPath id="tankClip"><rect x="-135" y="222" width="895" height="213"/></clipPath></defs>
 
@@ -201,7 +200,9 @@
    <g transform="translate(100 -15)"><path d="M-5 18v-12h10v12" fill="#806345" stroke="#dbbc7a"/><circle r="15" fill="#302f29" stroke="#b99154" stroke-width="3"/><g id="labWheel"><path d="M-13 0H13" stroke="#edc88c" stroke-width="3"/><circle cx="13" cy="0" r="3" fill="#8b5232" stroke="#ffdb9b"/><circle r="11" fill="none" stroke="#f1ca7d" stroke-width="2"/><path d="M0-11v22M-11 0h22" stroke="#e3b76c" stroke-width="2.3"/><circle r="4" fill="#ba7048" stroke="#f3d58d"/></g></g>
    <g id="crankMotion" opacity="0" fill="none" stroke="#ffdb84" stroke-width="2" stroke-linecap="round"><path d="M108-40q12 3 17 15m-1-20 7 6"/></g><g id="labSignal" opacity="0"><path d="M80-91l6-8m4 15 10-3" stroke="#ffda76" stroke-width="3" stroke-linecap="round"/></g>
  </g>
- </svg></div>
+ </svg>
+ <div class="sceneRoutes waterRoutes"><button id="leaveWater" class="scenePlaque" hidden><span aria-hidden="true">◂</span> 神殿へ戻る</button><button id="findTools" class="scenePlaque routeLit" hidden><span aria-hidden="true">◂</span> 神殿で道具をさがす</button><button id="backWorkshop" class="scenePlaque" data-close="experiment" hidden><span aria-hidden="true">◂</span> 工房へ戻る</button></div>
+ </div>
  <div class="bar experimentBar"><button id="tiltL">左にかたむける</button><button id="tiltR">右にかたむける</button><button id="upright">まっすぐ</button><button id="lift">水から出す</button><button id="retry">古文書を入れ直す</button></div>
  <div class="airFeed" id="airFeed" hidden><button id="feedConnect">空気の管をつなぐ</button><button id="feedStroke">空気を送る</button><span id="feedRead" role="status"></span></div>
  <div id="runeReward" hidden><span>水門が開いた！</span><a class="questExit" href="cistern.html">地下の水路へ →</a><button id="returnTemple">神殿を見る</button></div>

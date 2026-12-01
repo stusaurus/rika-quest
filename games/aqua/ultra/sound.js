@@ -13,6 +13,7 @@ if(incoming==='on'||incoming==='off'){on=incoming==='on';chosen=true;}
 const cues={
  item:[[659,0,.13,'sine'],[784,.07,.18,'sine']],
  water:[[392,0,.13,'sine'],[607,.06,.14,'sine']],
+ splash:[[287,0,.076,'triangle'],[190,.03,.12,'sine'],[108,.08,.17,'sine']],
  pump:[[196,0,.1,'triangle'],[294,.026,.08,'sine']],
  pressure:[[262,0,.12,'triangle'],[196,.08,.14,'sine']],
  rebound:[[260,0,.11,'sine'],[392,.057,.14,'sine']],

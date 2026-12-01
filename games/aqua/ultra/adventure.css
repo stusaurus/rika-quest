@@ -56,3 +56,42 @@
 @keyframes temple-sign{
  50%{box-shadow:0 0 0 3px #ffe9a5cb,0 0 22px #ffe4a0dc,0 3px 6px #092327}
 }
+
+/* Stage 1 close-ups are places in the world, not dashboard panels. */
+main.closeup #experiment,main.closeup #bench{padding:0;background:none;border:0;box-shadow:none}
+#experiment .expHead,#bench .expHead{padding:6px 0}
+#experiment .expHead h2,#bench .expHead h2{margin:0;font-size:clamp(.83rem,2vw,1.03rem);letter-spacing:.04em;color:#ead8a8}
+#experiment .expHead button,#bench .expHead button{border-color:#8b816a88;background:#0d252bab}
+.sceneSrOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sceneRoutes{position:absolute;z-index:6;display:flex;align-items:center;gap:7px;pointer-events:none}
+.sceneRoutes>*{pointer-events:auto}
+.waterRoutes{inset:7px auto auto 7px}
+.scenePlaque{
+ display:inline-flex;align-items:center;gap:.25em;min-height:44px;padding:5px 9px;
+ border-radius:6px;border-color:#bd9868c9;background:linear-gradient(#3b332be6,#1c2b2ce8);
+ color:#f7e7be;font-size:clamp(.70rem,1.75vw,.86rem);box-shadow:0 2px 5px #14241ee6
+}
+.scenePlaque span{color:#eed094;font-size:1.15em}
+.needsTools .scenePlaque.routeLit{color:#fff4c6;border-color:#ffe5a2;box-shadow:0 0 0 1px #f5c77d6f,0 0 19px #eec583b8;animation:temple-sign 1.65s ease-in-out 3}
+#bench .benchScene{height:clamp(334px,47vh,472px);margin:0;background-position:center}
+#bench .benchCup{height:calc(100% - 96px);margin-top:23px}
+#bench .benchTray{
+ position:absolute;top:6px;left:8px;right:8px;justify-content:center;margin:0;padding:5px 6px;gap:6px;
+ background:linear-gradient(0deg,#1b2627ef,#503620dc);border:1px solid #b78c57b3;border-radius:8px;
+ box-shadow:inset 0 -3px #c5935d45
+}
+#bench .benchTray button{font-size:clamp(.68rem,1.6vw,.88rem);gap:4px;padding:5px 8px;min-height:44px}
+#bench .benchRoutes{bottom:7px;left:7px;right:7px;justify-content:space-between}
+#bench .socket.port{top:33%}
+#bench .socket.grip{top:50%}
+#benchHint{font-size:.78rem;margin:3px 0 7px;color:#dacaa6}
+#experiment #observation{margin:4px 0;color:#d5e8dc}
+@media(max-width:430px){
+ #bench .benchTray{padding:4px;gap:4px;top:5px;left:5px;right:5px}
+ #bench .benchTray button{padding-inline:4px}
+ #bench .benchTray .partIcon{width:15px}
+}
+@media(max-width:350px){
+ #bench .benchCup{height:calc(100% - 118px);margin-top:41px}
+ #bench .socket.port{top:39%}
+}

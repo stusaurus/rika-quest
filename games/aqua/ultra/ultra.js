@@ -44,7 +44,6 @@ function display(){
  $('task').textContent=st.won?'水門が開いた！':!hasCup?'台の上にある、こわれたコップを調べよう。':
    !canSearch()?'古文書をぬらさず、向こう岸の台に運ぼう。':!haveTools()?'神殿の中で、光っている道具を調べよう。':'見つけた道具を持って、左の工房へ。';
  $('count').textContent=st.seen.length;
- for(const [id,done,active] of [['trailTest',!!st.matched,!st.matched],['trailDry',st.won,!st.won],['trailGate',st.won,false]]){const el=$(id);el.dataset.done=String(done);el.dataset.active=String(active);}
  $('tank').dataset.target=String(!st.won);
  $('runeReward').hidden=!st.won;
  $('nextCistern').hidden=!st.won;
@@ -94,7 +93,11 @@ document.addEventListener('keydown',e=>{
 function panel(n,show){
  $(n).hidden=!show;
  if(n==='experiment'||n==='bench')document.querySelector('main').classList.toggle('closeup',!$('experiment').hidden||!$('bench').hidden);
- if(show)$(n).scrollIntoView({block:'nearest',behavior:'instant'});
+ if(show){
+  const scene=$(n).querySelector('.labScene,.benchScene');
+  if(scene&&!reduced.matches)scene.animate([{opacity:.78},{opacity:1}],{duration:220,easing:'ease-out'});
+  $(n).scrollIntoView({block:'nearest',behavior:'instant'});
+ }
  if(n==='notebook')$('noteBtn').setAttribute('aria-expanded',String(show));
 }
 $('noteBtn').onclick=()=>panel('notebook',$('notebook').hidden);
@@ -247,7 +250,13 @@ function lab(record=true,settle=false){
  }
  // Reaction effects follow observed events, not the selected solution.
  if(!lastLabWon&&st.won)labPose('delight');
- else if(!lastLabWet&&r.wet)labPose('surprise');
+ else if(!lastLabWet&&r.wet){
+  labPose('surprise');cue('splash');
+  if(!reduced.matches){
+   $('paper').animate([{opacity:.65},{opacity:1}],{duration:340});
+   svg.closest('.labScene').animate([{boxShadow:'inset 0 0 0 2px #c9f8ffc9'},{boxShadow:'inset 0 0 0 2px transparent'}],{duration:440});
+  }
+ }
  else if(drag&&labSprite.dataset.pose!=='surprise'&&labSprite.dataset.pose!=='delight')labPose('inspect',true);
  else if(!drag&&labSprite.dataset.pose==='inspect')labPose('inspect');
  lastLabWet=r.wet;lastLabWon=st.won;
@@ -258,6 +267,7 @@ function lab(record=true,settle=false){
  $('firstDrag7').toggleAttribute('hidden',movedCup||st.won||!!drag);
  const searchNow=!st.won&&r.wet&&canSearch()&&!haveTools();
  $('findTools').hidden=!searchNow||!!drag;
+ svg.closest('.labScene').classList.toggle('needsTools',searchNow&&!drag);
  $('leaveWater').hidden=st.won||haveTools()||(searchNow&&!drag);
  const coach=st.won?'光った水門から、次の神殿へ。':r.wet?(haveTools()?'工房に戻るか、入れ直してもう一度。':'ぬれてしまった。神殿に使える道具はないかな？'):!movedCup?'コップを指でつかんで、水まで動かそう。':shallow?'ぬらさず、右の台へ運ぼう。':'コップはつかんで動かせる。丸い取っ手で回せるよ。';
  if($('labCoachText').textContent!==coach)$('labCoachText').textContent=coach;
