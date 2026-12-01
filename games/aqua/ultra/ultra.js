@@ -866,6 +866,9 @@ function drawBell(){
  $('bellRestart').hidden=!bellOpened&&!bellLift;
  $('bellOutcome').hidden=!bellOpened&&!bellLift;
  $('bellPredict').hidden=bellOpened||bellLift;
+ const showEarlier=bellOpened&&!bellLift&&!bellOpening;
+ $('bellFormerLevel').toggleAttribute('hidden',!showEarlier);
+ $('bellFormerCaption').hidden=!showEarlier;
  for(const b of bellButtons)b.setAttribute('aria-pressed',String(bellPrediction===b.dataset.bellPredict));
 }
 function resetBell(){
@@ -926,6 +929,7 @@ for(const b of bellButtons)b.onclick=()=>{if(!bellOpened&&!bellLift){bellPredict
 $('bellValve').onclick=()=>{
  if(!st.won||bellOpened||bellLift||$('bellTrial').hidden)return;
  const scene=$('bellTrial'),water0=bellLevel(false),water1=bellLevel(true),seq=++bellSequence;
+ $('bellFormerLevel').setAttribute('transform','translate(0 '+water0+')');
  const note=bellPrediction?({'up':'予想：上がる。','same':'予想：そのまま。','down':'予想：下がる。'})[bellPrediction]+'　':'';
  const valveFocused=document.activeElement===$('bellValve');
  const bubbles=$('bellBubbles'),ring=$('bellVentRipples');

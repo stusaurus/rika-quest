@@ -461,6 +461,13 @@
     <path d="M225 183l15-91q4-25 40-25t40 25l15 91Z" fill="#193c42" stroke="#0f313c" stroke-width="5"/>
     <g clip-path="url(#glassBellClip)"><rect x="220" y="68" width="120" height="120" fill="url(#bellFill)" id="bellWater"/><path id="bellLine" stroke="#dcfff1" stroke-width="2" d="M225 0H335"/></g>
     <path d="M225 183l15-91q4-25 40-25t40 25l15 91Z" fill="url(#bellGlass)" stroke="#cdf7df" stroke-width="3"/>
+    <g clip-path="url(#glassBellClip)">
+     <g id="bellFormerLevel" hidden>
+      <path d="M227 0H333" stroke="#20383c" stroke-width="4" stroke-opacity=".7"/>
+      <path d="M227 0H333" stroke="#ffe0a0" stroke-width="2.2" stroke-dasharray="5 6"/>
+      <path d="m312 0 3-3 3 3-3 3Z" fill="#ffe0a0"/>
+     </g>
+    </g>
     <path d="M235 169l13-74q4-19 19-20m44 13 13 78" fill="none" stroke="#d9fff2" stroke-opacity=".66" stroke-width="1.65" stroke-linecap="round"/>
     <ellipse cx="280" cy="184" rx="56" ry="7" fill="none" stroke="#d8fbe0" stroke-width="2.5"/>
     <path d="M239 191h82m-68 7h52" fill="none" stroke="#c9ebe5" stroke-opacity=".5" stroke-linecap="round"/>
@@ -486,7 +493,7 @@
   <div class="bellPredict" id="bellPredict"><span>せんを開けると、中の水は？ <small>予想はのこしても、すぐ試してもいいよ。</small></span><div role="group" aria-label="水の高さを予想">
    <button type="button" data-bell-predict="up" aria-pressed="false">上がる</button><button type="button" data-bell-predict="same" aria-pressed="false">そのまま</button><button type="button" data-bell-predict="down" aria-pressed="false">下がる</button>
   </div></div>
-  <p id="bellOutcome" role="status" hidden></p><button type="button" id="bellRestart" hidden>ベルを水から出してやり直す</button>
+  <p id="bellOutcome" role="status" hidden></p><p class="bellFormerCaption" id="bellFormerCaption" hidden>金色の点線は、せんを開ける前のベルの中の水面。</p><button type="button" id="bellRestart" hidden>ベルを水から出してやり直す</button>
  </section>
  </section>
 </main></body></html>

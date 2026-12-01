@@ -745,6 +745,8 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await p.locator('#bellNext').isVisible(),true);
    A.equal(await p.locator('#bellNext').getAttribute('href'),'cistern.html');
    A.equal(await p.locator('#bellOutcome').isVisible(),false);
+   A.equal(await p.locator('#bellFormerLevel').isVisible(),false);
+   A.equal(await p.locator('#bellFormerCaption').isVisible(),false);
    const old=Number(await bell.getAttribute('data-waterline'));
    A.ok(old>155);
    const guess=bell.locator('[data-bell-predict=same]');
@@ -782,6 +784,11 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.ok(ventFrames.some(f=>f.level>full+10&&f.level<old-10&&f.bubble));
    A.ok(ventFrames.some(f=>f.ripple>.35));
    A.ok(ventFrames.every((f,i)=>!f.answer&&(!i||f.level<=ventFrames[i-1].level+.001)));
+   const previousWater=p.locator('#bellFormerLevel');
+   A.equal(await previousWater.isVisible(),true);
+   A.equal(await previousWater.evaluate(el=>el.transform.baseVal.getItem(0).matrix.f),old);
+   A.match(await p.locator('#bellFormerCaption').textContent(),/開ける前.*中の水面/);
+   A.equal(await p.locator('#bellFormerCaption').isVisible(),true);
    await shot('bell-result');
    if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bell-result-390.png'),animations:'disabled'});
    await p.locator('#bellOutcome').evaluate(e=>{e.scrollIntoView({block:'nearest'});});
@@ -797,6 +804,8 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    if(width===390)await p.locator('#bellRestart').tap();else await p.locator('#bellRestart').press('Enter');
    await p.locator('#bellTrial[data-phase=air]').waitFor();
    A.ok(Number(await bell.getAttribute('data-rim'))<49);
+   A.equal(await previousWater.isVisible(),false);
+   A.equal(await p.locator('#bellFormerCaption').isVisible(),false);
    const exhibit=await p.locator('.bellScene').evaluate(e=>{
     const rim=e.querySelector('#bellCarriage ellipse').getBoundingClientRect();
     const surface=e.querySelector('#bellSurface').getBoundingClientRect();
@@ -821,6 +830,8 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
     A.ok(frames.some(f=>f.phase==='lowering'&&f.rim>49&&f.open==='false'));
    }
    A.equal(await p.locator('#bellOutcome').isVisible(),false);
+   A.equal(await p.locator('#bellFormerLevel').isVisible(),false);
+   A.equal(await p.locator('#bellFormerCaption').isVisible(),false);
    A.equal(Number(await bell.getAttribute('data-waterline')),old);
    A.equal(await valve.evaluate(e=>e===document.activeElement),true);
    await click('bellValve');await p.locator('#bellTrial[data-phase=vented]').waitFor();

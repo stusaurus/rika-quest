@@ -426,3 +426,5 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 .bellEntryDevice::before{content:"";position:absolute;left:calc(50% - 1px);bottom:91%;width:2px;height:clamp(11px,3.2vw,34px);background:repeating-linear-gradient(180deg,#d3a76d 0 2px,#674b35 2px 4px);pointer-events:none;filter:drop-shadow(1px 1px 1px #071e1d)}
 #findCup .cupInspectRim[hidden]{display:none!important}
 #findCup .cupInspectRim{filter:drop-shadow(0 0 4px #ffde8e);pointer-events:none}
+#bellFormerLevel[hidden]{display:none!important}
+#bellTrial .bellFormerCaption{margin:.25rem 0 .55rem;color:#f7dfac;font-size:.84rem;line-height:1.4}
