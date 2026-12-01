@@ -101,8 +101,16 @@
     <polygon data-trace="edge" class="traceGlass"/><polygon data-trace="inside" class="traceFill"/>
     <polyline data-trace="level" class="traceSurface"/><polygon data-trace="scroll" class="tracePaper"/>
     <path class="traceOutside" d="M0 34H200"/>
+    <g id="turnMouthMark" hidden pointer-events="none">
+     <path d="M0 0l-13 -13h-11" stroke="#422b14" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+     <path d="M0 0l-13 -13h-11" stroke="#fbdf96" stroke-width="2.25" fill="none" stroke-linecap="round"/>
+     <circle r="6.6" stroke="#422b14" stroke-width="4" fill="none"/>
+     <circle r="6.6" stroke="#fbdf96" stroke-width="2.2" fill="none"/>
+    </g>
    </svg><figcaption><b>かたむけた</b><small>古文書はぬれた</small></figcaption></figure>
   </div><p id="turnNote"></p><p class="diagramNote" id="turnEvidenceCaption"></p>
+  <button type="button" id="turnExitProbe" aria-expanded="false" aria-controls="turnExitCaption" hidden>出口をたしかめる</button>
+  <p class="diagramNote" id="turnExitCaption" hidden>金色の丸は、かたむけたコップの口。上が閉じていても、ここから空気が出たよ。</p>
  </section>
  <button id="closeNotebook" data-close="notebook">閉じる</button></aside>
  <section class="panel" id="bench" hidden>

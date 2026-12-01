@@ -132,6 +132,10 @@ test('the same closed cup stays dry upright but loses its air when turned, indep
   const observation=M.turnComparison(ready,tipped,fit);
   A.equal(observation.fit,fit);A.equal(observation.angle,72);
   A.ok(M.validTurnViews(observation.views));
+  A.ok(M.validTurnMouth(observation));
+  A.equal(M.validTurnMouth({...observation,mouth:null}),false);
+  A.equal(M.validTurnMouth({...observation,mouth:[100,35]}),false);
+  A.equal(M.validTurnMouth({...observation,mouth:[0,90]}),false);
   const [first,second]=observation.views;
   A.ok(M.area(first.inside)<M.full*.14);
   A.ok(M.area(second.inside)>M.full*.60);

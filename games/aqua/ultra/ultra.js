@@ -27,6 +27,16 @@ function actorState(s){
 }
 const say=s=>$('speech').textContent=s;
 let lastReview=null,lastTurn=null;
+function turnExitEvidence(show){
+ const t=st.turnComparison,valid=M.validTurnMouth(t),specific=$('notebook').dataset.compare==='turnReview',visible=valid&&show;
+ $('turnExitProbe').hidden=!(valid&&specific);
+ $('turnExitProbe').setAttribute('aria-expanded',String(visible));
+ $('turnExitProbe').textContent=visible?'しるしをかくす':'出口をたしかめる';
+ $('turnMouthMark').toggleAttribute('hidden',!visible);
+ $('turnExitCaption').hidden=!visible;
+ if(visible)$('turnMouthMark').setAttribute('transform','translate('+t.mouth.join(' ')+')');
+}
+$('turnExitProbe').onclick=()=>turnExitEvidence($('turnExitProbe').getAttribute('aria-expanded')!=='true');
 function paintEvidence(group,views){
  for(const [i,node] of [...group.querySelectorAll('svg')].entries()){
   for(const k of ['edge','inside','scroll','level'])
@@ -68,6 +78,7 @@ function display(){
    $('turnEvidenceCaption').textContent=verified?'点線は水そうの水面。コップの中の明るい青は水。':'この記録には、コップの形や水の高さは残っていません。';
    if(verified)paintEvidence($('turnEvidence'),turn.views);
   }
+  turnExitEvidence(!$('notebook').dataset.compare);
  }
  const compare=$('turnRead'),atGauge=r.x>=272&&r.x<=395&&Math.abs(r.a)<=4&&r.top>=M.TOP+9&&r.y<=320;
  const review=!st.won&&!drag&&!tide&&(turn&&turnJustObserved&&r.wet?'turnReview':pairJustObserved&&atGauge?'pairReview':'');
@@ -163,6 +174,7 @@ function notebookMode(key){
  }else{
   delete notebook.dataset.compare;prompt.hidden=true;prompt.textContent='';
  }
+ turnExitEvidence(!key);
  $('notebookTitle').textContent=key?'見てくらべる':'はっけんノート';
  $('closeNotebook').textContent=key?'実験にもどる':'閉じる';
 }

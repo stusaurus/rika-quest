@@ -166,11 +166,15 @@ const AquaUltra=(()=>{
   if(before.edge<TOP+12||before.water>full*.14||after.edge<TOP+2||after.water<full*.60)return null;
   if(Math.hypot(before.x-after.x,before.y-after.y)>2||before.gas-after.gas<full*.45)return null;
   if(before.x<265||before.x>390||before.y<252||before.y>330)return null;
-  return {fit,angle:Math.round(after.a),views:[observedView(before,before.x),observedView(after,before.x)]};
+  const mouth=after.exit?.every(Number.isFinite)?viewPoint(after.exit,before.x):null;
+  return {fit,angle:Math.round(after.a),views:[observedView(before,before.x),observedView(after,before.x)],mouth};
+ }
+ function viewPoint([x,y],origin){
+  const exact=n=>Math.round(n*100)/100;
+  return [exact(x-origin+100),exact(y-TOP+34)];
  }
  function observedView(r,origin){
-  const exact=n=>Math.round(n*100)/100;
-  const convert=pts=>pts.map(([x,y])=>[exact(x-origin+100),exact(y-TOP+34)]);
+  const convert=pts=>pts.map(p=>viewPoint(p,origin));
   return {
    edge:convert(world(r.x,r.y,r.a,glassOutline)),
    inside:convert(r.wetPoly),
@@ -185,6 +189,14 @@ const AquaUltra=(()=>{
   const points=(a,min,max)=>Array.isArray(a)&&a.length>=min&&a.length<=max&&a.every(inBounds);
   return Array.isArray(v)&&v.length===2&&v.every(t=>t&&points(t.edge,8,8)&&points(t.inside,0,6)&&points(t.scroll,4,4)&&
    (points(t.level,0,0)||points(t.level,2,2)&&Math.abs(t.level[0][1]-t.level[1][1])<=.02));
+ }
+ // Old notes may have water outlines without a saved opening. Never
+ // invent a marker; confirm the stored point is on the pictured vessel lip.
+ function validTurnMouth(t){
+  const p=t?.mouth;
+  return validTurnViews(t?.views)&&Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&
+   p[0]>=0&&p[0]<=200&&p[1]>36&&p[1]<=231&&[t.views[1].edge[0],t.views[1].edge[7]].some(
+    ([x,y])=>Math.hypot(x-p[0],y-p[1])<=4.51);
  }
  // Preserve different setups at the same gauge; prefer a controlled comparison with evidence.
  function repairComparison(trials){
@@ -239,7 +251,7 @@ const AquaUltra=(()=>{
   return Math.max(-84,Math.min(84,angle0+delta));
  }
  const safe=s=>s&&s.version===1&&Number.isFinite(s.actor)&&Array.isArray(s.parts)&&Array.isArray(s.seen)&&options.includes(s.fit)&&typeof s.handle==='boolean'&&typeof s.won==='boolean';
- return {TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,paperContact,canConnectFeed,pump,fits,traverse,trial,turnComparison,validTurnViews,repairComparison,bellTrial,comparisonDepth,canDeliver,tiltDelta};
+ return {TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,paperContact,canConnectFeed,pump,fits,traverse,trial,turnComparison,validTurnViews,validTurnMouth,repairComparison,bellTrial,comparisonDepth,canDeliver,tiltDelta};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;

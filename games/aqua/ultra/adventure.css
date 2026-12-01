@@ -428,3 +428,7 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 #findCup .cupInspectRim{filter:drop-shadow(0 0 4px #ffde8e);pointer-events:none}
 #bellFormerLevel[hidden],#bellRiseWitness[hidden]{display:none!important}
 #bellTrial .bellFormerCaption{margin:.25rem 0 .55rem;color:#f7dfac;font-size:.84rem;line-height:1.4}
+
+#turnMouthMark[hidden]{display:none!important}
+#turnExitProbe{min-height:44px;margin:.2rem 0 .25rem;font-size:.84rem}
+#turnExitCaption{font-weight:650}
