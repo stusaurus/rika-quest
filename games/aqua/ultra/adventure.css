@@ -49,10 +49,22 @@
  animation:temple-sign 1.65s ease-in-out 3;
 }
 #world .workshopDoor{
- display:flex;align-items:center;gap:4px;top:var(--y);padding-inline:7px;font-size:clamp(.70rem,1.6vw,.9rem);
+ display:grid;place-items:center;top:var(--y);width:clamp(48px,9.6%,77px);aspect-ratio:1.15;
+ min-height:44px;padding:0;border:0;background:none;box-shadow:none;color:#ffe5a6;
+ filter:drop-shadow(0 2px 2px #3b2718);font-size:clamp(.68rem,1.4vw,.83rem)
 }
-#world .workshopDoor.introNext{animation:temple-sign 1.65s ease-in-out 3}
-#world .workshopDoor svg{flex:none}
+#world .workshopDoor .workshopSign{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#world .workshopDoor b{position:absolute;top:70%;background:#273c38;color:#ffe6ad;border:1px solid #b88349;border-radius:3px;padding:0 5px;line-height:1.25;pointer-events:none}
+#world .workshopDoor:focus-visible{outline:2px solid #f9e0a6;outline-offset:1px}
+.workshopLamplight{
+ position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
+ background:radial-gradient(ellipse at 16% 29%,#ffdb814a 0,transparent 13%),radial-gradient(ellipse at 16% 59%,#ffbf5a44 0,transparent 16%);
+ transition:opacity .48s ease-out
+}
+#world[data-workshop-ready=true] .workshopLamplight{opacity:1}
+@media(max-width:500px){#world .workshopDoor{top:13%}.workshopLamplight{background:radial-gradient(ellipse at 16% 23%,#ffdb8155 0,transparent 16%),radial-gradient(ellipse at 16% 59%,#ffbf5a44 0,transparent 16%)}}
+@media(prefers-reduced-motion:reduce){.workshopLamplight{transition:none}}
+
 @keyframes temple-sign{
  50%{box-shadow:0 0 0 3px #ffe9a5cb,0 0 22px #ffe4a0dc,0 3px 6px #092327}
 }

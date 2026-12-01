@@ -36,8 +36,16 @@
     <ellipse cx="35.8" cy="12" rx="2.3" ry="4.5" fill="#524032" stroke="#f1bf82"/>
    </svg><i class="toolTick" aria-hidden="true">✓</i><b>空気の道具</b>
   </button>
-  <button id="workshopDoor" hidden class="discovery workshopDoor" style="--x:16%;--y:25%" aria-label="工房の入口に入る">
-   <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 21V10a6 6 0 1 1 12 0v11M4 21h16M8.5 10v9m7-9v9M11 15h2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/></svg><b>工房の入口</b>
+  <div class="workshopLamplight" aria-hidden="true"></div>
+  <button id="workshopDoor" hidden class="discovery workshopDoor" style="--x:16%;--y:23%" aria-label="工房の入口に入る">
+   <svg class="workshopSign" viewBox="0 0 72 68" aria-hidden="true">
+    <defs><linearGradient id="workshopBrass" x2=".6" y2="1"><stop stop-color="#efcb75"/><stop offset=".48" stop-color="#a46431"/><stop offset="1" stop-color="#724729"/></linearGradient><radialGradient id="workshopEnamel"><stop stop-color="#225150"/><stop offset="1" stop-color="#112d33"/></radialGradient></defs>
+    <path d="M14 13 21 5m37 8L51 5" fill="none" stroke="#e2b576" stroke-width="2" stroke-linecap="round"/>
+    <path d="M7 26Q7 12 20 12h32q13 0 13 14v19l-8 10H15L7 45Z" fill="url(#workshopBrass)" stroke="#3b251b" stroke-width="2.6"/>
+    <path d="M11 27q0-11 10-11h30q10 0 10 11v16l-6 8H17l-6-8Z" fill="url(#workshopEnamel)" stroke="#fadf94" stroke-width="1.4"/>
+    <path d="m28 41 11-11-1-5 4-3 1 4 4 1 4-3-1 6-5 3-4-1-10 12Z" fill="#f1cb79" stroke="#231d13" stroke-width="1.2" stroke-linejoin="round"/>
+    <circle cx="15" cy="32" r="1.5" fill="#e8bd65"/><circle cx="57" cy="32" r="1.5" fill="#e8bd65"/>
+   </svg><b>工房</b>
   </button>
   <button id="launch" class="discovery" style="--x:73%;--y:59%" aria-label="水そうを調べる"><span aria-hidden="true">◇</span><b>水辺で試す</b></button>
   <div class="actor" id="actor" data-state="idle" aria-label="ティラノン"><div class="oval"></div><img src="assets/tyranon-idle.webp" alt=""><span class="walkSprite" aria-hidden="true"></span><span class="reactionSprite" aria-hidden="true"></span></div>

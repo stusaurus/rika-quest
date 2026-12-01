@@ -144,8 +144,14 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
     for(const b of markers.slice(i+1))A.ok(a.r<=b.l||b.r<=a.l||a.b<=b.t||b.b<=a.t,JSON.stringify(markers));
    }
   }
-  await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
-  await click('findTube');await p.waitForFunction(()=>document.querySelector('#findTube').dataset.found==='true');
+  const firstTool=width===1280?'findTube':'findPlug',secondTool=firstTool==='findPlug'?'findTube':'findPlug';
+  await click(firstTool);await p.waitForFunction(id=>document.getElementById(id).dataset.found==='true',firstTool);
+  A.equal(await p.locator('#world').getAttribute('data-workshop-ready'),'true');
+  A.equal(await p.locator('#actor').evaluate(el=>el.style.getPropertyValue('--face')),'-1');
+  A.doesNotMatch(await p.locator('#speech').textContent(),/左|工房|行って/);
+  A.equal(await p.locator('#'+secondTool).getAttribute('data-found'),'false');
+  A.equal(await p.locator('#workshopDoor').isVisible(),true);
+  await click(secondTool);await p.waitForFunction(id=>document.getElementById(id).dataset.found==='true',secondTool);
   for(const id of ['findCup','findPlug','findTube'])A.equal(await p.locator('#'+id+' .toolTick').isVisible(),true);
   if(width===834&&!offline&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'temple.png'),animations:'disabled'});}
   await p.waitForFunction(()=>document.querySelector('#actor').dataset.state==='delight');
@@ -160,7 +166,12 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===el;
   }));
   await shot('story-workshop-door');
-  await click('workshopDoor');await p.locator('#bench').waitFor();
+  if(width===390){
+   const c=await p.locator('#findCup').boundingBox();A.ok(door.y+door.height<=c.y,'workshop entrance must not obscure the cup');
+   await shot('workshop-entrance-390');
+   await p.touchscreen.tap(door.x+door.width/2,door.y+door.height/2);
+  }else await click('workshopDoor');
+  await p.locator('#bench').waitFor();
   A.equal(await p.locator('main').getAttribute('data-arrival'),'workshop');
   A.ok(await p.locator('#actor').evaluate(el=>parseFloat(el.style.getPropertyValue('--at'))<22));
   A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');

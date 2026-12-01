@@ -36,13 +36,12 @@ function display(){
  $('scout').hidden=!hasCup||canSearch();
  $('launch').disabled=!hasCup;$('launch').classList.toggle('introNext',hasCup&&!canSearch());
  $('workshopDoor').hidden=!hasCup||!haveTools();
- $('workshopDoor').classList.toggle('introNext',haveTools()&&!st.won);
+ $('world').dataset.workshopReady=String(hasCup&&haveTools());
  $('workshop').hidden=!haveTools();$('workshop').disabled=!hasCup||!haveTools();
- $('workshop').classList.toggle('introNext',haveTools()&&!st.won);
  $('backWorkshop').hidden=!haveTools();
  $('world').dataset.firstTool=String(!st.parts.includes('cup'));
  $('task').textContent=st.won?'水門が開いた！':!hasCup?'台の上にある、こわれたコップを調べよう。':
-   !canSearch()?'古文書をぬらさず、向こう岸の台に運ぼう。':!haveTools()?'神殿の中で、光っている道具を調べよう。':'見つけた道具を持って、左の工房へ。';
+   !canSearch()?'古文書をぬらさず、向こう岸の台に運ぼう。':!haveTools()?'神殿の中で、光っている道具を調べよう。':'見つけた道具を、コップにどう使えるかな？';
  $('count').textContent=st.seen.length;
  $('tank').dataset.target=String(!st.won);
  $('runeReward').hidden=!st.won;
@@ -72,12 +71,17 @@ function walking(t){
 }
 function discover(at,parts){
  walk(at,()=>{
-  const newParts=parts.filter(p=>!st.parts.includes(p));
+  const newParts=parts.filter(p=>!st.parts.includes(p)),firstTools=!haveTools()&&newParts.some(p=>p!=='cup');
   for(const p of parts)st=M.take(st,p);
   if(newParts.includes('cup'))st.fit='open';
   actorState(newParts.length?'delight':'inspect');if(newParts.length)cue('item');
-  say(newParts.includes('cup')?'古文書とコップを見つけた。コップの上に、小さな穴がある。':newParts.length?newParts.map(p=>labels[p]).join('、')+'を見つけた！ 左の「工房の入口」に行ってみよう。':'ここはもう調べたよ。');
-  display();save();
+  say(newParts.includes('cup')?'古文書とコップを見つけた。コップの上に、小さな穴がある。':newParts.length?newParts.map(p=>labels[p]).join('、')+'を見つけた！':'ここはもう調べたよ。');
+  display();
+  if(firstTools){
+   $('actor').style.setProperty('--face','-1');
+   if(!reduced.matches)$('workshopDoor').animate([{opacity:.25,transform:'translate(-50%,-50%) rotate(-7deg)'},{opacity:1,transform:'translate(-50%,-50%) rotate(4deg)',offset:.48},{opacity:1,transform:'translate(-50%,-50%) rotate(0deg)'}],{duration:640,easing:'ease-out'});
+  }
+  save();
  });
 }
 function spot(id,n){
