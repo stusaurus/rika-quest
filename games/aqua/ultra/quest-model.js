@@ -97,6 +97,16 @@ const AquaUltra=(()=>{
   const matched=paired.length>0, repair=paired.some(t=>t.fit!=='plain');
   return {...st,trials:trials.slice(-32),matched:!!st.matched||matched,repair:!!st.repair||repair};
  }
+ // An observed change in the same vessel at the same axle height.
+ // Requiring escaped air *and* wet paper avoids awarding a random wrong turn.
+ function turnComparison(before,after,fit){
+  if(!['plain','plug','tape'].includes(fit)||!before||!after)return null;
+  if(before.wet||!after.wet||before.blocked||after.blocked||Math.abs(before.a)>4||Math.abs(after.a)<55)return null;
+  if(before.edge<TOP+12||before.water>full*.14||after.edge<TOP+2||after.water<full*.60)return null;
+  if(Math.hypot(before.x-after.x,before.y-after.y)>2||before.gas-after.gas<full*.45)return null;
+  if(before.x<265||before.x>390||before.y<252||before.y>330)return null;
+  return {fit,angle:Math.round(after.a)};
+ }
  // A neutral marker for the most recent opposite setup, not a suggested answer.
  function comparisonDepth(st){
   const expected=['plug','tape','plain'].includes(st.fit)?'wet':'dry';
@@ -118,7 +128,7 @@ const AquaUltra=(()=>{
   return Math.max(-84,Math.min(84,angle0+delta));
  }
  const safe=s=>s&&s.version===1&&Number.isFinite(s.actor)&&Array.isArray(s.parts)&&Array.isArray(s.seen)&&options.includes(s.fit)&&typeof s.handle==='boolean'&&typeof s.won==='boolean';
- return {TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,canConnectFeed,pump,fits,traverse,trial,comparisonDepth,canDeliver,tiltDelta};
+ return {TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,canConnectFeed,pump,fits,traverse,trial,turnComparison,comparisonDepth,canDeliver,tiltDelta};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;

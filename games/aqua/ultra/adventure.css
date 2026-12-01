@@ -263,3 +263,6 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 #bench .benchScene .socket:is(:focus-visible,:hover)::before{outline:1px solid #fff0bd;outline-offset:3px}
 #bench[data-drag] .benchScene .socket{outline:none}
 #bench .benchScene .socket[data-fit]:not([data-fit=open]):not(.suggestTarget)::before{opacity:.55}
+
+/* The picture summarizes only a comparison that the player actually made. */
+#turnReview .turned .sampleCup{transform:rotate(var(--observed-turn,65deg));transform-origin:center}

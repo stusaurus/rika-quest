@@ -447,6 +447,35 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
     console.log(process.env.ENGINE,width,'supplemental no-failure pump displacement route passed');
    }
   }
+  if(width<=834&&!offline){
+   await click('reset');await click('aquaReplayYes');
+   await scoutBeforeWater();await click('findPlug');await click('workshopDoor');
+   await p.locator('[data-part=plug]').click();await click('socket-port');
+   await click('fromBench');await p.locator('#experiment').waitFor();
+   await click('noteBtn');A.equal(await p.locator('#turnReview').isVisible(),false);await click('noteBtn');
+   await drag([174,145],[343,301]);
+   A.equal(await tank.getAttribute('data-wet'),'false');
+   // Rotate the same fitted cup in place, changing neither its centre nor the top part.
+   const fixedPose=await p.locator('#cup').getAttribute('transform');
+   await drag([438,273],[397,380],16);
+   A.equal(await tank.getAttribute('data-wet'),'true');
+   A.equal(await tank.getAttribute('data-escape-medium'),'water');
+   A.equal(await p.locator('#cup').getAttribute('transform').then(s=>s.split(' rotate')[0]),fixedPose.split(' rotate')[0]);
+   A.match(await p.locator('#observation').textContent(),/向きだけ/);
+   await shot('angle-tipped-wet');
+   await click('noteBtn');await p.locator('#turnReview').waitFor();
+   A.match(await p.locator('#turnNote').textContent(),/せん.*向きだけ.*口から空気/);
+   await shot('angle-fair-comparison');
+   if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'angle-fair-comparison-390.png'),animations:'disabled'});
+   await p.reload();await p.locator('#findPlug').waitFor();await click('noteBtn');
+   A.equal(await p.locator('#turnReview').isVisible(),true);
+   await click('noteBtn');await click('launch');await p.locator('#experiment').waitFor();
+   // Transfer the finding: keep the repaired cup upright, go deeper at the wall and deliver.
+   await drag([174,145],[343,328]);await drag([343,328],[659,328]);
+   A.equal(await tank.getAttribute('data-dock-seat'),'true');
+   A.equal(await tank.getAttribute('data-wet'),'false');
+   await click('returnTemple');await p.locator('#nextCistern').waitFor();
+  }
   A.deepEqual(errors,[]);console.log(process.env.ENGINE,width,offline?'file':'http','exploration/assembly, fair comparison, wall collision, wet failure, dry route, notes, save and reset');await p.close();
  }}finally{await browser.close();s.close();}
 })().catch(e=>{console.error(e);process.exit(1)});

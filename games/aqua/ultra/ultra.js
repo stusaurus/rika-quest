@@ -3,10 +3,12 @@
 const M=window.AquaUltra,$=id=>document.getElementById(id),K='rika-quest.aqua.ultra1.v1',S='http://www.w3.org/2000/svg';
 const reduced=matchMedia('(prefers-reduced-motion:reduce)'),stage=document.querySelector('main');
 const labels={cup:'コップ',plug:'せん',tape:'テープ',tube:'チューブ',handle:'取っ手'};
-const observations={pocket:'コップをしずめても、空気がいる場所には水が入らなかった。',escape:'空気がにげた場所に、水が入ってきた。',delivery:'コップに空気を残したまま運ぶと、古文書を水の中でもぬらさずに届けられた。',pumped:'ポンプで空気を送ると、入っていた水がコップの口から押し出された。',repair:'同じ深さでくらべた。穴が開いていると水が入り、空気のにげ道をふさぐと古文書はぬれなかった。'};
+const observations={tilt:'上の穴をふさいでいても、大きくかたむけると、コップの口から空気がにげた。',pocket:'コップをしずめても、空気がいる場所には水が入らなかった。',escape:'空気がにげた場所に、水が入ってきた。',delivery:'コップに空気を残したまま運ぶと、古文書を水の中でもぬらさずに届けられた。',pumped:'ポンプで空気を送ると、入っていた水がコップの口から押し出された。',repair:'同じ深さでくらべた。穴が開いていると水が入り、空気のにげ道をふさぐと古文書はぬれなかった。'};
 let st=M.init(),r=M.fresh(),target=12,frame=0,callback=null,prev=0,drag=null,gateReadyAt=0,walkPace=45;
 try{const q=JSON.parse(localStorage.getItem(K));if(M.safe(q))st=q;}catch{}
 target=st.actor;
+if(!st.turnComparison||!['plain','plug','tape'].includes(st.turnComparison.fit)||!Number.isFinite(st.turnComparison.angle)||Math.abs(st.turnComparison.angle)<55||Math.abs(st.turnComparison.angle)>84)delete st.turnComparison;
+let turnBaseline=null,turnJustObserved=false;
 if(!Array.isArray(st.trials)){st.trials=[];st.seen=st.seen.filter(q=>q!=='repair');st.won=false;}
 st.trials=st.trials.filter(t=>t&&['dry','wet'].includes(t.kind)&&Number.isFinite(t.depth)&&M.options.includes(t.fit)).slice(-32);
 // Keep workshops available to older saves that already found a tool or observed water ingress.
@@ -48,6 +50,12 @@ function display(){
  $('nextCistern').hidden=!st.won;
  $('world').classList.toggle('restored',st.won);$('experiment').classList.toggle('restored',st.won);
  $('findings').replaceChildren(...(st.seen.length?st.seen.map(q=>observations[q]).filter(Boolean):['まだ発見はないよ。']).map(q=>{const n=document.createElement('li');n.textContent=q;return n}));
+ const turn=st.turnComparison,turnPanel=$('turnReview');turnPanel.hidden=!turn;
+ if(turn){
+  turnPanel.style.setProperty('--observed-turn',turn.angle+'deg');
+  const note={plain:'穴のないコップ',plug:'せんをしたコップ',tape:'テープで穴をふさいだコップ'}[turn.fit];
+  $('turnNote').textContent=note+'で、動かしたのは向きだけ。かたむけると、口から空気が出て、水が入った。';
+ }
  if(lastReview===st.trials)return;lastReview=st.trials;
  const t=st.trials,dry=t.find(a=>a.kind==='dry'&&t.some(b=>b.kind==='wet'&&Math.abs(a.depth-b.depth)<=4));
  const wet=dry&&t.find(b=>b.kind==='wet'&&Math.abs(dry.depth-b.depth)<=4);
@@ -250,6 +258,7 @@ function showLabHelp(show){
  elt.hidden=!show;$('labHint').setAttribute('aria-expanded',String(show));
  if(!show){elt.textContent='';return;}
  const line=st.won?'運び方を変えて試したり、はっけんノートで見つけたことを読み返したりできるよ。':
+  st.turnComparison?'向きと深さ。どちらを変えると、ぬらさず壁の向こうへ運べるかな？':
   st.matched?'コップを動かして、奥の印へ。石の壁の下も見てみよう。':
   st.seen.includes('pocket')&&st.seen.includes('escape')?'ぬれたときと、ぬれなかったときの深さをそろえて比べよう。':
   st.seen.includes('pocket')?'次は同じ深さで、水の入り方が変わるやり方を試そう。':
@@ -285,6 +294,7 @@ window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callb
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
 let escapeTimer=0,lastPuff=-999;
 function resetEscapeClue(){
+ turnBaseline=null;turnJustObserved=false;
  clearTimeout(escapeTimer);$('escapeFocus').setAttribute('hidden','');
  clearSurfaceWave();delete svg.dataset.escapeMedium;$('bubbleFx').replaceChildren();lastPuff=-999;
 }
@@ -391,7 +401,15 @@ function lab(record=true,settle=false){
   if(r.edge>M.TOP+2&&r.gas<M.full*.78&&r.water>M.full*.1)remember('escape');
   const clue=M.escapeClue(r);if(clue)showEscape(clue);
   if(shallow&&r.water<M.full*.14&&!r.wet)remember('pocket');
-  if(settle&&!fed){st=M.trial(st,r);if(st.repair)st=M.add(st,'repair');}
+  if(settle&&!fed){
+   st=M.trial(st,r);if(st.repair)st=M.add(st,'repair');
+   if(turnBaseline&&Math.hypot(r.x-turnBaseline.x,r.y-turnBaseline.y)>2)turnBaseline=null;
+   if(turnBaseline&&!st.won){
+    const trial=M.turnComparison(turnBaseline,r,st.fit);
+    if(trial){st.turnComparison=trial;st=M.add(st,'tilt');turnJustObserved=true;turnBaseline=null;}
+   }
+   if(!r.wet&&!r.blocked&&Math.abs(r.a)<=4&&r.edge>M.TOP+12)turnBaseline=r;
+  }
   if(settle&&!st.won&&M.canDeliver(r)){
    st=M.add(st,'delivery');
    st.won=true;wetReaction=false;cue('win');
@@ -436,7 +454,7 @@ function lab(record=true,settle=false){
  svg.dataset.dockReady=String(!!drag&&!st.won&&M.canDeliver(r));
  svg.dataset.dockSeat=String(st.won&&M.canDeliver(r));
  $('dockLight').setAttribute('fill',st.won?'#e8f7b2':'#cfa95b');
- $('observation').textContent=st.won?'古文書が台に届いた。水門が開いた！':r.wet?'古文書がぬれた。何がコップの中に入った？':shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':'コップをつかんで水へ。';
+ $('observation').textContent=st.won?'古文書が台に届いた。水門が開いた！':r.wet?(turnJustObserved?'同じコップなのに、向きだけで結果が変わった。気づいたことをノートに記録したよ。':'古文書がぬれた。何がコップの中に入った？'):shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':'コップをつかんで水へ。';
 }
 function move(x,y,a=r.a){
  const q=M.traverse(r,{x:Math.max(80,Math.min(683,x)),y:Math.max(107,Math.min(333,y)),a},effectiveFit(),st.won&&performance.now()>=gateReadyAt);
@@ -449,7 +467,7 @@ function move(x,y,a=r.a){
  if(r.lost)r.lost=0;
  if(q.blocked&&!st.won)$('observation').textContent='石の壁に当たった。水の中に通り道があるよ。';
 }
-const currentGesture=()=>({start:r,priorMove:movedCup,seen:new Set(),wet:false,clue:svg.dataset.escapeMedium});
+const currentGesture=()=>({start:r,priorMove:movedCup,seen:new Set(),wet:false,clue:svg.dataset.escapeMedium,turnBaseline,turnJustObserved});
 cup.onpointerdown=e=>{if(e.button!==0||drag||hoseDrag)return;e.preventDefault();const p=px(e);drag={id:e.pointerId,dx:p.x-r.x,dy:p.y-r.y,last:p,...currentGesture()};cup.setPointerCapture(e.pointerId);lab(false)};
 function sampleCup(e,release=false){
  const p=px(e);
@@ -476,6 +494,7 @@ for(const control of [cup,tilt])for(const name of ['pointerup','pointercancel','
  drag=null;
  if(name!=='pointerup'){
   r=a.start;movedCup=a.priorMove;resetEscapeClue();
+  turnBaseline=a.turnBaseline;turnJustObserved=a.turnJustObserved;
   if(a.clue)svg.dataset.escapeMedium=a.clue;
   lastLabWet=r.wet;labPose('idle');lab(false);return;
  }

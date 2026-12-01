@@ -95,3 +95,20 @@ test('the exterior surface glints only where the real glass outline meets the su
  A.deepEqual(M.surfaceContact(M.sim(at,'plain')),M.surfaceContact(M.sim(at,'open')));
  A.equal(M.surfaceContact({...at,y:157}),null);
 });
+test('the same closed cup stays dry upright but loses its air when turned, independently of the repair',()=>{
+ for(const fit of ['plug','tape','plain']){
+  const ready=M.traverse(M.fresh(),{x:343,y:301,a:0},fit);
+  const tipped=M.traverse(ready,{x:343,y:301,a:72},fit);
+  A.equal(ready.wet,false);
+  A.equal(tipped.wet,true);
+  A.equal(M.escapeClue(tipped).medium,'water');
+  A.deepEqual(M.turnComparison(ready,tipped,fit),{fit,angle:72});
+  A.equal(M.turnComparison(ready,{...tipped,y:308},fit),null);
+  A.equal(M.turnComparison(ready,{...tipped,gas:ready.gas},fit),null);
+  A.equal(M.turnComparison(tipped,ready,fit),null);
+  A.equal(M.turnComparison(ready,{...tipped,blocked:true},fit),null);
+  A.equal(M.turnComparison(ready,tipped,'open'),null);
+  const barely=M.traverse(ready,{x:343,y:301,a:25},fit);
+  A.equal(M.turnComparison(ready,barely,fit),null);
+ }
+});
