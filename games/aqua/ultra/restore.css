@@ -48,9 +48,9 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 #chargeBars7 rect{fill:#51432f;stroke:#9c8152}
 #chargeBars7 .chargeOn7{fill:#ffdb86;filter:drop-shadow(0 0 3px #ffdb86)}
 @media(prefers-reduced-motion:reduce){.lamps7{transition:none}}
+.cityActor{position:absolute;bottom:4%;left:3%;width:14%;pointer-events:none}
 #cityRoom[data-city="true"] .cityActor{animation:cheer7 .95s .35s ease}
 #reset7{margin-left:auto}
-@keyframes citylamps{0%{opacity:.1}60%{opacity:.8}100%{opacity:1}}
 @keyframes stream7{to{stroke-dashoffset:-28}}
 @keyframes wheel7{to{transform:rotate(360deg)}}
 @keyframes cheer7{43%{transform:translateY(-14%)}}

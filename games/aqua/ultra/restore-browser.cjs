@@ -8,7 +8,14 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   const e=id=>p.locator('#'+id),tap=id=>width<1280?e(id).tap():e(id).click();
   const room=e('cityRoom'),won=e('cityWon'); const state=v=>p.waitForFunction(v=>document.querySelector('#cityRoom').dataset.status===v,v);
   const shot=async n=>{if((width===834||width===390)&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'-'+width+'.png'),animations:'disabled'});}};
-  await room.waitFor();A.equal(await room.getAttribute('data-lamp-phase'),'0');await shot('city-before');
+  const checkComposition=async()=>{
+   const a=await p.locator('.cityActor').boundingBox(),b=await room.boundingBox(),c=await e('cityScene').boundingBox();
+   A.ok(Math.abs(b.height-c.height)<2,JSON.stringify({room:b,svg:c}));
+   A.ok(a.width/b.width>=.13&&a.width/b.width<=.15,JSON.stringify({actor:a,room:b}));
+   A.ok(a.x>=b.x&&a.x+a.width<b.x+b.width*.2);
+   A.ok(a.y>b.y+b.height*.6&&a.y+a.height<=b.y+b.height);
+  };
+  await room.waitFor();await checkComposition();A.equal(await room.getAttribute('data-lamp-phase'),'0');await shot('city-before');
   const knobs=['bookCase7','mouth7','sluice7','branch7'];
   const touchAreas=await e('cityScene').evaluate((svg,items)=>items.map(id=>{
    const hit=document.querySelector('#'+id+' .cityTap'),b=hit.getBoundingClientRect(),x=b.x+b.width/2,y=b.y+b.height/2;
@@ -24,7 +31,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.ok(await e('chargeBars7').locator('.chargeOn7').count()>=2);
   await won.waitFor();A.equal(await p.locator('.companion').getAttribute('data-companion'),'delight');A.equal(await room.getAttribute('data-city'),'true');A.equal(await e('branch7').getAttribute('tabindex'),'-1');A.equal(await e('meter7').textContent(),'5 / 5');A.equal(await room.getAttribute('data-running-wheel'),'false');A.equal(await e('routeStream7').getAttribute('d'),'');
   A.equal(await room.getAttribute('data-water'),'4');A.equal(await room.getAttribute('data-lamp-phase'),'3');
-  await p.waitForFunction(()=>Number(getComputedStyle(document.querySelector('.lampCrown7')).opacity)>.9);await shot('city-restored');
+  await p.waitForFunction(()=>Number(getComputedStyle(document.querySelector('.lampCrown7')).opacity)>.9);await checkComposition();await shot('city-restored');
   await p.reload();A.equal(await won.isVisible(),true);A.equal(await room.getAttribute('data-lamp-phase'),'3');A.equal(await e('routeStream7').getAttribute('d'),'');
   p.once('dialog',d=>d.accept());await tap('reset7');A.equal(await won.isVisible(),false);A.equal(await room.getAttribute('data-water'),'9');A.equal(await room.getAttribute('data-lamp-phase'),'0');A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   A.deepEqual(errors,[]);await p.close();console.log(eng,width,'city exact offline, no vent, wet relic, wrong branch, restoration animation, reload/reset');
