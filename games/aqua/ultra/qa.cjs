@@ -163,3 +163,19 @@ test('the same-depth notebook plots the observed water rather than an illustrati
  const fresh=M.trial({...s,trials:old,fit:'open'},M.sim({...M.fresh(),x:343,y:301},'open'));
  A.ok(fresh.trials.find(t=>t.kind==='wet').view,'a repeat can upgrade an older record');
 });
+
+test('the handle does not seal the air route and notebook card metadata follows the actual fitted cup',()=>{
+ const p={...M.fresh(),x:343,y:301,a:0};
+ const wet=M.sim(p,'open'),dry=M.sim(p,'plug');
+ A.ok(wet.wet&&!dry.wet);
+ const no=M.trial({...M.init(),fit:'open'},wet);
+ A.equal(no.trials[0].handle,false);
+ const withHandle=M.trial({...no,fit:'open',handle:true},wet);
+ A.notEqual(withHandle.trials,no.trials);
+ A.equal(withHandle.trials[0].handle,true);
+ A.deepEqual(withHandle.trials[0].view,no.trials[0].view);
+ const twice=M.trial({...withHandle,fit:'plug'},dry),matched=M.repairComparison(twice.trials);
+ A.ok(matched.evidence);
+ A.equal(matched.delta,0);
+ A.equal(matched.wet.handle,true);A.equal(matched.dry.handle,true);
+});

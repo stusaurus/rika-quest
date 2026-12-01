@@ -786,6 +786,31 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await p.reload();await p.locator('#nextCistern').waitFor();await click('noteBtn');
    A.match(await p.locator('#findings').textContent(),/ガラスベル.*空気/);
   }
+  if((width===834||width===390)&&!offline){
+   await click('reset');await click('aquaReplayYes');await scoutBeforeWater();
+   await click('findTube');await p.waitForFunction(()=>document.querySelector('#findTube').dataset.found==='true');
+   await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
+   await click('workshop');await p.locator('[data-part=handle]').click();await click('socket-grip');
+   await click('fromBench');await p.locator('#experiment').waitFor();
+   A.equal(await p.locator('#handleVisual').isVisible(),true);
+   await drag([174,145],[343,301]);
+   A.equal(await tank.getAttribute('data-wet'),'true');
+   A.match(await p.locator('#observation').textContent(),/取っ手をつけたのに、ぬれた/);
+   const trace=p.locator('#firstVentTrace');
+   A.equal(await trace.isVisible(),true);
+   A.ok(['air','water'].includes(await trace.getAttribute('data-medium')));
+   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'handle-only-wet-'+width+'.png'),animations:'disabled'});
+   await click('backWorkshop');await p.locator('[data-part=plug]').click();await click('socket-port');
+   await click('fromBench');await p.locator('#experiment').waitFor();await drag([174,145],[343,301]);
+   A.equal(await tank.getAttribute('data-wet'),'false');
+   A.equal(await trace.isVisible(),false);
+   A.equal(await tank.getAttribute('data-matched'),'true');
+   await p.locator('#turnRead').click();await p.locator('#pairReview').waitFor();
+   A.match(await p.locator('#wetFit').textContent(),/穴が開いているとき.*取っ手つき/);
+   A.match(await p.locator('#keptFit').textContent(),/せんをつけたとき.*取っ手つき/);
+   A.equal(await p.locator('#pairEvidence').getAttribute('data-evidence'),'true');
+   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'handle-held-constant-'+width+'.png'),animations:'disabled'});
+  }
   A.deepEqual(errors,[]);console.log(process.env.ENGINE,width,offline?'file':'http','exploration/assembly, fair comparison, wall collision, wet failure, dry route, notes, save and reset');await p.close();
  }}finally{await browser.close();s.close();}
 })().catch(e=>{console.error(e);process.exit(1)});

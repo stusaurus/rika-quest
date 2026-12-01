@@ -107,9 +107,10 @@ const AquaUltra=(()=>{
   const kind=['plug','tape','plain'].includes(st.fit)&&!r.wet&&r.water<full*.14?'dry':
    ['open','tube'].includes(st.fit)&&r.wet&&r.water>full*.75?'wet':null;
   if(!kind)return st;
+  const handle=st.handle===true;
   const trials=(st.trials??[]).filter(t=>t.kind!==kind||Math.abs(t.depth-r.y)>1);
-  if((st.trials??[]).some(t=>t.kind===kind&&t.fit===st.fit&&Math.abs(t.depth-r.y)<1&&validTurnViews([t.view,t.view])))return st;
-  trials.push({kind,depth:r.y,fit:st.fit,view:observedView(r,r.x)});
+  if((st.trials??[]).some(t=>t.kind===kind&&t.fit===st.fit&&(t.handle===true)===handle&&Math.abs(t.depth-r.y)<1&&validTurnViews([t.view,t.view])))return st;
+  trials.push({kind,depth:r.y,fit:st.fit,handle,view:observedView(r,r.x)});
   const paired=trials.filter(a=>a.kind==='dry'&&trials.some(b=>b.kind==='wet'&&Math.abs(a.depth-b.depth)<=4));
   const matched=paired.length>0, repair=paired.some(t=>t.fit!=='plain');
   return {...st,trials:trials.slice(-32),matched:!!st.matched||matched,repair:!!st.repair||repair};
