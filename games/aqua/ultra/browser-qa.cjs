@@ -46,6 +46,10 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    const box=await p.locator(hit).boundingBox();A.ok(box.width>=44&&box.height>=44,JSON.stringify({width,hit,box}));
   }
   const tank=p.locator('#tank');
+  A.equal(await p.locator('#cup .opticalGlass').isVisible(),true);
+  A.equal(await p.locator('#paper .paperGrain').isVisible(),true);
+  A.equal(await tank.getAttribute('data-dock-ready'),'false');
+
   await tank.scrollIntoViewIfNeeded();
   const touch=width<900&&process.env.ENGINE==='chromium'?await p.context().newCDPSession(p):null;
   async function drag(start,end,steps=17,cancel=false){
@@ -244,12 +248,16 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.equal(await tank.getAttribute('data-matched'),'true');
   const label=await mark.locator('text').boundingBox(), paperBox=await p.locator('#paper').boundingBox();
   A.ok(label.x+label.width<paperBox.x,'comparison label must not cover the manuscript');
+  await p.waitForFunction(()=>+getComputedStyle(document.querySelector('.paperSoak')).opacity>.98);
+  A.equal(await tank.getAttribute('data-dock-seat'),'false');
   await shot('flooded');
   await drag([343,301],[343,328]);await drag([343,328],[659,328]);
   A.doesNotMatch(await p.locator('#task').textContent(),/水門が開いた/);
   await fit(width===390?'tape':'plug');
   await drag([174,145],[343,328]);await drag([343,328],[659,328]);
   await p.waitForFunction(()=>document.querySelector('#task').textContent.includes('水門が開いた'));
+  A.equal(await tank.getAttribute('data-dock-ready'),'false');
+  A.equal(await tank.getAttribute('data-dock-seat'),'true');
   A.equal(await tank.getAttribute('data-wet'),'false');
   A.equal(await p.locator('#count').textContent(),'4');
   await p.waitForFunction(()=>+getComputedStyle(document.querySelector('#barrier')).opacity<.05);

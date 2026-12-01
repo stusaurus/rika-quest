@@ -16,7 +16,7 @@ st.introWet=st.introWet===true||st.seen.includes('escape')||st.trials.some(t=>t.
 
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
 let fed=false;const effectiveFit=()=>fed?'feed':st.fit;
-let poseTimer=0,wetReaction=false;
+let poseTimer=0,wetReaction=false,dockEffect=null;
 const cue=name=>window.AquaSound?.(name);
 function actorState(s){
  clearTimeout(poseTimer);
@@ -318,7 +318,10 @@ function lab(record=true,settle=false){
   if(settle&&!fed){st=M.trial(st,r);if(st.repair)st=M.add(st,'repair');}
   if(settle&&!st.won&&M.canDeliver(r)){
    st=M.add(st,'delivery');
-   st.won=true;wetReaction=false;cue('win');gateReadyAt=performance.now()+(reduced.matches?0:900);say('神殿に光がもどった！');
+   st.won=true;wetReaction=false;cue('win');
+   dockEffect?.cancel();
+   if(!reduced.matches)dockEffect=$('dockHalo').animate([{opacity:1},{opacity:.56,offset:.4},{opacity:1}],{duration:190,easing:'ease-out'});
+   gateReadyAt=performance.now()+(reduced.matches?0:900);say('神殿に光がもどった！');
   }
   if(!drag){display();if(!$('labHelp').hidden)showLabHelp(true);save();}
  }
@@ -354,19 +357,30 @@ function lab(record=true,settle=false){
  $('retry').hidden=st.won||!r.wet||!!drag;
  const coach=st.won?'光った水門から、次の神殿へ。':r.wet?(haveTools()?'工房に戻るか、入れ直してもう一度。':'ぬれてしまった。神殿に使える道具はないかな？'):!movedCup?'コップを指でつかんで、水まで動かそう。':shallow?'ぬらさず、右の台へ運ぼう。':'コップはつかんで動かせる。丸い取っ手で回せるよ。';
  if($('labCoachText').textContent!==coach)$('labCoachText').textContent=coach;
+ svg.dataset.dockReady=String(!!drag&&!st.won&&M.canDeliver(r));
+ svg.dataset.dockSeat=String(st.won&&M.canDeliver(r));
  $('dockLight').setAttribute('fill',st.won?'#e8f7b2':'#cfa95b');
  $('observation').textContent=st.won?'古文書が台に届いた。水門が開いた！':r.wet?'古文書がぬれた。何がコップの中に入った？':shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':'コップをつかんで水へ。';
 }
 function move(x,y,a=r.a){
  const q=M.traverse(r,{x:Math.max(80,Math.min(683,x)),y:Math.max(107,Math.min(333,y)),a},effectiveFit(),st.won&&performance.now()>=gateReadyAt);
  if(Math.hypot(q.x-r.x,q.y-r.y)>1)movedCup=true;
+ if(drag&&!drag.skim&&r.edge<=M.TOP&&q.edge>M.TOP){
+  drag.skim=true;cue('water');
+  if(!reduced.matches)$('boundary').animate([{opacity:.56},{opacity:1}],{duration:170,easing:'ease-out'});
+ }
  r=q;lab(true,!drag);r.blocked=q.blocked;
  if(r.lost)r.lost=0;
  if(q.blocked&&!st.won)$('observation').textContent='石の壁に当たった。水の中に通り道があるよ。';
 }
 const currentGesture=()=>({start:r,priorMove:movedCup,seen:new Set(),wet:false,clue:svg.dataset.escapeMedium});
-cup.onpointerdown=e=>{if(e.button!==0||drag||hoseDrag)return;e.preventDefault();const p=px(e);drag={id:e.pointerId,dx:p.x-r.x,dy:p.y-r.y,...currentGesture()};cup.setPointerCapture(e.pointerId);lab(false)};
-cup.onpointermove=e=>{if(e.pointerId===drag?.id&&!drag.spin){const p=px(e);move(p.x-drag.dx,p.y-drag.dy)}};
+cup.onpointerdown=e=>{if(e.button!==0||drag||hoseDrag)return;e.preventDefault();const p=px(e);drag={id:e.pointerId,dx:p.x-r.x,dy:p.y-r.y,last:p,...currentGesture()};cup.setPointerCapture(e.pointerId);lab(false)};
+function sampleCup(e,release=false){
+ const p=px(e);
+ if(release&&Math.hypot(p.x-drag.last.x,p.y-drag.last.y)<.4)return;
+ drag.last=p;move(p.x-drag.dx,p.y-drag.dy);
+}
+cup.onpointermove=e=>{if(e.pointerId===drag?.id&&!drag.spin)sampleCup(e);};
 tilt.onpointerdown=e=>{
  if(e.button!==0||drag||hoseDrag)return;e.preventDefault();
  const p=px(e);drag={id:e.pointerId,spin:true,p,origin:{x:r.x,y:r.y},a:r.a,...currentGesture()};tilt.setPointerCapture(e.pointerId);lab(false);
@@ -381,7 +395,9 @@ tilt.onkeydown=e=>{
 };
 for(const control of [cup,tilt])for(const name of ['pointerup','pointercancel','lostpointercapture'])control.addEventListener(name,e=>{
  if(e.pointerId!==drag?.id)return;
- const a=drag;drag=null;
+ const a=drag;
+ if(name==='pointerup'&&!a.spin)sampleCup(e,true);
+ drag=null;
  if(name!=='pointerup'){
   r=a.start;movedCup=a.priorMove;resetEscapeClue();
   if(a.clue)svg.dataset.escapeMedium=a.clue;

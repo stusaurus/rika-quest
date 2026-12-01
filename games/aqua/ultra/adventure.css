@@ -166,3 +166,13 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 
 .depthMemory{color:#a4cfcb;opacity:.82}
 .depthMemory[data-aligned=true]{color:#ffd891;opacity:1}
+
+/* The drawn shell stays on the exact simulation outline; effects never move hit targets. */
+.paperSoak{opacity:0;transition:opacity .24s ease-out}
+#paper[data-wet=true] .paperSoak{opacity:1}
+#paper[data-wet=true] .paperGrain{opacity:.38}
+#dockHalo{opacity:0;transition:opacity .15s ease-out}
+#tank[data-dock-ready=true] #dockHalo,#tank[data-dock-seat=true] #dockHalo{opacity:1}
+#tank[data-dock-ready=true] #dockLight{filter:drop-shadow(0 0 7px #ffda80)}
+#tank[data-operating=true] #cup{cursor:grabbing}
+@media(prefers-reduced-motion:reduce){.paperSoak,#dockHalo{transition:none}}
