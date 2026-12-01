@@ -1,6 +1,6 @@
 'use strict';
 const AquaUltra=(()=>{
- const TOP=222, init=()=>({version:1,actor:12,parts:[],introWet:false,fit:'plain',handle:false,seen:[],trials:[],won:false});
+ const TOP=222, init=()=>({version:1,actor:12,parts:[],searched:false,introWet:false,fit:'plain',handle:false,seen:[],trials:[],won:false});
  const options=['plain','open','plug','tape','tube'];
  const copy=s=>({...s,parts:[...s.parts],seen:[...s.seen]});
  function take(s,p){const q=copy(s);if(!q.parts.includes(p))q.parts.push(p);return q}

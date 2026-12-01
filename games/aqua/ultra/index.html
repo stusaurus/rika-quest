@@ -41,7 +41,7 @@
   <button id="walkSurface" aria-label="この場所へ歩く" tabindex="-1"></button>
   <span class="sceneHint" id="speech" role="status"></span>
  </section>
- <section class="bar"><button id="left" aria-label="左に歩く">◂</button><button id="right" aria-label="右に歩く">▸</button><button id="workshop" disabled hidden>工房で使う</button><button id="hint">ヒント</button><a id="nextCistern" href="cistern.html" hidden>地下の水路へ →</a><button id="reset">やり直す</button></section>
+ <section class="bar"><button id="left" aria-label="左に歩く">◂</button><button id="right" aria-label="右に歩く">▸</button><button id="scout" hidden>まわりを調べる</button><button id="workshop" disabled hidden>工房で使う</button><button id="hint">ヒント</button><a id="nextCistern" href="cistern.html" hidden>地下の水路へ →</a><button id="reset">やり直す</button></section>
  <aside class="panel" id="notebook" hidden><h2>はっけんノート</h2><ul id="findings"></ul>
  <section id="pairReview" class="pairReview" hidden><h3>深さをそろえて比べた記録</h3><div class="pairCards">
   <figure class="sampleCard"><div class="sampleArt" aria-hidden="true"><i class="sampleCup"><i class="sampleScroll"></i></i></div><figcaption><b>ぬれなかった</b><small id="keptFit"></small></figcaption></figure>
@@ -90,7 +90,7 @@
  </div>
  <div class="benchBottom"><button id="benchRestore">穴のないコップに交換</button><button id="fromBench">水辺へ</button></div>
  </section>
- <section class="panel" id="experiment" hidden><div class="expHead"><h2>古文書の水辺</h2><div class="expActions"><button id="labHint" class="quietAction" aria-expanded="false" aria-controls="labHelp">観察のヒント</button><button id="findTools" class="introNext" hidden>道具をさがす</button><button id="backWorkshop" data-close="experiment" hidden>工房へ戻る</button></div></div>
+ <section class="panel" id="experiment" hidden><div class="expHead"><h2>古文書の水辺</h2><div class="expActions"><button id="labHint" class="quietAction" aria-expanded="false" aria-controls="labHelp">観察のヒント</button><button id="leaveWater" class="quietAction" hidden>神殿へ戻る</button><button id="findTools" class="introNext" hidden>道具をさがす</button><button id="backWorkshop" data-close="experiment" hidden>工房へ戻る</button></div></div>
  <p id="labCoach" class="labCoach"><b aria-hidden="true">手の動き</b><span id="labCoachText">コップを指でつかんで、水まで動かそう。</span></p>
  <p id="labHelp" class="labHelp" role="status" hidden></p>
  <div class="missionTrail" aria-label="冒険の進み具合"><span id="trailTest"><i>◉</i> くらべる（任意）</span><span id="trailDry"><i>◇</i> 古文書を運ぶ</span><span id="trailGate"><i>▥</i> 水門を開く</span></div>

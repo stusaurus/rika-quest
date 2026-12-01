@@ -23,11 +23,13 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   A.equal(await p.locator('#findCup .toolIcon').isVisible(),true);
   const cupTarget=await p.locator('#findCup').boundingBox();A.ok(cupTarget.width>=44&&cupTarget.height>=44);
   A.equal(await p.locator('#findCup .toolTick').isVisible(),false);
-  for(const id of ['findPlug','findTube','workshop'])A.equal(await p.locator('#'+id).isVisible(),false);
+  for(const id of ['findPlug','findTube','workshop','scout'])A.equal(await p.locator('#'+id).isVisible(),false);
   if(width===390&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'first-journey-390.png'),animations:'disabled'});}
   await click('noteBtn');A.match(await p.locator('#findings').textContent(),/まだ発見/);A.equal(await p.locator('#pairReview').isVisible(),false);await click('noteBtn');
   await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
+  A.equal(await p.locator('#scout').isVisible(),true);
   await click('launch');await p.locator('#experiment').waitFor();
+  A.equal(await p.locator('#leaveWater').isVisible(),true);
   A.match(await p.locator('#labCoachText').textContent(),/コップ.*指.*動か/);
   A.equal(await p.locator('#firstDrag7').isVisible(),true);
   A.equal(await p.locator('[data-close=experiment]').isVisible(),false);
@@ -57,9 +59,20 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
    A.equal(await p.locator('#firstDrag7').isVisible(),false);
    await p.locator('#findTools').waitFor();
   }
-  async function enterIntro(){
+  async function scoutBeforeWater({briefVisit=false,persist=false}={}){
    await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
-   await click('launch');await p.locator('#experiment').waitFor();await wetToTools();await click('findTools');
+   A.match(await p.locator('#speech').textContent(),/小さな穴/);
+   if(briefVisit){
+    await click('launch');await p.locator('#experiment').waitFor();
+    A.equal(await tank.getAttribute('data-wet'),'false');
+    await click('leaveWater');
+   }
+   await click('scout');
+   if(persist)await p.reload();
+   await p.locator('#findPlug').waitFor();
+   A.equal(await p.locator('#workshop').isVisible(),false);
+   A.equal(await p.locator('#count').textContent(),'0');
+   A.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).introWet),false);
   }
   await wetToTools();
   await shot('story-first-failure');
@@ -148,7 +161,7 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   p.once('dialog',d=>d.accept());await click('reset');await p.reload();
   A.equal(await p.locator('#findPlug').getAttribute('data-found'),'false');A.equal(await p.locator('#count').textContent(),'0');
   if(width===834){
-   await enterIntro();await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
+   await scoutBeforeWater({briefVisit:true,persist:!offline});await shot('before-water-search');await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
    await click('workshop');await click('benchRestore');await click('fromBench');
    await drag([174,145],[343,328]);await drag([343,328],[659,328]);
    await p.locator('#runeReward .questExit').waitFor({timeout:5000});
@@ -156,10 +169,11 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
    await click('returnTemple');await p.locator('#nextCistern').waitFor({timeout:5000});
    await click('noteBtn');A.match(await p.locator('#findings').textContent(),/水の中でもぬらさず/);
    A.equal(await p.locator('#pairReview').isVisible(),false);
+   A.doesNotMatch(await p.locator('#findings').textContent(),/空気がにげた場所/);
    await shot('alternate-replacement');
    if(!offline){
     p.once('dialog',d=>d.accept());await click('reset');
-    await enterIntro();
+    await scoutBeforeWater();
     await click('findTube');await p.waitForFunction(()=>document.querySelector('#findTube').dataset.found==='true');
     for(const id of ['findCup','findTube'])A.equal(await p.locator('#'+id+' .toolTick').isVisible(),true);
     A.equal(await p.locator('#findPlug .toolTick').isVisible(),false);
@@ -189,7 +203,8 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
     await click('returnTemple');await click('noteBtn');
     A.match(await p.locator('#findings').textContent(),/水がコップの口から押し出された/);
     A.equal(await p.locator('#pairReview').isVisible(),false);
-    console.log(process.env.ENGINE,'834 supplemental pump displacement route passed');
+    A.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).introWet),false);
+    console.log(process.env.ENGINE,'834 supplemental no-failure pump displacement route passed');
    }
   }
   A.deepEqual(errors,[]);console.log(process.env.ENGINE,width,offline?'file':'http','exploration/assembly, fair comparison, wall collision, wet failure, dry route, notes, save and reset');await p.close();
