@@ -35,6 +35,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.equal(await p.locator('#tiltL').isVisible(),false);
   A.match(await p.locator('#labCoachText').textContent(),/コップ.*指.*動か/);
   A.equal(await p.locator('#firstDrag7').isVisible(),true);
+  A.equal(await p.locator('#depthMemory').isVisible(),false);
   A.equal(await p.locator('[data-close=experiment]').isVisible(),false);
   A.equal(await p.locator('#labHelp').isVisible(),false);
   await click('labHint');A.match(await p.locator('#labHelp').textContent(),/水にしずめて/);A.equal(await p.locator('#labHint').getAttribute('aria-expanded'),'true');
@@ -210,7 +211,11 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.doesNotMatch(await p.locator('#task').textContent(),/水門が開いた/);
   await fit('plug'); // same part again opens the existing hole.
   A.equal(await p.locator('#ventVisual').isVisible(),true);
+  const mark=p.locator('#depthMemory');A.equal(await mark.isVisible(),true);
+  A.ok(Math.abs(Number((await mark.getAttribute('transform')).slice(12,-1))-301)<1);
+  A.equal(await mark.getAttribute('data-aligned'),'false');
   await drag([174,145],[343,301]);
+  A.equal(await mark.getAttribute('data-aligned'),'true');
   A.equal(await tank.getAttribute('data-wet'),'true');A.equal(await p.locator('#paper').getAttribute('data-wet'),'true');
   A.equal(await tank.getAttribute('data-matched'),'true');
   await shot('flooded');

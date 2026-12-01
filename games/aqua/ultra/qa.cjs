@@ -76,3 +76,10 @@ test('escape focus distinguishes dry air from underwater bubbles without marking
  A.equal(M.escapeClue({...closed,edge:M.TOP,lost:M.full*.3}),null);
  A.equal(M.escapeClue({...open,lost:0}),null);
 });
+
+test('previous comparison depth points to the newest legitimate matching experiment only',()=>{
+ const empty=M.init();A.equal(M.comparisonDepth(empty),null);
+ const trials=[{kind:'dry',depth:300,fit:'tape'},{kind:'wet',depth:303,fit:'open'},{kind:'wet',depth:315,fit:'tube'},{kind:'wet',depth:999,fit:'open'}];
+ A.equal(M.comparisonDepth({...empty,fit:'tape',trials}),315);
+ A.equal(M.comparisonDepth({...empty,fit:'open',trials}),300);
+});

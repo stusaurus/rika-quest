@@ -86,6 +86,15 @@ const AquaUltra=(()=>{
   const matched=paired.length>0, repair=paired.some(t=>t.fit!=='plain');
   return {...st,trials:trials.slice(-32),matched:!!st.matched||matched,repair:!!st.repair||repair};
  }
+ // A neutral marker for the most recent opposite setup, not a suggested answer.
+ function comparisonDepth(st){
+  const expected=['plug','tape','plain'].includes(st.fit)?'wet':'dry';
+  for(let i=(st.trials?.length??0)-1;i>=0;i--){
+   const row=st.trials[i];
+   if(row?.kind===expected&&Number.isFinite(row.depth)&&row.depth>=TOP+65&&row.depth<=320)return row.depth;
+  }
+  return null;
+ }
  // The water gate responds to a dry delivery, not to following the hint order.
  function canDeliver(r){
   return !r.blocked&&r.x>=617&&r.x<=683&&r.y>=279&&r.y<=333&&Math.abs(r.a)<15&&
@@ -98,7 +107,7 @@ const AquaUltra=(()=>{
   return Math.max(-84,Math.min(84,angle0+delta));
  }
  const safe=s=>s&&s.version===1&&Number.isFinite(s.actor)&&Array.isArray(s.parts)&&Array.isArray(s.seen)&&options.includes(s.fit)&&typeof s.handle==='boolean'&&typeof s.won==='boolean';
- return {TOP,init,options,take,add,world,area,clip,fresh,sim,safe,full,escapeClue,canConnectFeed,pump,fits,traverse,trial,canDeliver,tiltDelta};
+ return {TOP,init,options,take,add,world,area,clip,fresh,sim,safe,full,escapeClue,canConnectFeed,pump,fits,traverse,trial,comparisonDepth,canDeliver,tiltDelta};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;

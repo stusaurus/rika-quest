@@ -334,6 +334,13 @@ function lab(record=true,settle=false){
  $('labWheel').setAttribute('transform',`rotate(${lastLabAngle})`);
  $('labSignal').setAttribute('opacity',labSprite.dataset.pose==='surprise'||labSprite.dataset.pose==='delight'?'1':'0');
  $('tank').dataset.matched=String(!!st.matched);
+ const formerDepth=fed?null:M.comparisonDepth(st);
+ const mark=$('depthMemory');
+ mark.toggleAttribute('hidden',formerDepth===null);
+ if(formerDepth!==null){
+  mark.setAttribute('transform',`translate(0 ${formerDepth})`);
+  mark.dataset.aligned=String(Math.abs(r.y-formerDepth)<=4&&r.x>=272&&r.x<=395&&Math.abs(r.a)<=4);
+ }
  $('firstDrag7').toggleAttribute('hidden',movedCup||st.won||!!drag);
  const searchNow=!st.won&&r.wet&&canSearch()&&!haveTools();
  $('findTools').hidden=!searchNow||!!drag;
