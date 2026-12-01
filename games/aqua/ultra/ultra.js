@@ -126,20 +126,29 @@ const partLabels={open:'穴をあける',plug:'せん',tape:'テープ',tube:'�
 const benchHint=text=>$('benchHint').textContent=text;
 function benchDraw(){
  const elems=[['open',partLabels.open],...['plug','tape','tube','handle'].filter(i=>st.parts.includes(i)).map(i=>[i,labels[i]])];
+ $('parts').style.setProperty('--pieces',String(elems.length));
  $('parts').replaceChildren(...elems.map(([id,label])=>{
-  const b=document.createElement('button'), icon=document.createElement('span');
-  icon.className='partIcon';icon.setAttribute('aria-hidden','true');b.append(icon,label);b.dataset.part=id;b.setAttribute('aria-pressed',String(chosen===id));
+  const b=document.createElement('button'),icon=document.createElementNS(S,'svg'),use=document.createElementNS(S,'use'),caption=document.createElement('span');
+  icon.setAttribute('viewBox','0 0 60 42');icon.setAttribute('aria-hidden','true');icon.classList.add('benchProp');use.setAttribute('href','#prop-'+id);icon.append(use);
+  caption.textContent=id==='open'?'穴あけ':label;b.append(icon,caption);b.dataset.part=id;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(chosen===id));
   b.onclick=()=>{chosen=id;benchPose('inspect');benchDraw();benchHint(id==='handle'?'コップの横で光ったところをタップ。':'コップの上で光ったところをタップ。');$('parts').querySelector('[data-part="'+chosen+'"]')?.focus();};
   b.onpointerdown=e=>{if(e.button!==0||partDrag)return;partDrag={id,eid:e.pointerId,x:e.clientX,y:e.clientY,drag:false};b.setPointerCapture(e.pointerId);};
-  b.onpointermove=e=>{if(!partDrag||e.pointerId!==partDrag.eid)return;partDrag.drag ||=Math.hypot(e.clientX-partDrag.x,e.clientY-partDrag.y)>10;if(!partDrag.drag)return;$('bench').dataset.drag=id;b.style.transform='translate('+Math.min(80,Math.max(-80,e.clientX-partDrag.x))+'px, '+Math.min(100,Math.max(-100,e.clientY-partDrag.y))+'px)';};
+  b.onpointermove=e=>{
+   if(!partDrag||e.pointerId!==partDrag.eid)return;
+   const dx=e.clientX-partDrag.x,dy=e.clientY-partDrag.y;
+   partDrag.drag||=Math.hypot(dx,dy)>7;if(!partDrag.drag)return;
+   $('bench').dataset.drag=id;b.style.transform='translate('+dx+'px,'+dy+'px)';
+   const socket=$('socket-'+(id==='handle'?'grip':'port')),r=socket.getBoundingClientRect();
+   $('bench').dataset.seat=String(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&(id==='open'||id==='handle'||st.fit!=='plain'));
+  };
   b.onpointerup=e=>{
    if(!partDrag||e.pointerId!==partDrag.eid)return;
-   const dragging=partDrag.drag;partDrag=null;b.style.transform='';delete $('bench').dataset.drag;
+   const dragging=partDrag.drag;partDrag=null;b.style.transform='';delete $('bench').dataset.drag;delete $('bench').dataset.seat;
    if(!dragging)return;
    const hit=['port','grip'].find(s=>{const r=$('socket-'+s).getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
    chosen=id;if(hit)attach(hit);else{benchDraw();benchHint('コップの金色の場所まで運ぼう。');}
   };
-  for(const ev of ['pointercancel','lostpointercapture'])b.addEventListener(ev,e=>{if(e.pointerId===partDrag?.eid){partDrag=null;b.style.transform='';delete $('bench').dataset.drag;}});
+  for(const ev of ['pointercancel','lostpointercapture'])b.addEventListener(ev,e=>{if(e.pointerId===partDrag?.eid){partDrag=null;b.style.transform='';delete $('bench').dataset.drag;delete $('bench').dataset.seat;}});
   return b;
  }));
  $('socket-port').textContent=({plain:'穴はない',open:'穴が開いた',plug:'せん付き',tape:'テープ付き',tube:'管がつながった'})[st.fit];
@@ -158,7 +167,10 @@ function attach(place){
   else if(st.fit==='plain'){benchHint('その部品をつける穴が、まだないよ。');return;}
   else{st.fit=st.fit===chosen?'open':chosen;benchHint(st.fit==='open'?'部品をはずした。':partLabels[chosen]+'をつけた。');}
  }else{benchHint('部品が合う場所をさがそう。');return;}
- chosen=null;save();benchDraw();benchPose('delight');$('socket-'+place).focus();
+ chosen=null;save();benchDraw();benchPose('delight');
+ const target=$('socket-'+place);target.focus({preventScroll:true});cue('metal');
+ if(!reduced.matches)target.animate([{boxShadow:'0 0 0 0 #ffe39ba8'},{boxShadow:'0 0 0 9px #ffe39b00'}],{duration:235,easing:'ease-out'});
+
 }
 $('socket-port').onclick=()=>attach('port');$('socket-grip').onclick=()=>attach('grip');
 const spareVessel=$('benchRestore');

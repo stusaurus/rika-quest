@@ -191,6 +191,15 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.ok(await p.locator('#actor').evaluate(el=>parseFloat(el.style.getPropertyValue('--at'))<22));
   A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
   A.equal(await p.locator('.benchScene #parts').isVisible(),true);
+  for(const [i,n] of (await p.locator('#parts button').all()).entries()){
+   const b=await n.boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({width,i,b}));
+   A.equal(await n.locator('use').getAttribute('href'),'#prop-'+await n.getAttribute('data-part'));
+  }
+  if(width===390){
+   const rows=await p.locator('#parts button').evaluateAll(nodes=>nodes.map(n=>Math.round(n.getBoundingClientRect().y)));
+   A.equal(new Set(rows).size,1,'tool cabinet occupies one row at phone width');
+  }
+
   A.equal(await p.locator('.benchScene #fromBench').isVisible(),true);
   A.equal(await p.locator('.benchScene #benchRestore').isVisible(),true);
   const off=await p.locator('#bench').evaluate(el=>el.scrollWidth>el.clientWidth+2);A.equal(off,false);
@@ -198,7 +207,12 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   await p.locator('[data-part=open]').click();await click('socket-port');A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
   if(width===834){
    const e=p.locator('[data-part=plug]'),f=p.locator('#socket-port'),a=await e.boundingBox(),b=await f.boundingBox();
-   await p.mouse.move(a.x+a.width/2,a.y+a.height/2);await p.mouse.down();await p.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:18});await p.mouse.up();
+   await p.mouse.move(a.x+a.width/2,a.y+a.height/2);await p.mouse.down();await p.mouse.move(b.x+b.width/2,b.y+b.height/2,{steps:18});
+   const held=await e.boundingBox();
+   A.ok(Math.abs(held.x+held.width/2-(b.x+b.width/2))<1.2&&Math.abs(held.y+held.height/2-(b.y+b.height/2))<1.2);
+   A.equal(await p.locator('#bench').getAttribute('data-seat'),'true');
+   A.equal(await f.getAttribute('data-fit'),'open');
+   await p.mouse.up();A.equal(await p.locator('#bench').getAttribute('data-seat'),null);
   }else{await p.locator('[data-part=plug]').click();await click('socket-port');}
   await p.waitForFunction(()=>document.getElementById('socket-port').dataset.fit==='plug');
   if(width===834&&!offline&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bench.png'),animations:'disabled'});
