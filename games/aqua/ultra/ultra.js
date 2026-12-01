@@ -337,6 +337,7 @@ function lab(record=true,settle=false){
  const formerDepth=fed?null:M.comparisonDepth(st);
  const mark=$('depthMemory');
  mark.toggleAttribute('hidden',formerDepth===null);
+ $('depthGuide').toggleAttribute('hidden',formerDepth!==null);
  if(formerDepth!==null){
   mark.setAttribute('transform',`translate(0 ${formerDepth})`);
   mark.dataset.aligned=String(Math.abs(r.y-formerDepth)<=4&&r.x>=272&&r.x<=395&&Math.abs(r.a)<=4);
