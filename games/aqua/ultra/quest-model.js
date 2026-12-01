@@ -244,6 +244,13 @@ const AquaUltra=(()=>{
   }
   return null;
  }
+ // The brass ruler seats only a nearly aligned vessel inside the
+ // comparison area. This is control assistance, not a physics override.
+ function gaugeDepth(r,depth){
+  if(!r||r.blocked||!Number.isFinite(depth)||Math.abs(r.a)>4||r.x<272||r.x>395)return null;
+  if(depth<TOP+65||depth>320||Math.abs(r.y-depth)>2.65)return null;
+  return depth;
+ }
  // The water gate responds to a dry delivery, not to following the hint order.
  function canDeliver(r){
   return !r.blocked&&r.x>=617&&r.x<=683&&r.y>=279&&r.y<=333&&Math.abs(r.a)<15&&
@@ -256,7 +263,7 @@ const AquaUltra=(()=>{
   return Math.max(-84,Math.min(84,angle0+delta));
  }
  const safe=s=>s&&s.version===1&&Number.isFinite(s.actor)&&Array.isArray(s.parts)&&Array.isArray(s.seen)&&options.includes(s.fit)&&typeof s.handle==='boolean'&&typeof s.won==='boolean';
- return {TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,paperContact,canConnectFeed,pump,fits,traverse,trial,turnComparison,validTurnViews,validTurnMouth,repairComparison,bellTrial,comparisonDepth,canDeliver,tiltDelta};
+ return {TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,paperContact,canConnectFeed,pump,fits,traverse,trial,turnComparison,validTurnViews,validTurnMouth,repairComparison,bellTrial,comparisonDepth,gaugeDepth,canDeliver,tiltDelta};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;

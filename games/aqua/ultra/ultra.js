@@ -633,7 +633,7 @@ function lab(record=true,settle=false,observed=undefined){
  $('depthGuide').toggleAttribute('hidden',formerDepth!==null);
  if(formerDepth!==null){
   mark.setAttribute('transform',`translate(0 ${formerDepth})`);
-  mark.dataset.aligned=String(Math.abs(r.y-formerDepth)<=4&&r.x>=272&&r.x<=395&&Math.abs(r.a)<=4);
+  mark.dataset.aligned=String(M.gaugeDepth(r,formerDepth)!==null&&Math.abs(r.y-formerDepth)<=.5);
  }
  $('firstDrag7').toggleAttribute('hidden',movedCup||st.won||!!drag);
  const searchNow=!st.won&&r.wet&&canSearch()&&!haveTools();
@@ -791,7 +791,13 @@ tilt.onkeydown=e=>{
 for(const control of [cup,tilt])for(const name of ['pointerup','pointercancel','lostpointercapture'])control.addEventListener(name,e=>{
  if(e.pointerId!==drag?.id)return;
  const a=drag;
- if(name==='pointerup'&&!a.spin)sampleCup(e,true);
+ if(name==='pointerup'&&!a.spin){
+  sampleCup(e,true);
+  if(Math.hypot(r.x-a.start.x,r.y-a.start.y)>.45&&!fed&&!st.won){
+   const seat=M.gaugeDepth(r,M.comparisonDepth(st));
+   if(seat!==null&&Math.abs(seat-r.y)>.03){move(r.x,seat);cue('contact');}
+  }
+ }
  drag=null;
  if(name!=='pointerup'){
   r=a.start;movedCup=a.priorMove;resetEscapeClue();

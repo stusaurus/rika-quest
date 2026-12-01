@@ -271,3 +271,15 @@ test('a precise retake is not discarded as a duplicate of a near miss',()=>{
  A.equal(corrected.repair,true,'a .45-degree correction must be recorded');
  A.equal(M.repairComparison(corrected.trials).angle,'same');
 });
+
+test('the brass gauge only seats a nearby upright cup in the observation bay',()=>{
+ const r={x:343,y:302.7,a:0};
+ A.equal(M.gaugeDepth(r,301),301);
+ A.equal(M.gaugeDepth({...r,y:302.7,a:4.01},301),null);
+ A.equal(M.gaugeDepth({...r,blocked:true},301),null);
+ A.equal(M.gaugeDepth({...r,x:271},301),null);
+ A.equal(M.gaugeDepth({...r,x:397},301),null);
+ A.equal(M.gaugeDepth({...r,y:304},301),null);
+ A.equal(M.gaugeDepth(r,Number.NaN),null);
+ A.equal(M.gaugeDepth(r,null),null);
+});

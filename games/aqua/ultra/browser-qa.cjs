@@ -447,7 +447,11 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.equal(await p.locator('#depthGuide').isVisible(),false);
   A.ok(Math.abs(Number((await mark.getAttribute('transform')).slice(12,-1))-301)<1);
   A.equal(await mark.getAttribute('data-aligned'),'false');
-  await drag([174,145],[343,301]);
+  const priorY=Number((await mark.getAttribute('transform')).slice(12,-1));
+  // Release just past the line, without making the player pixel-perfect.
+  await drag([174,145],[343,priorY+1.6]);
+  const seated=await p.locator('#cup').evaluate(n=>n.transform.baseVal.getItem(0).matrix.f);
+  A.ok(Math.abs(seated-priorY)<.08,JSON.stringify({priorY,seated}));
   A.equal(await mark.getAttribute('data-aligned'),'true');
   A.equal(await tank.getAttribute('data-wet'),'true');A.equal(await p.locator('#paper').getAttribute('data-wet'),'true');
   A.equal(await tank.getAttribute('data-matched'),'true');
