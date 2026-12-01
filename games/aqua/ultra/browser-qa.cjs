@@ -170,6 +170,12 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    });
    A.ok(witness.d<=16.1&&witness.medium==='air'&&witness.pass==='none',JSON.stringify(witness));
    A.match(await p.locator('#observation').textContent(),/空気が出た場所/);
+   A.equal(await p.locator('#labHelp').isVisible(),false);
+   await click('labHint');
+   A.match(await p.locator('#labHelp').textContent(),/ぬれる前.*どこから空気/);
+   A.doesNotMatch(await p.locator('#labHelp').textContent(),/こうして|ふさ|栓/);
+   await click('labHint');
+   await tank.scrollIntoViewIfNeeded();
    A.equal(await route.locator('svg.lanternPlaque').count(),1);
    A.equal(await route.getAttribute('aria-label'),'神殿で道具をさがす');
    const plaque=await route.boundingBox();
@@ -960,6 +966,12 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await drag([174,145],[343,301]);
    A.equal(await tank.getAttribute('data-wet'),'true');
    A.match(await p.locator('#observation').textContent(),/取っ手をつけたのに、ぬれた/);
+   A.equal(await p.locator('#labHelp').isVisible(),false);
+   await click('labHint');
+   A.match(await p.locator('#labHelp').textContent(),/取っ手をつけた前と後.*空気の出る場所/);
+   A.doesNotMatch(await p.locator('#labHelp').textContent(),/ふさ|栓/);
+   await click('labHint');
+   await tank.scrollIntoViewIfNeeded();
    const trace=p.locator('#firstVentTrace');
    A.equal(await trace.isVisible(),true);
    A.ok(['air','water'].includes(await trace.getAttribute('data-medium')));

@@ -412,6 +412,9 @@ function showLabHelp(show){
  const line=st.won?'運び方を変えて試したり、はっけんノートで見つけたことを読み返したりできるよ。':
   st.turnComparison?'向きと深さ。どちらを変えると、ぬらさず壁の向こうへ運べるかな？':
   st.matched?'コップを動かして、奥の印へ。石の壁の下も見てみよう。':
+  r.wet&&st.fit==='open'?(st.handle
+   ?'取っ手をつけた前と後で、空気の出る場所は変わったかな？'
+   :'ぬれる前、コップのどこから空気が出たかな？'):
   st.seen.includes('pocket')&&st.seen.includes('escape')?'ぬれたときと、ぬれなかったときの深さをそろえて比べよう。':
   st.seen.includes('pocket')?'次は同じ深さで、水の入り方が変わるやり方を試そう。':
   'まず水にしずめて、コップの中に何が入るか見よう。';
