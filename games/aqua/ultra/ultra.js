@@ -478,7 +478,7 @@ function showWallChoice(){
   '石の壁に当たった。向きか深さ、どちらを変えて試す？':
   '石の壁に当たった。水の中に通り道があるよ。';
 }
-function tryTide(kind){
+function tryTide(kind,focusAfter=true){
  if(!routeChoiceSeen||!canTryTide()||drag||hoseDrag)return;
  if(kind==='turn'){
   // Use the same shallow height, in the open space left of the wall.
@@ -489,10 +489,17 @@ function tryTide(kind){
   // Move only down. The player must still carry it horizontally to the dock.
   move(r.x,328,r.a);
  }
- cup.focus({preventScroll:true});
+ if(focusAfter)cup.focus({preventScroll:true});
 }
 // Treat the brass levers like the other direct manipulations: commit a
 // completed touch, not a synthetic click a browser may suppress after a drag.
+let completedTideTouch=null;
+$('tideTrial').closest('.labScene').addEventListener('click',e=>{
+ const c=completedTideTouch;
+ if(!c||performance.now()-c.time>550||e.detail===0)return;
+ if(!(e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents)||Math.hypot(e.clientX-c.x,e.clientY-c.y)>14)return;
+ completedTideTouch=null;e.preventDefault();e.stopImmediatePropagation();
+},true);
 for(const [id,kind] of [['trialTurn','turn'],['trialDepth','depth']]){
  const lever=$(id);let touch=null,committedAt=-Infinity;
  lever.addEventListener('pointerdown',e=>{
@@ -503,9 +510,17 @@ for(const [id,kind] of [['trialTurn','turn'],['trialDepth','depth']]){
  lever.addEventListener('pointerup',e=>{
   if(touch?.id!==e.pointerId)return;
   const a=touch;touch=null;
-  const r=lever.getBoundingClientRect();
-  if(Math.hypot(e.clientX-a.x,e.clientY-a.y)>14||e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
-  committedAt=performance.now();e.preventDefault();tryTide(kind);
+  const bounds=lever.getBoundingClientRect();
+  if(Math.hypot(e.clientX-a.x,e.clientY-a.y)>14||e.clientX<bounds.left||e.clientX>bounds.right||e.clientY<bounds.top||e.clientY>bounds.bottom)return;
+  committedAt=performance.now();
+  completedTideTouch={time:committedAt,x:e.clientX,y:e.clientY};
+  e.preventDefault();
+  const origin=r;
+  // Let the release and its compatibility click finish on the same laid
+  // out control. Touch does not move focus to an unrelated hit target.
+  requestAnimationFrame(()=>{
+   if(r===origin&&!$('experiment').hidden)tryTide(kind,false);
+  });
  });
  for(const event of ['pointercancel','lostpointercapture'])lever.addEventListener(event,e=>{if(touch?.id===e.pointerId)touch=null;});
  lever.addEventListener('click',e=>{

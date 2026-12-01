@@ -483,9 +483,23 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await shot('physical-test-choices');
    if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'physical-test-choices-390.png'),animations:'disabled'});
    if(width===390){
+    await p.evaluate(()=>{
+     window.aquaActions=[];
+     for(const t of ['pointerdown','pointerup','pointercancel','click'])document.addEventListener(t,e=>{
+      window.aquaActions.push([t,e.pointerType,e.target?.id,e.target?.closest?.('button')?.id,e.clientX,e.clientY]);
+     },true);
+    });
     await p.locator('#trialTurn').tap();
-    A.equal(await tank.getAttribute('data-wet'),'true');
+    await p.waitForFunction(()=>document.querySelector('#tank').dataset.wet==='true');
     A.match(await p.locator('#observation').textContent(),/向きだけ/);
+    const retry=p.locator('#retry');
+    await retry.waitFor({timeout:4000}).catch(async err=>{
+     const data=await p.evaluate(()=>({events:window.aquaActions,wet:document.querySelector('#tank').dataset.wet,
+      hidden:document.querySelector('#retry').hidden,experiment:document.querySelector('#experiment').hidden,
+      dragging:document.querySelector('#tank').dataset.operating,cup:document.querySelector('#cup').getAttribute('transform')}));
+     throw Error(err.message+' after turn: '+JSON.stringify(data));
+    });
+    if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'physical-test-wet-retry-390.png'),animations:'disabled'});
     await click('retry');
     A.equal(await tank.getAttribute('data-wet'),'false');
     await drag([174,145],[343,301]);await drag([343,301],[635,301],9);
