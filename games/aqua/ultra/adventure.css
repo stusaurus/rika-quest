@@ -41,3 +41,18 @@
  box-shadow:0 0 0 1px #2f4738,0 2px 9px #1019018f;
 }
 #world .introNext span{color:#524128}
+
+/* The temple points to places to explore, not to a preferred solution. */
+#world .toolDiscovery.searchSpot{
+ border-color:#fff0ae;
+ box-shadow:0 0 0 2px #ead596ba,0 0 17px #ffe7a4a1,0 3px 6px #092327;
+ animation:temple-sign 1.65s ease-in-out 3;
+}
+#world .workshopDoor{
+ display:flex;align-items:center;gap:4px;top:var(--y);padding-inline:7px;font-size:clamp(.70rem,1.6vw,.9rem);
+}
+#world .workshopDoor.introNext{animation:temple-sign 1.65s ease-in-out 3}
+#world .workshopDoor svg{flex:none}
+@keyframes temple-sign{
+ 50%{box-shadow:0 0 0 3px #ffe9a5cb,0 0 22px #ffe4a0dc,0 3px 6px #092327}
+}

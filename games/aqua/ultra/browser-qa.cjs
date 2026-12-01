@@ -23,7 +23,7 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   A.equal(await p.locator('#findCup .toolIcon').isVisible(),true);
   const cupTarget=await p.locator('#findCup').boundingBox();A.ok(cupTarget.width>=44&&cupTarget.height>=44);
   A.equal(await p.locator('#findCup .toolTick').isVisible(),false);
-  for(const id of ['findPlug','findTube','workshop','scout'])A.equal(await p.locator('#'+id).isVisible(),false);
+  for(const id of ['findPlug','findTube','workshop','workshopDoor','scout'])A.equal(await p.locator('#'+id).isVisible(),false);
   if(width===390&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'first-journey-390.png'),animations:'disabled'});}
   await click('noteBtn');A.match(await p.locator('#findings').textContent(),/まだ発見/);A.equal(await p.locator('#pairReview').isVisible(),false);await click('noteBtn');
   await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
@@ -77,7 +77,13 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   await wetToTools();
   await shot('story-first-failure');
   await click('findTools');
+  for(const id of ['findPlug','findTube']){
+   A.equal(await p.locator('#'+id).isVisible(),true);
+   A.ok(await p.locator('#'+id).evaluate(el=>el.classList.contains('searchSpot')));
+  }
+  A.equal(await p.locator('#workshopDoor').isVisible(),false);
   A.equal(await p.locator('#workshop').isVisible(),false);
+  await shot('story-find-either-tool');
   if(width===390){
    const markers=await p.evaluate(()=>['findCup','findPlug','findTube'].map(id=>{
     const q=document.getElementById(id).getBoundingClientRect(),hit=document.elementFromPoint(q.x+q.width/2,q.y+q.height/2)?.closest('button')?.id;
@@ -94,7 +100,17 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   if(width===834&&!offline&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'temple.png'),animations:'disabled'});}
   await p.waitForFunction(()=>document.querySelector('#actor').dataset.state==='delight');
   A.match(await p.locator('.reactionSprite').evaluate(e=>getComputedStyle(e).backgroundPosition),/^100%\s/);
-  await click('workshop');
+  await p.locator('#workshopDoor').waitFor();
+  for(const id of ['findPlug','findTube'])
+   A.equal(await p.locator('#'+id).evaluate(el=>el.classList.contains('searchSpot')),false);
+  const door=await p.locator('#workshopDoor').boundingBox();
+  A.ok(door.width>=44&&door.height>=44);
+  A.ok(await p.locator('#workshopDoor').evaluate(el=>{
+   const r=el.getBoundingClientRect();
+   return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===el;
+  }));
+  await shot('story-workshop-door');
+  await click('workshopDoor');await p.locator('#bench').waitFor();
   A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
   await p.locator('[data-part=open]').click();await click('socket-port');A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
   if(width===834){

@@ -29,17 +29,20 @@ function display(){
  $('actor').style.setProperty('--at',st.actor+'%');
  for(const [id,key] of [['findCup','cup'],['findPlug','plug'],['findTube','tube']]){
   $(id).dataset.found=String(st.parts.includes(key));
+  if(key!=='cup')$(id).classList.toggle('searchSpot',canSearch()&&!haveTools()&&!st.won);
  }
  const hasCup=st.parts.includes('cup');
  for(const id of ['findPlug','findTube'])$(id).hidden=!canSearch();
  $('scout').hidden=!hasCup||canSearch();
  $('launch').disabled=!hasCup;$('launch').classList.toggle('introNext',hasCup&&!canSearch());
+ $('workshopDoor').hidden=!hasCup||!haveTools();
+ $('workshopDoor').classList.toggle('introNext',haveTools()&&!st.won);
  $('workshop').hidden=!haveTools();$('workshop').disabled=!hasCup||!haveTools();
  $('workshop').classList.toggle('introNext',haveTools()&&!st.won);
  $('backWorkshop').hidden=!haveTools();
  $('world').dataset.firstTool=String(!st.parts.includes('cup'));
  $('task').textContent=st.won?'水門が開いた！':!hasCup?'台の上にある、こわれたコップを調べよう。':
-   !canSearch()?'古文書をぬらさず、向こう岸の台に運ぼう。':!haveTools()?'神殿に、使えそうな道具はないかな？':'見つけた道具は、工房でコップに使えるよ。';
+   !canSearch()?'古文書をぬらさず、向こう岸の台に運ぼう。':!haveTools()?'神殿の中で、光っている道具を調べよう。':'見つけた道具を持って、左の工房へ。';
  $('count').textContent=st.seen.length;
  for(const [id,done,active] of [['trailTest',!!st.matched,!st.matched],['trailDry',st.won,!st.won],['trailGate',st.won,false]]){const el=$(id);el.dataset.done=String(done);el.dataset.active=String(active);}
  $('tank').dataset.target=String(!st.won);
@@ -73,7 +76,7 @@ function discover(at,parts){
   for(const p of parts)st=M.take(st,p);
   if(newParts.includes('cup'))st.fit='open';
   actorState(newParts.length?'delight':'inspect');if(newParts.length)cue('item');
-  say(newParts.includes('cup')?'古文書とコップを見つけた。コップの上に、小さな穴がある。':newParts.length?newParts.map(p=>labels[p]).join('、')+'を見つけた！「工房で使う」を押せるよ。':'ここはもう調べたよ。');
+  say(newParts.includes('cup')?'古文書とコップを見つけた。コップの上に、小さな穴がある。':newParts.length?newParts.map(p=>labels[p]).join('、')+'を見つけた！ 左の「工房の入口」に行ってみよう。':'ここはもう調べたよ。');
   display();save();
  });
 }
@@ -173,12 +176,13 @@ function returnToTemple(message){
 function searchTemple(){
  if(!st.parts.includes('cup'))return;
  st.searched=true;
- returnToTemple('神殿にあるものを調べてみよう。');save();
+ returnToTemple('光っている道具をタップして調べよう。');save();
  $('task').setAttribute('tabindex','-1');$('task').focus({preventScroll:true});
 }
 $('findTools').onclick=searchTemple;$('scout').onclick=searchTemple;
 $('leaveWater').onclick=()=>{returnToTemple('水辺で試すか、神殿を見回せるよ。');$('launch').focus({preventScroll:true});};
-$('workshop').onclick=openBench;$('fromBench').onclick=startTank;$('launch').onclick=()=>walk(spot('launch',73),startTank);
+const goWorkshop=()=>walk(spot('workshopDoor',16),openBench);
+ $('workshopDoor').onclick=goWorkshop;$('workshop').onclick=goWorkshop;$('fromBench').onclick=startTank;$('launch').onclick=()=>walk(spot('launch',73),startTank);
 $('hint').onclick=()=>say(!st.parts.length?'台の上のコップをタップしてみよう。':!canSearch()?'そのまま水辺で試しても、神殿のものを調べてもいいよ。':!haveTools()?'神殿の台や水辺のそばを見てみよう。':$('experiment').hidden?'見つけた部品は工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
 $('reset').onclick=()=>{if(!window.confirm('第1の神殿をやり直す？'))return;cancelAnimationFrame(frame);frame=0;callback=null;st=M.init();r=M.fresh();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);display();try{localStorage.removeItem(K)}catch{}};
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
