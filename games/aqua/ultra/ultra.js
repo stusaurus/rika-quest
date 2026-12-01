@@ -3,7 +3,7 @@
 const M=window.AquaUltra,$=id=>document.getElementById(id),K='rika-quest.aqua.ultra1.v1',S='http://www.w3.org/2000/svg';
 const reduced=matchMedia('(prefers-reduced-motion:reduce)'),stage=document.querySelector('main');
 const labels={cup:'コップ',plug:'せん',tape:'テープ',tube:'チューブ',handle:'取っ手'};
-const observations={bell:'ガラスベルの上のせんを開けた。空気が泡になって出て、その分だけ水が入った。',tilt:'上の穴をふさいでいても、大きくかたむけると、コップの口から空気がにげた。',pocket:'コップをしずめても、空気がいる場所には水が入らなかった。',escape:'空気がにげた場所に、水が入ってきた。',delivery:'コップに空気を残したまま運ぶと、古文書を水の中でもぬらさずに届けられた。',pumped:'ポンプで空気を送ると、入っていた水がコップの口から押し出された。',repair:'同じ深さでくらべた。穴が開いていると水が入り、空気のにげ道をふさぐと古文書はぬれなかった。'};
+const observations={bell:'ガラスベルの上のせんを開けた。空気が泡になって出て、その分だけ水が入った。',tilt:'上の穴をふさいでいても、大きくかたむけると、コップの口から空気がにげた。',pocket:'コップをしずめても、空気がいる場所には水が入らなかった。',escape:'空気がにげた場所に、水が入ってきた。',delivery:'コップに空気を残したまま運ぶと、古文書を水の中でもぬらさずに届けられた。',pumped:'ポンプで空気を送ると、入っていた水がコップの口から押し出された。',repair:'穴をふさいで、古文書をぬらさずにしずめた記録がある。'};
 let st=M.init(),r=M.fresh(),target=12,frame=0,callback=null,prev=0,drag=null,gateReadyAt=0,walkPace=45;
 try{const q=JSON.parse(localStorage.getItem(K));if(M.safe(q))st=q;}catch{}
 target=st.actor;
@@ -76,10 +76,15 @@ function display(){
  const pair=M.repairComparison(st.trials);
  $('pairReview').hidden=!pair;
  if(pair){
-  const {dry,wet,evidence,delta}=pair;
+  const {dry,wet,evidence,delta,grip}=pair;
   const sameGrip=dry.handle===true&&wet.handle===true;
   $('pairHeading').textContent=delta<=.5?'同じくらいの深さで比べた記録':'少しだけ深さがちがう二つの記録';
   $('pairSameGrip').hidden=!sameGrip;
+  const limits=$('pairLimits');
+  limits.hidden=grip==='same';
+  limits.textContent=grip==='changed'?'取っ手も変わっているね。穴だけ変えて、もう一度くらべられるかな？':
+   grip==='unknown'?'この記録では、取っ手が同じだったか分からないよ。':'';
+
   const title={plain:'穴のないコップ',plug:'せんをつけたとき',tape:'テープをはったとき',open:'穴が開いているとき',tube:'管をつないだとき'};
   $('keptFit').textContent=title[dry.fit]+(!sameGrip&&dry.handle===true?'（取っ手つき）':'');
   $('wetFit').textContent=title[wet.fit]+(!sameGrip&&wet.handle===true?'（取っ手つき）':'');

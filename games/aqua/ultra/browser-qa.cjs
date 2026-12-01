@@ -830,7 +830,9 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await click('reset');await click('aquaReplayYes');await scoutBeforeWater();
    await click('findTube');await p.waitForFunction(()=>document.querySelector('#findTube').dataset.found==='true');
    await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
-   await click('workshop');await p.locator('[data-part=handle]').click();await click('socket-grip');
+   await click('launch');await p.locator('#experiment').waitFor();
+   await drag([174,145],[343,301]);A.equal(await tank.getAttribute('data-wet'),'true');
+   await click('backWorkshop');await p.locator('[data-part=handle]').click();await click('socket-grip');
    await click('fromBench');await p.locator('#experiment').waitFor();
    A.equal(await p.locator('#handleVisual').isVisible(),true);
    await drag([174,145],[343,253]);
@@ -872,6 +874,9 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await p.locator('#wetFit').textContent(),'穴が開いているとき');
    A.equal(await p.locator('#keptFit').textContent(),'せんをつけたとき');
    A.equal(await p.locator('#pairSameGrip').isVisible(),true);
+   A.equal(await p.locator('#pairLimits').isVisible(),false);
+   const savedWet=await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).trials.filter(t=>t.kind==='wet'&&Math.abs(t.depth-301)<.5).map(t=>t.handle));
+   A.ok(savedWet.includes(false)&&savedWet.includes(true),JSON.stringify(savedWet));
    A.match(await p.locator('#pairSameGrip').textContent(),/取っ手はどちらも/);
    A.match(await p.locator('#pairEvidenceCaption').textContent(),/点線.*水面.*明るい青/);
    const referenceLines=await p.locator('#pairEvidence .traceOutside').evaluateAll(es=>es.map(el=>({y:el.getBBox().y,dash:getComputedStyle(el).strokeDasharray,drawnLast:el===el.parentNode.lastElementChild})));

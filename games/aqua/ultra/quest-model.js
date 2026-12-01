@@ -121,8 +121,9 @@ const AquaUltra=(()=>{
    ['open','tube'].includes(st.fit)&&r.wet&&r.water>full*.75?'wet':null;
   if(!kind)return st;
   const handle=st.handle===true;
-  const trials=(st.trials??[]).filter(t=>t.kind!==kind||Math.abs(t.depth-r.y)>1);
-  if((st.trials??[]).some(t=>t.kind===kind&&t.fit===st.fit&&(t.handle===true)===handle&&Math.abs(t.depth-r.y)<1&&validTurnViews([t.view,t.view])))return st;
+  const sameSetup=t=>t.kind===kind&&t.fit===st.fit&&(typeof t.handle!=='boolean'||t.handle===handle)&&Math.abs(t.depth-r.y)<=1;
+  const trials=(st.trials??[]).filter(t=>!sameSetup(t));
+  if((st.trials??[]).some(t=>sameSetup(t)&&t.handle===handle&&validTurnViews([t.view,t.view])))return st;
   trials.push({kind,depth:r.y,fit:st.fit,handle,view:observedView(r,r.x)});
   const paired=trials.filter(a=>a.kind==='dry'&&trials.some(b=>b.kind==='wet'&&Math.abs(a.depth-b.depth)<=4));
   const matched=paired.length>0, repair=paired.some(t=>t.fit!=='plain');
@@ -156,7 +157,7 @@ const AquaUltra=(()=>{
   return Array.isArray(v)&&v.length===2&&v.every(t=>t&&points(t.edge,8,8)&&points(t.inside,0,6)&&points(t.scroll,4,4)&&
    (points(t.level,0,0)||points(t.level,2,2)&&Math.abs(t.level[0][1]-t.level[1][1])<=.02));
  }
- // Select one genuinely comparable pair; a closer depth beats a newer but looser match.
+ // Preserve different setups at the same gauge; prefer a controlled comparison with evidence.
  function repairComparison(trials){
   if(!Array.isArray(trials))return null;
   let best=null;
@@ -167,8 +168,12 @@ const AquaUltra=(()=>{
     const wet=trials[j];
     if(wet?.kind!=='wet'||!['open','tube'].includes(wet.fit)||!Number.isFinite(wet.depth))continue;
     const delta=Math.abs(dry.depth-wet.depth), evidence=validTurnViews([dry.view,wet.view]);
-    if(delta<=4&&(!best||delta<best.delta||delta===best.delta&&evidence&&!best.evidence))
-     best={dry,wet,delta,evidence};
+    if(delta>4)continue;
+    const grip=typeof dry.handle==='boolean'&&typeof wet.handle==='boolean'?(dry.handle===wet.handle?'same':'changed'):'unknown';
+    const controlled=evidence&&delta<=.5&&grip==='same';
+    if(!best||(controlled&&!best.controlled)||(controlled===best.controlled&&
+      (delta<best.delta||delta===best.delta&&(evidence&&!best.evidence||evidence===best.evidence&&grip==='same'&&best.grip!=='same'))))
+     best={dry,wet,delta,evidence,grip,controlled};
    }
   }
   return best;

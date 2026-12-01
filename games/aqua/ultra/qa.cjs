@@ -172,12 +172,23 @@ test('the handle does not seal the air route and notebook card metadata follows 
  A.equal(no.trials[0].handle,false);
  const withHandle=M.trial({...no,fit:'open',handle:true},wet);
  A.notEqual(withHandle.trials,no.trials);
- A.equal(withHandle.trials[0].handle,true);
- A.deepEqual(withHandle.trials[0].view,no.trials[0].view);
+ A.equal(withHandle.trials.length,2);
+ A.equal(withHandle.trials.at(-1).handle,true);
+ A.deepEqual(withHandle.trials.at(-1).view,no.trials[0].view);
  const twice=M.trial({...withHandle,fit:'plug'},dry),matched=M.repairComparison(twice.trials);
  A.ok(matched.evidence);
  A.equal(matched.delta,0);
  A.equal(matched.wet.handle,true);A.equal(matched.dry.handle,true);
+ A.equal(matched.controlled,true);A.equal(matched.grip,'same');
+ const different=M.repairComparison(no.trials.concat(matched.dry));
+ A.equal(different.grip,'changed');A.equal(different.controlled,false);
+ const {handle,...untracked}=no.trials[0];
+ A.equal(M.repairComparison([untracked,matched.dry]).grip,'unknown');
+ const closerWithMismatch={...no.trials[0],depth:301};
+ const fair={...matched.wet,depth:301.25};
+ A.equal(M.repairComparison([closerWithMismatch,fair,matched.dry]).wet,fair);
+ A.equal(M.repairComparison([closerWithMismatch,{...fair,depth:304},matched.dry]).wet,closerWithMismatch);
+
 });
 
 test('contact witness uses the real interior waterline even when tilted, and clears when wet paper is lifted',()=>{
