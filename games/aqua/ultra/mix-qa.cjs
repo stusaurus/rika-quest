@@ -14,3 +14,13 @@ test('two clear droplets and one amber use actual transfer and neither guess nor
  const extra=M.push(M.release(M.push(s,'air'),'gold'),'cup');A.equal(M.check(extra).won,false);
  const washed=M.rinse(extra);A.ok(M.valid(washed));A.deepEqual([washed.water,washed.gold],[0,0]);
 });
+
+test('a tip just above the visible surface draws air, not water, and the flask must catch a vertical drop',()=>{
+ A.equal(M.locateTip(208,274.9),'air');A.equal(M.locateTip(208,275),'water');
+ A.equal(M.locateTip(438,275),'gold');A.equal(M.locateTip(438,330),'air');
+ A.equal(M.locateTip(250,290),'air');A.equal(M.locateTip(670,196),'cup');A.equal(M.locateTip(704,196),'air');
+ let s=M.push(M.fresh(),'air');
+ A.equal(M.release(s,M.locateTip(208,274.9)).contents,null);
+ s=M.release(s,M.locateTip(208,275));A.equal(s.contents,'water');
+ A.equal(M.push(s,M.locateTip(704,196)).water,0);A.equal(M.push(s,M.locateTip(670,196)).water,1);
+});

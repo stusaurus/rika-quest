@@ -1,43 +1,67 @@
 (()=>{
 'use strict';
 const M=window.AquaMix,$=id=>document.getElementById(id),K='rika-quest.aqua.ultra6.v1',scene=$('mixroom');
-const bays={air:{x:310,y:177},water:{x:208,y:292},gold:{x:438,y:292},cup:{x:670,y:266}};
-let s=M.fresh(),p={...bays.air},drag=null;
+const bays={air:{x:310,y:177},water:{x:208,y:292},gold:{x:438,y:292},cup:{x:670,y:201}};
+const TIP_OFFSET=5,shade=k=>k==='gold'?'#ffd887':'#76dce2';
+let s=M.fresh(),p={...bays.air},drag=null,fx=[];
 try{const q=JSON.parse(localStorage.getItem(K));if(M.valid(q))s=q;}catch{}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
 const msg=v=>$('note6').textContent=v;
-function site(){
- if(Math.abs(p.x-bays.water.x)<38&&p.y>275&&p.y<331)return 'water';
- if(Math.abs(p.x-bays.gold.x)<38&&p.y>275&&p.y<331)return 'gold';
- if(Math.abs(p.x-bays.cup.x)<35&&p.y>214&&p.y<318)return 'cup';
- return 'air';
-}
+const site=()=>M.locateTip(p.x,p.y-TIP_OFFSET);
+const surface=()=>333-Math.min(56,(s.water+s.gold)*10);
 function draw(){
  $('pipette6').setAttribute('transform',`translate(${p.x} ${p.y})`);
  $('bulb6').firstElementChild.setAttribute('ry',s.pressed?14:23);
- $('liquid6').style.display=s.contents?'inline':'none';$('liquid6').dataset.liquid=s.contents??'';$('liquid6').setAttribute('fill',s.contents==='gold'?'#ffd887':'#76dce2');
+ scene.dataset.tip=site();
+ $('tipSpark6').toggleAttribute('hidden',!['water','gold'].includes(site()));
+ $('liquid6').style.display=s.contents?'inline':'none';$('liquid6').dataset.liquid=s.contents??'';$('liquid6').setAttribute('fill',shade(s.contents));
  $('handle6').setAttribute('aria-pressed',String(s.pressed));$('bulb6').setAttribute('aria-pressed',String(s.pressed));
  $('handle6').textContent=s.pressed?'ゴムをはなす':'ゴムを押す';
  $('grip6').setAttribute('aria-valuenow',String(Object.keys(bays).indexOf(site())));
  $('grip6').setAttribute('aria-valuetext',({air:'空中',water:'水',gold:'金色の水',cup:'調合びん'})[site()]);
  $('recipe6').textContent='水 '+s.water+' ／ 金色の水 '+s.gold;$('recipe6').dataset.water=String(s.water);$('recipe6').dataset.gold=String(s.gold);
  if(s.won)window.AquaCompanion?.('delight',true);
- const y=333-Math.min(56,(s.water+s.gold)*10);
+ const y=surface();
  $('mixture6').setAttribute('d',s.water+s.gold>0?`M${585+(333-y)*.77} ${y}H${753-(333-y)*.77}l${(333-y)*.77} ${333-y}H585Z`:'');
- $('mixture6').setAttribute('fill',s.gold?'#d9b161':'#6dd1d5');
+ $('mixture6').setAttribute('fill',s.gold?'url(#golden6)':'url(#aqua6)');
  $('mixWon').hidden=!s.won;document.documentElement.dataset.mixWon=String(s.won);
 }
-function bubbles(){
- const e=$('bubbles6');e.setAttribute('transform',`translate(${p.x} ${p.y})`);e.removeAttribute('hidden');
- setTimeout(()=>e.setAttribute('hidden',''),340);
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+function effectsStop(){
+ for(const a of fx)a.cancel();fx=[];
+ for(const id of ['drop6','bubbles6','ripple6'])$(id).toggleAttribute('hidden',true);
+}
+function play(id,k,duration,wait=0){
+ const e=$(id);e.toggleAttribute('hidden',false);
+ const a=e.animate(k,{duration,delay:wait,easing:'ease-out',fill:'both'});
+ fx.push(a);a.onfinish=()=>{if(fx.includes(a)&&id!=='liquid6')e.toggleAttribute('hidden',true);};
+}
+function feedback(event,from){
+ effectsStop();if(reduced.matches)return;
+ if(event==='bubbles'){
+  const x=p.x,y=p.y-TIP_OFFSET;
+  play('bubbles6',[{transform:`translate(${x}px,${y+2}px)`,opacity:.8},{transform:`translate(${x}px,${y-21}px)`,opacity:0}],420);
+ }
+ if(event==='draw')play('liquid6',[{transform:'scaleY(.06)',opacity:.42},{transform:'scaleY(1)',opacity:1}],290);
+ if(event==='drop'||event==='lost'){
+  const x=p.x,y=p.y-TIP_OFFSET;
+  const end=event==='drop'?Math.max(y+4,surface()):Math.min(429,y+48);
+  $('drop6').setAttribute('fill',shade(from));
+  play('drop6',[{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x}px,${end}px)`,opacity:.92}],275);
+  if(event==='drop'){
+   $('ripple6').setAttribute('cx',x);$('ripple6').setAttribute('cy',surface());
+   play('ripple6',[{opacity:0},{opacity:.9,offset:.4},{opacity:0}],380,250);
+  }
+ }
 }
 function handle(){
  if(s.won)return;
+ const from=s.contents;
  const q=s.pressed?M.release(s,site()):M.push(s,site());if(q===s)return;s=q;
  const lines={expelled:'空気を押し出した。',bubbles:'先から空気のあわが出た。',draw:'先を液の中に入れたままはなすと、液が入った。',air:'先が液の外にあったので、空気が入った。',drop:'調合びんに、ひとしずく入った。',lost:'液が調合びんの外へ出た。'};
- msg(lines[s.event]);if(s.event==='bubbles'){bubbles();window.AquaSound?.('glug');}
+ msg(lines[s.event]);if(s.event==='bubbles')window.AquaSound?.('glug');
  if(['draw','drop'].includes(s.event))window.AquaSound?.('drop');
- if(s.event==='draw')window.AquaCompanion?.('inspect');else if(['lost','air'].includes(s.event))window.AquaCompanion?.('surprise');draw();save();
+ if(s.event==='draw')window.AquaCompanion?.('inspect');else if(['lost','air'].includes(s.event))window.AquaCompanion?.('surprise');draw();feedback(s.event,from);save();
 }
 function choose(label){if(s.won)return;p={...bays[label]};draw()}
 function button(id,fn){const e=$(id);e.onclick=fn;e.onkeydown=k=>{if(k.key===' '||k.key==='Enter'){k.preventDefault();fn();}}}
@@ -69,8 +93,8 @@ pressControl.onclick=e=>{
 }
 bindPress($('handle6'));bindPress($('bulb6'),true);
 $('inspect6').onclick=()=>{const prior=s.won;s=M.check(s);if(s.won&&!prior)window.AquaSound?.('win');msg(s.won?'しるしが光った。ちょうどの量だ！':s.water>2||s.gold>1?'多く入れすぎた。びんを空けて試そう。':'まだ必要なしずくがそろっていない。');draw();save();};
-$('rinse6').onclick=()=>{if(!s.won){s=M.rinse(s);msg('調合びんを空けた。');draw();save();}};
-$('reset6').onclick=()=>{if(confirm('第6の神殿をやり直す？')){s=M.fresh();p={...bays.air};window.AquaCompanion?.('idle',true);msg('スポイトのゴムを押したり、はなしたりしてみよう。');draw();save();}};
+$('rinse6').onclick=()=>{if(!s.won){effectsStop();s=M.rinse(s);msg('調合びんを空けた。');draw();save();}};
+$('reset6').onclick=()=>{if(confirm('第6の神殿をやり直す？')){effectsStop();s=M.fresh();p={...bays.air};window.AquaCompanion?.('idle',true);msg('スポイトのゴムを押したり、はなしたりしてみよう。');draw();save();}};
 function point(e){const a=scene.createSVGPoint();a.x=e.clientX;a.y=e.clientY;return a.matrixTransform(scene.getScreenCTM().inverse());}
 scene.addEventListener('pointerdown',e=>{if(s.won||drag||!e.target.closest('#grip6')||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();const q=point(e);drag={id:e.pointerId,dx:q.x-p.x,dy:q.y-p.y,old:p};try{scene.setPointerCapture(e.pointerId)}catch{}});
 document.addEventListener('pointermove',e=>{if(e.pointerId===drag?.id){const q=point(e);p={x:Math.max(100,Math.min(800,q.x-drag.dx)),y:Math.max(155,Math.min(324,q.y-drag.dy))};draw();}});

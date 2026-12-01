@@ -48,3 +48,8 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 .sceneTools button{min-inline-size:53px;min-block-size:44px;padding:4px 6px;font-size:.745rem}
 .sceneTools button[aria-pressed=true]{border-color:#e3c98a;color:#ffe4a2}
 @media(max-width:420px){.sceneTools{gap:4px}.sceneTools .chapter{font-size:.69rem;padding-inline:6px}.brand small{display:none}}
+
+#liquid6{transform-box:fill-box;transform-origin:center bottom}
+.meniscus6{fill:none;stroke-width:2;pointer-events:none}
+#drop6,#ripple6,#bubbles6{pointer-events:none;transform-box:view-box;transform-origin:0 0}
+#ripple6{opacity:0}
