@@ -5,26 +5,38 @@
 <defs>
  <linearGradient id="pool5" x2="0" y2="1"><stop stop-color="#65d4cd" stop-opacity=".78"/><stop offset="1" stop-color="#185c84" stop-opacity=".83"/></linearGradient>
  <linearGradient id="bronze5" x2="1" y2="0"><stop stop-color="#453b38"/><stop offset=".43" stop-color="#bd9756"/><stop offset="1" stop-color="#68746b"/></linearGradient>
+ <linearGradient id="glass5" x2="1" y2="1"><stop stop-color="#defff0" stop-opacity=".23"/><stop offset=".53" stop-color="#386b6e" stop-opacity=".02"/><stop offset="1" stop-color="#b1edde" stop-opacity=".16"/></linearGradient>
+ <radialGradient id="plug5"><stop stop-color="#d5a866"/><stop offset="1" stop-color="#654a35"/></radialGradient>
  <clipPath id="tankClip5"><rect x="142" y="99" width="298" height="245" rx="22"/></clipPath>
 </defs>
+<path d="M155 370h266l18 25H137Zm30 23h12v41h-23Zm199 0h13l9 41h-25Z" fill="url(#bronze5)" stroke="#4c5242" stroke-width="4"/>
 <path d="M157 356h271l22-11v27H131v-16Z" fill="url(#bronze5)" stroke="#b6a175" stroke-width="4"/>
 <rect x="138" y="95" width="306" height="252" rx="26" fill="#14333c" fill-opacity=".64" stroke="#c4ba85" stroke-width="5"/>
 <path d="M156 322V118q0-11 12-11h245" fill="none" stroke="#a8c9bf" stroke-opacity=".67" stroke-width="2"/>
 <g clip-path="url(#tankClip5)">
  <path id="tankWater5" d="" fill="url(#pool5)" stroke="#99ebe4" stroke-width="3"/>
+ <rect x="143" y="99" width="298" height="245" rx="22" fill="url(#glass5)"/>
+ <path d="M174 125l-14 61m25-49-11 51m10 119-5 19" fill="none" stroke="#c8f2dc" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+ <path d="M202 146h-16m16 42h-11m11 42h-16m16 42h-11m11 42h-16" stroke="#c7dbc3" stroke-opacity=".5" stroke-width="2"/>
 </g>
-<g id="ventHigh5" role="button" tabindex="0" aria-label="上の栓"><circle cx="416" cy="113" r="15" fill="#815e43" stroke="#e2be72" stroke-width="3"/><circle cx="416" cy="113" r="54" class="largeTap" fill="transparent" pointer-events="all"/></g>
-<g id="ventLow5" role="button" tabindex="0" aria-label="下の栓"><circle cx="416" cy="292.3" r="15" fill="#815e43" stroke="#e2be72" stroke-width="3"/><circle cx="416" cy="292.3" r="54" class="largeTap" fill="transparent" pointer-events="all"/></g>
-<path d="M449 314h86v28" fill="none" stroke="#543f2f" stroke-width="24"/>
-<path d="M449 314h86v28" fill="none" stroke="url(#bronze5)" stroke-width="14"/>
-<g id="valve5" role="button" tabindex="0" aria-label="出口のハンドル"><circle cx="480" cy="313" r="19" fill="#69453f" stroke="#eac68c" stroke-width="3"/><path d="M470 313h20m-10-10v20" stroke="#f4cd85" stroke-width="3"/><circle cx="480" cy="313" r="54" class="largeTap" fill="transparent" pointer-events="all"/></g>
+<g id="ventHigh5" role="button" tabindex="0" aria-label="上の栓"><circle cx="416" cy="113" r="19" class="plugSeat5"/><circle cx="416" cy="113" r="13" class="plugCore5"/><path d="M410 113h12" class="plugSlot5"/><circle cx="416" cy="113" r="54" class="largeTap" fill="transparent" pointer-events="all"/></g>
+<g id="ventLow5" role="button" tabindex="0" aria-label="下の栓"><circle cx="323" cy="292.3" r="19" class="plugSeat5"/><circle cx="323" cy="292.3" r="13" class="plugCore5"/><path d="M317 292.3h12" class="plugSlot5"/><circle cx="323" cy="292.3" r="54" class="largeTap" fill="transparent" pointer-events="all"/></g>
+<path d="M440 336h90q8 0 8 7v5" fill="none" stroke="#4c3b2b" stroke-width="22"/>
+<path d="M440 336h90q8 0 8 7v5" fill="none" stroke="url(#bronze5)" stroke-width="14"/>
+<path d="M447 331h81q10 0 12 7" fill="none" stroke="#d4c88e" stroke-opacity=".65" stroke-width="2"/>
+<g id="valve5" role="button" tabindex="0" aria-label="出口のハンドル"><circle cx="482" cy="336" r="21" fill="#69453f" stroke="#eac68c" stroke-width="3"/><path id="wheel5" d="M469 336h26m-13-13v26" stroke="#f4cd85" stroke-width="4" stroke-linecap="round"/><circle cx="482" cy="336" r="54" class="largeTap" fill="transparent" pointer-events="all"/></g>
 <g id="chute5" role="button" tabindex="0" aria-label="水路の向き"><path d="M502 353h153v18H516Z" fill="#817759" stroke="#ccaf75" stroke-width="4"/><path d="M516 355h131" stroke="#ded2a0" stroke-width="3"/><rect x="531" y="318" width="122" height="111" class="largeTap" fill="transparent" pointer-events="all"/></g>
 <path d="M650 339h159l-13 70H662Z" fill="#18343d" stroke="#af9d70" stroke-width="5"/>
 <path id="poolWater5" d="" fill="url(#pool5)" stroke="#a1dad8" stroke-width="3"/>
 <g id="gate5"><path d="M683 339V198q45-67 91 0v141" fill="#344a43" stroke="#c3a674" stroke-width="5"/><path d="M708 329v-116m19-20v136m19-116v116" stroke="#b19060" stroke-width="3"/></g>
-<path id="flow5" d="" fill="none" stroke="#99e2ea" stroke-width="9" stroke-linecap="round"/>
-<g id="bubbles5" class="bubbles" hidden><circle cx="535" cy="335" r="4"/><circle cx="510" cy="315" r="5"/><circle cx="459" cy="313" r="3"/></g>
-<path id="inlet5" d="M481 99q-27-9-63 12M460 93l-4 12m-19-11-3 13" fill="none" stroke="#faf0ba" stroke-width="2" stroke-dasharray="4 5" hidden/>
+<g class="waterFX5" fill="none" stroke-linecap="round" aria-hidden="true">
+ <path id="flowBody5" d="" stroke="#65bfd2" stroke-opacity=".53" stroke-width="11"/>
+ <path id="flow5" d="" stroke="#c6faf1" stroke-width="6"/>
+ <path id="sideFlow5" d="" stroke="#9edfeb" stroke-width="6"/>
+</g>
+<g id="bubbles5" class="bubbles" aria-hidden="true" hidden><circle cx="533" cy="347" r="4"/><circle cx="512" cy="336" r="5"/><circle cx="468" cy="336" r="3"/><circle cx="436" cy="325" r="5"/></g>
+<path id="inlet5" class="airTrace5" d="M477 99q-27-9-61 14m7-11-7 11 12-1" fill="none" hidden/>
+<path id="lowInlet5" class="airTrace5" d="M375 278q-25-4-52 14m8-11-8 11 13-2" fill="none" hidden/>
 </svg><figure class="reservoirActor companion" data-companion="idle"><img src="assets/tyranon-idle.webp" alt=""><span class="pose" aria-hidden="true"></span></figure></section>
 <div class="controls">
  <div class="ventChoices" role="group" aria-label="空気を入れる口"><button id="sealed" aria-pressed="true">両方閉じる</button><button id="low" aria-pressed="false">下の栓</button><button id="high" aria-pressed="false">上の栓</button></div>

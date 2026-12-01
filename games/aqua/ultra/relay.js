@@ -13,7 +13,7 @@ function paint(){
  const m=M.compress({rear,seal:s.seal,front:s.front}),x=209+rear*116;
  scene.dataset.pocket=String(m.pocket);
  knob.setAttribute('transform',`translate(${x-209} 0)`);knob.setAttribute('aria-valuenow',String(Math.round(rear*100)));
- $('sealedSpace').setAttribute('d',s.front&&s.seal&&!running?`M${x+20} 191H355v58H${x+20}Z`:'');
+ $('sealedSpace').setAttribute('d',s.front&&s.seal&&!running&&mark.x===373?`M${x+20} 191H355v58H${x+20}Z`:'');
  $('frontMarker').toggleAttribute('hidden',!s.front);$('frontMarker').setAttribute('transform',`translate(${mark.x} ${mark.y})`);
  $('gateValve').setAttribute('aria-pressed',String(s.seal));
  $('gateValve').setAttribute('aria-label',s.seal?'空気の口を開ける':'空気の口を閉じる');
