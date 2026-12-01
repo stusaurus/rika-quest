@@ -122,17 +122,27 @@ main.closeup #experiment,main.closeup #bench{padding:0;background:none;border:0;
 }
 
 #bench .benchRoutes{justify-content:flex-end}
-#bench .spareVessel{
+#bench #benchRestore{
  position:absolute;right:clamp(10px,11%,100px);bottom:clamp(47px,12%,71px);z-index:5;
- display:grid;place-items:center;gap:0;min-width:56px;min-height:52px;padding:0 3px 3px;
- border:0;background:none;color:#f6e9b6;font-size:clamp(.69rem,1.65vw,.9rem);
- touch-action:none;cursor:grab;user-select:none;
+ display:grid;place-items:center;gap:0;min-width:58px;min-height:54px;padding:0 4px 1px;
+ border:0;background:transparent;box-shadow:none;color:#fae0ae;font-size:clamp(.69rem,1.65vw,.82rem);
+ touch-action:none;cursor:grab;user-select:none;text-shadow:0 1px 1px #21150c
 }
-#bench .spareGlass{display:block;width:clamp(38px,8vw,68px);height:auto;filter:drop-shadow(0 4px 8px #100f0994);pointer-events:none}
-#bench .spareVessel span{padding:2px 5px;border:1px solid #c9ad7088;border-radius:5px;background:#1f2823eb;pointer-events:none}
-#bench.swapping .spareVessel{z-index:8;cursor:grabbing}
-#bench.swapping .benchCup{filter:drop-shadow(0 0 8px #f7dda58a)}
-@media(max-width:440px){#bench .spareVessel{right:8px;bottom:54px}}
+#bench #benchRestore:focus-visible{outline:2px solid #fae3b1;outline-offset:1px}
+#bench .spareGlass{display:block;width:clamp(43px,8vw,62px);height:auto;filter:drop-shadow(0 3px 3px #2f1c168f);pointer-events:none}
+#bench #benchRestore span{
+ padding:2px 6px 1px;border:1px solid #ad7847;border-radius:4px;background:linear-gradient(#825630,#4d3123);
+ box-shadow:inset 0 1px #e4b87a77,0 2px 3px #2b1b13ac;pointer-events:none
+}
+#bench.swapping #benchRestore{cursor:grabbing}
+#bench.swapping .spareGlass{opacity:.22}
+#bench #spareCarryGlass{
+ position:absolute;z-index:12;left:var(--carry-x);top:var(--carry-y);width:var(--carry-w);height:auto;
+ transform:translate(-50%,-50%);overflow:visible;pointer-events:none;filter:drop-shadow(0 4px 5px #140e0988)
+}
+#bench #spareCarryGlass[hidden]{display:none}
+#bench[data-spare-fit=true] .benchCup{filter:drop-shadow(0 0 7px #f7dda579)}
+@media(max-width:440px){#bench #benchRestore{right:8px;bottom:54px}}
 
 /* Shared room axis: west lanterns belong to the workshop, east reflections to water. */
 main.closeup .mission{

@@ -150,13 +150,16 @@
   <button class="socket grip" id="socket-grip" data-socket="grip" aria-label="取っ手を取りつける場所">取っ手</button>
   <button id="benchRestore" class="spareVessel" type="button" aria-label="予備のコップに替える">
    <svg viewBox="0 0 55 61" class="spareGlass" aria-hidden="true">
+    <g id="spareGlassArt">
     <defs><linearGradient id="spareGlassFill"><stop stop-color="#76ae9b" stop-opacity=".67"/><stop offset=".20" stop-color="#e7fff1" stop-opacity=".70"/><stop offset=".43" stop-color="#9df1dc" stop-opacity=".20"/><stop offset=".77" stop-color="#ffd897" stop-opacity=".30"/><stop offset="1" stop-color="#eafff1" stop-opacity=".76"/></linearGradient></defs>
     <ellipse cx="27.5" cy="55" rx="21" ry="4" fill="#1c1610" opacity=".78"/>
     <path d="M10 13 14 49q13 8 27 0l4-36Z" fill="url(#spareGlassFill)" stroke="#e2f5de" stroke-width="1.7"/>
     <ellipse cx="27.5" cy="13" rx="17.5" ry="6" fill="#577468" fill-opacity=".63" stroke="#dff7e6" stroke-width="1.35"/>
     <path d="m15 19 3 24m22-25-2 15M18 48q9 5 18 0M18 13q8 3 16 0" fill="none" stroke="#edffea" stroke-opacity=".76" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
    </svg><span>予備のコップ</span>
   </button>
+  <svg id="spareCarryGlass" viewBox="0 0 55 61" hidden aria-hidden="true" focusable="false"><use href="#spareGlassArt"></use></svg>
   <div class="sceneRoutes benchRoutes"><button id="fromBench" class="scenePlaque"><span aria-hidden="true">≋</span> 水辺へ</button></div>
  </div>
  </section>

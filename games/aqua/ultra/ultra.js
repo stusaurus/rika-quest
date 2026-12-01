@@ -125,7 +125,7 @@ document.addEventListener('keydown',e=>{
 function panel(n,show){
  $(n).hidden=!show;
  if(n==='experiment'&&!show){stopTide(true);closeBell(false);if($('notebook').dataset.compare){panel('notebook',false);notebookMode('');}}
- if(n==='bench'&&!show){partDrag=null;hideCarry();delete $('bench').dataset.drag;delete $('bench').dataset.seat;}
+ if(n==='bench'&&!show){partDrag=null;hideCarry();clearSwap();delete $('bench').dataset.drag;delete $('bench').dataset.seat;}
  if(n==='experiment'||n==='bench'){
   const room=!$('experiment').hidden?'water':!$('bench').hidden?'workshop':'hall';
   stage.classList.toggle('closeup',room!=='hall');stage.dataset.room=room;
@@ -298,39 +298,50 @@ function attach(place){
 
 }
 $('socket-port').onclick=()=>attach('port');$('socket-grip').onclick=()=>attach('grip');
-const spareVessel=$('benchRestore');
+const spareVessel=$('benchRestore'),spareArt=spareVessel.querySelector('.spareGlass'),carriedGlass=$('spareCarryGlass');
 let swapDrag=null,skipSpareClick=false;
 function swapVessel(){
  st.fit='plain';st.handle=false;chosen=null;save();benchDraw();benchPose('delight');cue('metal');
  benchHint('予備のコップを台に置いた。穴は見当たらない。');
- if(!reduced.matches)$('benchVessel').animate([{opacity:.45},{opacity:1}],{duration:280});
+ if(!reduced.matches)$('benchVessel').animate([{opacity:.64,transform:'translateY(-3px)'},{opacity:1,transform:'none'}],{duration:210,easing:'ease-out'});
 }
 spareVessel.onclick=e=>{
  if(skipSpareClick&&e.detail!==0){skipSpareClick=false;return;}
  swapVessel();
 };
+function glassCenter(e,x){return [e.clientX+x.offX,e.clientY+x.offY];}
+function onBenchGlass(x,y){
+ const b=$('benchVessel').getBoundingClientRect(),u=(x-b.left)/b.width,v=(y-b.top)/b.height;
+ return u>=.22&&u<=.80&&v>=.23&&v<=.88;
+}
 spareVessel.onpointerdown=e=>{
  if(e.button!==0||swapDrag||partDrag)return;
+ const a=spareArt.getBoundingClientRect();
  skipSpareClick=false;
- swapDrag={id:e.pointerId,x:e.clientX,y:e.clientY,active:false};spareVessel.setPointerCapture(e.pointerId);
+ swapDrag={id:e.pointerId,x:e.clientX,y:e.clientY,offX:a.x+a.width/2-e.clientX,offY:a.y+a.height/2-e.clientY,width:a.width,active:false};
+ spareVessel.setPointerCapture(e.pointerId);
 };
 spareVessel.onpointermove=e=>{
  if(e.pointerId!==swapDrag?.id)return;
  const dx=e.clientX-swapDrag.x,dy=e.clientY-swapDrag.y;
  swapDrag.active||=Math.hypot(dx,dy)>10;
  if(!swapDrag.active)return;
- $('bench').classList.add('swapping');spareVessel.style.transform='translate('+dx+'px,'+dy+'px)';
+ const [x,y]=glassCenter(e,swapDrag),b=benchScene.getBoundingClientRect();
+ $('bench').classList.add('swapping');$('bench').dataset.spareFit=String(onBenchGlass(x,y));
+ carriedGlass.style.setProperty('--carry-x',x-b.left-benchScene.clientLeft+'px');
+ carriedGlass.style.setProperty('--carry-y',y-b.top-benchScene.clientTop+'px');
+ carriedGlass.style.setProperty('--carry-w',swapDrag.width+'px');
+ carriedGlass.removeAttribute('hidden');
 };
 function clearSwap(){
- swapDrag=null;spareVessel.style.transform='';$('bench').classList.remove('swapping');
+ swapDrag=null;carriedGlass.setAttribute('hidden','');$('bench').classList.remove('swapping');delete $('bench').dataset.spareFit;
 }
 spareVessel.onpointerup=e=>{
  if(e.pointerId!==swapDrag?.id)return;
- const active=swapDrag.active;clearSwap();if(!active)return;
+ const active=swapDrag.active||Math.hypot(e.clientX-swapDrag.x,e.clientY-swapDrag.y)>10,[x,y]=glassCenter(e,swapDrag);
+ clearSwap();if(!active)return;
  skipSpareClick=true;
- const b=$('benchVessel').getBoundingClientRect();
- const u=(e.clientX-b.left)/b.width,v=(e.clientY-b.top)/b.height;
- if(u>=.22&&u<=.80&&v>=.23&&v<=.88)swapVessel();
+ if(onBenchGlass(x,y))swapVessel();
  else benchHint('ガラスのコップを、作業台の真ん中に運んでみよう。');
 };
 for(const kind of ['pointercancel','lostpointercapture'])spareVessel.addEventListener(kind,e=>{

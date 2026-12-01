@@ -452,19 +452,35 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   if(width<=834){
    await scoutBeforeWater({briefVisit:true,persist:!offline});await shot('before-water-search');await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
    await click('workshop');const spare=p.locator('#benchRestore'),vessel=p.locator('#benchVessel');
-   await spare.waitFor();const a=await spare.boundingBox(),b=await vessel.boundingBox();
+   await spare.waitFor();
+   const art=spare.locator('.spareGlass'),badge=spare.locator('span'),hold=p.locator('#spareCarryGlass'),bench=p.locator('#bench');
+   const source=await art.boundingBox(),base=await badge.boundingBox(),a=await spare.boundingBox(),b=await vessel.boundingBox();
    A.ok(a.width>=44&&a.height>=44);
-   const sx=a.x+a.width/2,sy=a.y+a.height*.42,ex=b.x+b.width*.5,ey=b.y+b.height*.58;
-   async function dragSpare(x,y){
+   const sx=source.x+source.width/2+9,sy=source.y+source.height/2,ex=b.x+b.width*.5,ey=b.y+b.height*.58;
+   async function dragSpare(x,y,fits,stop='up'){
+    const before=await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra1.v1'));
     if(touch){
      await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:sx,y:sy}]});
      for(let i=1;i<=16;i++)await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:sx+(x-sx)*i/16,y:sy+(y-sy)*i/16}]});
-     await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-    }else{await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.move(x,y,{steps:16});await p.mouse.up();}
+    }else{await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.move(x,y,{steps:16});}
+    A.deepEqual(await badge.boundingBox(),base,'the wooden badge stays on the worktop');
+    A.deepEqual(await art.boundingBox(),source,'the source slot does not jump');
+    const moved=await hold.boundingBox();
+    A.ok(Math.abs(moved.x+moved.width/2-(x-9))<1.5&&Math.abs(moved.y+moved.height/2-y)<1.5);
+    A.equal(await hold.locator('use').getAttribute('href'),'#spareGlassArt');
+    A.equal(await bench.getAttribute('data-spare-fit'),String(fits));
+    A.equal(await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra1.v1')),before,'touch preview must not save');
+    if(fits&&stop==='up'&&!offline&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'spare-glass-carried-'+width+'.png'),animations:'disabled'});
+    if(touch)await touch.send('Input.dispatchTouchEvent',{type:stop==='cancel'?'touchCancel':'touchEnd',touchPoints:[]});
+    else await p.mouse.up();
+    A.equal(await hold.isVisible(),false);
+    A.equal(await bench.getAttribute('data-spare-fit'),null);
+    if(!fits||stop==='cancel')A.equal(await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra1.v1')),before);
    }
-   await dragSpare(a.x+a.width/2,a.y+a.height+20);
+   await dragSpare(a.x+a.width/2,a.y+a.height+20,false);
    A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
-   if(offline)await click('benchRestore');else await dragSpare(ex,ey);
+   if(touch)await dragSpare(ex,ey,true,'cancel');
+   if(offline)await click('benchRestore');else await dragSpare(ex,ey,true);
    A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'plain');
    await shot('bench-spare-replacement');
    await click('fromBench');
