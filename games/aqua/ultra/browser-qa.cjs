@@ -972,6 +972,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await click('backWorkshop');await p.locator('[data-part=handle]').click();await click('socket-grip');
    await click('fromBench');await p.locator('#experiment').waitFor();
    A.equal(await p.locator('#handleVisual').isVisible(),true);
+   A.equal(await p.locator('#bellEntry').isVisible(),false,'fitting a handle is not yet an observation');
    await drag([174,145],[343,253]);
    const contact=p.locator('#paperContact'),mark=p.locator('#paperContactEdge');
    A.equal(await contact.isVisible(),true,'water-contact area should show');
@@ -1006,6 +1007,28 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
     return Math.hypot(m.e-c.e,m.f-c.f+56)<.2;
    }),'static marker must be attached to the actual port on the parked cup');
    if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'handle-only-wet-'+width+'.png'),animations:'disabled'});
+   const earlyBell=p.locator('#bellEntry');
+   A.equal(await earlyBell.isVisible(),true,'the failed handle suggests another device to investigate');
+   A.equal(await p.locator('#sceneWaterGate').isVisible(),false);
+   const savedPose=await p.locator('#cup').getAttribute('transform');
+   const beforeBell=await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')));
+   if(width===390)await earlyBell.tap();else await earlyBell.click();
+   A.equal(await p.locator('#bellTrial').isVisible(),true);
+   A.equal(await p.locator('#bellNext').isVisible(),false,'the investigation cannot bypass dry delivery');
+   const nearBell=p.locator('#bellTrial'),priorLevel=Number(await nearBell.getAttribute('data-waterline'));
+   await p.locator('[data-bell-predict=same]').click();await click('bellValve');
+   await nearBell.locator('#bellFormerCaption').waitFor();
+   A.ok(Number(await nearBell.getAttribute('data-waterline'))<priorLevel,'water rises at the same submerged depth');
+   A.match(await p.locator('#bellOutcome').textContent(),/予想：そのまま.*泡.*水が上がった/);
+   A.equal(await p.locator('#bellNext').isVisible(),false);
+   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'early-bell-transfer-'+width+'.png'),animations:'disabled'});
+   await click('bellClose');
+   A.equal(await p.locator('#cup').getAttribute('transform'),savedPose);
+   A.equal(await tank.getAttribute('data-wet'),'true','return to the same wet article without changing the result');
+   const afterBell=await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')));
+   A.deepEqual({...afterBell,seen:afterBell.seen.filter(x=>x!=='bell')},beforeBell);
+   A.ok(afterBell.seen.includes('bell'));A.equal(afterBell.won,false);
+ 
    await drag([343,301],[386,301]);
    A.equal(await trace.isVisible(),false,'old port witness must not follow a later motion without new observed loss');
    await click('backWorkshop');await p.locator('[data-part=plug]').click();await click('socket-port');

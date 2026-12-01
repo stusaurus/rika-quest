@@ -344,6 +344,8 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
  display:inline-flex;align-items:center;min-height:44px;font-size:.77rem;padding:5px 9px;
  border:1px solid #a98e63;border-radius:5px;background:#15343a;color:#f2dda6;text-decoration:none
 }
+/* The bell is investigable before the next chamber unlocks. */
+#bellTrial #bellNext[hidden]{display:none!important}
 .bellHead a:hover,.bellHead a:focus-visible{outline:1px solid #ebcd8a}
 .bellHead,.bellPredict{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
 .bellHead h3{font-size:.9rem;margin:0}
@@ -423,10 +425,10 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 .bellEntryDevice svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 3px 3px #0f2827);transform-origin:center 70%;transition:transform .22s ease-out,filter .22s ease-out}
 .bellEntryDevice:focus-visible{outline:2px solid #ffecac;outline-offset:2px}
 .bellEntryDevice:is(:hover,:focus-visible) svg{transform:translateY(-2px) scale(1.045);filter:drop-shadow(0 0 8px #deff9570)}
-#experiment.restored .bellEntryAureole{animation:bell-available 1.15s ease-in-out alternate 4 both}
+#experiment .bellEntryDevice:not([hidden]) .bellEntryAureole{animation:bell-available 1.15s ease-in-out alternate 4 both}
 @keyframes bell-available{from{opacity:.32}to{opacity:1}}
 @media(max-width:650px){#experiment button.bellEntryDevice{top:20%;right:16%}}
-@media(prefers-reduced-motion:reduce){#experiment.restored .bellEntryAureole{animation:none}.bellEntryDevice svg{transition:none}}
+@media(prefers-reduced-motion:reduce){#experiment .bellEntryDevice:not([hidden]) .bellEntryAureole{animation:none}.bellEntryDevice svg{transition:none}}
 .bellEntryLabel{position:absolute;inset:auto 0 5%;font-size:clamp(9.5px,1.35vw,13px);font-weight:800;line-height:1;color:#fff1b9;letter-spacing:0;text-shadow:0 1px 2px #071e1f;white-space:nowrap;pointer-events:none}
 /* A distinct short leash behind the bell ties it to the visible beam,
    not to the manuscript carriage at the dock. */
@@ -521,3 +523,4 @@ main:not(.closeup) .mission #task{color:#d8ebdd;line-height:1.42}
  text-underline-offset:.2em;font-size:.85em;padding-inline:10px;
 }
 #experiment #runeReward .questExit:focus-visible{outline:2px solid #f9df94}
+

@@ -14,6 +14,11 @@ st.trials=st.trials.filter(t=>t&&['dry','wet'].includes(t.kind)&&Number.isFinite
 // Keep workshops available to older saves that already found a tool or observed water ingress.
 const haveTools=()=>st.parts.some(k=>k!=='cup');
 const canSearch=()=>st.searched===true||st.introWet===true||haveTools()||st.won;
+// Let a real handle-only failure lead to investigation, not to a recipe.
+const canObserveBell=()=>st.won||haveTools()&&(
+ st.handle===true&&st.fit==='open'&&r.wet||
+ st.trials.some(t=>t.kind==='wet'&&t.fit==='open'&&t.handle===true)
+);
 st.introWet=st.introWet===true||st.seen.includes('escape')||st.trials.some(t=>t.kind==='wet');
 
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
@@ -68,7 +73,8 @@ function display(){
  $('tank').dataset.target=String(!st.won);
  $('dockRunes').toggleAttribute('hidden',!st.won);
  $('runeReward').hidden=!st.won;
- $('bellEntry').hidden=!st.won;
+ $('bellEntry').hidden=!canObserveBell();
+ $('bellNext').hidden=!st.won;
  $('sceneWaterGate').hidden=!st.won;
  $('nextCistern').hidden=!st.won;
  $('world').classList.toggle('restored',st.won);$('experiment').classList.toggle('restored',st.won);
@@ -971,7 +977,7 @@ function closeBell(focus=true){
  if(focus)$('bellEntry').focus({preventScroll:true});
 }
 $('bellEntry').onclick=()=>{
- if(!st.won)return;
+ if(!canObserveBell()||$('experiment').hidden||drag||tide)return;
  if(!$('bellTrial').hidden){closeBell();return;}
  resetBell();$('bellTrial').hidden=false;$('experiment').classList.add('bellOpen');$('bellEntry').setAttribute('aria-expanded','true');
  $('bellTitle').setAttribute('tabindex','-1');$('bellTitle').focus({preventScroll:true});
@@ -980,7 +986,7 @@ $('bellEntry').onclick=()=>{
 $('bellClose').onclick=()=>closeBell();
 for(const b of bellButtons)b.onclick=()=>{if(!bellOpened&&!bellLift){bellPrediction=b.dataset.bellPredict;drawBell();}};
 $('bellValve').onclick=()=>{
- if(!st.won||bellOpened||bellLift||$('bellTrial').hidden)return;
+ if(!canObserveBell()||bellOpened||bellLift||$('bellTrial').hidden)return;
  const scene=$('bellTrial'),water0=bellLevel(false),water1=bellLevel(true),seq=++bellSequence;
  $('bellFormerLevel').setAttribute('transform','translate(0 '+water0+')');
  // This witness is a rise indicator beside the bell, not a second water
