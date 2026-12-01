@@ -36,11 +36,18 @@ body{background:radial-gradient(ellipse at 35% 0,#284a44,#0a242c 76%);min-height
 [hidden]{display:none!important}
 #valve5,#ventHigh5,#ventLow5,#chute5{cursor:pointer;outline:none}
 #reservoir [tabindex]:focus-visible .largeTap{stroke:#fff2b0;stroke-width:4}
-#gate5,#chute5{transition:transform .7s ease}
+#gate5,#chuteTrack5{transition:transform .65s ease}
 #gate5{transform-origin:center}
-html[data-reservoir-won=true] #gate5{transform:translateY(-87px);opacity:.35}
-#chute5{transform-origin:525px 359px;transform:rotate(22deg)}
-html[data-reservoir-linked=true] #chute5{transform:none}
+html[data-reservoir-won=true] #gate5{transform:translateY(-154px)}
+#gateGlow5{opacity:0;transition:opacity .6s ease}
+#gateSteps5{transition:opacity .6s ease}
+.gateLamp5{fill:#3c5753;stroke:#caba86;stroke-width:2}
+html[data-reservoir-won=true] #gateGlow5,html[data-reservoir-won=true] #gateSteps5{opacity:1}
+html[data-reservoir-won=true] .gateLamp5{fill:#ffe6a2;filter:drop-shadow(0 0 4px #f7d383)}
+#gateExit5:hover circle,#gateExit5:focus-visible circle{fill:#576146;stroke-width:5}
+@media(prefers-reduced-motion:reduce){#gateGlow5,#gateSteps5{transition:none}}
+#chuteTrack5{transform-origin:539px 369px;transform:rotate(22deg)}
+html[data-reservoir-linked=true] #chuteTrack5{transform:none}
 .bubbles{fill:transparent;stroke:#b7f3ed;stroke-width:2;animation:glug .42s ease-out both}
 @keyframes glug{to{transform:translate(-9px,-9px);opacity:.25}}
 #flow5{stroke-dasharray:5 9;animation:pour .45s linear infinite}
@@ -49,7 +56,7 @@ html[data-reservoir-linked=true] #chute5{transform:none}
 .ventChoices{display:flex;gap:4px}.controls button[aria-pressed=true]{border-color:#dcb977;color:#ffe7a6;background:#355349}
 #reservoirReset{margin-left:auto}
 @media(max-width:530px){.controls button{font-size:.78rem;padding-inline:7px}}
-@media(prefers-reduced-motion:reduce){.bubbles,#flow5{animation:none}#gate5,#chute5{transition:none}}
+@media(prefers-reduced-motion:reduce){.bubbles,#flow5{animation:none}#gate5,#chuteTrack5{transition:none}}
 
 .plugSeat5{fill:#3b554d;stroke:#e5bf76;stroke-width:3}
 .plugCore5{fill:url(#plug5);stroke:#f3cf90;stroke-width:1.5}

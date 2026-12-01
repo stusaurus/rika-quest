@@ -8,6 +8,10 @@
  <linearGradient id="glass5" x2="1" y2="1"><stop stop-color="#defff0" stop-opacity=".23"/><stop offset=".53" stop-color="#386b6e" stop-opacity=".02"/><stop offset="1" stop-color="#b1edde" stop-opacity=".16"/></linearGradient>
  <radialGradient id="plug5"><stop stop-color="#d5a866"/><stop offset="1" stop-color="#654a35"/></radialGradient>
  <clipPath id="tankClip5"><rect x="142" y="99" width="298" height="245" rx="22"/></clipPath>
+ <linearGradient id="doorMetal5" x2="1" y2=".7"><stop stop-color="#26474d"/><stop offset=".48" stop-color="#688a7b"/><stop offset="1" stop-color="#243c3d"/></linearGradient>
+ <radialGradient id="doorWarm5"><stop stop-color="#fff1a8" stop-opacity=".9"/><stop offset=".56" stop-color="#d7af6c" stop-opacity=".48"/><stop offset="1" stop-color="#977b4b" stop-opacity="0"/></radialGradient>
+ <clipPath id="archCut5"><path d="M691 339V202Q727 145 764 202V339Z"/></clipPath>
+ <clipPath id="basinClip5"><path d="M651 339H809L796 409H662Z"/></clipPath>
 </defs>
 <path d="M155 370h266l18 25H137Zm30 23h12v41h-23Zm199 0h13l9 41h-25Z" fill="url(#bronze5)" stroke="#4c5242" stroke-width="4"/>
 <path d="M157 356h271l22-11v27H131v-16Z" fill="url(#bronze5)" stroke="#b6a175" stroke-width="4"/>
@@ -25,10 +29,35 @@
 <path d="M440 336h90q8 0 8 7v5" fill="none" stroke="url(#bronze5)" stroke-width="14"/>
 <path d="M447 331h81q10 0 12 7" fill="none" stroke="#d4c88e" stroke-opacity=".65" stroke-width="2"/>
 <g id="valve5" role="button" tabindex="0" aria-label="出口のハンドル"><circle cx="482" cy="336" r="21" fill="#69453f" stroke="#eac68c" stroke-width="3"/><path id="wheel5" d="M469 336h26m-13-13v26" stroke="#f4cd85" stroke-width="4" stroke-linecap="round"/><circle cx="482" cy="336" r="54" class="largeTap" fill="transparent" pointer-events="all"/></g>
-<g id="chute5" role="button" tabindex="0" aria-label="水路の向き"><path d="M502 353h153v18H516Z" fill="#817759" stroke="#ccaf75" stroke-width="4"/><path d="M516 355h131" stroke="#ded2a0" stroke-width="3"/><rect x="531" y="318" width="122" height="111" class="largeTap" fill="transparent" pointer-events="all"/></g>
-<path d="M650 339h159l-13 70H662Z" fill="#18343d" stroke="#af9d70" stroke-width="5"/>
-<path id="poolWater5" d="" fill="url(#pool5)" stroke="#a1dad8" stroke-width="3"/>
-<g id="gate5"><path d="M683 339V198q45-67 91 0v141" fill="#344a43" stroke="#c3a674" stroke-width="5"/><path d="M708 329v-116m19-20v136m19-116v116" stroke="#b19060" stroke-width="3"/></g>
+<g id="chute5" role="button" tabindex="0" aria-label="水路をつなぐ" aria-pressed="false">
+ <path d="M525 362v32h30v-32" fill="#765e47" stroke="#42392d" stroke-width="4"/><circle cx="539" cy="371" r="7" fill="#c6a06c" stroke="#614b36" stroke-width="3"/>
+ <g id="chuteTrack5"><path d="M519 353h152l-9 18H532Z" fill="url(#bronze5)" stroke="#ccaf75" stroke-width="4"/><path d="M527 355h145" stroke="#ded2a0" stroke-width="3"/><path d="M535 367h113" stroke="#172d37" stroke-opacity=".65" stroke-width="2"/></g>
+ <rect x="537" y="337" width="115" height="105" rx="16" class="largeTap" fill="transparent" pointer-events="all"/>
+</g>
+<g id="arch5" aria-hidden="true" pointer-events="none">
+ <path d="M677 341V196q50-77 101 0v145" fill="#1c3034" stroke="#a18f64" stroke-width="10"/>
+ <g clip-path="url(#archCut5)">
+  <path id="passage5" d="M685 340V191h87v149" fill="#102a33"/>
+  <ellipse id="gateGlow5" cx="727" cy="269" rx="49" ry="80" fill="url(#doorWarm5)"/>
+  <path id="gateSteps5" d="M691 333h74m-69-16h64m-59-15h54m-49-13h44" stroke="#a98e5f" stroke-width="3" opacity="0"/>
+  <g id="gate5">
+   <path d="M687 345V199q41-68 81 0v146Z" fill="url(#doorMetal5)" stroke="#c6a876" stroke-width="4"/>
+   <path d="M703 337V211m13 126V194m12 143V188m12 149V194m13 143V211" stroke="#b39262" stroke-width="4"/>
+   <path d="M687 257h83m-83 61h83" fill="none" stroke="#725d42" stroke-width="9"/>
+   <path d="M687 255h83m-83 61h83" fill="none" stroke="#d9c391" stroke-width="2"/>
+   <circle cx="728" cy="257" r="10" fill="#445749" stroke="#d0af75" stroke-width="3"/>
+  </g>
+ </g>
+ <path d="M675 341V197q53-80 106 0v144M685 335V201q42-67 86 0v134" fill="none" stroke="#d0bc88" stroke-width="3"/>
+ <circle cx="677" cy="296" r="6" class="gateLamp5"/><circle cx="779" cy="296" r="6" class="gateLamp5"/>
+</g>
+<path d="M650 339h159l-13 70H662Z" fill="#18343d" stroke="#af9d70" stroke-width="5" pointer-events="none"/>
+<path id="poolWater5" clip-path="url(#basinClip5)" d="" fill="url(#pool5)" stroke="#a1dad8" stroke-width="3" pointer-events="none"/>
+<a id="gateExit5" href="mix.html" aria-label="古代の調合室へ進む" tabindex="-1" hidden>
+ <rect x="673" y="215" width="110" height="121" rx="14" fill="transparent" pointer-events="all"/>
+ <circle cx="728" cy="275" r="21" fill="#3b4438" stroke="#fbe2a1" stroke-width="3" pointer-events="none"/>
+ <path d="M718 275h20m-8-8 8 8-8 8" fill="none" stroke="#fff5c3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+</a>
 <g class="waterFX5" fill="none" stroke-linecap="round" aria-hidden="true">
  <path id="flowBody5" d="" stroke="#65bfd2" stroke-opacity=".53" stroke-width="11"/>
  <path id="flow5" d="" stroke="#c6faf1" stroke-width="6"/>

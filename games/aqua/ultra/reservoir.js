@@ -9,7 +9,7 @@ function draw(){
  const y=343-8.45*s.water;
  $('tankWater5').setAttribute('d',s.water?`M142 ${y}q40 -6 75 0t75 0 75 0 73 0V347H142Z`:'');
  const z=405-s.channel*2.1;
- $('poolWater5').setAttribute('d',s.channel?`M657 ${z}H804l-7 ${409-z}H664Z`:'');
+ $('poolWater5').setAttribute('d',s.channel?`M641 ${z}q18 -2 40 0t40 0 40 0 56 0V411H641Z`:'');
  $('basinMeter5').style.width=s.channel/M.MAX*100+'%';
  $('basin5').textContent=s.channel===0?'まだ流れていない':s.channel<M.ENOUGH?'水がたまってきた':'水がとどいた';
  $('basin5').dataset.channel=String(s.channel);
@@ -21,7 +21,7 @@ function draw(){
  $('inlet5').toggleAttribute('hidden',!s.water||!open||vent!=='high'||s.phase==='idle');
  $('lowInlet5').toggleAttribute('hidden',!s.water||!open||vent!=='low'||s.water>=M.vents.low||!['stream','spill'].includes(s.phase));
  let f='';
- if(s.phase==='stream')f='M538 349v11h115q12 2 21 23';
+ if(s.phase==='stream')f=`M538 349v11h115q12 2 21 ${Math.max(4,z+2-362)}`;
  if(s.phase==='spill')f='M538 349v11q30 14 54 56';
 
  for(const id of ['flow5','flowBody5'])$(id).setAttribute('d',s.water?f:'');
@@ -29,11 +29,12 @@ function draw(){
  $('ventHigh5').classList.toggle('ventOpen',vent==='high');$('ventLow5').classList.toggle('ventOpen',vent==='low');
  for(const v of ['sealed','low','high'])$(v).setAttribute('aria-pressed',String(vent===v));
  $('waterRoute').setAttribute('aria-pressed',String(aligned));$('waterRoute').textContent=aligned?'水路をはずす':'水路をつなぐ';
+ $('chute5').setAttribute('aria-pressed',String(aligned));$('chute5').setAttribute('aria-label',aligned?'水路をはずす':'水路をつなぐ');
  $('outlet').setAttribute('aria-pressed',String(open));$('outlet').textContent=s.won?'水がとどいた':open?'出口を閉じる':'出口を開ける';
  for(const id of ['sealed','low','high','waterRoute','outlet','refill'])$(id).disabled=s.won;
  for(const id of ['ventHigh5','ventLow5','valve5','chute5']){const target=$(id);target.setAttribute('aria-disabled',String(s.won));target.setAttribute('tabindex',s.won?'-1':'0');}
  document.documentElement.dataset.reservoirLinked=String(aligned);
- document.documentElement.dataset.reservoirWon=String(s.won);$('reservoirWon').hidden=!s.won;
+ document.documentElement.dataset.reservoirWon=String(s.won);$('reservoirWon').hidden=!s.won;$('gateExit5').toggleAttribute('hidden',!s.won);$('gateExit5').setAttribute('tabindex',s.won?'0':'-1');
 }
 function step(){
  if(!s.water){open=false;clearInterval(job);job=0;draw();return;}
