@@ -868,6 +868,7 @@ function drawBell(){
  $('bellPredict').hidden=bellOpened||bellLift;
  const showEarlier=bellOpened&&!bellLift&&!bellOpening;
  $('bellFormerLevel').toggleAttribute('hidden',!showEarlier);
+ $('bellRiseWitness').toggleAttribute('hidden',!showEarlier);
  $('bellFormerCaption').hidden=!showEarlier;
  for(const b of bellButtons)b.setAttribute('aria-pressed',String(bellPrediction===b.dataset.bellPredict));
 }
@@ -930,6 +931,10 @@ $('bellValve').onclick=()=>{
  if(!st.won||bellOpened||bellLift||$('bellTrial').hidden)return;
  const scene=$('bellTrial'),water0=bellLevel(false),water1=bellLevel(true),seq=++bellSequence;
  $('bellFormerLevel').setAttribute('transform','translate(0 '+water0+')');
+ // This witness is a rise indicator beside the bell, not a second water
+ // surface. The inside is filled to its crown, below the outside surface.
+ const arrow=`M344 ${water0}h13V${water1}m-6 7 6-7 6 7`;
+ $('bellRiseArrow').setAttribute('d',arrow);$('bellRiseShadow').setAttribute('d',arrow);
  const note=bellPrediction?({'up':'予想：上がる。','same':'予想：そのまま。','down':'予想：下がる。'})[bellPrediction]+'　':'';
  const valveFocused=document.activeElement===$('bellValve');
  const bubbles=$('bellBubbles'),ring=$('bellVentRipples');
@@ -940,7 +945,7 @@ $('bellValve').onclick=()=>{
  const finish=()=>{
   if(seq!==bellSequence||scene.hidden)return;
   bellOpening=false;scene.dataset.phase='vented';drawBell();
-  $('bellOutcome').textContent=note+'観察：上から空気の泡が出て、中の水が上がった。';
+  $('bellOutcome').textContent=note+'観察：上から空気の泡が出て、中の水が上がった。水はベルの上まで入った。';
   st=M.add(st,'bell');display();save();
   if(valveFocused&&(document.activeElement===$('bellValve')||!scene.contains(document.activeElement)))$('bellRestart').focus({preventScroll:true});
  };

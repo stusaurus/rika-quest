@@ -748,6 +748,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await p.locator('#bellFormerLevel').isVisible(),false);
    A.equal(await p.locator('#bellFormerCaption').isVisible(),false);
    const old=Number(await bell.getAttribute('data-waterline'));
+   A.equal(await p.locator('#bellRiseWitness').isVisible(),false);
    A.ok(old>155);
    const guess=bell.locator('[data-bell-predict=same]');
    await guess.click();
@@ -784,6 +785,10 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.ok(ventFrames.some(f=>f.level>full+10&&f.level<old-10&&f.bubble));
    A.ok(ventFrames.some(f=>f.ripple>.35));
    A.ok(ventFrames.every((f,i)=>!f.answer&&(!i||f.level<=ventFrames[i-1].level+.001)));
+   const witness=p.locator('#bellRiseWitness');
+   A.equal(await witness.isVisible(),true);
+   A.equal(await p.locator('#bellRiseArrow').getAttribute('d'),`M344 ${old}h13V${full}m-6 7 6-7 6 7`);
+   A.match(await p.locator('#bellOutcome').textContent(),/ベルの上まで/);
    const previousWater=p.locator('#bellFormerLevel');
    A.equal(await previousWater.isVisible(),true);
    A.ok(Math.abs(await previousWater.evaluate(el=>el.transform.baseVal.getItem(0).matrix.f)-old)<.001,'SVG float transform must agree with the modeled old line');
@@ -805,6 +810,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await p.locator('#bellTrial[data-phase=air]').waitFor();
    A.ok(Number(await bell.getAttribute('data-rim'))<49);
    A.equal(await previousWater.isVisible(),false);
+   A.equal(await witness.isVisible(),false);
    A.equal(await p.locator('#bellFormerCaption').isVisible(),false);
    const exhibit=await p.locator('.bellScene').evaluate(e=>{
     const rim=e.querySelector('#bellCarriage ellipse').getBoundingClientRect();
