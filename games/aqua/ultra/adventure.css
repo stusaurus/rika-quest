@@ -305,13 +305,15 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 .bellHead h3{font-size:.9rem;margin:0}
 .bellScene{position:relative;background:#153536;border:1px solid #947752;margin:5px 0 9px;overflow:hidden}
 .bellScene svg{display:block;width:100%;height:auto}
-#bellValve{
+/* Match only this apparatus, not the global themed chrome: its ID +
+   panel ID outrank the base button selector's :not(#walkSurface). */
+#bellTrial #bellValve{
  position:absolute;box-sizing:border-box;appearance:none;left:50%;top:23.75%;transform:translate(-50%,-50%);
  border-radius:50%;padding:0;width:clamp(46px,6.2%,68px);height:clamp(46px,14.5%,68px);
- border:1px solid #ffe7a955;background:#efc5730b;box-shadow:0 0 12px #f2b9712d;touch-action:manipulation;
+ border:1px solid #ffe7a955;background-color:#efc5730b;background-image:none;box-shadow:0 0 12px #f2b9712d;touch-action:manipulation;
 }
-#bellValve:disabled{visibility:hidden}
-#bellValve:not(:disabled):is(:hover,:active){background:#ffe9a825;box-shadow:0 0 14px #ffe5a068}
+#bellTrial #bellValve:disabled{visibility:hidden}
+#bellTrial #bellValve:not(:disabled):is(:hover,:active){background:#ffe9a825;box-shadow:0 0 14px #ffe5a068}
 #bellSpokes{transition:transform .24s ease-out}
 [data-open=true] #bellSpokes{transform:rotate(39deg)}
 [data-phase]:not([data-phase=ready]) #bellSpokes{transition:none}
@@ -321,7 +323,7 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 .bellPredict button{min-height:44px;padding:5px 9px}
 .bellPredict button[aria-pressed=true]{border-color:#fdeaa8;background:#4c5544}
 #bellOutcome{margin:7px 0;color:#e5d5b3}
-#bellTrial .bellValve:focus-visible{outline:2px solid #ffefab;outline-offset:2px}
+#bellTrial #bellValve:focus-visible{outline:2px solid #ffefab;outline-offset:2px}
 #bellWater{transition:y .52s ease-out}
 #bellLine{transition:transform .52s ease-out}
 [data-phase]:not([data-phase=ready]) :is(#bellWater,#bellLine){transition:none}
