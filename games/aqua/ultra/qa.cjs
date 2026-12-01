@@ -254,3 +254,20 @@ test('dry and wet at different angles cannot pass as a one-variable comparison',
  A.equal(M.repairComparison(textOnly).angle,'unknown');
  A.equal(M.repairComparison(textOnly).controlled,false);
 });
+
+test('a precise retake is not discarded as a duplicate of a near miss',()=>{
+ const add=(state,fit,y,a=0)=>M.trial({...state,fit},M.sim({...M.fresh(),x:343,y,a},fit));
+ const baseline=add(M.init(),'open',301);
+ const first=add(baseline,'tape',301.8);
+ A.equal(first.repair,false);
+ const aligned=add(first,'tape',301);
+ A.equal(aligned.repair,true,'a .8-unit correction must be recorded');
+ A.equal(M.repairComparison(aligned.trials).delta,0);
+ A.equal(add(aligned,'tape',301).trials,aligned.trials,'an identical retake stays deduplicated');
+
+ const twisted=add(baseline,'plug',301,.8);
+ A.equal(twisted.repair,false);
+ const corrected=add(twisted,'plug',301,.35);
+ A.equal(corrected.repair,true,'a .45-degree correction must be recorded');
+ A.equal(M.repairComparison(corrected.trials).angle,'same');
+});

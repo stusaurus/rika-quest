@@ -147,9 +147,11 @@ const AquaUltra=(()=>{
    ['open','tube'].includes(st.fit)&&r.wet&&r.water>full*.75?'wet':null;
   if(!kind)return st;
   const handle=st.handle===true,angle=Math.round(r.a*100)/100;
+  // Deduplicate only effectively identical samples. A small correction
+  // can turn a near miss into a fair pair; never hide it from the notebook.
   const sameSetup=t=>{
-   if(t.kind!==kind||t.fit!==st.fit||(typeof t.handle==='boolean'&&t.handle!==handle)||Math.abs(t.depth-r.y)>1)return false;
-   const prev=measuredAngle(t);return prev===null||Math.abs(prev-angle)<=.5;
+   if(t.kind!==kind||t.fit!==st.fit||(typeof t.handle==='boolean'&&t.handle!==handle)||Math.abs(t.depth-r.y)>.04)return false;
+   const prev=measuredAngle(t);return prev===null||Math.abs(prev-angle)<=.04;
   };
   const trials=(st.trials??[]).filter(t=>!sameSetup(t));
   if((st.trials??[]).some(t=>sameSetup(t)&&t.handle===handle&&Number.isFinite(t.angle)&&validTurnViews([t.view,t.view])))return st;
