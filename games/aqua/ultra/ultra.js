@@ -671,7 +671,8 @@ function lab(record=true,settle=false,observed=undefined){
  if(oldWater===null)older.removeAttribute('transform');
  else older.setAttribute('transform',`translate(${r.x} ${oldWater})`);
  $('firstDrag7').toggleAttribute('hidden',movedCup||st.won||!!drag);
- const searchNow=!st.won&&r.wet&&canSearch()&&!haveTools();
+ // A fresh scroll resets the experiment, not the discovery of the search route.
+ const searchNow=!st.won&&st.introWet===true&&!haveTools();
  // Only mark a witnessed escape from the still-open top hole.
  const openWet=!st.won&&r.wet&&st.fit==='open';
  const leak=$('firstVentTrace');

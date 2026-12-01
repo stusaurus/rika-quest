@@ -184,7 +184,8 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await route.locator('svg.lanternPlaque').count(),1);
    A.equal(await route.getAttribute('aria-label'),'神殿で道具をさがす');
    const plaque=await route.boundingBox();
-   A.ok(plaque.height>=44&&plaque.width>=44);
+   A.ok(plaque.height>=52&&plaque.width>=140);
+   A.ok(await route.locator('span').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=14));
    A.ok(await route.evaluate(el=>{
     const r=el.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===el;
    }));
@@ -237,7 +238,17 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await tank.getAttribute('data-wet'),'false');
    A.equal(await replacement.isVisible(),false);
    A.equal(Number(await p.locator('#count').textContent()),oldNotes);
-   await wetToTools();
+   A.equal(await p.locator('#findTools').isVisible(),true,'changing the scroll never withdraws a destination');
+   A.equal(await p.locator('#leaveWater').isVisible(),false);
+   const safeFirstDrag=await tank.evaluate(e=>{
+    const pt=e.createSVGPoint();pt.x=174;pt.y=145;
+    const p=pt.matrixTransform(e.getScreenCTM());
+    return document.elementFromPoint(p.x,p.y)?.closest('#cup')?.id==='cup';
+   });
+   A.equal(safeFirstDrag,true,'the larger sign never intercepts a fresh cup drag');
+   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'search-after-retry-390.png'),animations:'disabled'});
+   // Continue straight to search without wetting the replacement scroll.
+
   }
   const departure=Number((await p.locator('#actor').evaluate(el=>el.style.getPropertyValue('--at'))).replace('%',''));
   await click('findTools');
