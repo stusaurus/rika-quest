@@ -573,12 +573,19 @@ function lab(record=true,settle=false){
  // The first broken cup and the handle-only attempt both reveal the
  // *observed* escape point. Never invent bubbles or reuse a stale location.
  const handleTrial=!st.won&&r.wet&&st.handle===true&&st.fit==='open';
- const leak=$('firstVentTrace'),ventAround=(searchNow||handleTrial)&&!drag&&!tide&&!fed&&st.fit==='open'&&firstVent&&r.vent&&Math.hypot(firstVent.x-r.vent[0],firstVent.y-r.vent[1])<=16;
+ const leak=$('firstVentTrace');
+ const parked=handleTrial&&firstVent?.settled&&r.vent&&Math.hypot(firstVent.settled[0]-r.vent[0],firstVent.settled[1]-r.vent[1])<=1.25;
+ const nearby=firstVent&&r.vent&&Math.hypot(firstVent.x-r.vent[0],firstVent.y-r.vent[1])<=16;
+ const ventAround=(searchNow||handleTrial)&&!drag&&!tide&&!fed&&st.fit==='open'&&(parked||nearby);
  leak.toggleAttribute('hidden',!ventAround);
  if(ventAround){
-  leak.setAttribute('transform','translate('+firstVent.x+' '+firstVent.y+')');
+  // A static ring labels the same physical port after this completed drag.
+  // The recorded medium remains that of the actual earlier escape.
+  const [x,y]=parked?r.vent:[firstVent.x,firstVent.y];
+  leak.setAttribute('transform','translate('+x+' '+y+')');
   leak.dataset.medium=firstVent.medium;
- }else delete leak.dataset.medium;
+  leak.dataset.witness=parked?'settled-port':'escape-point';
+ }else{delete leak.dataset.medium;delete leak.dataset.witness;}
  $('findTools').hidden=!searchNow||!!drag;
  svg.closest('.labScene').classList.toggle('needsTools',searchNow&&!drag);
  $('leaveWater').hidden=st.won||haveTools()||(searchNow&&!drag);
@@ -591,7 +598,7 @@ function lab(record=true,settle=false){
  svg.dataset.dockReady=String(!!drag&&!st.won&&M.canDeliver(r));
  svg.dataset.dockSeat=String(st.won&&M.canDeliver(r));
  $('dockLight').setAttribute('fill',st.won?'#e8f7b2':'#cfa95b');
- $('observation').textContent=st.won?'古文書が台に届いた。水門が開いた！':r.wet?(turnJustObserved?'同じコップなのに、向きだけで結果が変わった。気づいたことをノートに記録したよ。':handleTrial&&!drag?'取っ手をつけたのに、ぬれた。空気が出た場所を見てみよう。':ventAround?'古文書がぬれた。空気が出た場所はどこだった？':'古文書がぬれた。何がコップの中に入った？'):shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':'コップをつかんで水へ。';
+ $('observation').textContent=st.won?'古文書が台に届いた。水門が開いた！':r.wet?(turnJustObserved?'同じコップなのに、向きだけで結果が変わった。気づいたことをノートに記録したよ。':handleTrial&&!drag?(ventAround?'取っ手をつけたのに、ぬれた。空気が出た穴に目印をつけたよ。':'取っ手をつけたのに、ぬれた。空気はどこから出たかな？'):ventAround?'古文書がぬれた。空気が出た場所はどこだった？':'古文書がぬれた。何がコップの中に入った？'):shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':'コップをつかんで水へ。';
 }
 function move(x,y,a=r.a,preview=false){
  if(tide&&!preview)return;
@@ -727,7 +734,8 @@ for(const control of [cup,tilt])for(const name of ['pointerup','pointercancel','
  }
  // Only a completed drag can add experiments to a student's notebook.
  for(const k of a.seen)st=M.add(st,k);
- if(a.wet){wetReaction=true;st.introWet=true;if(a.firstVent)firstVent=a.firstVent;}
+ if(a.wet){wetReaction=true;st.introWet=true;}
+ if(a.firstVent&&r.wet)firstVent=st.handle===true&&st.fit==='open'&&r.vent?{...a.firstVent,settled:r.vent}:a.firstVent;
  const wasBlocked=r.blocked;lab(true,true);
  if(wasBlocked&&!st.won)showWallChoice();
 });

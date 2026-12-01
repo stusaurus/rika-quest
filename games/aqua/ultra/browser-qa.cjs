@@ -799,7 +799,14 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    const trace=p.locator('#firstVentTrace');
    A.equal(await trace.isVisible(),true);
    A.ok(['air','water'].includes(await trace.getAttribute('data-medium')));
+   A.equal(await trace.getAttribute('data-witness'),'settled-port');
+   A.ok(await trace.evaluate(n=>{
+    const m=n.transform.baseVal.getItem(0).matrix,c=n.ownerSVGElement.querySelector('#cup').transform.baseVal.getItem(0).matrix;
+    return Math.hypot(m.e-c.e,m.f-c.f+56)<.2;
+   }),'static marker must be attached to the actual port on the parked cup');
    if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'handle-only-wet-'+width+'.png'),animations:'disabled'});
+   await drag([343,301],[386,301]);
+   A.equal(await trace.isVisible(),false,'old port witness must not follow a later motion without new observed loss');
    await click('backWorkshop');await p.locator('[data-part=plug]').click();await click('socket-port');
    await click('fromBench');await p.locator('#experiment').waitFor();await drag([174,145],[343,301]);
    A.equal(await tank.getAttribute('data-wet'),'false');
