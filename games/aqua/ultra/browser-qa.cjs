@@ -85,6 +85,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.equal(await tank.getAttribute('data-dock-ready'),'false');
   A.equal(await p.locator('#bellEntry').isVisible(),false);
   A.equal(await p.locator('#dockRunes').isVisible(),false);
+  A.equal(await p.locator('#sceneWaterGate').isVisible(),false);
   A.equal(await p.locator('#cupSurfaceContact').isVisible(),false);
   const wallBounds=await p.locator('#barrierSolid').evaluate(g=>{
    const dry=g.querySelector('rect').getBBox(),wet=g.querySelector('#wallSubmerged').getBBox();
@@ -513,6 +514,16 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    return r.width>50&&r.y>350&&r.y+r.height<=root.y+root.height;
   });
   A.ok(rune,'dry delivery engraving stays by the dock within the main scene');
+  const sceneGate=p.locator('#sceneWaterGate');
+  A.equal(await sceneGate.isVisible(),true);
+  A.match(await sceneGate.getAttribute('href'),/^cistern[.]html(?:[?]sfx=off)?$/);
+  const safeGate=await sceneGate.evaluate(el=>{
+   const g=el.getBoundingClientRect(),s=el.closest('.labScene').getBoundingClientRect(),b=document.querySelector('#bellEntry').getBoundingClientRect();
+   const x=g.left+g.width/2,y=g.top+g.height/2;
+   return g.width>=44&&g.height>=44&&g.left>s.left&&g.right<s.right&&g.top>s.top&&g.bottom<s.bottom&&
+    g.right<=b.left&&document.elementFromPoint(x,y)?.closest('a')===el;
+  });
+  A.ok(safeGate,'scene gate stays tappable, inside the scene and separate from the glass bell');
   await shot('dry-delivery-engraving');
   if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'dry-delivery-engraving-390.png'),animations:'disabled'});
 
@@ -520,9 +531,17 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.equal(await p.locator('#count').textContent(),'4');
   await p.waitForFunction(()=>+getComputedStyle(document.querySelector('#barrier')).opacity<.05);
   await shot('restored');
-  await click('returnTemple');A.match(await p.locator('#speech').textContent(),/水路に光/);
+  if(width===390&&!offline){
+   // Real touch enters the next chamber, and returning rereads the prior win.
+   await sceneGate.tap();await p.locator('#hoseConnect').waitFor();
+   A.match(p.url(),/cistern[.]html(?:[?]sfx=off)?$/);
+   await p.locator('.brand').click();await p.locator('#nextCistern').waitFor();
+   A.equal(await p.locator('#count').textContent(),'4');
+  }else{
+   await click('returnTemple');A.match(await p.locator('#speech').textContent(),/水路に光/);
+   A.equal(await p.locator('#actor').getAttribute('data-state'),'delight');
+  }
   A.ok(await p.locator('#world').evaluate(x=>x.classList.contains('restored')));
-  A.equal(await p.locator('#actor').getAttribute('data-state'),'delight');
   await shot('temple-awakens');
   A.equal(await p.locator('#nextCistern').isVisible(),true);
   if(offline){

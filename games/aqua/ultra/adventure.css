@@ -498,3 +498,26 @@ main:not(.closeup) .mission #task{color:#d8ebdd;line-height:1.42}
  100%{opacity:1;filter:drop-shadow(0 0 5px #81f7c988)}
 }
 @media(prefers-reduced-motion:reduce){#experiment.restored #dockRunes{animation:none}}
+
+/* The unlocked arch is an in-scene entrance. The text link below remains
+   usable when a player prefers navigation outside the illustration. */
+#experiment .sceneWaterGate[hidden]{display:none}
+#experiment .sceneWaterGate{
+ position:absolute;left:61.6%;top:34.5%;z-index:3;transform:translate(-50%,-50%);
+ display:grid;place-items:center;width:clamp(80px,12.5%,108px);
+ min-height:48px;aspect-ratio:112 / 78;isolation:isolate;border-radius:16%;
+ color:#ffefba;text-decoration:none;touch-action:manipulation;cursor:pointer;
+}
+.sceneWaterGate svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 4px #0b262b)}
+.sceneWaterGate span{position:absolute;inset:auto 0 8%;line-height:1;white-space:nowrap;font-size:clamp(10px,1.28vw,13px);font-weight:800;text-align:center;letter-spacing:0;text-shadow:0 1px 2px #132728;pointer-events:none}
+.sceneWaterGate:focus-visible{outline:2px solid #ffecac;outline-offset:2px}
+.sceneWaterGate:is(:hover,:focus-visible) svg{filter:drop-shadow(0 0 8px #b9ffc680)}
+#experiment.restored .gateAureole{animation:gate-light .84s ease-in-out 4 alternate both}
+@keyframes gate-light{from{opacity:.46}to{opacity:1}}
+@media(max-width:650px){#experiment .sceneWaterGate{left:56.9%;top:41.2%;width:clamp(72px,12.7%,86px)}}
+@media(prefers-reduced-motion:reduce){#experiment.restored .gateAureole{animation:none}}
+#experiment #runeReward .questExit{
+ background:none;box-shadow:none;color:#ecf5ba;border-color:transparent;text-decoration:underline;
+ text-underline-offset:.2em;font-size:.85em;padding-inline:10px;
+}
+#experiment #runeReward .questExit:focus-visible{outline:2px solid #f9df94}
