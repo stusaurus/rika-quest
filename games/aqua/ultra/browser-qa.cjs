@@ -84,6 +84,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.equal(await p.locator('#paper .paperGrain').isVisible(),true);
   A.equal(await tank.getAttribute('data-dock-ready'),'false');
   A.equal(await p.locator('#bellEntry').isVisible(),false);
+  A.equal(await p.locator('#dockRunes').isVisible(),false);
   A.equal(await p.locator('#cupSurfaceContact').isVisible(),false);
   const wallBounds=await p.locator('#barrierSolid').evaluate(g=>{
    const dry=g.querySelector('rect').getBBox(),wet=g.querySelector('#wallSubmerged').getBBox();
@@ -500,6 +501,15 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   await p.waitForFunction(()=>document.querySelector('#task').textContent.includes('水門が開いた'));
   A.equal(await tank.getAttribute('data-dock-ready'),'false');
   A.equal(await tank.getAttribute('data-dock-seat'),'true');
+  A.equal(await p.locator('#dockRunes').isVisible(),true);
+  const rune=await p.locator('#dockRunes').evaluate(e=>{
+   const r=e.getBBox(),root=e.ownerSVGElement.viewBox.baseVal;
+   return r.width>50&&r.y>350&&r.y+r.height<=root.y+root.height;
+  });
+  A.ok(rune,'dry delivery engraving stays by the dock within the main scene');
+  await shot('dry-delivery-engraving');
+  if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'dry-delivery-engraving-390.png'),animations:'disabled'});
+
   A.equal(await tank.getAttribute('data-wet'),'false');
   A.equal(await p.locator('#count').textContent(),'4');
   await p.waitForFunction(()=>+getComputedStyle(document.querySelector('#barrier')).opacity<.05);

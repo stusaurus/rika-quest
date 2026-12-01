@@ -484,3 +484,17 @@ main:not(.closeup) .mission #task{color:#d8ebdd;line-height:1.42}
  main:not(.closeup) .mission #task{font-size:.8rem}
  #world+.bar button{padding-inline:clamp(7px,2.1vw,14px)}
 }
+
+
+/* A delivered dry scroll wakes the engraving on the stone collector.
+   The same latch is visible after a save is resumed, with reduced motion. */
+#experiment.restored #dockRunes{
+ filter:drop-shadow(0 0 5px #81f7c988);
+ animation:dock-engraving .82s cubic-bezier(.22,.61,.34,1) both;
+}
+@keyframes dock-engraving{
+ 0%{opacity:0;filter:drop-shadow(0 0 0 #81f7c900)}
+ 35%{opacity:1;filter:drop-shadow(0 0 11px #a5fbd5e2)}
+ 100%{opacity:1;filter:drop-shadow(0 0 5px #81f7c988)}
+}
+@media(prefers-reduced-motion:reduce){#experiment.restored #dockRunes{animation:none}}

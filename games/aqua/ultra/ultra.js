@@ -66,6 +66,7 @@ function display(){
    !canSearch()?'古文書をぬらさず、向こう岸の台に運ぼう。':!haveTools()?'神殿の中で、光っている道具を調べよう。':'見つけた道具を、コップにどう使えるかな？';
  $('count').textContent=st.seen.length;
  $('tank').dataset.target=String(!st.won);
+ $('dockRunes').toggleAttribute('hidden',!st.won);
  $('runeReward').hidden=!st.won;
  $('bellEntry').hidden=!st.won;
  $('nextCistern').hidden=!st.won;
