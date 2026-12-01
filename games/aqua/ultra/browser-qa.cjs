@@ -151,6 +151,18 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.doesNotMatch(await p.locator('#speech').textContent(),/左|工房|行って/);
   A.equal(await p.locator('#'+secondTool).getAttribute('data-found'),'false');
   A.equal(await p.locator('#workshopDoor').isVisible(),true);
+  if(width===390){
+   const opening=await p.locator('#workshopDoor').boundingBox();
+   const cup=await p.locator('#findCup').boundingBox();
+   A.ok(opening.y+opening.height<=cup.y,'the workshop sign must not cover the cup after only one discovery');
+   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'workshop-entrance-390.png'),animations:'disabled'});
+   await p.touchscreen.tap(opening.x+opening.width/2,opening.y+opening.height/2);
+   await p.locator('#bench').waitFor();
+   A.equal(await p.locator('[data-part=plug]').isVisible(),true);
+   A.equal(await p.locator('[data-part=tube]').isVisible(),false);
+   await p.locator('[data-close=bench]').click();
+   await p.locator('#'+secondTool).waitFor();
+  }
   await click(secondTool);await p.waitForFunction(id=>document.getElementById(id).dataset.found==='true',secondTool);
   for(const id of ['findCup','findPlug','findTube'])A.equal(await p.locator('#'+id+' .toolTick').isVisible(),true);
   if(width===834&&!offline&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'temple.png'),animations:'disabled'});}
@@ -168,7 +180,6 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   await shot('story-workshop-door');
   if(width===390){
    const c=await p.locator('#findCup').boundingBox();A.ok(door.y+door.height<=c.y,'workshop entrance must not obscure the cup');
-   await shot('workshop-entrance-390');
    await p.touchscreen.tap(door.x+door.width/2,door.y+door.height/2);
   }else await click('workshopDoor');
   await p.locator('#bench').waitFor();
