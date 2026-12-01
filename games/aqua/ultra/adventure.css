@@ -146,3 +146,5 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 #hoseConnector[aria-disabled=true]{cursor:default;opacity:.72}
 #hoseConnector:focus-visible .hoseConnectorHit{stroke:#ffe7a2;stroke-width:2}
 @media(max-width:500px){.waterRoutes{top:auto;bottom:7px}}
+#experiment .pumpClue{color:#ddcfb3;font-size:.78rem;margin:5px 0 2px}
+#feedPump:not([aria-disabled=true]){cursor:pointer}

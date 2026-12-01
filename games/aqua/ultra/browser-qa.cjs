@@ -216,7 +216,7 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   await click('noteBtn');
   p.once('dialog',d=>d.accept());await click('reset');await p.reload();
   A.equal(await p.locator('#findPlug').getAttribute('data-found'),'false');A.equal(await p.locator('#count').textContent(),'0');
-  if(width===834){
+  if(width<=834){
    await scoutBeforeWater({briefVisit:true,persist:!offline});await shot('before-water-search');await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
    await click('workshop');const spare=p.locator('#benchRestore'),vessel=p.locator('#benchVessel');
    await spare.waitFor();const a=await spare.boundingBox(),b=await vessel.boundingBox();
@@ -267,13 +267,19 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
      return Math.abs(Array.from({length:n},(_,i)=>{const a=p.points.getItem(i),b=p.points.getItem((i+1)%n);return a.x*b.y-b.x*a.y;}).reduce((a,b)=>a+b,0))/2;
     });
     await shot('feed-before');
+    if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'feed-connected-390.png'),animations:'disabled'});
+    const pump=p.locator('#feedPump');
+    const hit=await p.locator('#feedPump .pumpHit').boundingBox();
+    A.ok(hit.width>=44&&hit.height>=44,JSON.stringify(hit));
+    A.equal(await p.locator('#feedConnect').isVisible(),false);
     const before=await waterArea();
     A.equal(await p.locator('#feedPump').getAttribute('aria-disabled'),'false');
-    await click('feedPump');
+    if(width===390)await pump.tap();else await click('feedPump');
     const first=await waterArea();A.ok(first<before*.7&&first>before*.3);
     await p.locator('#feedPump').focus();await p.keyboard.press('Enter');
     A.ok(await waterArea()<first*.6);
-    await click('feedStroke');A.ok(await waterArea()<before*.02);
+    await click('assistToggle');await click('feedStroke');await click('assistToggle');
+    A.ok(await waterArea()<before*.02);
     A.equal(await tank.getAttribute('data-wet'),'false');
     A.equal(await p.locator('#feedStroke').isEnabled(),false);
     await shot('feed-after');
@@ -283,7 +289,7 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
     A.match(await p.locator('#findings').textContent(),/水がコップの口から押し出された/);
     A.equal(await p.locator('#pairReview').isVisible(),false);
     A.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).introWet),false);
-    console.log(process.env.ENGINE,'834 supplemental no-failure pump displacement route passed');
+    console.log(process.env.ENGINE,width,'supplemental no-failure pump displacement route passed');
    }
   }
   A.deepEqual(errors,[]);console.log(process.env.ENGINE,width,offline?'file':'http','exploration/assembly, fair comparison, wall collision, wet failure, dry route, notes, save and reset');await p.close();

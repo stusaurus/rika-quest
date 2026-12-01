@@ -284,7 +284,7 @@ function lab(record=true,settle=false){
  $('plugVisual').toggleAttribute('hidden',!['plug','tape'].includes(st.fit));$('plugVisual').setAttribute('fill',st.fit==='tape'?'#dbb575':'#bb895b');
  const useTube=st.fit==='tube',canFeed=useTube&&!fed&&M.canConnectFeed(r);
  $('tubeVisual').toggleAttribute('hidden',!useTube||fed);
- $('airFeed').hidden=!useTube;
+ $('airFeed').hidden=!useTube;$('feedRead').hidden=!useTube;
  $('airHose').toggleAttribute('hidden',!useTube);
  $('hoseConnector').toggleAttribute('hidden',!useTube||fed);
  $('hoseConnector').setAttribute('aria-disabled',String(!canFeed));

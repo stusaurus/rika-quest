@@ -203,7 +203,7 @@
  </g>
  <g id="feedPump" hidden role="button" tabindex="0" aria-label="ポンプをおして空気を送る" aria-disabled="true" transform="translate(64 91)">
    <defs><linearGradient id="pumpBrass"><stop stop-color="#592f24"/><stop offset=".29" stop-color="#9d693a"/><stop offset=".44" stop-color="#ffdc8c"/><stop offset=".64" stop-color="#c59957"/><stop offset="1" stop-color="#633a2a"/></linearGradient><linearGradient id="pumpLeather" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9c6247"/><stop offset=".6" stop-color="#634037"/><stop offset="1" stop-color="#351e24"/></linearGradient></defs>
-   <rect class="pumpHit" x="-31" y="-54" width="62" height="95" rx="12" fill="transparent" pointer-events="all"/>
+   <rect class="pumpHit" x="-46" y="-54" width="92" height="95" rx="12" fill="transparent" pointer-events="all"/>
    <g pointer-events="none">
     <path d="M-23 35h48l5 10h-60Z" fill="#2d2923" stroke="#90734e" stroke-width="2"/>
     <path d="M-18 32 19 32l3 6h-43Z" fill="url(#pumpBrass)" stroke="#4c3024"/>
@@ -227,11 +227,12 @@
  <div class="sceneRoutes retryRoute"><button id="retry" class="scenePlaque" type="button" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 4h11v13H8a3 3 0 0 1 0-6h9M8 17a2 2 0 1 1 0 4h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> 古文書を入れ直す</button></div>
  <div class="sceneRoutes waterRoutes"><button id="leaveWater" class="scenePlaque" hidden><span aria-hidden="true">◂</span> 神殿へ戻る</button><button id="findTools" class="scenePlaque routeLit" hidden><span aria-hidden="true">◂</span> 神殿で道具をさがす</button><button id="backWorkshop" class="scenePlaque" data-close="experiment" hidden><span aria-hidden="true">◂</span> 工房へ戻る</button></div>
  </div>
- <div class="airFeed" id="airFeed" hidden><button id="feedConnect">空気の管をつなぐ</button><button id="feedStroke">空気を送る</button><span id="feedRead" role="status"></span></div>
+ <p class="pumpClue" id="feedRead" role="status" hidden></p>
  <div id="runeReward" hidden><span>水門が開いた！</span><a class="questExit" href="cistern.html">地下の水路へ →</a><button id="returnTemple">神殿を見る</button></div>
  <p id="observation" role="status">コップをつかんで水へ。</p>
  <details class="labAssist" id="labControls">
   <summary id="assistToggle">操作の補助</summary>
+  <div class="bar experimentBar" id="airFeed" hidden><button id="feedConnect">空気の管をつなぐ</button><button id="feedStroke">空気を送る</button></div>
   <div class="bar experimentBar"><button id="tiltL">左にかたむける</button><button id="tiltR">右にかたむける</button><button id="upright">まっすぐ</button><button id="lift">水から出す</button><button id="restartAssist">古文書を入れ直す</button></div>
  </details>
  </section>
