@@ -259,7 +259,14 @@
    <defs><linearGradient id="ledgeStone" x2="0" y2="1"><stop stop-color="#909b78"/><stop offset=".2" stop-color="#4f6150"/><stop offset="1" stop-color="#203d3d"/></linearGradient></defs>
    <path d="M-3 1 102 1 116 10 112 34H0L-6 10Z" fill="url(#ledgeStone)" stroke="#6e8268" stroke-width="2"/>
    <path d="M-3 2h105l14 8H-6Z" fill="#a0a887" stroke="#344b40"/><path d="M23 12v19m39-19v19m35-19v19M1 23h111" stroke="#1a3337" stroke-width="2" opacity=".65"/>
-   <foreignObject x="-16" y="-108" width="126" height="126"><div xmlns="http://www.w3.org/1999/xhtml" class="sceneAlly labSprite" id="labSprite" data-pose="idle"><img src="assets/tyranon-idle.webp" alt=""/><span></span></div></foreignObject>
+   <defs><radialGradient id="labFootAmbient"><stop stop-color="#101e1c" stop-opacity=".77"/><stop offset=".6" stop-color="#142c2b" stop-opacity=".46"/><stop offset="1" stop-color="#142c2b" stop-opacity="0"/></radialGradient></defs>
+   <ellipse id="labFootprint" cx="52" cy="6" rx="42" ry="8" fill="url(#labFootAmbient)"/>
+   <svg id="labSprite" x="-9" y="-107" width="126" height="126" viewBox="0 0 126 126" data-pose="idle" overflow="hidden">
+    <g id="labTyrannonArt">
+     <image class="labIdleFrame" href="assets/tyranon-idle.webp" width="126" height="126"/>
+     <image class="labReactFrame" href="assets/tyranon-react.webp" width="378" height="126"/>
+    </g>
+   </svg>
    <g transform="translate(100 -15)"><path d="M-5 18v-12h10v12" fill="#806345" stroke="#dbbc7a"/><circle r="15" fill="#302f29" stroke="#b99154" stroke-width="3"/><g id="labWheel"><path d="M-13 0H13" stroke="#edc88c" stroke-width="3"/><circle cx="13" cy="0" r="3" fill="#8b5232" stroke="#ffdb9b"/><circle r="11" fill="none" stroke="#f1ca7d" stroke-width="2"/><path d="M0-11v22M-11 0h22" stroke="#e3b76c" stroke-width="2.3"/><circle r="4" fill="#ba7048" stroke="#f3d58d"/></g></g>
    <g id="crankMotion" opacity="0" fill="none" stroke="#ffdb84" stroke-width="2" stroke-linecap="round"><path d="M108-40q12 3 17 15m-1-20 7 6"/></g><g id="labSignal" opacity="0"><path d="M80-91l6-8m4 15 10-3" stroke="#ffda76" stroke-width="3" stroke-linecap="round"/></g>
  </g>

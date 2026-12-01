@@ -196,3 +196,33 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 #bench[data-drag] .benchTray:has(button:active){z-index:8}
 #bench[data-drag] .benchTray button:active{z-index:8;cursor:grabbing;border-color:transparent;background:#193830a8;box-shadow:none}
 #bench[data-seat=true][data-drag=handle] .socket.grip,#bench[data-seat=true]:not([data-drag=handle]) .socket.port{box-shadow:0 0 0 2px #ffe3a7,0 0 14px #ffd571a8}
+
+/* One unchanged sprite identity, room-specific contact and balance. */
+#world .oval{
+ left:13%;width:75%;bottom:8%;height:9%;background:
+ radial-gradient(ellipse at 48% 37%,#0a1918cb 0 12%,#14272299 29%,transparent 69%),
+ radial-gradient(ellipse at 57% 52%,#1b262064 0 35%,transparent 73%);
+ filter:none;transform:skewX(-15deg)
+}
+#world .actor[data-state=walk] .oval{opacity:.81;animation:step-contact .54s ease-in-out infinite}
+#world .actor[data-state=delight] .oval{animation:jump-contact .52s ease-out}
+#world .actor img,#world .walkSprite,#world .reactionSprite{filter:brightness(1.01) saturate(.96) drop-shadow(1px 2px 2px #13251cb0)}
+#bench .benchAlly::before,#bench .benchAlly::after{content:'';position:absolute;pointer-events:none;z-index:-1;border-radius:50%}
+#bench .benchAlly::before{left:11%;bottom:5%;width:76%;height:14%;background:radial-gradient(ellipse,#39271ab8 7%,#452d255e 45%,transparent 72%);transform:skewX(-24deg)}
+#bench .benchAlly::after{left:27%;bottom:9%;width:42%;height:6%;background:radial-gradient(ellipse,#211812ab 8%,#2e261e52 51%,transparent 72%)}
+#bench .benchAlly img,#bench .benchAlly span{filter:sepia(.12) saturate(.95) drop-shadow(1px 2px 2px #4b281a9c)}
+#labSprite .labReactFrame,#labSprite:not([data-pose=idle]) .labIdleFrame{display:none}
+#labSprite:not([data-pose=idle]) .labReactFrame{display:block}
+#labSprite[data-pose=surprise] .labReactFrame{transform:translateX(-126px)}
+#labSprite[data-pose=delight] .labReactFrame{transform:translateX(-252px)}
+#labTyrannonArt{transform-origin:61px 110px;filter:saturate(.90) drop-shadow(1px 2px 1.5px #18292dab)}
+#labSprite[data-pose=idle] #labTyrannonArt{animation:portrait-breath 3.2s ease-in-out infinite}
+#labSprite[data-pose=surprise] #labTyrannonArt{animation:portrait-recoil .42s ease-out}
+#labSprite[data-pose=delight] #labTyrannonArt{animation:portrait-cheer .53s ease-out}
+@keyframes step-contact{50%{opacity:.63;transform:skewX(-15deg) scaleX(.91)}}
+@keyframes jump-contact{42%{opacity:.5;transform:skewX(-15deg) scaleX(.76)}}
+@keyframes portrait-breath{50%{transform:scaleY(1.018)}}
+@keyframes portrait-recoil{30%{transform:rotate(-5deg) translateY(-3px)}}
+@keyframes portrait-cheer{42%{transform:translateY(-7px) rotate(3deg)}}
+@media(max-width:500px){#world #findPlug[data-found=true]{top:34.5%}}
+@media(prefers-reduced-motion:reduce){#world .actor .oval,#labSprite #labTyrannonArt{animation:none!important}}

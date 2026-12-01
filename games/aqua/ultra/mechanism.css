@@ -1,10 +1,10 @@
 /* Architectural and mechanical detail; all decorative parts ignore pointer input. */
 #craneRail,#craneRail *{pointer-events:none}
-#tank[data-operating=true] #labSprite[data-pose=inspect] span{animation:crank-lean .55s ease-in-out infinite;transform-origin:75% 85%}
+#tank[data-operating=true] #labSprite[data-pose=inspect] #labTyrannonArt{animation:crank-lean .55s ease-in-out infinite;transform-origin:75% 85%}
 @keyframes crank-lean{0%,100%{transform:rotate(-1deg) translateY(0)}50%{transform:rotate(4deg) translateY(-2%)}}
 #tank[data-operating=true] #crankMotion{animation:crank-glint .6s ease-in-out infinite}
 @keyframes crank-glint{50%{opacity:.35}}
 #tank .lab-caustics{opacity:.7}
 #tank .depthGauge text{font-size:13px;paint-order:stroke;stroke:#143c42;stroke-width:2px}
 #tank #insideAir{fill-opacity:.85}
-@media(prefers-reduced-motion:reduce){#tank[data-operating=true] #labSprite[data-pose=inspect] span,#tank[data-operating=true] #crankMotion{animation:none}}
+@media(prefers-reduced-motion:reduce){#tank[data-operating=true] #labSprite[data-pose=inspect] #labTyrannonArt,#tank[data-operating=true] #crankMotion{animation:none}}

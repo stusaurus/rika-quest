@@ -47,6 +47,12 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   }
   const tank=p.locator('#tank');
   A.equal(await p.locator('#cup .opticalGlass').isVisible(),true);
+  A.equal(await p.locator('#labAlly foreignObject').count(),0);
+  A.equal(await p.locator('#labFootprint').isVisible(),true);
+  A.equal(await p.locator('#labSprite .labIdleFrame').isVisible(),true);
+  A.equal(await p.locator('#labSprite .labReactFrame').isVisible(),false);
+  if(width===834&&!offline&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'lab-actor-834.png'),animations:'disabled'});
+
   A.equal(await p.locator('#paper .paperGrain').isVisible(),true);
   A.equal(await tank.getAttribute('data-dock-ready'),'false');
 
@@ -159,6 +165,9 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    const opening=await p.locator('#workshopDoor').boundingBox();
    const cup=await p.locator('#findCup').boundingBox();
    A.ok(opening.y+opening.height<=cup.y,'the workshop sign must not cover the cup after only one discovery');
+   const marker=await p.locator('#findPlug').boundingBox(),actor=await p.locator('#actor').boundingBox();
+   A.ok(marker.y+marker.height<actor.y+actor.height*.17,'found indicator must clear the silhouette of Tirannon’s goggles');
+
    if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'workshop-entrance-390.png'),animations:'disabled'});
    await p.touchscreen.tap(opening.x+opening.width/2,opening.y+opening.height/2);
    await p.locator('#bench').waitFor();
