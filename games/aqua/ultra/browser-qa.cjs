@@ -469,7 +469,14 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   }
   await p.reload();await p.locator('#findPlug').waitFor();A.equal(await p.locator('#findPlug').getAttribute('data-found'),'true');A.equal(await p.locator('#count').textContent(),'4');
   A.match(await p.locator('#task').textContent(),/水門が開いた/);
-  await click('noteBtn');A.match(await p.locator('#findings').textContent(),/同じ深さ/);
+  await click('noteBtn');
+  // Verify depth on the comparison and the actual saved measurements,
+  // not on the separate signal that a successful repair was seen.
+  A.match(await p.locator('#findings').textContent(),/穴をふさいで、古文書をぬらさず/);
+  A.match(await p.locator('#pairHeading').textContent(),/同じくらいの深さ/);
+  A.equal(await p.locator('#pairLimits').isVisible(),false);
+  const match=await p.evaluate(()=>AquaUltra.repairComparison(JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).trials));
+  A.ok(match?.controlled&&match.grip==='same'&&match.delta<=.5,JSON.stringify(match));
   A.equal(await p.locator('#pairReview').isVisible(),true);A.match(await p.locator('#wetFit').textContent(),/穴が開いている/);
   A.match(await p.locator('#keptFit').textContent(),/せんをつけた/);
   A.equal(await p.locator('#pairEvidence').getAttribute('data-evidence'),'true');
@@ -875,8 +882,8 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await p.locator('#keptFit').textContent(),'せんをつけたとき');
    A.equal(await p.locator('#pairSameGrip').isVisible(),true);
    A.equal(await p.locator('#pairLimits').isVisible(),false);
-   const savedWet=await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).trials.filter(t=>t.kind==='wet'&&Math.abs(t.depth-301)<.5).map(t=>t.handle));
-   A.ok(savedWet.includes(false)&&savedWet.includes(true),JSON.stringify(savedWet));
+   const savedWet=await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).trials.filter(t=>t.kind==='wet'&&t.fit==='open').map(({handle,depth})=>({handle,depth})));
+   A.ok(savedWet.some(plain=>plain.handle===false&&savedWet.some(grip=>grip.handle===true&&Math.abs(grip.depth-plain.depth)<=.5)),JSON.stringify(savedWet));
    A.match(await p.locator('#pairSameGrip').textContent(),/取っ手はどちらも/);
    A.match(await p.locator('#pairEvidenceCaption').textContent(),/点線.*水面.*明るい青/);
    const referenceLines=await p.locator('#pairEvidence .traceOutside').evaluateAll(es=>es.map(el=>({y:el.getBBox().y,dash:getComputedStyle(el).strokeDasharray,drawnLast:el===el.parentNode.lastElementChild})));
