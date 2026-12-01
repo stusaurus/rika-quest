@@ -56,6 +56,12 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.equal(await p.locator('#paper .paperGrain').isVisible(),true);
   A.equal(await tank.getAttribute('data-dock-ready'),'false');
   A.equal(await p.locator('#cupSurfaceContact').isVisible(),false);
+  const wallBounds=await p.locator('#barrierSolid').evaluate(g=>{
+   const dry=g.querySelector('rect').getBBox(),wet=g.querySelector('#wallSubmerged').getBBox();
+   return {solid:[dry.x,dry.y,dry.width,dry.height],wet:[wet.x,wet.y,wet.width,wet.height],lift:getComputedStyle(g.closest('#barrier')).opacity};
+  });
+  A.deepEqual(wallBounds,{solid:[458,55,49,197],wet:[458,222,49,30],lift:'1'});
+
 
   await tank.scrollIntoViewIfNeeded();
   const touch=width<900&&process.env.ENGINE==='chromium'?await p.context().newCDPSession(p):null;
