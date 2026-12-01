@@ -38,6 +38,9 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   if(width===390)await vessel.tap();else await click('findCup');
   await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
   A.equal(await vessel.locator('.toolTick').isVisible(),true);
+  A.match(await p.locator('#speech').textContent(),/コップに古文書が入っている/);
+  A.doesNotMatch(await p.locator('#speech').textContent(),/小さな穴/);
+  A.equal(await vessel.locator('.cupInspectRim').isVisible(),false);
   A.equal(await p.locator('#scout').isVisible(),true);
   await click('launch');await p.locator('#experiment').waitFor();
   A.equal(await p.locator('#leaveWater').isVisible(),true);
@@ -161,7 +164,14 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   }
   async function scoutBeforeWater({briefVisit=false,persist=false}={}){
    await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
-   A.match(await p.locator('#speech').textContent(),/小さな穴/);
+   A.doesNotMatch(await p.locator('#speech').textContent(),/小さな穴/);
+   if(briefVisit&&width===390&&!offline){
+    await p.locator('#findCup').tap();
+    await p.waitForFunction(()=>document.querySelector('#speech').textContent.includes('小さな穴'));
+    A.equal(await p.locator('#findCup .cupInspectRim').isVisible(),true);
+    A.equal(await p.locator('#count').textContent(),'0','looking closely does not invent an experiment result');
+    if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'find-clue-at-cup-390.png'),animations:'disabled'});
+   }
    if(briefVisit){
     await click('launch');await p.locator('#experiment').waitFor();
     A.equal(await tank.getAttribute('data-wet'),'false');

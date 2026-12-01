@@ -48,7 +48,7 @@ function display(){
  $('workshop').hidden=!haveTools();$('workshop').disabled=!hasCup||!haveTools();
  $('backWorkshop').hidden=!haveTools();
  $('world').dataset.firstTool=String(!st.parts.includes('cup'));
- $('task').textContent=st.won?'水門が開いた！':!hasCup?'台の上にある、こわれたコップを調べよう。':
+ $('task').textContent=st.won?'水門が開いた！':!hasCup?'台の上のコップを調べよう。':
    !canSearch()?'古文書をぬらさず、向こう岸の台に運ぼう。':!haveTools()?'神殿の中で、光っている道具を調べよう。':'見つけた道具を、コップにどう使えるかな？';
  $('count').textContent=st.seen.length;
  $('tank').dataset.target=String(!st.won);
@@ -114,7 +114,11 @@ function discover(at,parts){
   for(const p of parts)st=M.take(st,p);
   if(newParts.includes('cup'))st.fit='open';
   actorState(newParts.length?'delight':'inspect');if(newParts.length)cue('item');
-  say(newParts.includes('cup')?'古文書とコップを見つけた。コップの上に、小さな穴がある。':newParts.length?newParts.map(p=>labels[p]).join('、')+'を見つけた！':'ここはもう調べたよ。');
+  const studyingCup=!newParts.length&&parts.length===1&&parts[0]==='cup'&&st.fit==='open';
+  $('findCup').querySelector('.cupInspectRim').toggleAttribute('hidden',!studyingCup);
+  say(newParts.includes('cup')?'コップに古文書が入っている。水辺へ運んでみよう。':
+    studyingCup?'よく見ると、コップの上に小さな穴がある。':
+    newParts.length?newParts.map(p=>labels[p]).join('、')+'を見つけた！':'ここはもう調べたよ。');
   display();
   if(firstTools){
    $('actor').style.setProperty('--face','-1');
@@ -396,6 +400,7 @@ $('leaveWater').onclick=()=>{returnToTemple('水辺で試すか、神殿を見�
 function travel(room,id,to,enter){
  if(stage.dataset.journey===room)return;
  panel('experiment',false);panel('bench',false);say('');
+ $('findCup').querySelector('.cupInspectRim').setAttribute('hidden','');
  const destination=$(id);destination.focus({preventScroll:true});
  walk(spot(id,to),enter,room);
 }
@@ -403,7 +408,7 @@ const goWorkshop=()=>{if(haveTools())travel('workshop','workshopDoor',16,openBen
 const goWater=()=>{if(st.parts.includes('cup'))travel('water','launch',73,startTank);};
 $('workshopDoor').onclick=goWorkshop;$('workshop').onclick=goWorkshop;$('fromBench').onclick=goWater;$('launch').onclick=goWater;
 $('hint').onclick=()=>say(!st.parts.length?'台の上のコップをタップしてみよう。':!canSearch()?'そのまま水辺で試しても、神殿のものを調べてもいいよ。':!haveTools()?'神殿の台や水辺のそばを見てみよう。':$('experiment').hidden?'見つけた部品は工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
-window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;stopTide(false);clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();routeChoiceSeen=false;resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);notebookMode('');display();try{localStorage.removeItem(K)}catch{}});
+window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;stopTide(false);clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();$('findCup').querySelector('.cupInspectRim').setAttribute('hidden','');routeChoiceSeen=false;resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);notebookMode('');display();try{localStorage.removeItem(K)}catch{}});
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
 let escapeTimer=0,lastPuff=-999,firstVent=null;
 function resetEscapeClue(){

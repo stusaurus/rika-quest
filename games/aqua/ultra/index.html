@@ -8,7 +8,7 @@
   <div class="temple" aria-hidden="true"></div><div class="rays" aria-hidden="true"></div>
   <div class="fall fl" aria-hidden="true"></div><div class="fall fr" aria-hidden="true"></div><div class="ripples" aria-hidden="true"></div><div class="templeAwake" aria-hidden="true"></div>
   <svg class="footpath" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 Q140 20 235 32 T470 32 Q610 16 796 30L829 57Q493 90 0 76" fill="#22190e" opacity=".17"/></svg>
-  <button id="findCup" class="discovery toolDiscovery" style="--x:16%;--y:47%" aria-label="こわれたコップをしらべる" aria-describedby="task">
+  <button id="findCup" class="discovery toolDiscovery" style="--x:16%;--y:47%" aria-label="古文書が入ったコップを調べる" aria-describedby="task">
    <svg viewBox="0 0 80 74" class="toolIcon firstVessel" aria-hidden="true">
     <defs>
      <linearGradient id="foundGlass" x2="1" y2=".6"><stop stop-color="#e2ffef" stop-opacity=".9"/><stop offset=".19" stop-color="#6eb5a3" stop-opacity=".57"/><stop offset=".47" stop-color="#9bd2cc" stop-opacity=".11"/><stop offset=".66" stop-color="#6ca8b0" stop-opacity=".28"/><stop offset="1" stop-color="#ceffea" stop-opacity=".76"/></linearGradient>
@@ -30,7 +30,11 @@
     <ellipse cx="40" cy="18.5" rx="12.9" ry="4.3" fill="#30595a" fill-opacity=".55" stroke="#e2fff4" stroke-width="1.15"/>
     <path d="m51 18-9 12 5 3-9 8 2 7" fill="none" stroke="#f2d691" stroke-width="1.25" stroke-linecap="round"/>
     <path class="cupFlare" d="M61 19v10m-5-5h10m-40 8-4 4m0-4 4 4" fill="none" stroke="#fff0b3" stroke-width="1.2" stroke-linecap="round"/>
-   </svg><i class="toolTick" aria-hidden="true">✓</i><b>こわれたコップ</b>
+    <g class="cupInspectRim" aria-hidden="true" hidden>
+     <ellipse cx="40" cy="18.5" rx="16.5" ry="7.8" fill="none" stroke="#fff2ad" stroke-width="2.5"/>
+     <path d="M55 13l9-6" fill="none" stroke="#fff2ad" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+   </svg><i class="toolTick" aria-hidden="true">✓</i><b>古文書のコップ</b>
   </button>
   <button id="findPlug" hidden class="discovery toolDiscovery" style="--x:28%;--y:51%" aria-label="ふたの部品をしらべる">
    <svg viewBox="0 0 48 42" class="toolIcon" aria-hidden="true">
