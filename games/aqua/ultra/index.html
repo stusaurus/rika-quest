@@ -60,10 +60,18 @@
  </div><p>図は見くらべるためのもの。青い部分は水で、コップの中の透明な場所には空気があるよ。</p></section>
  <section id="turnReview" class="pairReview" hidden>
   <h3>同じコップ、同じ深さ</h3>
-  <div class="pairCards">
-   <figure class="sampleCard"><div class="sampleArt" aria-hidden="true"><i class="sampleCup"><i class="sampleScroll"></i></i></div><figcaption><b>まっすぐ</b><small>古文書はぬれなかった</small></figcaption></figure>
-   <figure class="sampleCard wet turned"><div class="sampleArt" aria-hidden="true"><i class="sampleCup"><i class="sampleScroll"></i></i></div><figcaption><b>大きくかたむけた</b><small>古文書はぬれた</small></figcaption></figure>
-  </div><p id="turnNote"></p><p class="diagramNote">図の青い部分は水。水の高さをくらべるためのイメージだよ。</p>
+  <div class="pairCards" id="turnEvidence" hidden>
+   <figure class="sampleCard"><svg class="traceArt" viewBox="0 -20 200 250" aria-hidden="true" focusable="false">
+    <path class="tracePool" d="M0 34H200V230H0z"/><path class="traceOutside" d="M0 34H200"/>
+    <polygon data-trace="edge" class="traceGlass"/><polygon data-trace="inside" class="traceFill"/>
+    <polyline data-trace="level" class="traceSurface"/><polygon data-trace="scroll" class="tracePaper"/>
+   </svg><figcaption><b>まっすぐ</b><small>古文書はぬれなかった</small></figcaption></figure>
+   <figure class="sampleCard wet"><svg class="traceArt" viewBox="0 -20 200 250" aria-hidden="true" focusable="false">
+    <path class="tracePool" d="M0 34H200V230H0z"/><path class="traceOutside" d="M0 34H200"/>
+    <polygon data-trace="edge" class="traceGlass"/><polygon data-trace="inside" class="traceFill"/>
+    <polyline data-trace="level" class="traceSurface"/><polygon data-trace="scroll" class="tracePaper"/>
+   </svg><figcaption><b>かたむけた</b><small>古文書はぬれた</small></figcaption></figure>
+  </div><p id="turnNote"></p><p class="diagramNote" id="turnEvidenceCaption"></p>
  </section>
  <button data-close="notebook">閉じる</button></aside>
  <section class="panel" id="bench" hidden>
@@ -308,6 +316,7 @@
   </svg><span>道具をさがす</span>
  </button><button id="backWorkshop" class="scenePlaque" data-close="experiment" hidden><span aria-hidden="true">◂</span> 工房へ戻る</button></div>
  </div>
+ <button type="button" id="turnRead" hidden>今の観察をくらべる</button>
  <p class="pumpClue" id="feedRead" role="status" hidden></p>
  <div id="runeReward" hidden><span>水門が開いた！</span><a class="questExit" href="cistern.html">地下の水路へ →</a><button id="bellEntry" type="button" aria-expanded="false" aria-controls="bellTrial">水門わきのベル</button><button id="returnTemple">神殿を見る</button></div>
  <p id="observation" role="status">コップをつかんで水へ。</p>

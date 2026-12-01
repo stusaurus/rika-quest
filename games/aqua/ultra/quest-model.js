@@ -105,7 +105,23 @@ const AquaUltra=(()=>{
   if(before.edge<TOP+12||before.water>full*.14||after.edge<TOP+2||after.water<full*.60)return null;
   if(Math.hypot(before.x-after.x,before.y-after.y)>2||before.gas-after.gas<full*.45)return null;
   if(before.x<265||before.x>390||before.y<252||before.y>330)return null;
-  return {fit,angle:Math.round(after.a)};
+  const exact=n=>Math.round(n*100)/100;
+  const convert=pts=>pts.map(([x,y])=>[exact(x-before.x+100),exact(y-TOP+34)]);
+  const view=r=>({
+   edge:convert(world(r.x,r.y,r.a,glassOutline)),
+   inside:convert(r.wetPoly),
+   scroll:convert(world(r.x,r.y,r.a,[[-29,-42],[-24,-23],[26,-24],[26,-42]])),
+   level:r.intersections.length===2?convert(r.intersections):[],
+  });
+  return {fit,angle:Math.round(after.a),views:[view(before),view(after)]};
+ }
+ // Saved diagrams are observations only. Bad or legacy records retain the
+ // written note, but never fabricate geometry or become progress gates.
+ function validTurnViews(v){
+  const inBounds=p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)&&p[0]>=0&&p[0]<=200&&p[1]>=-32&&p[1]<=231;
+  const points=(a,min,max)=>Array.isArray(a)&&a.length>=min&&a.length<=max&&a.every(inBounds);
+  return Array.isArray(v)&&v.length===2&&v.every(t=>t&&points(t.edge,8,8)&&points(t.inside,0,6)&&points(t.scroll,4,4)&&
+   (points(t.level,0,0)||points(t.level,2,2)&&Math.abs(t.level[0][1]-t.level[1][1])<=.02));
  }
  // A fixed glass bell, with an open lower rim and a separate top valve.
  // Separate from player inventory; opening the valve does not move the bell.
@@ -136,7 +152,7 @@ const AquaUltra=(()=>{
   return Math.max(-84,Math.min(84,angle0+delta));
  }
  const safe=s=>s&&s.version===1&&Number.isFinite(s.actor)&&Array.isArray(s.parts)&&Array.isArray(s.seen)&&options.includes(s.fit)&&typeof s.handle==='boolean'&&typeof s.won==='boolean';
- return {TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,canConnectFeed,pump,fits,traverse,trial,turnComparison,bellTrial,comparisonDepth,canDeliver,tiltDelta};
+ return {TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,canConnectFeed,pump,fits,traverse,trial,turnComparison,validTurnViews,bellTrial,comparisonDepth,canDeliver,tiltDelta};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;

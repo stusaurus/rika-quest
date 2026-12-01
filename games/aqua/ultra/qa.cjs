@@ -102,7 +102,17 @@ test('the same closed cup stays dry upright but loses its air when turned, indep
   A.equal(ready.wet,false);
   A.equal(tipped.wet,true);
   A.equal(M.escapeClue(tipped).medium,'water');
-  A.deepEqual(M.turnComparison(ready,tipped,fit),{fit,angle:72});
+  const observation=M.turnComparison(ready,tipped,fit);
+  A.equal(observation.fit,fit);A.equal(observation.angle,72);
+  A.ok(M.validTurnViews(observation.views));
+  const [first,second]=observation.views;
+  A.ok(M.area(first.inside)<M.full*.14);
+  A.ok(M.area(second.inside)>M.full*.60);
+  A.equal(second.level[0][1],second.level[1][1]);
+  A.notDeepEqual(first.edge,second.edge);
+  const tampered=structuredClone(observation.views);tampered[1].level[1][1]+=5;
+  A.equal(M.validTurnViews(tampered),false);
+  A.equal(M.validTurnViews(undefined),false);
   A.equal(M.turnComparison(ready,{...tipped,y:308},fit),null);
   A.equal(M.turnComparison(ready,{...tipped,gas:ready.gas},fit),null);
   A.equal(M.turnComparison(tipped,ready,fit),null);

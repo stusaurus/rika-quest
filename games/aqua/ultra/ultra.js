@@ -26,7 +26,7 @@ function actorState(s){
  if(['inspect','surprise','delight'].includes(s))poseTimer=setTimeout(()=>{if($('actor').dataset.state===s)$('actor').dataset.state='idle'},s==='delight'?1750:1450);
 }
 const say=s=>$('speech').textContent=s;
-let lastReview=null;
+let lastReview=null,lastTurn=null;
 function display(){
  $('actor').style.setProperty('--at',st.actor+'%');
  for(const [id,key] of [['findCup','cup'],['findPlug','plug'],['findTube','tube']]){
@@ -51,11 +51,22 @@ function display(){
  $('world').classList.toggle('restored',st.won);$('experiment').classList.toggle('restored',st.won);
  $('findings').replaceChildren(...(st.seen.length?st.seen.map(q=>observations[q]).filter(Boolean):['まだ発見はないよ。']).map(q=>{const n=document.createElement('li');n.textContent=q;return n}));
  const turn=st.turnComparison,turnPanel=$('turnReview');turnPanel.hidden=!turn;
- if(turn){
-  turnPanel.style.setProperty('--observed-turn',turn.angle+'deg');
-  const note={plain:'穴のないコップ',plug:'せんをしたコップ',tape:'テープで穴をふさいだコップ'}[turn.fit];
-  $('turnNote').textContent=note+'で、動かしたのは向きだけ。かたむけると、口から空気が出て、水が入った。';
+ if(lastTurn!==turn){
+  lastTurn=turn;
+  if(turn){
+   const name={plain:'穴のないコップ',plug:'せんをしたコップ',tape:'テープで穴をふさいだコップ'}[turn.fit];
+   $('turnNote').textContent=name+'で、動かしたのは向きだけ。かたむけると、口から空気が出て、水が入った。';
+   const verified=M.validTurnViews(turn.views);
+   $('turnEvidence').hidden=!verified;
+   $('turnEvidenceCaption').textContent=verified?'水そうの水面は両方で同じ高さ。コップの中の青いところに注目。':'この記録には、コップの形や水の高さは残っていません。';
+   if(verified)for(const [i,node] of [...$('turnEvidence').querySelectorAll('svg')].entries()){
+    const view=turn.views[i];
+    for(const k of ['edge','inside','scroll','level'])
+     node.querySelector('[data-trace='+k+']').setAttribute('points',view[k].map(p=>p.join(',')).join(' '));
+   }
+  }
  }
+ $('turnRead').hidden=!(turn&&turnJustObserved&&r.wet&&!st.won);
  if(lastReview===st.trials)return;lastReview=st.trials;
  const t=st.trials,dry=t.find(a=>a.kind==='dry'&&t.some(b=>b.kind==='wet'&&Math.abs(a.depth-b.depth)<=4));
  const wet=dry&&t.find(b=>b.kind==='wet'&&Math.abs(dry.depth-b.depth)<=4);
@@ -118,6 +129,11 @@ function panel(n,show){
  if(n==='notebook')$('noteBtn').setAttribute('aria-expanded',String(show));
 }
 $('noteBtn').onclick=()=>panel('notebook',$('notebook').hidden);
+$('turnRead').onclick=()=>{
+ panel('notebook',true);
+ $('turnReview').setAttribute('tabindex','-1');$('turnReview').focus({preventScroll:true});
+ $('turnReview').scrollIntoView({block:'nearest',behavior:'instant'});
+};
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>{
  const n=b.dataset.close;
  if(n==='experiment'){goWorkshop();return;}

@@ -463,12 +463,25 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await p.locator('#cup').getAttribute('transform').then(s=>s.split(' rotate')[0]),fixedPose.split(' rotate')[0]);
    A.match(await p.locator('#observation').textContent(),/向きだけ/);
    await shot('angle-tipped-wet');
-   await click('noteBtn');await p.locator('#turnReview').waitFor();
+   await p.locator('#turnRead').waitFor();
+   if(width===390)await p.locator('#turnRead').tap();else await p.locator('#turnRead').press('Enter');
+   await p.locator('#turnReview').waitFor();
    A.match(await p.locator('#turnNote').textContent(),/せん.*向きだけ.*口から空気/);
+   const view=()=>p.locator('#turnEvidence .traceArt').evaluateAll(diagrams=>diagrams.map(x=>{
+    const line=x.querySelector('[data-trace=level]').points;
+    const level=[...Array(line.length)].map((_,i)=>line.getItem(i).y);
+    const wet=x.querySelector('[data-trace=inside]').getAttribute('points');
+    return {level,wet,pool:x.querySelector('.traceOutside').getAttribute('d')};
+   }));
+   const observed=await view();
+   A.equal(observed.length,2);A.equal(observed[0].pool,observed[1].pool);
+   A.equal(observed[1].level.length,2);A.equal(observed[1].level[0],observed[1].level[1]);
+   A.notEqual(observed[0].wet,observed[1].wet);
    await shot('angle-fair-comparison');
    if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'angle-fair-comparison-390.png'),animations:'disabled'});
    await p.reload();await p.locator('#findPlug').waitFor();await click('noteBtn');
    A.equal(await p.locator('#turnReview').isVisible(),true);
+   A.deepEqual(await view(),observed);
    await click('noteBtn');await click('launch');await p.locator('#experiment').waitFor();
    const trial=p.locator('#tideTrial');
    A.equal(await trial.isVisible(),false);
