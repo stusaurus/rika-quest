@@ -3,7 +3,7 @@
 const M=window.AquaUltra,$=id=>document.getElementById(id),K='rika-quest.aqua.ultra1.v1',S='http://www.w3.org/2000/svg';
 const reduced=matchMedia('(prefers-reduced-motion:reduce)'),stage=document.querySelector('main');
 const labels={cup:'コップ',plug:'せん',tape:'テープ',tube:'チューブ',handle:'取っ手'};
-const observations={tilt:'上の穴をふさいでいても、大きくかたむけると、コップの口から空気がにげた。',pocket:'コップをしずめても、空気がいる場所には水が入らなかった。',escape:'空気がにげた場所に、水が入ってきた。',delivery:'コップに空気を残したまま運ぶと、古文書を水の中でもぬらさずに届けられた。',pumped:'ポンプで空気を送ると、入っていた水がコップの口から押し出された。',repair:'同じ深さでくらべた。穴が開いていると水が入り、空気のにげ道をふさぐと古文書はぬれなかった。'};
+const observations={bell:'ガラスベルの上のせんを開けた。空気が泡になって出て、その分だけ水が入った。',tilt:'上の穴をふさいでいても、大きくかたむけると、コップの口から空気がにげた。',pocket:'コップをしずめても、空気がいる場所には水が入らなかった。',escape:'空気がにげた場所に、水が入ってきた。',delivery:'コップに空気を残したまま運ぶと、古文書を水の中でもぬらさずに届けられた。',pumped:'ポンプで空気を送ると、入っていた水がコップの口から押し出された。',repair:'同じ深さでくらべた。穴が開いていると水が入り、空気のにげ道をふさぐと古文書はぬれなかった。'};
 let st=M.init(),r=M.fresh(),target=12,frame=0,callback=null,prev=0,drag=null,gateReadyAt=0,walkPace=45;
 try{const q=JSON.parse(localStorage.getItem(K));if(M.safe(q))st=q;}catch{}
 target=st.actor;
@@ -105,6 +105,7 @@ document.addEventListener('keydown',e=>{
 });
 function panel(n,show){
  $(n).hidden=!show;
+ if(n==='experiment'&&!show)closeBell(false);
  if(n==='experiment'||n==='bench'){
   const room=!$('experiment').hidden?'water':!$('bench').hidden?'workshop':'hall';
   stage.classList.toggle('closeup',room!=='hall');stage.dataset.room=room;
@@ -613,5 +614,50 @@ function stroke(){
 $('feedStroke').onclick=stroke;
 $('feedPump').onclick=stroke;
 $('feedPump').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stroke()}};
+let bellOpened=false,bellPrediction=null,bellSequence=0,bellTimer=0;
+const bellButtons=[...document.querySelectorAll('[data-bell-predict]')];
+function drawBell(){
+ const model=M.bellTrial(bellOpened), y=Math.max(68,Math.min(183,65+model.waterline));
+ const w=$('bellWater');w.style.setProperty('y',y+'px');
+ const line=$('bellLine');line.setAttribute('d','M225 '+y+'H335');
+ $('bellTrial').dataset.open=String(bellOpened);
+ $('bellTrial').dataset.waterline=String(y);
+ $('bellValve').disabled=bellOpened;
+ $('bellRestart').hidden=!bellOpened;$('bellOutcome').hidden=!bellOpened;$('bellPredict').hidden=bellOpened;
+ for(const b of bellButtons)b.setAttribute('aria-pressed',String(bellPrediction===b.dataset.bellPredict));
+}
+function resetBell(){
+ clearTimeout(bellTimer);++bellSequence;
+ bellOpened=false;bellPrediction=null;$('bellBubbles').setAttribute('hidden','');
+ $('bellOutcome').textContent='';drawBell();
+}
+function closeBell(focus=true){
+ if($('bellTrial').hidden)return;
+ $('bellTrial').hidden=true;$('bellEntry').setAttribute('aria-expanded','false');resetBell();
+ if(focus)$('bellEntry').focus({preventScroll:true});
+}
+$('bellEntry').onclick=()=>{
+ if(!st.won)return;
+ if(!$('bellTrial').hidden){closeBell();return;}
+ resetBell();$('bellTrial').hidden=false;$('bellEntry').setAttribute('aria-expanded','true');
+ $('bellTitle').setAttribute('tabindex','-1');$('bellTitle').focus({preventScroll:true});
+ $('bellTrial').scrollIntoView({block:'nearest',behavior:'instant'});
+};
+$('bellClose').onclick=()=>closeBell();
+for(const b of bellButtons)b.onclick=()=>{if(!bellOpened){bellPrediction=b.dataset.bellPredict;drawBell();}};
+$('bellValve').onclick=()=>{
+ if(!st.won||bellOpened||$('bellTrial').hidden)return;
+ bellOpened=true;drawBell();
+ const y=bellPrediction?({'up':'予想：上がる。','same':'予想：そのまま。','down':'予想：下がる。'})[bellPrediction]+'　':'';
+ $('bellOutcome').textContent=y+'観察：上から空気の泡が出て、中の水が上がった。';
+ st=M.add(st,'bell');display();save();cue('water');
+ const bubbles=$('bellBubbles');bubbles.removeAttribute('hidden');
+ const seq=++bellSequence;
+ if(!reduced.matches)bubbles.animate([{transform:'translateY(12px)',opacity:1},{transform:'translateY(-10px)',opacity:0}],{duration:780});
+ bellTimer=setTimeout(()=>{if(seq===bellSequence)bubbles.setAttribute('hidden','');},reduced.matches?1250:780);
+ $('bellRestart').focus({preventScroll:true});
+};
+$('bellRestart').onclick=()=>{resetBell();$('bellValve').focus({preventScroll:true});};
+
 display();
 })();

@@ -107,6 +107,14 @@ const AquaUltra=(()=>{
   if(before.x<265||before.x>390||before.y<252||before.y>330)return null;
   return {fit,angle:Math.round(after.a)};
  }
+ // A fixed glass bell, with an open lower rim and a separate top valve.
+ // Separate from player inventory; opening the valve does not move the bell.
+ function bellTrial(vented){
+  const initial=sim({...fresh(),x:320,y:315},'plain');
+  const r=vented?sim(initial,'open'):initial;
+  const boundary=r.wetPoly.length?Math.min(...r.wetPoly.map(k=>k[1])):r.y+61;
+  return {waterline:boundary-257,water:r.water/full,lost:r.lost/full};
+ }
  // A neutral marker for the most recent opposite setup, not a suggested answer.
  function comparisonDepth(st){
   const expected=['plug','tape','plain'].includes(st.fit)?'wet':'dry';
@@ -128,7 +136,7 @@ const AquaUltra=(()=>{
   return Math.max(-84,Math.min(84,angle0+delta));
  }
  const safe=s=>s&&s.version===1&&Number.isFinite(s.actor)&&Array.isArray(s.parts)&&Array.isArray(s.seen)&&options.includes(s.fit)&&typeof s.handle==='boolean'&&typeof s.won==='boolean';
- return {TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,canConnectFeed,pump,fits,traverse,trial,turnComparison,comparisonDepth,canDeliver,tiltDelta};
+ return {TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,canConnectFeed,pump,fits,traverse,trial,turnComparison,bellTrial,comparisonDepth,canDeliver,tiltDelta};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;

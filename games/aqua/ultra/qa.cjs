@@ -112,3 +112,10 @@ test('the same closed cup stays dry upright but loses its air when turned, indep
   A.equal(M.turnComparison(ready,barely,fit),null);
  }
 });
+test('the separate fixed bell displaces air and floods only when its underwater valve opens',()=>{
+ const closed=M.bellTrial(false),opened=M.bellTrial(true);
+ A.ok(closed.water<.11&&closed.lost===0);
+ A.ok(opened.water>.98&&opened.lost>.88);
+ A.ok(closed.waterline-opened.waterline>100);
+ A.deepEqual(M.bellTrial(false),closed);
+});

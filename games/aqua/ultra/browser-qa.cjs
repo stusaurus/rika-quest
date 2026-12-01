@@ -535,7 +535,35 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await drag([position.x,position.y],[659,328]);
    A.equal(await tank.getAttribute('data-dock-seat'),'true');
    A.equal(await tank.getAttribute('data-wet'),'false');
+   const bell=p.locator('#bellTrial'),valve=p.locator('#bellValve');
+   A.equal(await bell.isVisible(),false);
+   A.equal(await p.locator('#runeReward .questExit').isVisible(),true);
+   await click('bellEntry');await bell.waitFor();
+   A.equal(await p.locator('#bellOutcome').isVisible(),false);
+   const old=Number(await bell.getAttribute('data-waterline'));
+   A.ok(old>155);
+   const guess=bell.locator('[data-bell-predict=same]');
+   await guess.click();
+   A.equal(await guess.getAttribute('aria-pressed'),'true');
+   A.equal(await bell.getAttribute('data-open'),'false');
+   A.equal(Number(await bell.getAttribute('data-waterline')),old);
+   await shot('bell-prediction');
+   const valveBox=await valve.boundingBox();A.ok(valveBox.width>=44&&valveBox.height>=44);
+   if(width===390)await valve.tap();else await valve.press('Enter');
+   await p.locator('#bellOutcome').waitFor();
+   A.match(await p.locator('#bellOutcome').textContent(),/予想：そのまま.*観察：.*泡.*水が上がった/);
+   A.ok(Number(await bell.getAttribute('data-waterline'))<old-90);
+   await shot('bell-result');
+   if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bell-result-390.png'),animations:'disabled'});
+   await click('bellRestart');
+   A.equal(await p.locator('#bellOutcome').isVisible(),false);
+   A.equal(Number(await bell.getAttribute('data-waterline')),old);
+   await click('bellValve');await p.locator('#bellOutcome').waitFor();
+   A.doesNotMatch(await p.locator('#bellOutcome').textContent(),/予想：/);
+   await click('bellClose');A.equal(await bell.isVisible(),false);
    await click('returnTemple');await p.locator('#nextCistern').waitFor();
+   await p.reload();await p.locator('#nextCistern').waitFor();await click('noteBtn');
+   A.match(await p.locator('#findings').textContent(),/ガラスベル.*空気/);
   }
   A.deepEqual(errors,[]);console.log(process.env.ENGINE,width,offline?'file':'http','exploration/assembly, fair comparison, wall collision, wet failure, dry route, notes, save and reset');await p.close();
  }}finally{await browser.close();s.close();}
