@@ -133,6 +133,28 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
    await click('noteBtn');A.match(await p.locator('#findings').textContent(),/水の中でもぬらさず/);
    A.equal(await p.locator('#pairReview').isVisible(),false);
    await shot('alternate-replacement');
+   if(!offline){
+    p.once('dialog',d=>d.accept());await click('reset');
+    await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
+    await click('findTube');await p.waitForFunction(()=>document.querySelector('#findTube').dataset.found==='true');
+    await click('workshop');await p.locator('[data-part=tube]').click();await click('socket-port');await click('fromBench');
+    A.equal(await p.locator('#feedConnect').isEnabled(),false);
+    await drag([174,145],[343,241]);
+    A.equal(await tank.getAttribute('data-wet'),'false');
+    await click('feedConnect');
+    A.equal(await p.locator('#airHose').isVisible(),true);
+    await shot('feed-before');
+    for(let n=0;n<3;n++)await click('feedStroke');
+    A.equal(await tank.getAttribute('data-wet'),'false');
+    A.equal(await p.locator('#feedStroke').isEnabled(),false);
+    await shot('feed-after');
+    await drag([343,241],[343,328]);await drag([343,328],[659,328]);
+    await p.locator('#runeReward .questExit').waitFor({timeout:5000});
+    await click('returnTemple');await click('noteBtn');
+    A.match(await p.locator('#findings').textContent(),/水がコップの口から押し出された/);
+    A.equal(await p.locator('#pairReview').isVisible(),false);
+    console.log(process.env.ENGINE,'834 supplemental pump displacement route passed');
+   }
   }
   A.deepEqual(errors,[]);console.log(process.env.ENGINE,width,offline?'file':'http','exploration/assembly, fair comparison, wall collision, wet failure, dry route, notes, save and reset');await p.close();
  }}finally{await browser.close();s.close();}

@@ -39,6 +39,15 @@ const AquaUltra=(()=>{
   for(let i=0;i<poly.length;i++){const p=poly[i],q=poly[(i+1)%4];if((p[1]-line)*(q[1]-line)<0)intersections.push([p[0]+(q[0]-p[0])*(line-p[1])/(q[1]-p[1]),line]);}
   return {x,y,a,gas,wet,water,wetPoly,intersections,lost,edge,top,vent,exit};
  }
+ // The supply line has a check valve. Its intake above the tank draws room air.
+ // Pump strokes push air through the top port, displacing water at the open mouth.
+ // A wet parchment stays wet even after all the water is expelled.
+ function canConnectFeed(r){
+  return !r.wet&&r.x<=390&&Math.abs(r.a)<=6&&r.vent?.[1]<TOP-6&&r.edge>TOP+18&&r.water>full*.32;
+ }
+ function pump(r){
+  return sim({...r,gas:r.gas+full*.28},'feed');
+ }
  const WALL={left:458,right:507,top:55,bottom:252};
  function fits(p){
   const poly=world(p.x,p.y,p.a,[[-47,-61],[47,-61],[53,64],[-53,64]]);
@@ -83,7 +92,7 @@ const AquaUltra=(()=>{
   return Math.max(-84,Math.min(84,angle0+delta));
  }
  const safe=s=>s&&s.version===1&&Number.isFinite(s.actor)&&Array.isArray(s.parts)&&Array.isArray(s.seen)&&options.includes(s.fit)&&typeof s.handle==='boolean'&&typeof s.won==='boolean';
- return {TOP,init,options,take,add,world,area,clip,fresh,sim,safe,full,fits,traverse,trial,canDeliver,tiltDelta};
+ return {TOP,init,options,take,add,world,area,clip,fresh,sim,safe,full,canConnectFeed,pump,fits,traverse,trial,canDeliver,tiltDelta};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;

@@ -52,3 +52,17 @@ test('after a valid delivery, comparing at the gauge is still available',()=>{
  s=M.trial(s,M.sim({...M.fresh(),x:343,y:301,a:0},'plain'));
  A.equal(s.matched,true);A.equal(s.won,true);
 });
+
+test('a check-valved air supply can expel water, but cannot make wet parchment dry',()=>{
+ const shallow=M.traverse(M.fresh(),{x:343,y:241,a:0},'tube');
+ A.equal(M.canConnectFeed(shallow),true);
+ A.equal(M.canConnectFeed(M.sim(M.fresh(),'tube')),false);
+ A.equal(M.canConnectFeed({...shallow,wet:true}),false);
+ const cross=q=>M.traverse(M.traverse(q,{x:343,y:328,a:0},'feed'),{x:659,y:328,a:0},'feed');
+ A.equal(M.canDeliver(cross(shallow)),false);
+ const first=M.pump(shallow),second=M.pump(first),third=M.pump(second);
+ A.ok(first.water<shallow.water);A.ok(second.water<first.water);A.ok(third.water<=second.water);
+ A.equal(M.canDeliver(cross(third)),true);
+ A.equal(M.pump({...shallow,wet:true}).wet,true);
+ const noHose=M.traverse(third,{x:343,y:327,a:0},'tube');A.equal(noHose.wet,true);
+});

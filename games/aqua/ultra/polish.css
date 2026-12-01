@@ -36,3 +36,7 @@ button[aria-pressed=true]:not(#walkSurface) {border-color:#ffdf87;box-shadow:ins
 #bench .socket.grip {top:39%;left:calc(50% + clamp(42px,11%,95px));}
 #bench .socket.grip::before {content:"";position:absolute;top:50%;right:100%;width:clamp(8px,2.1vw,18px);border-top:1px dashed #f3d79a;pointer-events:none;}
 #bench .socket.port::after {height:clamp(8px,4vh,42px);}
+
+#hoseGlass {stroke:#bc8c58;stroke-width:5;stroke-linecap:round;filter:drop-shadow(1px 2px 0 #332a1d);}
+.airFeed:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0;padding:8px;border:1px solid #94764c;border-radius:9px;background:#382f23;}
+#feedRead {color:#ffebbc;font-size:.86rem;}
