@@ -320,7 +320,7 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 #bellTrial #bellValve:not(:disabled):is(:hover,:active){background:#ffe9a825;box-shadow:0 0 14px #ffe5a068}
 #bellSpokes{transition:transform .24s ease-out}
 [data-open=true] #bellSpokes{transform:rotate(39deg)}
-[data-phase]:not([data-phase=ready]) #bellSpokes{transition:none}
+[data-phase]:not([data-phase=ready],[data-phase=venting],[data-phase=vented]) #bellSpokes{transition:none}
 .bellPredict,.bellPredict button,#bellOutcome{font-size:.82rem}
 .bellPredict>div{display:flex;flex-wrap:wrap;gap:4px}
 .bellPredict small{display:block;color:#c6d5c3;font-size:.73rem}
@@ -328,9 +328,6 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 .bellPredict button[aria-pressed=true]{border-color:#fdeaa8;background:#4c5544}
 #bellOutcome{margin:7px 0;color:#e5d5b3}
 #bellTrial #bellValve:focus-visible{outline:2px solid #ffefab;outline-offset:2px}
-#bellWater{transition:y .52s ease-out}
-#bellLine{transition:transform .52s ease-out}
-[data-phase]:not([data-phase=ready]) :is(#bellWater,#bellLine){transition:none}
 @media(prefers-reduced-motion:reduce){#bellWater,#bellLine,#bellSpokes{transition:none}}
 
 #notebook #pairEvidence[data-evidence="false"] .traceArt{display:none}
