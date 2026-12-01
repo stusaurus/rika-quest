@@ -127,7 +127,9 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
    await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
    await click('workshop');await click('benchRestore');await click('fromBench');
    await drag([174,145],[343,328]);await drag([343,328],[659,328]);
-   await p.locator('#nextCistern').waitFor();A.equal(await tank.getAttribute('data-matched'),'false');
+   await p.locator('#runeReward .questExit').waitFor({timeout:5000});
+   A.equal(await tank.getAttribute('data-matched'),'false');
+   await click('returnTemple');await p.locator('#nextCistern').waitFor({timeout:5000});
    await click('noteBtn');A.match(await p.locator('#findings').textContent(),/水の中でもぬらさず/);
    A.equal(await p.locator('#pairReview').isVisible(),false);
    await shot('alternate-replacement');
