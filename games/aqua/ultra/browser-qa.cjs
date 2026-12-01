@@ -254,7 +254,13 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
     A.equal(await p.locator('#feedConnect').isEnabled(),false);
     await drag([174,145],[343,241]);
     A.equal(await tank.getAttribute('data-wet'),'false');
-    await click('feedConnect');
+    const nozzle=p.locator('#hoseConnector');
+    A.equal(await nozzle.getAttribute('aria-disabled'),'false');
+    await drag([132,75],[227,130]);
+    A.equal(await nozzle.isVisible(),true);
+    A.equal(await p.locator('#feedStroke').isEnabled(),false);
+    await drag([132,75],[343,185]);
+    A.equal(await nozzle.isVisible(),false);
     A.equal(await p.locator('#airHose').isVisible(),true);
     const waterArea=()=>p.locator('#insideWater').evaluate(p=>{
      const n=p.points.length;if(n<3)return 0;

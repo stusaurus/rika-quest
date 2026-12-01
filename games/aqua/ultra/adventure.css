@@ -141,3 +141,8 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 .labAssist summary:focus-visible{outline:2px solid #f4ddb4;outline-offset:2px}
 .labAssist .experimentBar{padding:0 4px 4px}
 @media(max-width:400px){.sceneRoutes .scenePlaque{padding-inline:5px}}
+
+#hoseConnector{cursor:grab;touch-action:none;outline:none}
+#hoseConnector[aria-disabled=true]{cursor:default;opacity:.72}
+#hoseConnector:focus-visible .hoseConnectorHit{stroke:#ffe7a2;stroke-width:2}
+@media(max-width:500px){.waterRoutes{top:auto;bottom:7px}}

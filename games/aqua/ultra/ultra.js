@@ -213,7 +213,7 @@ function showLabHelp(show){
 }
 $('labHint').onclick=()=>showLabHelp($('labHelp').hidden);
 let movedCup=false;
-function startTank(){if(!st.parts.includes('cup'))return;showLabHelp(false);$('labControls').open=false;panel('bench',false);panel('experiment',true);r=M.fresh();movedCup=false;fed=false;lastLabWet=false;lastLabWon=st.won;resetEscapeClue();labPose('idle');lab(false);}
+function startTank(){if(!st.parts.includes('cup'))return;showLabHelp(false);$('labControls').open=false;panel('bench',false);panel('experiment',true);r=M.fresh();movedCup=false;fed=false;clearHoseDrag();lastLabWet=false;lastLabWon=st.won;resetEscapeClue();labPose('idle');lab(false);}
 $('returnTemple').onclick=()=>{panel('experiment',false);panel('bench',false);say('水路に光がもどった！');actorState('delight');$('launch').focus()};
 function returnToTemple(message){
  panel('experiment',false);panel('bench',false);say(message);display();
@@ -282,13 +282,20 @@ function lab(record=true,settle=false){
  $('paper').dataset.wet=String(r.wet);$('paper').firstElementChild.setAttribute('fill',r.wet?'url(#scrollWet)':'url(#scrollDry)');
  $('ventVisual').toggleAttribute('hidden',st.fit!=='open');
  $('plugVisual').toggleAttribute('hidden',!['plug','tape'].includes(st.fit));$('plugVisual').setAttribute('fill',st.fit==='tape'?'#dbb575':'#bb895b');
- const useTube=st.fit==='tube';
+ const useTube=st.fit==='tube',canFeed=useTube&&!fed&&M.canConnectFeed(r);
  $('tubeVisual').toggleAttribute('hidden',!useTube||fed);
  $('airFeed').hidden=!useTube;
- $('airHose').toggleAttribute('hidden',!fed);
+ $('airHose').toggleAttribute('hidden',!useTube);
+ $('hoseConnector').toggleAttribute('hidden',!useTube||fed);
+ $('hoseConnector').setAttribute('aria-disabled',String(!canFeed));
+ $('hoseGuide').toggleAttribute('hidden',!(canFeed&&hoseDrag));
+ const [vx,vy]=r.vent;
+ const tip=fed?[vx,vy]:hoseDrag?.at??[132,75];
+ $('hoseConnector').setAttribute('transform','translate('+tip.join(' ')+')');
+ $('hoseGuide').setAttribute('transform','translate('+vx+' '+vy+')');
  $('feedPump').toggleAttribute('hidden',!useTube);
- if(fed){
-  const [vx,vy]=r.vent,path=`M62 42 C84 17 ${vx-88} 60 ${vx} ${vy}`;
+ if(useTube){
+  const [tx,ty]=tip,path=`M62 42 C84 17 ${Math.max(86,tx-88)} ${Math.min(66,ty-24)} ${tx} ${ty}`;
   for(const id of ['hoseRim','hoseGlass'])$(id).setAttribute('d',path);
  }
  $('pumpNeedle').setAttribute('transform',`rotate(${fed?Math.min(133,130*r.gas/M.full):0} 0 5)`);
@@ -344,10 +351,10 @@ function move(x,y,a=r.a){
  if(r.lost)r.lost=0;
  if(q.blocked&&!st.won)$('observation').textContent='石の壁に当たった。水の中に通り道があるよ。';
 }
-cup.onpointerdown=e=>{if(e.button!==0||drag)return;e.preventDefault();const p=px(e);drag={id:e.pointerId,dx:p.x-r.x,dy:p.y-r.y,start:r,priorMove:movedCup};cup.setPointerCapture(e.pointerId);lab(false)};
+cup.onpointerdown=e=>{if(e.button!==0||drag||hoseDrag)return;e.preventDefault();const p=px(e);drag={id:e.pointerId,dx:p.x-r.x,dy:p.y-r.y,start:r,priorMove:movedCup};cup.setPointerCapture(e.pointerId);lab(false)};
 cup.onpointermove=e=>{if(e.pointerId===drag?.id&&!drag.spin){const p=px(e);move(p.x-drag.dx,p.y-drag.dy)}};
 tilt.onpointerdown=e=>{
- if(e.button!==0||drag)return;e.preventDefault();
+ if(e.button!==0||drag||hoseDrag)return;e.preventDefault();
  const p=px(e);drag={id:e.pointerId,spin:true,p,origin:{x:r.x,y:r.y},a:r.a,start:r,priorMove:movedCup};tilt.setPointerCapture(e.pointerId);lab(false);
 };
 tilt.onpointermove=e=>{
@@ -364,11 +371,36 @@ $('tiltL').onclick=()=>move(r.x,r.y,-72);$('tiltR').onclick=()=>move(r.x,r.y,72)
 $('lift').onclick=()=>move(r.x,145,0);
 function newParchment(){
  const focusCup=document.activeElement===$('retry');
- r=M.fresh();movedCup=false;fed=false;lastLabWet=false;resetEscapeClue();labPose('idle');lab(false);
+ r=M.fresh();movedCup=false;fed=false;clearHoseDrag();lastLabWet=false;resetEscapeClue();labPose('idle');lab(false);
  if(focusCup)cup.focus({preventScroll:true});
 }
 $('retry').onclick=newParchment;$('restartAssist').onclick=newParchment;
-$('feedConnect').onclick=()=>{if(st.fit!=='tube'||fed||!M.canConnectFeed(r))return;fed=true;lab(false);cue('item');};
+const hoseConnector=$('hoseConnector');
+let hoseDrag=null;
+function clearHoseDrag(){hoseDrag=null;}
+function connectFeed(){
+ if(st.fit!=='tube'||fed||!M.canConnectFeed(r))return false;
+ fed=true;clearHoseDrag();lab(false);cue('item');return true;
+}
+$('feedConnect').onclick=connectFeed;
+hoseConnector.onpointerdown=e=>{
+ if(e.button!==0||drag||hoseDrag||!M.canConnectFeed(r)||fed)return;
+ e.preventDefault();hoseDrag={id:e.pointerId,at:[132,75]};hoseConnector.setPointerCapture(e.pointerId);lab(false);
+};
+hoseConnector.onpointermove=e=>{
+ if(e.pointerId!==hoseDrag?.id)return;
+ const p=px(e);hoseDrag.at=[Math.max(55,Math.min(690,p.x)),Math.max(25,Math.min(390,p.y))];lab(false);
+};
+hoseConnector.onpointerup=e=>{
+ if(e.pointerId!==hoseDrag?.id)return;
+ const p=px(e),[x,y]=r.vent;clearHoseDrag();
+ if(Math.hypot(p.x-x,p.y-y)<=33&&connectFeed())return;
+ lab(false);
+};
+for(const type of ['pointercancel','lostpointercapture'])hoseConnector.addEventListener(type,e=>{
+ if(e.pointerId===hoseDrag?.id){clearHoseDrag();lab(false);}
+});
+hoseConnector.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(connectFeed())$('feedPump').focus({preventScroll:true});}};
 function stroke(){
  if($('feedStroke').disabled)return;
  if(!reduced.matches&&$('pumpHandle').animate){
