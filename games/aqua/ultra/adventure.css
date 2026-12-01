@@ -190,24 +190,46 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 #tank[data-operating=true] #cup{cursor:grabbing}
 @media(prefers-reduced-motion:reduce){.paperSoak,#dockHalo{transition:none}}
 
-/* A shallow, lined cabinet of real props, not a bank of gold menu buttons. */
+/* Workshop: the tools rest in one wall-mounted wooden rack, with carved
+   partitions and matching contact shadows, not separate glowing tiles. */
 #bench .benchPropDefs{position:absolute;pointer-events:none}
 #bench .benchTray{
- display:grid;grid-template-columns:repeat(var(--pieces,1),minmax(0,1fr));z-index:4;
+ display:grid;grid-template-columns:repeat(var(--pieces,1),minmax(0,1fr));z-index:4;isolation:isolate;
  left:50%;right:auto;transform:translateX(-50%);width:min(calc(100% - 14px),500px);
- padding:6px;gap:4px;border-radius:10px;border-color:#be8b51b8;
- background:repeating-linear-gradient(8deg,#89583712 0 1px,transparent 1px 7px),linear-gradient(#5b3927,#30251c);
- box-shadow:inset 0 1px 0 #f0c28665,inset 0 -3px 0 #1f1917,0 4px 10px #1b1015a1;
+ padding:6px 9px 8px;gap:1px;border:1px solid #9d6b40;border-radius:9px 9px 11px 11px;
+ background:
+  radial-gradient(ellipse at 13% 0%,#d9954f38,transparent 68%),
+  repeating-linear-gradient(2deg,#ac6f3b1c 0 1px,transparent 1px 7px,#24160e30 8px 9px,transparent 9px 17px),
+  linear-gradient(180deg,#946039 0,#3e2519 9%,#34261a 18%,#4e3722 74%,#332219 86%,#bd8956 88%,#6a402b 93%,#301c18 99%);
+ box-shadow:inset 0 1px 0 #edc38c93,inset 0 -2px #271b15,0 5px 12px #1a120dac;
 }
+#bench .benchTray::before,#bench .benchTray::after{
+ content:'';position:absolute;top:30%;width:4px;height:5px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 34% 28%,#ecc98b 0 18%,#b88852 28%,#875333 53%,#382218 78%);
+ box-shadow:0 1px 2px #271912;
+}
+#bench .benchTray::before{left:2px}
+#bench .benchTray::after{right:2px}
 #bench .benchTray button[data-part]{
- flex-direction:column;justify-content:center;gap:1px;min-width:0;min-height:59px;padding:1px 1px 4px;border:1px solid #a273447d;border-radius:6px;
- background:radial-gradient(ellipse at 50% 59%,#355446,#223c34 60%,#20312d);color:#f0d9ad;box-shadow:inset 0 2px 4px #121d1b,0 1px #b5834d6e;
+ position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ gap:1px;min-width:0;min-height:59px;padding:1px 1px 4px;border:0;border-radius:5px;
+ background:transparent;color:#f5ddae;box-shadow:none;text-shadow:0 1px 2px #1e150e,0 -1px #291a10;
  cursor:grab;white-space:nowrap;font-size:clamp(.59rem,1.5vw,.78rem);
 }
-#bench .benchTray button[data-part][aria-pressed=true]{border-color:#e2b66b;box-shadow:inset 0 0 9px #e9c96955,0 0 6px #e9bf5a88}
-#bench .benchProp{width:min(100%,51px);height:39px;display:block;pointer-events:none;filter:drop-shadow(0 2px 2px #111a18)}
-#bench[data-drag] .benchTray:has(button:active){z-index:8}
-#bench[data-drag] .benchTray button:active{z-index:8;cursor:grabbing;border-color:transparent;background:#193830a8;box-shadow:none}
+#bench .benchTray button[data-part]+button[data-part]::before{
+ content:'';position:absolute;width:2px;left:0;top:5px;bottom:7px;pointer-events:none;
+ background:linear-gradient(90deg,#21150ec9,#ae7545a1);border-radius:100%;
+}
+#bench .benchTray button[data-part]::after{
+ content:'';position:absolute;z-index:-1;left:13%;right:13%;top:23px;height:18px;
+ background:radial-gradient(ellipse,#22160dd6 9%,#24170d8f 36%,transparent 74%);
+ pointer-events:none;
+}
+#bench .benchTray button[data-part][aria-pressed=true]::after{height:31px;top:15px;background:radial-gradient(ellipse,#d0914b70,transparent 74%)}
+#bench .benchTray button[data-part][aria-pressed=true] .benchProp{filter:drop-shadow(0 0 4px #ffd68388) drop-shadow(0 3px 1px #21150c)}
+#bench .benchTray button[data-part]:focus-visible{outline:2px solid #fff0bd;outline-offset:-3px}
+#bench .benchProp{width:min(100%,51px);height:39px;display:block;pointer-events:none;filter:drop-shadow(0 3px 2px #22160d)}
+#bench[data-drag] .benchTray button:active{cursor:grabbing}
 #bench[data-seat=true][data-drag=handle] .socket.grip,#bench[data-seat=true]:not([data-drag=handle]) .socket.port{box-shadow:0 0 0 2px #ffe3a7,0 0 14px #ffd571a8}
 
 /* One unchanged sprite identity, room-specific contact and balance. */

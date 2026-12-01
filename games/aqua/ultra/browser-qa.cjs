@@ -263,6 +263,22 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(new Set(rows).size,1,'tool cabinet occupies one row at phone width');
   }
 
+  const rack=await p.locator('#parts').evaluate(n=>{
+   const label=n.querySelector('button span'),item=n.querySelector('button');
+   const s=getComputedStyle(n),i=getComputedStyle(item);
+   const colors=s.backgroundImage.match(/#[a-f0-9]+|rgba?\([^)]+\)/g)??[];
+   return {grain:s.backgroundImage.includes('repeating-linear-gradient'),colors:colors.length,
+    transparent:i.backgroundColor==='rgba(0, 0, 0, 0)'||i.backgroundColor==='transparent',
+    flat:i.backgroundImage==='none',labelWidth:label.getBoundingClientRect().width,slotWidth:item.clientWidth};
+  });
+  A.ok(rack.grain&&rack.colors>=6&&rack.transparent&&rack.flat&&rack.labelWidth<=rack.slotWidth,JSON.stringify({width,rack}));
+  await p.keyboard.press('Tab');
+  await p.locator('[data-part=open]').focus();
+  A.ok(await p.locator('[data-part=open]').evaluate(el=>{const s=getComputedStyle(el);return el.matches(':focus-visible')&&s.outlineStyle==='solid'&&parseFloat(s.outlineWidth)>=2;}));
+  if((width===390||width===834)&&!offline&&process.env.ULTRA_SHOTS){
+   await p.locator('[data-part=open]').blur();
+   await p.screenshot({path:join(process.env.ULTRA_SHOTS,'workshop-rack-'+width+'.png'),animations:'disabled'});
+  }
   A.equal(await p.locator('.benchScene #fromBench').isVisible(),true);
   A.equal(await p.locator('.benchScene #benchRestore').isVisible(),true);
   const off=await p.locator('#bench').evaluate(el=>el.scrollWidth>el.clientWidth+2);A.equal(off,false);
