@@ -30,3 +30,9 @@ button[aria-pressed=true]:not(#walkSurface) {border-color:#ffdf87;box-shadow:ins
 #tank #cup:active {cursor:grabbing;}
 #tank #paper[data-wet=true] .dry-metal {opacity:.56;}
 @media(max-width:480px){main>header{padding:3px 1px 6px}.inventory .partIcon{width:22px;height:19px}}
+
+/* Workbench: glass contacts the tabletop in two brass rests, not a sealed base. */
+#bench .benchCup {height:84%;align-self:end;filter:none;}
+#bench .socket.grip {top:39%;left:calc(50% + clamp(42px,11%,95px));}
+#bench .socket.grip::before {content:"";position:absolute;top:50%;right:100%;width:clamp(8px,2.1vw,18px);border-top:1px dashed #f3d79a;pointer-events:none;}
+#bench .socket.port::after {height:clamp(8px,4vh,42px);}

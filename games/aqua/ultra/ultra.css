@@ -113,9 +113,9 @@ header .headerControls{gap:6px;justify-content:flex-end;letter-spacing:0}
 
 @media(max-width:500px){
  .world .discovery{z-index:6}
- .world #findCup{left:17%;top:36%}
- .world #findPlug{left:36%;top:46%}
- .world #findTube{left:61%;top:39%}
+ .world #findCup{left:17%;top:34%}
+ .world #findPlug{left:44%;top:44%}
+ .world #findTube{left:73%;top:34%}
  .world #launch{left:81%;top:62%}
 }
 
