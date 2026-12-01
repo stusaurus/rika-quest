@@ -143,23 +143,38 @@ function benchDraw(){
   icon.setAttribute('viewBox','0 0 60 42');icon.setAttribute('aria-hidden','true');icon.classList.add('benchProp');use.setAttribute('href','#prop-'+id);icon.append(use);
   caption.textContent=id==='open'?'穴あけ':label;b.append(icon,caption);b.dataset.part=id;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(chosen===id));
   b.onclick=()=>{chosen=id;benchPose('inspect');benchDraw();benchHint(id==='handle'?'コップの横で光ったところをタップ。':'コップの上で光ったところをタップ。');$('parts').querySelector('[data-part="'+chosen+'"]')?.focus();};
-  b.onpointerdown=e=>{if(e.button!==0||partDrag)return;partDrag={id,eid:e.pointerId,x:e.clientX,y:e.clientY,drag:false};b.setPointerCapture(e.pointerId);};
+  function seatAt(e,gesture){
+   const name=id==='handle'?'grip':'port',r=$('socket-'+name).getBoundingClientRect();
+   const x=e.clientX+gesture.grabX,y=e.clientY+gesture.grabY;
+   const valid=id==='open'||id==='handle'||st.fit!=='plain';
+   return valid&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom?name:null;
+  }
+  b.onpointerdown=e=>{
+   if(e.button!==0||partDrag||swapDrag)return;
+   const r=icon.getBoundingClientRect();
+   partDrag={id,eid:e.pointerId,x:e.clientX,y:e.clientY,grabX:r.x+r.width/2-e.clientX,grabY:r.y+r.height/2-e.clientY,drag:false};
+   b.setPointerCapture(e.pointerId);
+  };
   b.onpointermove=e=>{
    if(!partDrag||e.pointerId!==partDrag.eid)return;
    const dx=e.clientX-partDrag.x,dy=e.clientY-partDrag.y;
    partDrag.drag||=Math.hypot(dx,dy)>7;if(!partDrag.drag)return;
+   const hit=seatAt(e,partDrag);
    $('bench').dataset.drag=id;b.style.transform='translate('+dx+'px,'+dy+'px)';
-   const socket=$('socket-'+(id==='handle'?'grip':'port')),r=socket.getBoundingClientRect();
-   $('bench').dataset.seat=String(e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom&&(id==='open'||id==='handle'||st.fit!=='plain'));
+   $('bench').dataset.seat=String(!!hit);
   };
   b.onpointerup=e=>{
    if(!partDrag||e.pointerId!==partDrag.eid)return;
-   const dragging=partDrag.drag;partDrag=null;b.style.transform='';delete $('bench').dataset.drag;delete $('bench').dataset.seat;
+   const dragging=partDrag.drag||Math.hypot(e.clientX-partDrag.x,e.clientY-partDrag.y)>7;
+   const hit=dragging?seatAt(e,partDrag):null;
+   clearPartDrag();
    if(!dragging)return;
-   const hit=['port','grip'].find(s=>{const r=$('socket-'+s).getBoundingClientRect();return e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom});
-   chosen=id;if(hit)attach(hit);else{benchDraw();benchHint('コップの金色の場所まで運ぼう。');}
+   chosen=id;if(hit)attach(hit);else{benchDraw();benchHint('道具をコップの金色の場所まで運ぼう。');}
   };
-  for(const ev of ['pointercancel','lostpointercapture'])b.addEventListener(ev,e=>{if(e.pointerId===partDrag?.eid){partDrag=null;b.style.transform='';delete $('bench').dataset.drag;delete $('bench').dataset.seat;}});
+  function clearPartDrag(){
+   partDrag=null;b.style.transform='';delete $('bench').dataset.drag;delete $('bench').dataset.seat;
+  }
+  for(const ev of ['pointercancel','lostpointercapture'])b.addEventListener(ev,e=>{if(e.pointerId===partDrag?.eid)clearPartDrag();});
   return b;
  }));
  const portName=({plain:'穴はない',open:'穴が開いた',plug:'せん付き',tape:'テープ付き',tube:'管がつながった'})[st.fit];

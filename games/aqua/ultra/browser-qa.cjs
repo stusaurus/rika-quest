@@ -230,6 +230,35 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await p.locator('#bench').getAttribute('data-seat'),'true');
    A.equal(await f.getAttribute('data-fit'),'open');
    await p.mouse.up();A.equal(await p.locator('#bench').getAttribute('data-seat'),null);
+  }else if(width===390){
+   const part=p.locator('[data-part=plug] .benchProp'),f=p.locator('#socket-port'),bench=p.locator('#bench');
+   const tryOffset=async (offset,edge,expected,finish='release')=>{
+    const a=await part.boundingBox(),b=await f.boundingBox(),x=a.x+a.width/2+offset,y=a.y+a.height/2;
+    const endX=b.x+edge,endY=b.y+b.height/2;
+    const old=await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra1.v1'));
+    if(touch){
+     await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+     for(let i=1;i<=14;i++)await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+(endX-x)*i/14,y:y+(endY-y)*i/14}]});
+    }else{await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(endX,endY,{steps:14});}
+    const moved=await part.boundingBox(),center=moved.x+moved.width/2;
+    A.ok(Math.abs(center-(endX-offset))<1.5);
+    A.equal(center>=b.x&&center<=b.x+b.width,expected);
+    A.equal(await bench.getAttribute('data-seat'),String(expected));
+    A.equal(await f.getAttribute('data-fit'),'open');
+    A.equal(await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra1.v1')),old);
+    if(touch)await touch.send('Input.dispatchTouchEvent',{type:finish==='cancel'?'touchCancel':'touchEnd',touchPoints:[]});
+    else await p.mouse.up();
+    A.equal(await bench.getAttribute('data-seat'),null);
+    if(!expected||finish==='cancel'){
+     A.equal(await f.getAttribute('data-fit'),'open');
+     A.equal(await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra1.v1')),old);
+    }
+   };
+   // Finger inside while cork is outside: no fit. Then cancel a valid hold on Chromium touch.
+   await tryOffset(17,5,false);
+   if(touch)await tryOffset(-17,-6,true,'cancel');
+   // Finger outside while cork is inside: this visible placement fits.
+   await tryOffset(-17,-6,true);
   }else{await p.locator('[data-part=plug]').click();await click('socket-port');}
   await p.waitForFunction(()=>document.getElementById('socket-port').dataset.fit==='plug');
   if(width===834&&!offline&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bench.png'),animations:'disabled'});
