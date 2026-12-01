@@ -30,6 +30,8 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   A.equal(await p.locator('#scout').isVisible(),true);
   await click('launch');await p.locator('#experiment').waitFor();
   A.equal(await p.locator('#leaveWater').isVisible(),true);
+  A.equal(await p.locator('#retry').isVisible(),false);
+  A.equal(await p.locator('#tiltL').isVisible(),false);
   A.match(await p.locator('#labCoachText').textContent(),/コップ.*指.*動か/);
   A.equal(await p.locator('#firstDrag7').isVisible(),true);
   A.equal(await p.locator('[data-close=experiment]').isVisible(),false);
@@ -84,6 +86,16 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   }
   await wetToTools();
   await shot('story-first-failure');
+  if(width===390){
+   const replacement=p.locator('.labScene #retry');await replacement.waitFor();
+   const b=await replacement.boundingBox();A.ok(b.width>=44&&b.height>=44);
+   const oldNotes=Number(await p.locator('#count').textContent());A.ok(oldNotes>=1);
+   await click('retry');
+   A.equal(await tank.getAttribute('data-wet'),'false');
+   A.equal(await replacement.isVisible(),false);
+   A.equal(Number(await p.locator('#count').textContent()),oldNotes);
+   await wetToTools();
+  }
   await click('findTools');
   for(const id of ['findPlug','findTube']){
    A.equal(await p.locator('#'+id).isVisible(),true);
@@ -154,7 +166,10 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   A.ok(Number(await dial.getAttribute('aria-valuenow'))>=60);
   await dial.focus();await p.keyboard.press('Home');
   A.equal(await dial.getAttribute('aria-valuenow'),'0');
-  await click('retry');
+  await p.locator('#assistToggle').focus();await p.keyboard.press('Enter');
+  A.equal(await p.locator('#tiltL').isVisible(),true);
+  await click('restartAssist');await click('assistToggle');
+  A.equal(await p.locator('#tiltL').isVisible(),false);
   await drag([174,145],[343,301]);
   A.equal(await p.locator('#firstDrag7').isVisible(),false);
   A.match(await p.locator('#labCoachText').textContent(),/右の台/);

@@ -126,3 +126,18 @@ main[data-journey] #world::after{opacity:1}
 main[data-journey=water] #world #launch,main[data-journey=workshop] #world #workshopDoor{
  outline:2px solid #f9e3a1;outline-offset:3px
 }
+
+/* Drag and rotate on the apparatus itself; keep alternate controls accessible on request. */
+.retryRoute{top:7px;right:7px}
+.retryRoute svg{flex:none;color:#eed094}
+#experiment .labAssist{margin:6px 0 0;color:#c2d2c4;font-size:.75rem}
+.labAssist summary{
+ display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:3px 7px;
+ cursor:pointer;color:#dde6d5;border-radius:7px;list-style:none
+}
+.labAssist summary::-webkit-details-marker{display:none}
+.labAssist summary::before{content:'+';color:#ebcf98;font-size:1rem}
+.labAssist[open] summary::before{content:'−'}
+.labAssist summary:focus-visible{outline:2px solid #f4ddb4;outline-offset:2px}
+.labAssist .experimentBar{padding:0 4px 4px}
+@media(max-width:400px){.sceneRoutes .scenePlaque{padding-inline:5px}}
