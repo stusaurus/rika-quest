@@ -285,7 +285,7 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
  display:grid;align-items:center;justify-items:center;gap:0;
  padding:1px 6px 3px;background:linear-gradient(#314745,#213738);
  box-shadow:inset 0 0 0 1px #c9a46e24;border-radius:3px;
- font-size:.68rem;line-height:1.1;touch-action:manipulation;
+ font-size:.68rem;line-height:1.1;touch-action:none;
 }
 .tideTrial button svg{width:23px;height:23px;pointer-events:none}
 .tideTrial button:active{background:#435450;transform:translateY(1px)}

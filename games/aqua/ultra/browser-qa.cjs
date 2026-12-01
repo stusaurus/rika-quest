@@ -490,15 +490,26 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
     A.equal(await tank.getAttribute('data-wet'),'false');
     await drag([174,145],[343,301]);await drag([343,301],[635,301],9);
     await trial.waitFor();
-    await p.locator('#trialDepth').tap();
-   }else await click('trialDepth');
+    await p.evaluate(()=>{
+     window.tideInputs=[];
+     for(const t of ['pointerdown','pointerup','pointercancel','click'])document.addEventListener(t,e=>{
+      window.tideInputs.push([t,e.pointerType,e.target?.id,e.target?.closest?.('button')?.id,e.clientX,e.clientY]);
+     },true);
+    });
+    const lever=p.locator('#trialDepth');
+    A.ok(await lever.evaluate(e=>{const r=e.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===e;}));
+    await lever.tap();
+   }else{
+    await p.locator('#trialDepth').focus();
+    await p.keyboard.press('Enter');
+   }
    // This choice physically lowers the cup but does not take the player across.
    A.equal(await tank.getAttribute('data-wet'),'false');
    A.equal(await tank.getAttribute('data-dock-seat'),'false');
    // WebKit click is synchronous; on some mobile Chromium runs the
    // compatibility click occurs after the touch event has completed.
    await trial.waitFor({state:'hidden',timeout:3500}).catch(async err=>{
-    throw Error(err.message+' position: '+await p.locator('#cup').getAttribute('transform'));
+    throw Error(err.message+' position: '+await p.locator('#cup').getAttribute('transform')+' inputs: '+JSON.stringify(await p.evaluate(()=>window.tideInputs??[])));
    });
    const position=await p.locator('#cup').evaluate(svg=>{
     const list=svg.transform.baseVal;

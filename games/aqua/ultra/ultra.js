@@ -491,7 +491,28 @@ function tryTide(kind){
  }
  cup.focus({preventScroll:true});
 }
-$('trialTurn').onclick=()=>tryTide('turn');$('trialDepth').onclick=()=>tryTide('depth');
+// Treat the brass levers like the other direct manipulations: commit a
+// completed touch, not a synthetic click a browser may suppress after a drag.
+for(const [id,kind] of [['trialTurn','turn'],['trialDepth','depth']]){
+ const lever=$(id);let touch=null,committedAt=-Infinity;
+ lever.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='touch'||touch||!canTryTide())return;
+  touch={id:e.pointerId,x:e.clientX,y:e.clientY};
+  lever.setPointerCapture(e.pointerId);
+ });
+ lever.addEventListener('pointerup',e=>{
+  if(touch?.id!==e.pointerId)return;
+  const a=touch;touch=null;
+  const r=lever.getBoundingClientRect();
+  if(Math.hypot(e.clientX-a.x,e.clientY-a.y)>14||e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return;
+  committedAt=performance.now();e.preventDefault();tryTide(kind);
+ });
+ for(const event of ['pointercancel','lostpointercapture'])lever.addEventListener(event,e=>{if(touch?.id===e.pointerId)touch=null;});
+ lever.addEventListener('click',e=>{
+  if(e.detail!==0&&performance.now()-committedAt<550)return;
+  tryTide(kind); // preserve keyboard, screen reader, click and mouse.
+ });
+}
 const currentGesture=()=>({start:r,priorMove:movedCup,seen:new Set(),wet:false,clue:svg.dataset.escapeMedium,turnBaseline,turnJustObserved});
 cup.onpointerdown=e=>{if(e.button!==0||drag||hoseDrag)return;e.preventDefault();const p=px(e);drag={id:e.pointerId,dx:p.x-r.x,dy:p.y-r.y,last:p,...currentGesture()};cup.setPointerCapture(e.pointerId);lab(false)};
 function sampleCup(e,release=false){
