@@ -200,6 +200,14 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.ok(await p.locator('#actor').evaluate(el=>parseFloat(el.style.getPropertyValue('--at'))<22));
   A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
   A.equal(await p.locator('.benchScene #parts').isVisible(),true);
+  const jointProof=await p.locator('#benchVessel').evaluate(svg=>[['port',140,58],['grip',191,56]].map(([id,x,y])=>{
+   const r=document.getElementById('socket-'+id).getBoundingClientRect(),p=svg.createSVGPoint();p.x=x;p.y=y;
+   const a=p.matrixTransform(svg.getScreenCTM());
+   return {err:Math.hypot(r.x+r.width/2-a.x,r.y+r.height/2-a.y),width:r.width,height:r.height,cx:r.x+r.width/2};
+  }));
+  A.ok(jointProof.every(v=>v.err<1.6&&v.width>=44&&v.height>=44),JSON.stringify({width,jointProof}));
+  A.ok(Math.abs(jointProof[1].cx-jointProof[0].cx)>24,'the two joints must have distinct hit centers');
+
   for(const [i,n] of (await p.locator('#parts button').all()).entries()){
    const b=await n.boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({width,i,b}));
    A.equal(await n.locator('use').getAttribute('href'),'#prop-'+await n.getAttribute('data-part'));

@@ -226,3 +226,27 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 @keyframes portrait-cheer{42%{transform:translateY(-7px) rotate(3deg)}}
 @media(max-width:500px){#world #findPlug[data-found=true]{top:34.5%}}
 @media(prefers-reduced-motion:reduce){#world .actor .oval,#labSprite #labTyrannonArt{animation:none!important}}
+
+/* Bench controls live on the glass itself: broad invisible targets, small etched marks. */
+#bench .benchScene .socket{
+ left:var(--joint-x,50%);top:var(--joint-y,37%);transform:translate(-50%,-50%);
+ width:48px;height:48px;min-width:44px;min-height:44px;padding:0;
+ border:0;border-radius:50%;background:none;box-shadow:none;font-size:0;color:transparent;
+ -webkit-tap-highlight-color:transparent
+}
+#bench .benchScene .socket::before{
+ content:'';position:absolute;inset:12px;pointer-events:none;border:1px solid #f6d285a8;
+ border-radius:50%;box-shadow:0 0 0 1px #203838a3,0 0 7px #ffbf5b48;background:#423c252a
+}
+#bench .benchScene .socket::after{
+ content:'';position:absolute;left:calc(50% - 1.5px);top:calc(50% - 1.5px);width:3px;height:3px;
+ border:0;border-radius:50%;background:#efc980;pointer-events:none
+}
+#bench .benchScene .socket.grip::before{border-radius:4px;inset:16px;background:#2b363327}
+#bench .benchScene .socket.suggestTarget::before,#bench[data-seat=true][data-drag=handle] .socket.grip::before,
+#bench[data-seat=true]:not([data-drag=handle]) .socket.port::before{
+ border-color:#ffe2a2;box-shadow:0 0 0 2px #ffe3a7a6,0 0 12px #ffd571bc
+}
+#bench .benchScene .socket:is(:focus-visible,:hover)::before{outline:1px solid #fff0bd;outline-offset:3px}
+#bench[data-drag] .benchScene .socket{outline:none}
+#bench .benchScene .socket[data-fit]:not([data-fit=open]):not(.suggestTarget)::before{opacity:.55}
