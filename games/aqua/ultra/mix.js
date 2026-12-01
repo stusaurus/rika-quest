@@ -24,7 +24,10 @@ function draw(){
  const y=surface();
  $('mixture6').setAttribute('d',s.water+s.gold>0?`M${585+(333-y)*.77} ${y}H${753-(333-y)*.77}l${(333-y)*.77} ${333-y}H585Z`:'');
  $('mixture6').setAttribute('fill',s.gold?'url(#golden6)':'url(#aqua6)');
+ for(const [id,on] of [['doseWaterOne6',s.water>=1],['doseWaterTwo6',s.water>=2],['doseGoldOne6',s.gold>=1]])$(id).classList.toggle('filled',on);
+ $('doseExtra6').toggleAttribute('hidden',!(s.water>M.recipe.water||s.gold>M.recipe.gold));
  $('mixWon').hidden=!s.won;document.documentElement.dataset.mixWon=String(s.won);
+ $('sealExit6').toggleAttribute('hidden',!s.won);$('sealExit6').setAttribute('tabindex',s.won?'0':'-1');
 }
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 function effectsStop(){

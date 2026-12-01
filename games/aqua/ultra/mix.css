@@ -53,3 +53,14 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 .meniscus6{fill:none;stroke-width:2;pointer-events:none}
 #drop6,#ripple6,#bubbles6{pointer-events:none;transform-box:view-box;transform-origin:0 0}
 #ripple6{opacity:0}
+
+.tabletLabel6{fill:#f8e5bc;font-size:11px;font-family:system-ui,sans-serif;letter-spacing:.055em}
+.dose6{fill:#292e31;stroke-width:2;stroke-linejoin:round;transition:fill .2s ease}
+.cold6{stroke:#9ed3cf}.warm6{stroke:#e5b980}
+.cold6.filled{fill:#76dce2}.warm6.filled{fill:#ffd887}
+.dose6.filled{filter:drop-shadow(0 0 3px currentColor)}
+#sealExit6{cursor:pointer}
+#sealExit6:focus-visible circle:first-of-type,#sealExit6:hover circle:first-of-type{stroke:#fff5bd;stroke-width:5}
+#sealExit6:not([hidden]) ellipse{animation:sealLight6 .65s ease-out both}
+@keyframes sealLight6{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dose6{transition:none}#sealExit6:not([hidden]) ellipse{animation:none}}
