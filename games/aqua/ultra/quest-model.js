@@ -106,13 +106,26 @@ const AquaUltra=(()=>{
  function traverse(a,b,fit,openGate=false){
   const n=Math.max(1,Math.ceil(Math.max(Math.abs(b.x-a.x)/3,Math.abs(b.y-a.y)/3,Math.abs(b.a-a.a)/2.5)));
   let pos=a,loss=0;
+  // Each witness belongs to a sampled pose that actually lost gas. The
+  // final pose may have a different exit, or no measurable loss at all.
+  const bins=new Map();
+  function witness(){
+   const hits=[...bins.values()].filter(v=>v.loss>=full*.006);
+   if(!hits.length)return null;
+   return hits.reduce((a,b)=>a.index>b.index?a:b).sample;
+  }
   for(let k=1;k<=n;k++){
    const t=k/n,tryP={...a,x:a.x+(b.x-a.x)*t,y:a.y+(b.y-a.y)*t,a:a.a+(b.a-a.a)*t};
-   if(!openGate&&!fits(tryP))return {...pos,lost:loss,blocked:true,contact:wallContact(pos,tryP)};
+   if(!openGate&&!fits(tryP))return {...pos,lost:loss,escapeSample:witness(),blocked:true,contact:wallContact(pos,tryP)};
    pos=fit ? sim({...pos,x:tryP.x,y:tryP.y,a:tryP.a},fit) : tryP;
    loss+=pos.lost||0;
+   if(fit&&pos.lost>0&&pos.edge>TOP+2){
+    const [x,y]=pos.exit,port=pos.exit===pos.vent?'top':'rim',medium=y>TOP+2?'water':'air';
+    const key=port+':'+medium, prior=bins.get(key);
+    bins.set(key,{loss:(prior?.loss??0)+pos.lost,index:k,sample:{x,y,port,medium}});
+   }
   }
-  return {...pos,lost:loss,blocked:false,contact:null};
+  return {...pos,lost:loss,escapeSample:witness(),blocked:false,contact:null};
  }
  // Recover the angle of a legacy observation only from two intact,
  // independent horizontal edges of the saved rigid cup silhouette.

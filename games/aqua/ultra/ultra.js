@@ -479,7 +479,7 @@ function drawRockContact(contact,impact=false){
   if(!reduced.matches)$('stoneContactFlash').animate([{opacity:1},{opacity:.37}],{duration:280});
  }
 }
-function lab(record=true,settle=false){
+function lab(record=true,settle=false,observed=undefined){
  const lost=r.lost||0,blocked=r.blocked,contact=r.contact;
  r=M.sim(r,effectiveFit());r.blocked=blocked;r.contact=contact;r.lost=Math.max(lost,r.lost);
  drawRockContact(blocked?contact:null,record);
@@ -552,9 +552,9 @@ function lab(record=true,settle=false){
   const remember=k=>{if(drag)drag.seen.add(k);else st=M.add(st,k);};
   if(r.wet){if(drag)drag.wet=true;else{wetReaction=true;st.introWet=true;}}
   if(r.edge>M.TOP+2&&r.gas<M.full*.78&&r.water>M.full*.1)remember('escape');
-  const clue=M.escapeClue(r);if(clue){
+  const clue=observed===undefined?M.escapeClue(r):observed;if(clue){
    showEscape(clue);
-   const sameVent=!st.won&&!fed&&(!haveTools()||st.handle===true)&&st.fit==='open'&&r.vent&&Math.hypot(r.vent[0]-clue.x,r.vent[1]-clue.y)<.1;
+   const sameVent=!st.won&&!fed&&(!haveTools()||st.handle===true)&&st.fit==='open'&&(clue.port==='top'||clue.port===undefined&&r.vent&&Math.hypot(r.vent[0]-clue.x,r.vent[1]-clue.y)<.1);
    if(sameVent){if(drag)drag.firstVent=clue;else firstVent=clue;}
   }
   if(shallow&&r.water<M.full*.14&&!r.wet)remember('pocket');
@@ -610,7 +610,7 @@ function lab(record=true,settle=false){
  // *observed* escape point. Never invent bubbles or reuse a stale location.
  const handleTrial=!st.won&&r.wet&&st.handle===true&&st.fit==='open';
  const leak=$('firstVentTrace');
- const parked=handleTrial&&firstVent?.settled&&r.vent&&Math.hypot(firstVent.settled[0]-r.vent[0],firstVent.settled[1]-r.vent[1])<=1.25;
+ const parked=handleTrial&&r.exit===r.vent&&firstVent?.settled&&r.vent&&Math.hypot(firstVent.settled[0]-r.vent[0],firstVent.settled[1]-r.vent[1])<=1.25;
  const nearby=firstVent&&r.vent&&Math.hypot(firstVent.x-r.vent[0],firstVent.y-r.vent[1])<=16;
  const ventAround=(searchNow||handleTrial)&&!drag&&!tide&&!fed&&st.fit==='open'&&(parked||nearby);
  leak.toggleAttribute('hidden',!ventAround);
@@ -644,8 +644,8 @@ function move(x,y,a=r.a,preview=false){
  if(contact&&!M.surfaceContact(r)&&r.top<M.TOP&&q.y>=r.y){
   reactToEntry(contact,Math.hypot(q.x-r.x,q.y-r.y));
  }
- r=q;lab(!preview,!drag&&!preview);r.blocked=q.blocked;
- if(preview){const clue=M.escapeClue(r);if(clue)showEscape(clue);}
+ r=q;lab(!preview,!drag&&!preview,q.escapeSample);r.blocked=q.blocked;
+ if(preview&&q.escapeSample)showEscape(q.escapeSample);
  if(r.lost)r.lost=0;
  if(q.blocked&&!st.won)showWallChoice();
 }
@@ -771,7 +771,7 @@ for(const control of [cup,tilt])for(const name of ['pointerup','pointercancel','
  // Only a completed drag can add experiments to a student's notebook.
  for(const k of a.seen)st=M.add(st,k);
  if(a.wet){wetReaction=true;st.introWet=true;}
- if(a.firstVent&&r.wet)firstVent=st.handle===true&&st.fit==='open'&&r.vent?{...a.firstVent,settled:r.vent}:a.firstVent;
+ if(a.firstVent&&r.wet)firstVent=st.handle===true&&st.fit==='open'&&r.exit===r.vent?{...a.firstVent,settled:r.vent}:a.firstVent;
  const wasBlocked=r.blocked;lab(true,true);
  if(wasBlocked&&!st.won)showWallChoice();
 });

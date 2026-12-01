@@ -88,6 +88,22 @@ test('escape focus distinguishes dry air from underwater bubbles without marking
  A.equal(M.escapeClue({...open,lost:0}),null);
 });
 
+test('a combined plunge and tilt keeps the sampled leak, not the dry final pose exit',()=>{
+ const base=M.sim({...M.fresh(),x:343,y:170,a:0},'open');
+ const end={x:343,y:205,a:-80},final=M.traverse(base,end,'open');
+ A.equal(base.wet,false);
+ A.equal(final.wet,true);
+ A.ok(final.lost>M.full*.03);
+ A.notDeepEqual(final.exit,final.vent,'the final geometric exit is the rim');
+ A.deepEqual({port:final.escapeSample?.port,medium:final.escapeSample?.medium},{port:'top',medium:'air'});
+ A.ok(Math.hypot(final.exit[0]-final.escapeSample.x,final.exit[1]-final.escapeSample.y)>20);
+ A.equal(M.traverse(final,{x:343,y:155,a:-80},'open').escapeSample,null,'lifting cannot replay a prior leak');
+ const sealed=M.traverse(M.fresh(),{x:343,y:301,a:0},'plug');
+ A.equal(sealed.escapeSample,null);
+ const tipped=M.traverse(sealed,{x:343,y:301,a:72},'plug');
+ A.deepEqual({port:tipped.escapeSample?.port,medium:tipped.escapeSample?.medium},{port:'rim',medium:'water'});
+});
+
 test('previous comparison depth points to the newest legitimate matching experiment only',()=>{
  const empty=M.init();A.equal(M.comparisonDepth(empty),null);
  const trials=[{kind:'dry',depth:300,fit:'tape'},{kind:'wet',depth:303,fit:'open'},{kind:'wet',depth:315,fit:'tube'},{kind:'wet',depth:999,fit:'open'}];
