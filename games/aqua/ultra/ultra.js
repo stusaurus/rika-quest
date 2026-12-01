@@ -47,7 +47,11 @@ function display(){
  $('actor').style.setProperty('--at',st.actor+'%');
  for(const [id,key] of [['findCup','cup'],['findPlug','plug'],['findTube','tube']]){
   $(id).dataset.found=String(st.parts.includes(key));
-  if(key!=='cup')$(id).classList.toggle('searchSpot',canSearch()&&!haveTools()&&!st.won);
+  if(key!=='cup'){
+   const undiscovered=canSearch()&&!st.parts.includes(key)&&!st.won;
+   $(id).classList.toggle('searchSpot',undiscovered&&!haveTools());
+   $(id).classList.toggle('optionalSpot',undiscovered&&haveTools());
+  }
  }
  const hasCup=st.parts.includes('cup');
  for(const id of ['findPlug','findTube'])$(id).hidden=!canSearch();
@@ -411,9 +415,16 @@ function returnToTemple(message){
 }
 function searchTemple(){
  if(!st.parts.includes('cup'))return;
+ const comingFromWater=!$('experiment').hidden;
  st.searched=true;
  returnToTemple('光っている道具をタップして調べよう。');save();
  $('task').setAttribute('tabindex','-1');$('task').focus({preventScroll:true});
+ // Step back into view of both finds. Stop beside them, not on either
+ // object, so the player can interrupt the walk and choose what to inspect.
+ if(comingFromWater&&!haveTools()){
+  const lookout=Math.min(58,spot('findTube',42)+14);
+  if(st.actor>lookout+2)walk(lookout,null,'search');
+ }
 }
 $('findTools').onclick=searchTemple;$('scout').onclick=searchTemple;
 $('leaveWater').onclick=()=>{returnToTemple('水辺で試すか、神殿を見回せるよ。');$('launch').focus({preventScroll:true});};

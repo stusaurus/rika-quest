@@ -212,7 +212,12 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(Number(await p.locator('#count').textContent()),oldNotes);
    await wetToTools();
   }
+  const departure=Number((await p.locator('#actor').evaluate(el=>el.style.getPropertyValue('--at'))).replace('%',''));
   await click('findTools');
+  await p.waitForFunction(()=>document.querySelector('main').dataset.arrival==='search'&&!document.querySelector('main').dataset.journey);
+  const arrived=Number((await p.locator('#actor').evaluate(el=>el.style.getPropertyValue('--at'))).replace('%',''));
+  A.ok(arrived<departure-8&&arrived>=51&&arrived<=58,JSON.stringify({arrived,departure}));
+  A.equal(await p.locator('#actor').evaluate(el=>el.style.getPropertyValue('--face')),'-1');
   for(const id of ['findPlug','findTube']){
    A.equal(await p.locator('#'+id).isVisible(),true);
    A.ok(await p.locator('#'+id).evaluate(el=>el.classList.contains('searchSpot')));
@@ -236,6 +241,8 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.equal(await p.locator('#actor').evaluate(el=>el.style.getPropertyValue('--face')),'-1');
   A.doesNotMatch(await p.locator('#speech').textContent(),/左|工房|行って/);
   A.equal(await p.locator('#'+secondTool).getAttribute('data-found'),'false');
+  A.ok(await p.locator('#'+secondTool).evaluate(el=>el.classList.contains('optionalSpot')));
+  A.equal(await p.locator('#'+firstTool).evaluate(el=>el.classList.contains('optionalSpot')),false);
   A.equal(await p.locator('#workshopDoor').isVisible(),true);
   if(width===390){
    const opening=await p.locator('#workshopDoor').boundingBox();
@@ -259,7 +266,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.match(await p.locator('.reactionSprite').evaluate(e=>getComputedStyle(e).backgroundPosition),/^100%\s/);
   await p.locator('#workshopDoor').waitFor();
   for(const id of ['findPlug','findTube'])
-   A.equal(await p.locator('#'+id).evaluate(el=>el.classList.contains('searchSpot')),false);
+   A.equal(await p.locator('#'+id).evaluate(el=>el.classList.contains('searchSpot')||el.classList.contains('optionalSpot')),false);
   const door=await p.locator('#workshopDoor').boundingBox();
   A.ok(door.width>=44&&door.height>=44);
   A.ok(await p.locator('#workshopDoor').evaluate(el=>{

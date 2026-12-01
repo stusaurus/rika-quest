@@ -48,6 +48,12 @@
  box-shadow:0 0 0 2px #ead596ba,0 0 17px #ffe7a4a1,0 3px 6px #092327;
  animation:temple-sign 1.65s ease-in-out 3;
 }
+/* Once a part is found, the other object stays discoverable without
+   competing with the newly lit workshop or suggesting a required route. */
+#world .toolDiscovery.optionalSpot:not(:focus-visible){
+ border-color:#d9bd7bc9;
+ box-shadow:0 0 0 1px #d9bd7b55,0 2px 8px #ccac6542,inset 0 1px #f0dca175
+}
 #world .workshopDoor{
  display:grid;place-items:center;top:var(--y);width:clamp(48px,9.6%,77px);aspect-ratio:1.15;
  min-height:44px;padding:0;border:0;background:none;box-shadow:none;color:#ffe5a6;
@@ -157,6 +163,7 @@ main.closeup .mission p{display:none}
  transition:opacity .24s ease;
 }
 main[data-journey=workshop] #world{--entry-x:16%;--entry-glow:#ffe0a47a}
+main[data-journey=search] #world{--entry-x:46%;--entry-glow:#ffe0a461}
 main[data-journey] #world::after{opacity:1}
 main[data-journey=water] #world #launch,main[data-journey=workshop] #world #workshopDoor{
  outline:2px solid #f9e3a1;outline-offset:3px
