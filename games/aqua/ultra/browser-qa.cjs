@@ -495,9 +495,19 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    // This choice physically lowers the cup but does not take the player across.
    A.equal(await tank.getAttribute('data-wet'),'false');
    A.equal(await tank.getAttribute('data-dock-seat'),'false');
-   const position=(await p.locator('#cup').getAttribute('transform')).match(/translate[(]([\d.]+) ([\d.]+)[)] rotate[(]([^)]*)/);
-   A.ok(position&&+position[1]<420&&+position[2]===328&&+position[3]===0);
-   await drag([+position[1],328],[659,328]);
+   // WebKit click is synchronous; on some mobile Chromium runs the
+   // compatibility click occurs after the touch event has completed.
+   await trial.waitFor({state:'hidden',timeout:3500}).catch(async err=>{
+    throw Error(err.message+' position: '+await p.locator('#cup').getAttribute('transform'));
+   });
+   const position=await p.locator('#cup').evaluate(svg=>{
+    const list=svg.transform.baseVal;
+    return {x:list.getItem(0).matrix.e,y:list.getItem(0).matrix.f,a:list.getItem(1).angle};
+   });
+   A.ok(position.x>=265&&position.x<420&&Math.abs(position.y-328)<.1&&Math.abs(position.a)<.1,JSON.stringify(position));
+   // DOMMatrix in WebKit can round a fraction of a CSS pixel, so start
+   // the actual drag at the displayed vessel centre.
+   await drag([position.x,position.y],[659,328]);
    A.equal(await tank.getAttribute('data-dock-seat'),'true');
    A.equal(await tank.getAttribute('data-wet'),'false');
    await click('returnTemple');await p.locator('#nextCistern').waitFor();

@@ -265,7 +265,13 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 #bench .benchScene .socket[data-fit]:not([data-fit=open]):not(.suggestTarget)::before{opacity:.55}
 
 /* The picture summarizes only a comparison that the player actually made. */
-#turnReview .turned .sampleCup{transform:rotate(var(--observed-turn,65deg));transform-origin:center}
+#notebook #turnReview h3{color:#ffe4aa}
+#turnReview .sampleArt{background:linear-gradient(180deg,#173944 0 25%,#72b7bb 25% 27%,#2b6b82 28%,#244b66 100%)}
+#turnReview .turned .sampleCup{
+ transform:translateX(-50%) rotate(var(--observed-turn,65deg));transform-origin:center;
+ background:linear-gradient(calc(180deg - var(--observed-turn,65deg)),#baf5f040 0 21%,#4f9ba9 22%,#397b8d 27%,#2b6a85 28%);
+}
+#turnReview .diagramNote{margin-top:4px;color:#c3d4c6;font-size:.68rem}
 
 /* Two equally presented physical moves, not a correct-answer menu. */
 #experiment .tideTrial{
@@ -284,4 +290,4 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 .tideTrial button svg{width:23px;height:23px;pointer-events:none}
 .tideTrial button:active{background:#435450;transform:translateY(1px)}
 .tideTrial button:focus-visible{outline:2px solid #ffeeae;outline-offset:0}
-@media(max-width:500px){.tideTrial button{min-width:71px;padding-inline:3px}.tideTrial:not([hidden])~.waterRoutes{inset:4px auto auto 4px}}
+@media(max-width:500px){.tideTrial button{min-width:71px;padding-inline:3px}.tideTrial:not([hidden])~.waterRoutes{inset:4px 4px auto auto}}
