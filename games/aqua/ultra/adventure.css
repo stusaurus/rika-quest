@@ -35,3 +35,9 @@
 @keyframes gestureDown{0%,100%{opacity:.7}50%{opacity:1}}
 #bench .suggestTarget{border:2px solid #fff0b1;box-shadow:0 0 0 3px #eccc8d4a,0 0 14px #efce7c91}
 @media(prefers-reduced-motion:reduce){.gestureGlow{animation:none}}
+
+#world .introNext,#experiment #findTools,#workshop.introNext{
+ background:linear-gradient(#f4dba1,#dfaf68);color:#26342d;border-color:#ffedba;
+ box-shadow:0 0 0 1px #2f4738,0 2px 9px #1019018f;
+}
+#world .introNext span{color:#524128}

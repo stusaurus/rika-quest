@@ -59,7 +59,9 @@ const server=createServer((req,res)=>{
   await p.goto(offline?pathToFileURL(join(__dirname,'index.html')).href:`http://127.0.0.1:${server.address().port}/index.html`);
   // Stage 1: explore, compare at equal depth, and retrieve the paper dry.
   await ready('findCup');A.equal(await e('nextCistern').isVisible(),false);
-  for(const id of ['findCup','findPlug','findTube']){await click(id);await stat(id,'found',true);}
+  await click('findCup');await stat('findCup','found',true);await click('launch');await vis('tank');
+  await drag('tank',[174,145],[343,278]);await stat('tank','wet',true);await click('findTools');
+  for(const id of ['findPlug','findTube']){await click(id);await stat(id,'found',true);}
   await click('workshop');await f('[data-part=open]').click();await click('socket-port');await stat('socket-port','fit','open');
   await f('[data-part=plug]').click();await click('socket-port');await stat('socket-port','fit','plug');await click('fromBench');
   await drag('tank',[174,145],[343,301]);await stat('tank','wet',false);

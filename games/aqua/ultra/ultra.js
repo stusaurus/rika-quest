@@ -9,6 +9,11 @@ try{const q=JSON.parse(localStorage.getItem(K));if(M.safe(q))st=q;}catch{}
 target=st.actor;
 if(!Array.isArray(st.trials)){st.trials=[];st.seen=st.seen.filter(q=>q!=='repair');st.won=false;}
 st.trials=st.trials.filter(t=>t&&['dry','wet'].includes(t.kind)&&Number.isFinite(t.depth)&&M.options.includes(t.fit)).slice(-32);
+// Keep workshops available to older saves that already found a tool or observed water ingress.
+const haveTools=()=>st.parts.some(k=>k!=='cup');
+const canSearch=()=>st.introWet===true||haveTools()||st.won;
+st.introWet=st.introWet===true||haveTools()||st.seen.includes('escape')||st.trials.some(t=>t.kind==='wet');
+
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch{}};
 let fed=false;const effectiveFit=()=>fed?'feed':st.fit;
 let poseTimer=0,wetReaction=false;
@@ -25,9 +30,15 @@ function display(){
  for(const [id,key] of [['findCup','cup'],['findPlug','plug'],['findTube','tube']]){
   $(id).dataset.found=String(st.parts.includes(key));
  }
- $('launch').disabled=!st.parts.includes('cup');$('workshop').disabled=!st.parts.includes('cup');
+ const hasCup=st.parts.includes('cup');
+ for(const id of ['findPlug','findTube'])$(id).hidden=!canSearch();
+ $('launch').disabled=!hasCup;$('launch').classList.toggle('introNext',hasCup&&!canSearch());
+ $('workshop').hidden=!haveTools();$('workshop').disabled=!hasCup||!haveTools();
+ $('workshop').classList.toggle('introNext',haveTools()&&!st.won);
+ $('backWorkshop').hidden=!haveTools();
  $('world').dataset.firstTool=String(!st.parts.includes('cup'));
- $('task').textContent=st.won?'水門が開いた！':st.parts.includes('cup')?'古文書を運んで、神殿の水門を開こう。':'工房のこわれたコップを調べよう。';
+ $('task').textContent=st.won?'水門が開いた！':!hasCup?'工房のこわれたコップを調べよう。':
+   !canSearch()?'水辺で、このコップを使ってみよう。':!haveTools()?'神殿に、使えそうな道具はないかな？':'見つけた道具は、工房でコップに使えるよ。';
  $('count').textContent=st.seen.length;
  for(const [id,done,active] of [['trailTest',!!st.matched,!st.matched],['trailDry',st.won,!st.won],['trailGate',st.won,false]]){const el=$(id);el.dataset.done=String(done);el.dataset.active=String(active);}
  $('tank').dataset.target=String(!st.won);
@@ -61,7 +72,7 @@ function discover(at,parts){
   for(const p of parts)st=M.take(st,p);
   if(newParts.includes('cup'))st.fit='open';
   actorState(newParts.length?'delight':'inspect');if(newParts.length)cue('item');
-  say(newParts.includes('cup')?'コップに小さな穴がある。水辺でためしてみよう。':newParts.length?newParts.map(p=>labels[p]).join('、')+'を見つけた！':'ここはもう調べたよ。');
+  say(newParts.includes('cup')?'古文書とコップを見つけた。水辺で試してみよう。':newParts.length?newParts.map(p=>labels[p]).join('、')+'を見つけた！「工房で使う」を押せるよ。':'ここはもう調べたよ。');
   display();save();
  });
 }
@@ -136,6 +147,7 @@ function attach(place){
 $('socket-port').onclick=()=>attach('port');$('socket-grip').onclick=()=>attach('grip');
 $('benchRestore').onclick=()=>{st.fit='plain';st.handle=false;chosen=null;save();benchDraw();benchHint('穴のないコップに交換した。');};
 function openBench(){
+ if(!haveTools())return;
  panel('experiment',false);panel('bench',true);
  chosen=null;benchPose('idle');benchDraw();benchHint('部品を選ぶ。次に、コップの光った場所をタップ。');
 }
@@ -154,8 +166,12 @@ $('labHint').onclick=()=>showLabHelp($('labHelp').hidden);
 let movedCup=false;
 function startTank(){if(!st.parts.includes('cup'))return;showLabHelp(false);panel('bench',false);panel('experiment',true);r=M.fresh();movedCup=false;fed=false;lastLabWet=false;lastLabWon=st.won;labPose('idle');lab(false);}
 $('returnTemple').onclick=()=>{panel('experiment',false);panel('bench',false);say('水路に光がもどった！');actorState('delight');$('launch').focus()};
+$('findTools').onclick=()=>{
+ panel('experiment',false);panel('bench',false);say('神殿を見回して、使えそうなものを調べよう。');display();save();
+ $('findPlug').focus({preventScroll:true});
+};
 $('workshop').onclick=openBench;$('fromBench').onclick=startTank;$('launch').onclick=()=>walk(spot('launch',73),startTank);
-$('hint').onclick=()=>say(!st.parts.length?'工房の印をタップしてみよう。':$('experiment').hidden?'見つけた部品は発明工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
+$('hint').onclick=()=>say(!st.parts.length?'工房のコップをタップしてみよう。':!canSearch()?'水辺の入口をタップして、まず今のコップで試そう。':!haveTools()?'神殿の台や水辺のそばを見てみよう。':$('experiment').hidden?'見つけた部品は工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
 $('reset').onclick=()=>{if(!window.confirm('第1の神殿をやり直す？'))return;cancelAnimationFrame(frame);frame=0;callback=null;st=M.init();r=M.fresh();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);display();try{localStorage.removeItem(K)}catch{}};
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
 function puff(){
@@ -206,7 +222,7 @@ function lab(record=true,settle=false){
  const shallow=r.edge>M.TOP+10;
  $('tank').dataset.wet=String(r.wet);
  if(record){
-  if(r.wet)wetReaction=true;
+  if(r.wet){wetReaction=true;st.introWet=true;}
   if(r.edge>M.TOP+2&&r.gas<M.full*.78&&r.water>M.full*.1)st=M.add(st,'escape');
   if(r.lost>M.full*.012&&r.exit[1]>M.TOP+2)puff();
   if(shallow&&r.water<M.full*.14&&!r.wet)st=M.add(st,'pocket');
@@ -228,7 +244,8 @@ function lab(record=true,settle=false){
  $('labSignal').setAttribute('opacity',labSprite.dataset.pose==='surprise'||labSprite.dataset.pose==='delight'?'1':'0');
  $('tank').dataset.matched=String(!!st.matched);
  $('firstDrag7').toggleAttribute('hidden',movedCup||st.won||!!drag);
- const coach=st.won?'光った水門から、次の神殿へ。':r.wet?'工房に戻るか、入れ直してもう一度。':!movedCup?'コップを指でつかんで、水まで動かそう。':shallow?'ぬらさず、右の台へ運ぼう。':'コップはつかんで動かせる。丸い取っ手で回せるよ。';
+ $('findTools').hidden=st.won||!r.wet||!canSearch()||haveTools()||!!drag;
+ const coach=st.won?'光った水門から、次の神殿へ。':r.wet?(haveTools()?'工房に戻るか、入れ直してもう一度。':'ぬれてしまった。神殿に使える道具はないかな？'):!movedCup?'コップを指でつかんで、水まで動かそう。':shallow?'ぬらさず、右の台へ運ぼう。':'コップはつかんで動かせる。丸い取っ手で回せるよ。';
  if($('labCoachText').textContent!==coach)$('labCoachText').textContent=coach;
  $('dockLight').setAttribute('fill',st.won?'#e8f7b2':'#cfa95b');
  $('observation').textContent=st.won?'古文書が台に届いた。水門が開いた！':r.wet?'古文書がぬれた。何がコップの中に入った？':shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':'コップをつかんで水へ。';
