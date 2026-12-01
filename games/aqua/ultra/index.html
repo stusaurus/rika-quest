@@ -53,7 +53,7 @@
   <span class="sceneHint" id="speech" role="status"></span>
  </section>
  <section class="bar"><button id="left" aria-label="左に歩く">◂</button><button id="right" aria-label="右に歩く">▸</button><button id="scout" hidden>まわりを調べる</button><button id="workshop" disabled hidden>工房で使う</button><button id="hint">ヒント</button><a id="nextCistern" href="cistern.html" hidden>地下の水路へ →</a></section>
- <aside class="panel" id="notebook" hidden><h2>はっけんノート</h2><ul id="findings"></ul>
+ <aside class="panel" id="notebook" aria-labelledby="notebookTitle" hidden><h2 id="notebookTitle">はっけんノート</h2><p id="comparePrompt" hidden></p><ul id="findings"></ul>
  <section id="pairReview" class="pairReview" hidden><h3>深さをそろえて比べた記録</h3><div class="pairCards" id="pairEvidence" data-evidence="false">
   <figure class="sampleCard"><svg class="traceArt" viewBox="0 -20 200 250" aria-hidden="true" focusable="false">
     <path class="tracePool" d="M0 34H200V230H0z"/><path class="traceOutside" d="M0 34H200"/>
@@ -81,7 +81,7 @@
    </svg><figcaption><b>かたむけた</b><small>古文書はぬれた</small></figcaption></figure>
   </div><p id="turnNote"></p><p class="diagramNote" id="turnEvidenceCaption"></p>
  </section>
- <button data-close="notebook">閉じる</button></aside>
+ <button id="closeNotebook" data-close="notebook">閉じる</button></aside>
  <section class="panel" id="bench" hidden>
  <div class="expHead"><h2>発明工房</h2><button data-close="bench">探索に戻る</button></div>
  <p id="benchHint" role="status">部品を選ぶ。次に、コップの光った場所をタップ。</p>

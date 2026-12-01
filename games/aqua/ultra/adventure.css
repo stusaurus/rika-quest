@@ -334,3 +334,11 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 @media(prefers-reduced-motion:reduce){#bellWater,#bellLine,#bellSpokes{transition:none}}
 
 #notebook #pairEvidence[data-evidence="false"] .traceArt{display:none}
+
+/* In the water room, show just the experiment that was actually compared. */
+#notebook[data-compare] #findings,#notebook[data-compare] #turnNote,
+#notebook[data-compare="pairReview"] #turnReview,#notebook[data-compare="turnReview"] #pairReview{display:none}
+#notebook[data-compare]{border:1px solid #c5a271;border-radius:15px}
+#notebook[data-compare] .pairReview{margin:8px 0}
+#notebook #comparePrompt{margin:.45rem 0 .55rem;font-size:.95rem;font-weight:650;color:#453018}
+#notebook #closeNotebook{min-height:44px}

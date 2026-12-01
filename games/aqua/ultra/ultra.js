@@ -82,7 +82,7 @@ function display(){
   $('wetFit').textContent=title[wet.fit];
   $('pairEvidence').dataset.evidence=String(evidence);
   if(evidence)paintEvidence($('pairEvidence'),[dry.view,wet.view]);
-  $('pairEvidenceCaption').textContent=evidence?'水そうの水面をそろえた実験の記録。青いところは水。コップの中の、水が入っていない場所はどこかな？':'この記録には、コップの中の水の位置は残っていません。';
+  $('pairEvidenceCaption').textContent=evidence?'水そうの水面をそろえた実験の記録。青いところは水。':'この記録には、コップの中の水の位置は残っていません。';
  }
 }
 function walk(to,after=null,journey=''){
@@ -124,7 +124,7 @@ document.addEventListener('keydown',e=>{
 });
 function panel(n,show){
  $(n).hidden=!show;
- if(n==='experiment'&&!show)closeBell(false);
+ if(n==='experiment'&&!show){closeBell(false);if($('notebook').dataset.compare){panel('notebook',false);notebookMode('');}}
  if(n==='experiment'||n==='bench'){
   const room=!$('experiment').hidden?'water':!$('bench').hidden?'workshop':'hall';
   stage.classList.toggle('closeup',room!=='hall');stage.dataset.room=room;
@@ -136,17 +136,46 @@ function panel(n,show){
  }
  if(n==='notebook')$('noteBtn').setAttribute('aria-expanded',String(show));
 }
-$('noteBtn').onclick=()=>panel('notebook',$('notebook').hidden);
-$('turnRead').onclick=()=>{
- panel('notebook',true);
- const review=$($('turnRead').dataset.review);
- if(!review||review.hidden)return;
- review.setAttribute('tabindex','-1');review.focus({preventScroll:true});
- review.scrollIntoView({block:'nearest',behavior:'instant'});
+const compareQuestions={pairReview:'水が入っていないところは、左右でどうちがう？',turnReview:'かたむけたとき、空気はどこから出たと思う？'};
+function notebookMode(key){
+ const notebook=$('notebook'),prompt=$('comparePrompt');
+ for(const id of ['pairReview','turnReview'])$(id).removeAttribute('aria-describedby');
+ if(key){
+  $(key).setAttribute('aria-describedby','comparePrompt');
+  notebook.dataset.compare=key;prompt.textContent=compareQuestions[key];prompt.hidden=false;
+ }else{
+  delete notebook.dataset.compare;prompt.hidden=true;prompt.textContent='';
+ }
+ $('notebookTitle').textContent=key?'見てくらべる':'はっけんノート';
+ $('closeNotebook').textContent=key?'実験にもどる':'閉じる';
+}
+function closeNotebook(returnToScene){
+ const context=$('notebook').dataset.compare;
+ panel('notebook',false);notebookMode('');
+ if(context&&returnToScene&&!$('experiment').hidden){
+  const next=$('turnRead').hidden?$('cup'):$('turnRead');
+  next.focus({preventScroll:true});
+  $('experiment').querySelector('.labScene').scrollIntoView({block:'nearest',behavior:'instant'});
+ }else if(returnToScene)$('noteBtn').focus({preventScroll:true});
+}
+$('noteBtn').onclick=()=>{
+ if(!$('notebook').hidden&&!$('notebook').dataset.compare){closeNotebook(false);return;}
+ notebookMode('');panel('notebook',true);
 };
+$('turnRead').onclick=()=>{
+ const key=$('turnRead').dataset.review,review=$(key);
+ if(!review||review.hidden||!compareQuestions[key])return;
+ notebookMode(key);panel('notebook',true);
+ review.setAttribute('tabindex','-1');review.focus({preventScroll:true});
+ $('notebook').scrollIntoView({block:'nearest',behavior:'instant'});
+};
+$('notebook').addEventListener('keydown',e=>{
+ if(e.key==='Escape'){e.preventDefault();closeNotebook(true);}
+});
 for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>{
  const n=b.dataset.close;
  if(n==='experiment'){goWorkshop();return;}
+ if(n==='notebook'){closeNotebook(true);return;}
  panel(n,false);
  if(n==='bench'&&wetReaction){wetReaction=false;actorState('surprise');say('古文書がぬれた。水はどこから入ったかな？');}
 };
@@ -317,7 +346,7 @@ const goWorkshop=()=>{if(haveTools())travel('workshop','workshopDoor',16,openBen
 const goWater=()=>{if(st.parts.includes('cup'))travel('water','launch',73,startTank);};
 $('workshopDoor').onclick=goWorkshop;$('workshop').onclick=goWorkshop;$('fromBench').onclick=goWater;$('launch').onclick=goWater;
 $('hint').onclick=()=>say(!st.parts.length?'台の上のコップをタップしてみよう。':!canSearch()?'そのまま水辺で試しても、神殿のものを調べてもいいよ。':!haveTools()?'神殿の台や水辺のそばを見てみよう。':$('experiment').hidden?'見つけた部品は工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
-window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();routeChoiceSeen=false;resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);display();try{localStorage.removeItem(K)}catch{}});
+window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();routeChoiceSeen=false;resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);notebookMode('');display();try{localStorage.removeItem(K)}catch{}});
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
 let escapeTimer=0,lastPuff=-999;
 function resetEscapeClue(){

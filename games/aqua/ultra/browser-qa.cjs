@@ -347,9 +347,17 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.ok(await picture.evaluate(e=>e.getBoundingClientRect().height<=174));
   A.equal(await picture.locator('.traceFill').evaluate(e=>getComputedStyle(e).fill),'rgb(99, 190, 209)');
   A.equal(await picture.locator('.traceGlass').evaluate(e=>getComputedStyle(e).stroke),'rgb(188, 244, 232)');
+  A.equal(await p.locator('#notebook').getAttribute('data-compare'),'pairReview');
+  A.equal(await p.locator('#findings').isVisible(),false,'do not reveal written conclusions in the player’s moment of observation');
+  A.match(await p.locator('#comparePrompt').textContent(),/左右でどうちがう/);
+  const scenePose=await p.locator('#cup').getAttribute('transform');
   if(width===390&&!offline&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'notebook-match-390.png'),animations:'disabled'});
-  await click('noteBtn');
+  const closeNotes=p.locator('#closeNotebook');
+  A.match(await closeNotes.textContent(),/実験にもどる/);
+  if(width===390)await closeNotes.tap();else await closeNotes.click();
+  A.equal(await p.evaluate(()=>document.activeElement.id),'turnRead');
   A.equal(await p.locator('#notebook').isVisible(),false);
+  A.equal(await p.locator('#cup').getAttribute('transform'),scenePose);
   A.equal(await tank.getAttribute('data-wet'),'true'); // closing notes does not restart the experiment.
   await drag([343,301],[343,328]);await drag([343,328],[659,328]);
   A.doesNotMatch(await p.locator('#task').textContent(),/水門が開いた/);
@@ -492,7 +500,9 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await p.locator('#turnRead').waitFor();
    if(width===390)await p.locator('#turnRead').tap();else await p.locator('#turnRead').press('Enter');
    await p.locator('#turnReview').waitFor();
-   A.match(await p.locator('#turnNote').textContent(),/せん.*向きだけ.*口から空気/);
+   A.equal(await p.locator('#turnNote').isVisible(),false);
+   A.match(await p.locator('#comparePrompt').textContent(),/空気はどこから/);
+   A.equal(await p.locator('#findings').isVisible(),false);
    const view=()=>p.locator('#turnEvidence .traceArt').evaluateAll(diagrams=>diagrams.map(x=>{
     const line=x.querySelector('[data-trace=level]').points;
     const level=[...Array(line.length)].map((_,i)=>line.getItem(i).y);
@@ -507,6 +517,8 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'angle-fair-comparison-390.png'),animations:'disabled'});
    await p.reload();await p.locator('#findPlug').waitFor();await click('noteBtn');
    A.equal(await p.locator('#turnReview').isVisible(),true);
+   A.equal(await p.locator('#turnNote').isVisible(),true,'the general notebook preserves the discovered explanation');
+   A.match(await p.locator('#turnNote').textContent(),/せん.*向きだけ.*口から空気/);
    A.deepEqual(await view(),observed);
    await click('noteBtn');await click('launch');await p.locator('#experiment').waitFor();
    const trial=p.locator('#tideTrial');
