@@ -332,3 +332,5 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 #bellLine{transition:transform .52s ease-out}
 [data-phase]:not([data-phase=ready]) :is(#bellWater,#bellLine){transition:none}
 @media(prefers-reduced-motion:reduce){#bellWater,#bellLine,#bellSpokes{transition:none}}
+
+#pairEvidence[data-evidence="false"] .traceArt{display:none}

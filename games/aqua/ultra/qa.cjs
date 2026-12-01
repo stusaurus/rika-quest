@@ -140,3 +140,26 @@ test('the separate fixed bell displaces air and floods only when its underwater 
  A.ok(closed.waterline-opened.waterline>100);
  A.deepEqual(M.bellTrial(false),closed);
 });
+
+test('the same-depth notebook plots the observed water rather than an illustrative fill',()=>{
+ let s=M.init();
+ const sample=(fit,y)=>{
+  const r=M.sim({...M.fresh(),x:343,y,a:0},fit);
+  s=M.trial({...s,fit},r);
+ };
+ sample('open',301);sample('plug',303);
+ const near=M.repairComparison(s.trials);
+ A.equal(near.delta,2);A.equal(near.evidence,true);
+ sample('tape',301);
+ const pair=M.repairComparison(s.trials);
+ A.equal(pair.delta,0);A.equal(pair.dry.fit,'tape');A.equal(pair.wet.fit,'open');
+ const water=t=>Math.min(...t.view.inside.map(p=>p[1]));
+ A.ok(water(pair.dry)>water(pair.wet)+50);
+ A.deepEqual(pair.wet.view.scroll,pair.dry.view.scroll);
+ for(const t of [pair.dry,pair.wet])A.equal(t.view.level[0][1],t.view.level[1][1]);
+ const old=s.trials.map(({view,...t})=>t);
+ A.equal(M.repairComparison(old).evidence,false);
+ A.equal(M.repairComparison([{kind:'dry',fit:'plug',depth:310},...old.filter(t=>t.kind==='wet')]),null);
+ const fresh=M.trial({...s,trials:old,fit:'open'},M.sim({...M.fresh(),x:343,y:301},'open'));
+ A.ok(fresh.trials.find(t=>t.kind==='wet').view,'a repeat can upgrade an older record');
+});

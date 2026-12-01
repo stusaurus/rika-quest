@@ -103,13 +103,13 @@ const AquaUltra=(()=>{
  }
  // Compare like with like: upright, submerged at nearly the same depth, and beside the gauge.
  function trial(st,r) {
-  if(r.x<272||r.x>395||Math.abs(r.a)>4||r.top<TOP+9||r.y>320)return st;
+  if(r.blocked||r.x<272||r.x>395||Math.abs(r.a)>4||r.top<TOP+9||r.y>320)return st;
   const kind=['plug','tape','plain'].includes(st.fit)&&!r.wet&&r.water<full*.14?'dry':
    ['open','tube'].includes(st.fit)&&r.wet&&r.water>full*.75?'wet':null;
   if(!kind)return st;
   const trials=(st.trials??[]).filter(t=>t.kind!==kind||Math.abs(t.depth-r.y)>1);
-  if((st.trials??[]).some(t=>t.kind===kind&&t.fit===st.fit&&Math.abs(t.depth-r.y)<1))return st;
-  trials.push({kind,depth:r.y,fit:st.fit});
+  if((st.trials??[]).some(t=>t.kind===kind&&t.fit===st.fit&&Math.abs(t.depth-r.y)<1&&validTurnViews([t.view,t.view])))return st;
+  trials.push({kind,depth:r.y,fit:st.fit,view:observedView(r,r.x)});
   const paired=trials.filter(a=>a.kind==='dry'&&trials.some(b=>b.kind==='wet'&&Math.abs(a.depth-b.depth)<=4));
   const matched=paired.length>0, repair=paired.some(t=>t.fit!=='plain');
   return {...st,trials:trials.slice(-32),matched:!!st.matched||matched,repair:!!st.repair||repair};
@@ -122,15 +122,17 @@ const AquaUltra=(()=>{
   if(before.edge<TOP+12||before.water>full*.14||after.edge<TOP+2||after.water<full*.60)return null;
   if(Math.hypot(before.x-after.x,before.y-after.y)>2||before.gas-after.gas<full*.45)return null;
   if(before.x<265||before.x>390||before.y<252||before.y>330)return null;
+  return {fit,angle:Math.round(after.a),views:[observedView(before,before.x),observedView(after,before.x)]};
+ }
+ function observedView(r,origin){
   const exact=n=>Math.round(n*100)/100;
-  const convert=pts=>pts.map(([x,y])=>[exact(x-before.x+100),exact(y-TOP+34)]);
-  const view=r=>({
+  const convert=pts=>pts.map(([x,y])=>[exact(x-origin+100),exact(y-TOP+34)]);
+  return {
    edge:convert(world(r.x,r.y,r.a,glassOutline)),
    inside:convert(r.wetPoly),
    scroll:convert(world(r.x,r.y,r.a,[[-29,-42],[-24,-23],[26,-24],[26,-42]])),
    level:r.intersections.length===2?convert(r.intersections):[],
-  });
-  return {fit,angle:Math.round(after.a),views:[view(before),view(after)]};
+  };
  }
  // Saved diagrams are observations only. Bad or legacy records retain the
  // written note, but never fabricate geometry or become progress gates.
@@ -139,6 +141,23 @@ const AquaUltra=(()=>{
   const points=(a,min,max)=>Array.isArray(a)&&a.length>=min&&a.length<=max&&a.every(inBounds);
   return Array.isArray(v)&&v.length===2&&v.every(t=>t&&points(t.edge,8,8)&&points(t.inside,0,6)&&points(t.scroll,4,4)&&
    (points(t.level,0,0)||points(t.level,2,2)&&Math.abs(t.level[0][1]-t.level[1][1])<=.02));
+ }
+ // Select one genuinely comparable pair; a closer depth beats a newer but looser match.
+ function repairComparison(trials){
+  if(!Array.isArray(trials))return null;
+  let best=null;
+  for(let i=trials.length-1;i>=0;i--){
+   const dry=trials[i];
+   if(dry?.kind!=='dry'||!['plain','plug','tape'].includes(dry.fit)||!Number.isFinite(dry.depth))continue;
+   for(let j=trials.length-1;j>=0;j--){
+    const wet=trials[j];
+    if(wet?.kind!=='wet'||!['open','tube'].includes(wet.fit)||!Number.isFinite(wet.depth))continue;
+    const delta=Math.abs(dry.depth-wet.depth), evidence=validTurnViews([dry.view,wet.view]);
+    if(delta<=4&&(!best||delta<best.delta||delta===best.delta&&evidence&&!best.evidence))
+     best={dry,wet,delta,evidence};
+   }
+  }
+  return best;
  }
  // A fixed glass bell, with an open lower rim and a separate top valve.
  // Separate from player inventory; opening the valve does not move the bell.
@@ -169,7 +188,7 @@ const AquaUltra=(()=>{
   return Math.max(-84,Math.min(84,angle0+delta));
  }
  const safe=s=>s&&s.version===1&&Number.isFinite(s.actor)&&Array.isArray(s.parts)&&Array.isArray(s.seen)&&options.includes(s.fit)&&typeof s.handle==='boolean'&&typeof s.won==='boolean';
- return {TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,canConnectFeed,pump,fits,traverse,trial,turnComparison,validTurnViews,bellTrial,comparisonDepth,canDeliver,tiltDelta};
+ return {TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,canConnectFeed,pump,fits,traverse,trial,turnComparison,validTurnViews,repairComparison,bellTrial,comparisonDepth,canDeliver,tiltDelta};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;

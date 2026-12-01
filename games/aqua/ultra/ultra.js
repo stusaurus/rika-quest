@@ -27,6 +27,12 @@ function actorState(s){
 }
 const say=s=>$('speech').textContent=s;
 let lastReview=null,lastTurn=null;
+function paintEvidence(group,views){
+ for(const [i,node] of [...group.querySelectorAll('svg')].entries()){
+  for(const k of ['edge','inside','scroll','level'])
+   node.querySelector('[data-trace='+k+']').setAttribute('points',views[i][k].map(p=>p.join(',')).join(' '));
+ }
+}
 function display(){
  $('actor').style.setProperty('--at',st.actor+'%');
  for(const [id,key] of [['findCup','cup'],['findPlug','plug'],['findTube','tube']]){
@@ -59,22 +65,21 @@ function display(){
    const verified=M.validTurnViews(turn.views);
    $('turnEvidence').hidden=!verified;
    $('turnEvidenceCaption').textContent=verified?'水そうの水面は両方で同じ高さ。コップの中の青いところに注目。':'この記録には、コップの形や水の高さは残っていません。';
-   if(verified)for(const [i,node] of [...$('turnEvidence').querySelectorAll('svg')].entries()){
-    const view=turn.views[i];
-    for(const k of ['edge','inside','scroll','level'])
-     node.querySelector('[data-trace='+k+']').setAttribute('points',view[k].map(p=>p.join(',')).join(' '));
-   }
+   if(verified)paintEvidence($('turnEvidence'),turn.views);
   }
  }
  $('turnRead').hidden=!(turn&&turnJustObserved&&r.wet&&!st.won);
  if(lastReview===st.trials)return;lastReview=st.trials;
- const t=st.trials,dry=t.find(a=>a.kind==='dry'&&t.some(b=>b.kind==='wet'&&Math.abs(a.depth-b.depth)<=4));
- const wet=dry&&t.find(b=>b.kind==='wet'&&Math.abs(dry.depth-b.depth)<=4);
- $('pairReview').hidden=!wet;
- if(wet){
-  const title={plain:'穴をあけていないとき',plug:'せんをつけたとき',tape:'テープをはったとき',open:'穴をあけたとき',tube:'管をつないだとき'};
-  $('keptFit').textContent=title[dry.fit]??'空気がにげなかったとき';
-  $('wetFit').textContent=title[wet.fit]??'空気がにげたとき';
+ const pair=M.repairComparison(st.trials);
+ $('pairReview').hidden=!pair;
+ if(pair){
+  const {dry,wet,evidence}=pair;
+  const title={plain:'穴のないコップ',plug:'せんをつけたとき',tape:'テープをはったとき',open:'穴が開いているとき',tube:'管をつないだとき'};
+  $('keptFit').textContent=title[dry.fit];
+  $('wetFit').textContent=title[wet.fit];
+  $('pairEvidence').dataset.evidence=String(evidence);
+  if(evidence)paintEvidence($('pairEvidence'),[dry.view,wet.view]);
+  $('pairEvidenceCaption').textContent=evidence?'水そうの水面をそろえた実験の記録。青いところは水。コップの中の、水が入っていない場所はどこかな？':'この記録には、コップの中の水の位置は残っていません。';
  }
 }
 function walk(to,after=null,journey=''){

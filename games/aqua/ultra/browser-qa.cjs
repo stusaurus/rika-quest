@@ -360,8 +360,16 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   await p.reload();await p.locator('#findPlug').waitFor();A.equal(await p.locator('#findPlug').getAttribute('data-found'),'true');A.equal(await p.locator('#count').textContent(),'4');
   A.match(await p.locator('#task').textContent(),/水門が開いた/);
   await click('noteBtn');A.match(await p.locator('#findings').textContent(),/同じ深さ/);
-  A.equal(await p.locator('#pairReview').isVisible(),true);A.match(await p.locator('#wetFit').textContent(),/穴をあけた/);
-  A.match(await p.locator('#keptFit').textContent(),/せんをつけた/);await shot('notebook-match');
+  A.equal(await p.locator('#pairReview').isVisible(),true);A.match(await p.locator('#wetFit').textContent(),/穴が開いている/);
+  A.match(await p.locator('#keptFit').textContent(),/せんをつけた/);
+  A.equal(await p.locator('#pairEvidence').getAttribute('data-evidence'),'true');
+  const observed=await p.locator('#pairEvidence svg').evaluateAll(a=>a.map(svg=>{
+   const water=svg.querySelector('[data-trace=inside]').points;
+   return {water:Math.min(...Array.from(water,pt=>pt.y)),paper:svg.querySelector('[data-trace=scroll]').getAttribute('points')};
+  }));
+  A.ok(observed[0].water>observed[1].water+50);
+  A.equal(observed[0].paper,observed[1].paper);
+  await shot('notebook-match');
   await click('noteBtn');
   await click('launch');await p.locator('#experiment').waitFor();
   A.equal(await p.locator('#reset').isVisible(),true);
