@@ -46,14 +46,41 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   const tank=p.locator('#tank');
   await tank.scrollIntoViewIfNeeded();
   const touch=width<900&&process.env.ENGINE==='chromium'?await p.context().newCDPSession(p):null;
-  async function drag(start,end,steps=17){
+  async function drag(start,end,steps=17,cancel=false){
    await tank.scrollIntoViewIfNeeded();
    const [a,b]=await tank.evaluate((s,pts)=>pts.map(([x,y])=>{const m=s.createSVGPoint();m.x=x;m.y=y;const d=m.matrixTransform(s.getScreenCTM());return [d.x,d.y]}),[start,end]);
    if(touch){
     await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:a[0],y:a[1]}]});
     for(let i=1;i<=steps;i++)await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:a[0]+(b[0]-a[0])*i/steps,y:a[1]+(b[1]-a[1])*i/steps}]});
-    await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-   }else{await p.mouse.move(...a);await p.mouse.down();await p.mouse.move(...b,{steps});await p.mouse.up();}
+    if(cancel){
+     A.equal(await tank.getAttribute('data-wet'),'true');
+     A.equal(await p.evaluate(()=>window.aquaWrites),0);
+    }
+    await touch.send('Input.dispatchTouchEvent',{type:cancel?'touchCancel':'touchEnd',touchPoints:[]});
+   }else{
+    await p.mouse.move(...a);await p.mouse.down();await p.mouse.move(...b,{steps});
+    if(cancel){
+     A.equal(await tank.getAttribute('data-wet'),'true');
+     A.equal(await p.evaluate(()=>window.aquaWrites),0);
+     await p.evaluate(()=>document.getElementById('cup').dispatchEvent(new PointerEvent('pointercancel',{pointerId:window.aquaPointer})));
+    }
+    await p.mouse.up();
+   }
+  }
+  if(width===390){
+   const before=await p.evaluate(()=>{
+    window.aquaWrites=0;
+    const before=localStorage.getItem('rika-quest.aqua.ultra1.v1'),s=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(k,...v){if(k==='rika-quest.aqua.ultra1.v1')window.aquaWrites++;return s.call(this,k,...v);};
+    document.getElementById('cup').addEventListener('pointerdown',e=>window.aquaPointer=e.pointerId);
+    return before;
+   });
+   await drag([174,145],[343,278],17,true);
+   await p.waitForFunction(()=>document.querySelector('#tank').dataset.wet==='false');
+   A.equal(await p.locator('#findTools').isVisible(),false);
+   A.equal(await tank.getAttribute('data-escape-medium'),null);
+   A.equal(await p.locator('#count').textContent(),'0');
+   A.equal(await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra1.v1')),before);
   }
   const shot=async name=>{if(width===834&&!offline&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,name+'.png'),animations:'disabled'});}};
   async function wetToTools(){

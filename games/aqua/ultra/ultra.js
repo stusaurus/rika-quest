@@ -306,16 +306,17 @@ function lab(record=true,settle=false){
  const shallow=r.edge>M.TOP+10;
  $('tank').dataset.wet=String(r.wet);
  if(record){
-  if(r.wet){wetReaction=true;st.introWet=true;}
-  if(r.edge>M.TOP+2&&r.gas<M.full*.78&&r.water>M.full*.1)st=M.add(st,'escape');
+  const remember=k=>{if(drag)drag.seen.add(k);else st=M.add(st,k);};
+  if(r.wet){if(drag)drag.wet=true;else{wetReaction=true;st.introWet=true;}}
+  if(r.edge>M.TOP+2&&r.gas<M.full*.78&&r.water>M.full*.1)remember('escape');
   const clue=M.escapeClue(r);if(clue)showEscape(clue);
-  if(shallow&&r.water<M.full*.14&&!r.wet)st=M.add(st,'pocket');
+  if(shallow&&r.water<M.full*.14&&!r.wet)remember('pocket');
   if(settle&&!fed){st=M.trial(st,r);if(st.repair)st=M.add(st,'repair');}
   if(settle&&!st.won&&M.canDeliver(r)){
    st=M.add(st,'delivery');
    st.won=true;wetReaction=false;cue('win');gateReadyAt=performance.now()+(reduced.matches?0:900);say('神殿に光がもどった！');
   }
-  display();if(!$('labHelp').hidden)showLabHelp(true);save();
+  if(!drag){display();if(!$('labHelp').hidden)showLabHelp(true);save();}
  }
  // Reaction effects follow observed events, not the selected solution.
  if(!lastLabWon&&st.won)labPose('delight');
@@ -351,11 +352,12 @@ function move(x,y,a=r.a){
  if(r.lost)r.lost=0;
  if(q.blocked&&!st.won)$('observation').textContent='石の壁に当たった。水の中に通り道があるよ。';
 }
-cup.onpointerdown=e=>{if(e.button!==0||drag||hoseDrag)return;e.preventDefault();const p=px(e);drag={id:e.pointerId,dx:p.x-r.x,dy:p.y-r.y,start:r,priorMove:movedCup};cup.setPointerCapture(e.pointerId);lab(false)};
+const currentGesture=()=>({start:r,priorMove:movedCup,seen:new Set(),wet:false,clue:svg.dataset.escapeMedium});
+cup.onpointerdown=e=>{if(e.button!==0||drag||hoseDrag)return;e.preventDefault();const p=px(e);drag={id:e.pointerId,dx:p.x-r.x,dy:p.y-r.y,...currentGesture()};cup.setPointerCapture(e.pointerId);lab(false)};
 cup.onpointermove=e=>{if(e.pointerId===drag?.id&&!drag.spin){const p=px(e);move(p.x-drag.dx,p.y-drag.dy)}};
 tilt.onpointerdown=e=>{
  if(e.button!==0||drag||hoseDrag)return;e.preventDefault();
- const p=px(e);drag={id:e.pointerId,spin:true,p,origin:{x:r.x,y:r.y},a:r.a,start:r,priorMove:movedCup};tilt.setPointerCapture(e.pointerId);lab(false);
+ const p=px(e);drag={id:e.pointerId,spin:true,p,origin:{x:r.x,y:r.y},a:r.a,...currentGesture()};tilt.setPointerCapture(e.pointerId);lab(false);
 };
 tilt.onpointermove=e=>{
  if(e.pointerId!==drag?.id||!drag.spin)return;const angle=M.tiltDelta(drag.p,drag.origin,px(e),drag.a);
@@ -365,7 +367,20 @@ tilt.onkeydown=e=>{
  const n={ArrowLeft:r.a-10,ArrowRight:r.a+10,Home:0}[e.key];
  if(n!==undefined){e.preventDefault();move(r.x,r.y,Math.max(-84,Math.min(84,n)));}
 };
-for(const control of [cup,tilt])for(const name of ['pointerup','pointercancel','lostpointercapture'])control.addEventListener(name,e=>{if(e.pointerId===drag?.id){const a=drag;drag=null;if(name==='pointercancel'){r=a.start;movedCup=a.priorMove;lab(false)}else if(name==='pointerup'){const wasBlocked=r.blocked;lab(true,true);if(wasBlocked&&!st.won)$('observation').textContent='石の壁に当たった。水の中に通り道があるよ。';}else{lab(false);}}});
+for(const control of [cup,tilt])for(const name of ['pointerup','pointercancel','lostpointercapture'])control.addEventListener(name,e=>{
+ if(e.pointerId!==drag?.id)return;
+ const a=drag;drag=null;
+ if(name!=='pointerup'){
+  r=a.start;movedCup=a.priorMove;resetEscapeClue();
+  if(a.clue)svg.dataset.escapeMedium=a.clue;
+  lastLabWet=r.wet;labPose('idle');lab(false);return;
+ }
+ // Only a completed drag can add experiments to a student's notebook.
+ for(const k of a.seen)st=M.add(st,k);
+ if(a.wet){wetReaction=true;st.introWet=true;}
+ const wasBlocked=r.blocked;lab(true,true);
+ if(wasBlocked&&!st.won)$('observation').textContent='石の壁に当たった。水の中に通り道があるよ。';
+});
 cup.onkeydown=e=>{const keys={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]};if(keys[e.key]){e.preventDefault();const [x,y]=keys[e.key];move(r.x+x,r.y+y)}};
 $('tiltL').onclick=()=>move(r.x,r.y,-72);$('tiltR').onclick=()=>move(r.x,r.y,72);$('upright').onclick=()=>move(r.x,r.y,0);
 $('lift').onclick=()=>move(r.x,145,0);
