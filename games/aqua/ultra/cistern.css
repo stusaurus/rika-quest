@@ -14,7 +14,7 @@ h1,.mission p,.discover h2,.arrival h2,.discover p,.arrival p{margin:0}.mission 
 #pumpHandle:active,#hoseTip:active{cursor:grabbing}
 .focusRing{opacity:0;pointer-events:none}
 #pumpHandle:focus-visible .focusRing,#hoseTip:focus-visible .focusRing{opacity:1}
-#effects2{pointer-events:none}#gateLeaf,#gateCounter{transition:transform .45s ease;transform-box:fill-box;transform-origin:center}
+#effects2{pointer-events:none}#gateLeaf{transition:transform .45s ease;transform-box:fill-box;transform-origin:center}
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;background:#16353b;border:1px solid var(--frame);border-radius:0 0 12px 12px}
 button,.arrival a{font:inherit;font-weight:650;color:inherit;background:#255052;border:1px solid #729590;border-radius:9px;padding:8px 12px;min-height:44px;cursor:pointer;touch-action:manipulation}
 button:hover,.arrival a:hover{background:#376866}button:focus-visible,a:focus-visible{outline:3px solid #f8d996;outline-offset:3px}
@@ -34,7 +34,7 @@ body{background:radial-gradient(ellipse at 40% 0,#25494e,#061b25 78%)}
 .visual>svg{position:relative;z-index:1}
 .cisternTyranon{position:absolute;width:13%;left:5%;bottom:4%;z-index:2;pointer-events:none;filter:drop-shadow(0 5px 8px #172117a8);transition:left .85s}
 html[data-open=true] .cisternTyranon{left:11%}
-#gateLeaf,#liftCup,#gateCounter{transition:transform 1s cubic-bezier(.18,.77,.35,1)}
+#gateLeaf{transition:transform 1s cubic-bezier(.18,.77,.35,1)}
 #hoseTip,#pumpHandle{touch-action:none;cursor:grab}
 #hoseConnect[aria-pressed=true]{background:#325d4d}
 .cisternMotes{pointer-events:none;animation:cisternFlow 5s ease-in-out infinite alternate}

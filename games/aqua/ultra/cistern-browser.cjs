@@ -26,9 +26,9 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  }
  await drag([433,285],[600,365]);
  await drag([209,177],[209,81]); await drag([209,81],[209,177]);
- await airIs(8);A.equal(await p.locator('#passed').isVisible(),false);
+ await airIs(8);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'0');A.equal(await p.locator('#passed').isVisible(),false);
  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-half.png'),animations:'disabled'});}
- await stroke();await airIs(16);A.equal(await p.locator('#passed').isVisible(),true);A.match(await p.locator('#clue').textContent(),/縄/);
+ await stroke();await airIs(16);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'35');A.equal(await p.locator('#floatPulley').getAttribute('transform'),'rotate(143.5 610 198)');A.equal(await p.locator('#passed').isVisible(),true);A.match(await p.locator('#clue').textContent(),/縄/);
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-open.png'),animations:'disabled'});
  await p.locator('#nextShaft').click();await p.waitForFunction(()=>document.querySelector('#shaft')?.dataset.ready==='true');

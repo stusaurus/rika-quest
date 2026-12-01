@@ -27,10 +27,13 @@ function film(){
  $('effects2').replaceChildren(...state.bubbles.map(p=>{const n=document.createElementNS(NS,'circle');n.setAttribute('cx',p.x);n.setAttribute('cy',p.y);n.setAttribute('r','4');n.setAttribute('fill','none');n.setAttribute('stroke','#d9fcf7');n.setAttribute('stroke-width','1.4');return n;}));
  document.documentElement.dataset.open=String(state.won);
  $('gateLeaf').style.transform=state.won?'translateY(-195px)':'';
- const rope=state.won?'M599 190L610 187h180q17 0 17 16v54':'M599 225V199q0-12 13-12h178q17 0 17 16v28';
+ const lift=M.rise(state.air), tipRoof=220-lift;
+ const rope=`M599 ${tipRoof} L610 187 H790 Q807 187 807 203 V${231+26*lift/M.MAX_RISE}`;
  for(const a of ['gateRope','gateRopeShadow'])$(a).setAttribute('d',rope);
- $('liftCup').style.transform=state.won?'translateY(-35px)':'';
- $('gateCounter').style.transform=state.won?'translateY(26px)':'';
+ $('floatPulley').setAttribute('transform',`rotate(${lift*4.1} 610 198)`);
+ $('liftCup').setAttribute('transform',`translate(0 ${-lift})`);
+ $('liftCup').dataset.lift=String(lift);
+ $('gateCounter').setAttribute('transform',`translate(0 ${26*lift/M.MAX_RISE})`);
  $('stageSeal').setAttribute('aria-label',state.won?'水門は開いています':'水門は閉まっています');$('passed').hidden=!state.won;
 }
 function advance(time){

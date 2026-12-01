@@ -23,3 +23,12 @@ test('mouth edge can catch some bubbles, independent of time-step size and witho
  const a=settle(fresh);A.ok(a.air>0&&a.air<8);
  let b=fresh;for(let i=0;i<60;i++)b=M.tick(b,.07);A.equal(a.air,b.air);A.ok(M.validLedger(b));
 });
+
+test('partial lift tracks collected air and submerged bubbles meet the risen opening',()=>{
+ A.equal(M.rise(8),0);A.ok(M.rise(12)>0&&M.rise(12)<M.MAX_RISE);
+ A.equal(M.rise(M.LIFT),M.MAX_RISE);A.equal(M.rise(M.CAP),M.MAX_RISE);
+ let s={...M.initial(),air:12,water:4,issued:12};
+ s=M.pump(s,{x:600,y:321,linked:true});
+ for(let t=0;t<40;t++)s=M.tick(s,.05);
+ A.equal(s.air,16);A.equal(s.won,true);A.equal(M.validLedger(s),true);
+});
