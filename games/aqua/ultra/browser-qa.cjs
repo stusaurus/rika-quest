@@ -724,7 +724,9 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    const inWorldBell=p.locator('#bellEntry');
    A.ok(await inWorldBell.evaluate(e=>{
     const p=e.getBoundingClientRect(),scene=e.closest('.labScene').getBoundingClientRect();
+    const cup=document.querySelector('#cup').getBoundingClientRect(),style=getComputedStyle(e);
     return p.width>=44&&p.height>=44&&p.left>scene.left&&p.right<scene.right&&p.top>scene.top&&p.bottom<scene.bottom&&
+     Math.abs(p.left+p.width/2-(cup.left+cup.width/2))>=p.width*.6&&style.backgroundImage==='none'&&style.backgroundColor==='rgba(0, 0, 0, 0)'&&
      document.elementFromPoint(p.left+p.width/2,p.top+p.height/2)?.closest('button')===e;
    }), 'bell is reachable at its natural scene position');
    if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'in-world-bell-'+width+'.png'),animations:'disabled'});

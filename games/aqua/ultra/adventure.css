@@ -407,8 +407,8 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 /* The optional transfer puzzle is a device within the restored waterway,
    rather than one more menu choice. The next chamber remains a direct link. */
 .bellEntryDevice[hidden]{display:none!important}
-button.bellEntryDevice{
- position:absolute;right:5.7%;top:23%;z-index:3;
+#experiment button.bellEntryDevice{
+ position:absolute;right:16.5%;top:19%;z-index:3;
  display:grid;place-items:center;width:clamp(54px,8.8%,92px);min-width:48px;aspect-ratio:1 / 1.1;
  min-height:48px;padding:0;border:0;border-radius:18%;background:transparent;
  box-shadow:none;touch-action:manipulation;cursor:pointer;
@@ -418,6 +418,9 @@ button.bellEntryDevice{
 .bellEntryDevice:is(:hover,:focus-visible) svg{transform:translateY(-2px) scale(1.045);filter:drop-shadow(0 0 8px #deff9570)}
 #experiment.restored .bellEntryAureole{animation:bell-available 1.15s ease-in-out alternate 4 both}
 @keyframes bell-available{from{opacity:.32}to{opacity:1}}
-@media(max-width:650px){button.bellEntryDevice{top:25%;right:5%}}
+@media(max-width:650px){#experiment button.bellEntryDevice{top:20%;right:16%}}
 @media(prefers-reduced-motion:reduce){#experiment.restored .bellEntryAureole{animation:none}.bellEntryDevice svg{transition:none}}
 .bellEntryLabel{position:absolute;inset:auto 0 5%;font-size:clamp(9.5px,1.35vw,13px);font-weight:800;line-height:1;color:#fff1b9;letter-spacing:0;text-shadow:0 1px 2px #071e1f;white-space:nowrap;pointer-events:none}
+/* A distinct short leash behind the bell ties it to the visible beam,
+   not to the manuscript carriage at the dock. */
+.bellEntryDevice::before{content:"";position:absolute;left:calc(50% - 1px);bottom:91%;width:2px;height:clamp(11px,3.2vw,34px);background:repeating-linear-gradient(180deg,#d3a76d 0 2px,#674b35 2px 4px);pointer-events:none;filter:drop-shadow(1px 1px 1px #071e1d)}
