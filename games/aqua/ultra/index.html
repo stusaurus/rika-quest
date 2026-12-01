@@ -50,7 +50,7 @@
  <button data-close="notebook">閉じる</button></aside>
  <section class="panel" id="bench" hidden>
  <div class="expHead"><h2>発明工房</h2><button data-close="bench">探索に戻る</button></div>
- <p id="benchHint" role="status">部品を選ぶか、コップの金色の場所まで動かそう。</p>
+ <p id="benchHint" role="status">部品を選ぶ。次に、コップの光った場所をタップ。</p>
  <div class="inventory" id="parts" aria-label="工房の部品"></div>
  <div class="benchScene">
   <svg class="benchCup" viewBox="0 0 280 230" aria-hidden="true">
@@ -91,6 +91,7 @@
  <div class="benchBottom"><button id="benchRestore">穴のないコップに交換</button><button id="fromBench">水辺へ</button></div>
  </section>
  <section class="panel" id="experiment" hidden><div class="expHead"><h2>古文書の水辺</h2><div class="expActions"><button id="labHint" class="quietAction" aria-expanded="false" aria-controls="labHelp">観察のヒント</button><button data-close="experiment">工房へ戻る</button></div></div>
+ <p id="labCoach" class="labCoach"><b aria-hidden="true">手の動き</b><span id="labCoachText">コップを指でつかんで、水まで動かそう。</span></p>
  <p id="labHelp" class="labHelp" role="status" hidden></p>
  <div class="missionTrail" aria-label="冒険の進み具合"><span id="trailTest"><i>◉</i> くらべる（任意）</span><span id="trailDry"><i>◇</i> 古文書を運ぶ</span><span id="trailGate"><i>▥</i> 水門を開く</span></div>
  <div class="labScene"><svg id="tank" viewBox="0 0 760 435" role="group" aria-label="コップをドラッグして水にしずめる実験">
@@ -140,6 +141,10 @@
   <polygon id="insideAir" fill="#122f37" fill-opacity=".78" pointer-events="none" aria-hidden="true"/>
   <polygon id="insideWater" fill="#2096b6" opacity=".62"/>
   <line id="boundary" stroke="#d5fff7" stroke-width="2" hidden/>
+  <g id="firstDrag7" fill="none" pointer-events="none" aria-hidden="true">
+   <path d="M174 210v42m-11-12 11 12 11-12" stroke="#143839" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+   <path class="gestureGlow" d="M174 210v42m-11-12 11 12 11-12" stroke="#ffdf9a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
   <g id="cup" role="button" tabindex="0" aria-label="古文書の入ったコップ">
    <defs>
     <linearGradient id="cupSkin" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d3fff3" stop-opacity=".63"/><stop offset=".06" stop-color="#effff7" stop-opacity=".76"/><stop offset=".16" stop-color="#71bdce" stop-opacity=".28"/><stop offset=".35" stop-color="#e7ffff" stop-opacity=".06"/><stop offset=".72" stop-color="#e7ffff" stop-opacity=".04"/><stop offset=".88" stop-color="#79b7c8" stop-opacity=".23"/><stop offset=".96" stop-color="#e5fff7" stop-opacity=".63"/><stop offset="1" stop-color="#9dd8df" stop-opacity=".40"/></linearGradient>

@@ -56,6 +56,8 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   await p.waitForFunction(()=>document.getElementById('socket-port').dataset.fit==='plug');
   if(width===834&&!offline&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'bench.png'),animations:'disabled'});
   await click('fromBench');
+  A.match(await p.locator('#labCoachText').textContent(),/コップ.*指.*動か/);
+  A.equal(await p.locator('#firstDrag7').isVisible(),true);
   A.equal(await p.locator('#labHelp').isVisible(),false);
   await click('labHint');A.match(await p.locator('#labHelp').textContent(),/水にしずめて/);A.equal(await p.locator('#labHint').getAttribute('aria-expanded'),'true');
   await click('labHint');A.equal(await p.locator('#labHelp').isVisible(),false);
@@ -88,6 +90,8 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   A.equal(await dial.getAttribute('aria-valuenow'),'0');
   await click('retry');
   await drag([174,145],[343,301]);
+  A.equal(await p.locator('#firstDrag7').isVisible(),false);
+  A.match(await p.locator('#labCoachText').textContent(),/右の台/);
   await p.waitForFunction(()=>document.querySelector('#count').textContent==='1');
   A.equal(await tank.getAttribute('data-wet'),'false');A.equal(await tank.getAttribute('data-matched'),'false');
   await shot('tank');
@@ -144,7 +148,8 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
     p.once('dialog',d=>d.accept());await click('reset');
     await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
     await click('findTube');await p.waitForFunction(()=>document.querySelector('#findTube').dataset.found==='true');
-  for(const id of ['findCup','findPlug','findTube'])A.equal(await p.locator('#'+id+' .toolTick').isVisible(),true);
+    for(const id of ['findCup','findTube'])A.equal(await p.locator('#'+id+' .toolTick').isVisible(),true);
+    A.equal(await p.locator('#findPlug .toolTick').isVisible(),false);
     await click('workshop');await p.locator('[data-part=tube]').click();await click('socket-port');await click('fromBench');
     A.equal(await p.locator('#feedConnect').isEnabled(),false);
     await drag([174,145],[343,241]);
