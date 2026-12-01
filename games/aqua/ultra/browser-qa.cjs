@@ -552,6 +552,15 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(Number(await bell.getAttribute('data-waterline')),old);
    await shot('bell-prediction');
    const valveBox=await valve.boundingBox();A.ok(valveBox.width>=44&&valveBox.height>=44);
+   // The real brass wheel is SVG artwork beneath an intentionally translucent
+   // hit target, not an opaque button. Catch generic theme rules covering it.
+   const valveVisual=await valve.evaluate(e=>{
+    const s=getComputedStyle(e),r=e.getBoundingClientRect();
+    const colors=s.backgroundColor.match(/[\d.]+/g)?.map(Number);
+    const hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+    return {backgroundImage:s.backgroundImage,alpha:colors?.length===4?colors[3]:1,hit:hit===e};
+   });
+   A.ok(valveVisual.backgroundImage==='none'&&valveVisual.alpha<.24&&valveVisual.hit,JSON.stringify(valveVisual));
    if(width===390)await valve.tap();else await valve.press('Enter');
    await p.locator('#bellOutcome').waitFor();
    A.match(await p.locator('#bellOutcome').textContent(),/予想：そのまま.*観察：.*泡.*水が上がった/);
