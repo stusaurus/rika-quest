@@ -179,3 +179,16 @@ test('the handle does not seal the air route and notebook card metadata follows 
  A.equal(matched.delta,0);
  A.equal(matched.wet.handle,true);A.equal(matched.dry.handle,true);
 });
+
+test('contact witness uses the real interior waterline even when tilted, and clears when wet paper is lifted',()=>{
+ const p={...M.fresh(),x:343,y:254,a:0},dry=M.sim(p,'plug'),early=M.sim(p,'open'),deep=M.sim({...p,y:301},'open');
+ A.equal(M.paperContact(dry),null);
+ const shallow=M.paperContact(early),full=M.paperContact(deep);
+ A.equal(shallow.edge.length,2);A.equal(full.edge.length,0);
+ A.ok(M.area(shallow.wet)>0&&M.area(shallow.wet)<M.area(full.wet));
+ const tilted=M.sim({...p,y:260,a:40},'open'),cut=M.paperContact(tilted), surface=Math.min(...tilted.wetPoly.map(p=>p[1]));
+ A.equal(cut.edge.length,2);
+ for(const [,y] of M.world(tilted.x,tilted.y,tilted.a,cut.edge))A.ok(Math.abs(y-surface)<1e-6);
+ const lifted=M.sim({...early,y:145},'open');
+ A.equal(lifted.wet,true);A.equal(M.paperContact(lifted),null);
+});

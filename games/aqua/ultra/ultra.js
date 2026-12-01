@@ -490,6 +490,14 @@ function lab(record=true,settle=false){
  if(r.water>8&&r.intersections.length===2){ln.removeAttribute('hidden');for(const [i,[x,y]] of r.intersections.entries()){ln.setAttribute('x'+(i+1),x);ln.setAttribute('y'+(i+1),y)}}
  else ln.setAttribute('hidden','');
  $('paper').dataset.wet=String(r.wet);$('paper').firstElementChild.setAttribute('fill',r.wet?'url(#scrollWet)':'url(#scrollDry)');
+ const touch=M.paperContact(r);
+ $('paperContact').toggleAttribute('hidden',!touch);
+ if(touch){
+  $('paperWaterTint').setAttribute('points',touch.wet.map(p=>p.map(x=>x.toFixed(2)).join(',')).join(' '));
+  $('paperContactEdge').setAttribute('points',touch.edge.map(p=>p.map(x=>x.toFixed(2)).join(',')).join(' '));
+  $('paperContactEdge').toggleAttribute('hidden',touch.edge.length!==2);
+ }
+
  $('ventVisual').toggleAttribute('hidden',st.fit!=='open');
  $('plugVisual').toggleAttribute('hidden',!['plug','tape'].includes(st.fit));$('plugVisual').setAttribute('fill',st.fit==='tape'?'#dbb575':'#bb895b');
  const useTube=st.fit==='tube',canFeed=useTube&&!fed&&M.canConnectFeed(r);

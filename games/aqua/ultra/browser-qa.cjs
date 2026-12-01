@@ -793,6 +793,20 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await click('workshop');await p.locator('[data-part=handle]').click();await click('socket-grip');
    await click('fromBench');await p.locator('#experiment').waitFor();
    A.equal(await p.locator('#handleVisual').isVisible(),true);
+   await drag([174,145],[343,253]);
+   const contact=p.locator('#paperContact'),mark=p.locator('#paperContactEdge');
+   A.equal(await contact.isVisible(),true);A.equal(await mark.isVisible(),true);
+   const touch=await mark.evaluate(line=>{
+    const points=Array.from(line.points),cup=line.closest('#cup').transform.baseVal.getItem(0).matrix;
+    const tankY=Math.min(...Array.from(line.ownerSVGElement.querySelector('#insideWater').points).map(x=>x.y));
+    return {n:points.length,drift:Math.max(...points.map(p=>Math.abs(p.y+cup.f-tankY)))};
+   });
+   A.equal(touch.n,2);A.ok(touch.drift<.06,touch);
+   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'paper-partial-wet-'+width+'.png'),animations:'disabled'});
+   await drag([343,253],[343,158]);
+   A.equal(await tank.getAttribute('data-wet'),'true');
+   A.equal(await contact.isVisible(),false,'lifting removes only current contact, not past wetness');
+   await click('retry');
    await drag([174,145],[343,301]);
    A.equal(await tank.getAttribute('data-wet'),'true');
    A.match(await p.locator('#observation').textContent(),/取っ手をつけたのに、ぬれた/);

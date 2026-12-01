@@ -295,10 +295,15 @@
    <g class="glass-detail" aria-hidden="true"><path d="M-48 57-40-52Q-36-60-26-59H26Q36-60 40-52L48 57" fill="none" stroke="#061f2c" stroke-width="1.1" opacity=".76"/><path d="M-39 42-33-45Q-31-51-23-51" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".91"/><path d="M36-37l5 69" stroke="#e9ffff" stroke-width="1.2" stroke-linecap="round" opacity=".76"/><ellipse cy="60" rx="49" ry="4.1" fill="none" stroke="#133d4c" stroke-width="1" opacity=".7"/><ellipse cy="58" rx="46" ry="3.5" fill="none" stroke="#f4fff0" stroke-width=".9" opacity=".73"/></g>
    <g id="paper" data-wet="false">
     <path fill="url(#scrollDry)" class="paperSurface" d="M-28-42Q-18-45-10-42L23-42Q30-41 29-31Q29-23 22-23H-25Q-31-25-31-32Q-31-38-28-42Z" stroke="#a47b4d" stroke-width="1.7"/>
+    <defs><clipPath id="paperContactClip"><path d="M-28-42Q-18-45-10-42L23-42Q30-41 29-31Q29-23 22-23H-25Q-31-25-31-32Q-31-38-28-42Z"/></clipPath></defs>
     <path class="paperGrain" d="M-29-40Q-20-44-9-41l31 0q8 .9 6 10t-8 7h-44q-5-2-5-8Z" fill="url(#parchmentFiber)"/>
     <path class="paperSoak" d="M-28-32q7-2 13 1t8-1q6-4 14-1t20 0q2 8-7 10h-44q-5-2-4-9Z" fill="url(#parchmentSoak)"/>
     <path d="M-20-40l3 1 4-1 7 1 5-1 5 1 9-1m-30 11 8 1 12-1 8 1m-15 2 7-1 4 1 4-1" fill="none" stroke="#e3be81" stroke-opacity=".55" stroke-width=".55"/>
     <path class="dry-metal" d="M-28-42q-6 9 0 19l6 0q-5-9 0-19Zm51 0q7 9 0 19h5q6-9 0-19Z" fill="url(#frameGold)" stroke="#81572c" stroke-width=".65"/><ellipse cx="-25" cy="-33" rx="5" ry="10" fill="#402b24" opacity=".42"/><path d="M-24-40q-5 3-3 12M-16-38h26m-26 5h24m-22 5h16" fill="none" stroke="#875637" stroke-width=".9" opacity=".75"/>
+    <g id="paperContact" clip-path="url(#paperContactClip)" hidden aria-hidden="true" pointer-events="none">
+     <polygon id="paperWaterTint" fill="#0b4966" fill-opacity=".52"/>
+     <polyline id="paperContactEdge" stroke="#d6fff2" stroke-opacity=".86" stroke-width="1.8" fill="none"/>
+    </g>
     <path d="m18-31-1 8 3-2 3 2 1-8" fill="#863e39"/><circle cx="21" cy="-33" r="5.5" fill="url(#sealGem)" stroke="#713437"/><path d="m21-35 2 2-2 2-2-2Z" fill="#e79d70"/>
    </g>
    <g id="ventVisual" hidden aria-hidden="true"><ellipse cy="-59" rx="7.2" ry="3.5" fill="#183b4d" stroke="#fff0ae" stroke-width="1.7"/><path d="M-4-60Q0-62 4-60" fill="none" stroke="#d7f3d8"/></g>
