@@ -786,7 +786,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.ok(ventFrames.every((f,i)=>!f.answer&&(!i||f.level<=ventFrames[i-1].level+.001)));
    const previousWater=p.locator('#bellFormerLevel');
    A.equal(await previousWater.isVisible(),true);
-   A.equal(await previousWater.evaluate(el=>el.transform.baseVal.getItem(0).matrix.f),old);
+   A.ok(Math.abs(await previousWater.evaluate(el=>el.transform.baseVal.getItem(0).matrix.f)-old)<.001,'SVG float transform must agree with the modeled old line');
    A.match(await p.locator('#bellFormerCaption').textContent(),/開ける前.*中の水面/);
    A.equal(await p.locator('#bellFormerCaption').isVisible(),true);
    await shot('bell-result');
