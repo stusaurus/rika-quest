@@ -470,8 +470,34 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await p.reload();await p.locator('#findPlug').waitFor();await click('noteBtn');
    A.equal(await p.locator('#turnReview').isVisible(),true);
    await click('noteBtn');await click('launch');await p.locator('#experiment').waitFor();
-   // Transfer the finding: keep the repaired cup upright, go deeper at the wall and deliver.
-   await drag([174,145],[343,328]);await drag([343,328],[659,328]);
+   const trial=p.locator('#tideTrial');
+   A.equal(await trial.isVisible(),false);
+   await drag([174,145],[343,301]);await drag([343,301],[635,301],9);
+   await trial.waitFor();
+   A.match(await p.locator('#observation').textContent(),/どちらを変えて試す/);
+   for(const id of ['trialTurn','trialDepth']){
+    const button=p.locator('#'+id),box=await button.boundingBox();
+    A.ok(box.width>=44&&box.height>=44);
+    A.ok(await button.evaluate(e=>{const r=e.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===e;}));
+   }
+   await shot('physical-test-choices');
+   if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'physical-test-choices-390.png'),animations:'disabled'});
+   if(width===390){
+    await p.locator('#trialTurn').tap();
+    A.equal(await tank.getAttribute('data-wet'),'true');
+    A.match(await p.locator('#observation').textContent(),/向きだけ/);
+    await click('retry');
+    A.equal(await tank.getAttribute('data-wet'),'false');
+    await drag([174,145],[343,301]);await drag([343,301],[635,301],9);
+    await trial.waitFor();
+    await p.locator('#trialDepth').tap();
+   }else await click('trialDepth');
+   // This choice physically lowers the cup but does not take the player across.
+   A.equal(await tank.getAttribute('data-wet'),'false');
+   A.equal(await tank.getAttribute('data-dock-seat'),'false');
+   const position=(await p.locator('#cup').getAttribute('transform')).match(/translate[(]([\d.]+) ([\d.]+)[)] rotate[(]([^)]*)/);
+   A.ok(position&&+position[1]<420&&+position[2]===328&&+position[3]===0);
+   await drag([+position[1],328],[659,328]);
    A.equal(await tank.getAttribute('data-dock-seat'),'true');
    A.equal(await tank.getAttribute('data-wet'),'false');
    await click('returnTemple');await p.locator('#nextCistern').waitFor();

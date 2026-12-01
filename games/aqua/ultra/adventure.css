@@ -266,3 +266,22 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 
 /* The picture summarizes only a comparison that the player actually made. */
 #turnReview .turned .sampleCup{transform:rotate(var(--observed-turn,65deg));transform-origin:center}
+
+/* Two equally presented physical moves, not a correct-answer menu. */
+#experiment .tideTrial{
+ position:absolute;z-index:5;bottom:9px;left:9px;display:flex;gap:4px;padding:4px;
+ border:1px solid #a78557;border-radius:6px;background:linear-gradient(#504336,#1d3030);
+ box-shadow:inset 0 0 0 1px #e6b57932,0 2px 6px #112024bb;
+}
+#experiment .tideTrial[hidden]{display:none}
+.tideTrial button{
+ color:#f4dba3;border:1px solid #886a49;min-height:44px;min-width:82px;
+ display:grid;align-items:center;justify-items:center;gap:0;
+ padding:1px 6px 3px;background:linear-gradient(#314745,#213738);
+ box-shadow:inset 0 0 0 1px #c9a46e24;border-radius:3px;
+ font-size:.68rem;line-height:1.1;touch-action:manipulation;
+}
+.tideTrial button svg{width:23px;height:23px;pointer-events:none}
+.tideTrial button:active{background:#435450;transform:translateY(1px)}
+.tideTrial button:focus-visible{outline:2px solid #ffeeae;outline-offset:0}
+@media(max-width:500px){.tideTrial button{min-width:71px;padding-inline:3px}.tideTrial:not([hidden])~.waterRoutes{inset:4px auto auto 4px}}
