@@ -10,7 +10,8 @@ const msg=v=>$('note6').textContent=v;
 const site=()=>M.locateTip(p.x,p.y-TIP_OFFSET);
 const surface=()=>333-Math.min(56,(s.water+s.gold)*10);
 function draw(){
- $('pipette6').setAttribute('transform',`translate(${p.x} ${p.y})`);
+ const at=s.won?bays.air:p;
+ $('pipette6').setAttribute('transform',`translate(${at.x} ${at.y})`);
  $('bulb6').firstElementChild.setAttribute('ry',s.pressed?14:23);
  scene.dataset.tip=site();
  $('tipSpark6').toggleAttribute('hidden',!['water','gold'].includes(site()));

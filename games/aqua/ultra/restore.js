@@ -3,22 +3,26 @@ const M=window.AquaRestore,$=x=>document.getElementById(x),room=$('cityRoom'),ke
 let s={...M.INITIAL},last='';
 try{const q=JSON.parse(localStorage.getItem(key));if(M.valid(q))s=q;}catch{}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(s));}catch{}};
-const text={ready:'水はどこに流れるかな。',noAir:'ふたの閉じた水そうでは、水の流れが続かない。',garden:'水は庭の方へ流れた。水車はまだ回らない。',spill:'つぎ手がつながっていない。水が下にこぼれた。',bookWet:'ふたが開いていたので、古文書がぬれた。水を入れ直して、もう一度。',turning:'空気が入り、水が水車に届いた。',empty:'水がなくなった。つぎ手や空気口を見直そう。',restored:'水車が回り、あかりが町へ広がった！'};
+const text={ready:'水はどこに流れるかな。',noAir:'ふたの閉じた水そうでは、水の流れが続かない。',garden:'水は庭の方へ流れた。水車はまだ回らない。',spill:'つぎ手がつながっていない。水が下にこぼれた。',bookWet:'ふたが開いていたので、古文書がぬれた。水を入れ直して、もう一度。',turning:'空気が入り、水が水車に届いた。',empty:'水がなくなった。つぎ手や空気口を見直そう。',restored:'水車でためた力が、町のあかりをともした！'};
 const names={none:'なし',garden:'庭',wheel:'水車'};
 const paths={none:'M454 331H529q18 0 31 27l11 24',garden:'M454 331h70q30 0 58 9q20 1 40 23l13 12h27',wheel:'M454 331h70q30 0 58 9h117'};
 function paint(){
  room.dataset.ready='true';room.dataset.city=String(s.city);room.dataset.water=String(s.reservoir);room.dataset.status=s.status;
- const moving=(s.flow&&s.vent&&s.reservoir>0)||s.city;
- room.dataset.runningWheel=String(moving&&s.hose==='wheel');
+ const v=M.visual(s);
+ room.dataset.runningWheel=String(v.wheel);room.dataset.lampPhase=String(v.lamps);
+ room.dataset.current=v.route??'stopped';
  const h=78*s.reservoir/9;$('tank7').setAttribute('y',380-h);$('tank7').setAttribute('height',h);
  for(const id of ['lid7','lidMark7']) $(id).setAttribute('transform',s.seal?'': 'translate(0 -17) rotate(-7 240 299)');
  $('shutter7').setAttribute('transform',s.vent?'translate(27 0)':'');
- $('breath7').toggleAttribute('hidden',!(moving&&s.vent));
+ $('breath7').toggleAttribute('hidden',v.route===null);
  $('bookWet7').toggleAttribute('hidden',s.libraryDry);
  $('selector7').setAttribute('transform',s.hose==='garden'?'rotate(44 593 337)':s.hose==='none'?'rotate(-90 593 337)':'');
  $('lever7').setAttribute('transform',s.flow||s.city?'rotate(45 508 308)':'');
- $('routeStream7').setAttribute('d',moving?paths[s.hose]:'');
- $('meter7').textContent=Math.min(5,s.turbine)+' / 5';
+  $('routeStream7').setAttribute('d',v.route===null?'':paths[v.route]);
+ $('routeBed7').setAttribute('d',v.route===null?'':paths[v.route]);
+ $('leak7').toggleAttribute('hidden',!v.leak);
+  $('meter7').textContent=Math.min(5,s.turbine)+' / 5';
+ for(const [i,mark] of [...$('chargeBars7').children].entries())mark.classList.toggle('chargeOn7',s.turbine>i&&s.libraryDry);
  for(const [group,button,state] of [['bookCase7','plug7',s.seal],['mouth7','vent7',s.vent],['sluice7','gate7',s.flow]]){
   $(group).setAttribute('aria-pressed',String(state));$(button).setAttribute('aria-pressed',String(state));}
  $('gate7').textContent=s.city?'水車が回った':s.flow?'水の出口を閉じる':'水の出口を開ける';

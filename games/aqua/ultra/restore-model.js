@@ -26,5 +26,11 @@ function act(prior,input,value){
 const valid=s=>s&&Object.keys(INITIAL).every(k=>typeof s[k]===typeof INITIAL[k])&&
  HOSES.includes(s.hose)&&Number.isInteger(s.reservoir)&&s.reservoir>=0&&s.reservoir<=9&&Number.isInteger(s.turbine)&&s.turbine>=0&&s.turbine<=9&&s.reservoir+s.turbine<=9&&
  ['ready','noAir','garden','spill','bookWet','turning','empty','restored'].includes(s.status)&&(!s.city||s.status==='restored'&&s.libraryDry&&s.turbine>=5);
-return {INITIAL,HOSES,act,valid};
+function visual(s){
+ // The wheel is powered only by a live water route. Stored energy keeps the lamps lit.
+ const running=s.flow&&s.vent&&s.reservoir>0&&!s.city;
+ const lamps=s.city?3:!s.libraryDry?0:s.turbine>=4?2:s.turbine>=2?1:0;
+ return {route:running?s.hose:null,wheel:running&&s.hose==='wheel',lamps,leak:running&&!s.seal};
+}
+return {INITIAL,HOSES,act,valid,visual};
 });
