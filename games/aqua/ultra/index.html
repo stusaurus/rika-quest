@@ -145,7 +145,21 @@
    <circle r="19" stroke="#f0cc83" stroke-width="2" fill="#214247" pointer-events="none"/>
    <path d="M-8 4a9 9 0 1 1 15 1M7-3 8 6 15 3" fill="none" stroke="#f3d491" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" pointer-events="none"/>
   </g>
- <g id="airHose" hidden aria-hidden="true" pointer-events="none"><path id="hoseGlass" d="" fill="none"/><circle cx="62" cy="42" r="6" fill="#ba8548" stroke="#f4d697" stroke-width="2"/></g>
+ <g id="airHose" hidden aria-hidden="true" pointer-events="none"><path id="hoseRim" d="" fill="none"/><path id="hoseGlass" d="" fill="none"/></g>
+ <g id="feedPump" hidden role="button" tabindex="0" aria-label="ポンプをおして空気を送る" aria-disabled="true" transform="translate(64 91)">
+   <defs><linearGradient id="pumpBrass"><stop stop-color="#592f24"/><stop offset=".29" stop-color="#9d693a"/><stop offset=".44" stop-color="#ffdc8c"/><stop offset=".64" stop-color="#c59957"/><stop offset="1" stop-color="#633a2a"/></linearGradient><linearGradient id="pumpLeather" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9c6247"/><stop offset=".6" stop-color="#634037"/><stop offset="1" stop-color="#351e24"/></linearGradient></defs>
+   <rect class="pumpHit" x="-31" y="-54" width="62" height="95" rx="12" fill="transparent" pointer-events="all"/>
+   <g pointer-events="none">
+    <path d="M-23 35h48l5 10h-60Z" fill="#2d2923" stroke="#90734e" stroke-width="2"/>
+    <path d="M-18 32 19 32l3 6h-43Z" fill="url(#pumpBrass)" stroke="#4c3024"/>
+    <path d="M-12-20h24v53h-24Z" fill="url(#pumpBrass)" stroke="#573b27" stroke-width="1.8"/>
+    <path d="M-8-16v41" stroke="#fff1b4" stroke-opacity=".6" stroke-width="1.5"/>
+    <path d="M-15-17h30m-30 44h30" stroke="#4f3226" stroke-width="5" stroke-linecap="round"/><path d="M-15-18h30m-30 44h30" stroke="#efcb83" stroke-width="1.35" stroke-linecap="round"/>
+    <path d="M11 2h12v-39q0-12-12-12H-2" fill="none" stroke="#4e3024" stroke-width="7" stroke-linecap="round"/><path d="M11 2h12v-39q0-12-12-12H-2" fill="none" stroke="#c99958" stroke-width="4" stroke-linecap="round"/>
+    <g id="pumpHandle"><rect x="-2.5" y="-45" width="5" height="29" fill="#e9bc72"/><rect x="-18" y="-50" width="36" height="9.5" rx="4" fill="url(#pumpLeather)" stroke="#d9a360" stroke-width="1.5"/><path d="M-12-48h23" stroke="#f1b779" stroke-opacity=".68" stroke-width="1.2"/></g>
+    <circle cx="0" cy="5" r="6" fill="#2b4947" stroke="#f1ca85" stroke-width="1.6"/><path id="pumpNeedle" d="M0 5-3 7" stroke="#ffdda4" stroke-linecap="round"/>
+   </g>
+ </g>
  <g id="labAlly" aria-hidden="true" pointer-events="none" transform="translate(-116 251)">
    <defs><linearGradient id="ledgeStone" x2="0" y2="1"><stop stop-color="#909b78"/><stop offset=".2" stop-color="#4f6150"/><stop offset="1" stop-color="#203d3d"/></linearGradient></defs>
    <path d="M-3 1 102 1 116 10 112 34H0L-6 10Z" fill="url(#ledgeStone)" stroke="#6e8268" stroke-width="2"/>

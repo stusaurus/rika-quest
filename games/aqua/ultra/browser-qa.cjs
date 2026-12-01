@@ -143,8 +143,18 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
     A.equal(await tank.getAttribute('data-wet'),'false');
     await click('feedConnect');
     A.equal(await p.locator('#airHose').isVisible(),true);
+    const waterArea=()=>p.locator('#insideWater').evaluate(p=>{
+     const n=p.points.length;if(n<3)return 0;
+     return Math.abs(Array.from({length:n},(_,i)=>{const a=p.points.getItem(i),b=p.points.getItem((i+1)%n);return a.x*b.y-b.x*a.y;}).reduce((a,b)=>a+b,0))/2;
+    });
     await shot('feed-before');
-    for(let n=0;n<3;n++)await click('feedStroke');
+    const before=await waterArea();
+    A.equal(await p.locator('#feedPump').getAttribute('aria-disabled'),'false');
+    await click('feedPump');
+    const first=await waterArea();A.ok(first<before*.7&&first>before*.3);
+    await p.locator('#feedPump').focus();await p.keyboard.press('Enter');
+    A.ok(await waterArea()<first*.6);
+    await click('feedStroke');A.ok(await waterArea()<before*.02);
     A.equal(await tank.getAttribute('data-wet'),'false');
     A.equal(await p.locator('#feedStroke').isEnabled(),false);
     await shot('feed-after');

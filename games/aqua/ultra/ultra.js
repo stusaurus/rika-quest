@@ -73,7 +73,7 @@ $('findCup').onclick=()=>discover(spot('findCup',16),['cup']);$('findPlug').oncl
 $('walkSurface').onclick=e=>{const box=$('world').getBoundingClientRect();walk((e.clientX-box.left)/box.width*100);say('')};
 $('left').onclick=()=>walk(st.actor-12);$('right').onclick=()=>walk(st.actor+12);
 document.addEventListener('keydown',e=>{
- if(e.target.closest('#cup,button,input')||!$('experiment').hidden)return;
+ if(e.target.closest('#cup,#feedPump,button,input')||!$('experiment').hidden)return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();walk(st.actor+(e.key==='ArrowRight'?12:-12))}
 });
 function panel(n,show){
@@ -190,9 +190,15 @@ function lab(record=true,settle=false){
  $('tubeVisual').toggleAttribute('hidden',!useTube||fed);
  $('airFeed').hidden=!useTube;
  $('airHose').toggleAttribute('hidden',!fed);
- if(fed){const [vx,vy]=r.vent;$('hoseGlass').setAttribute('d',`M62 42 C84 17 ${vx-88} 60 ${vx} ${vy}`);}
+ $('feedPump').toggleAttribute('hidden',!useTube);
+ if(fed){
+  const [vx,vy]=r.vent,path=`M62 42 C84 17 ${vx-88} 60 ${vx} ${vy}`;
+  for(const id of ['hoseRim','hoseGlass'])$(id).setAttribute('d',path);
+ }
+ $('pumpNeedle').setAttribute('transform',`rotate(${fed?Math.min(133,130*r.gas/M.full):0} 0 5)`);
  $('feedConnect').disabled=fed||!M.canConnectFeed(r);
  $('feedStroke').disabled=!fed||r.edge<=M.TOP+1||r.water<M.full*.018;
+ $('feedPump').setAttribute('aria-disabled',String($('feedStroke').disabled));
  $('feedRead').textContent=fed?'空気を送ると、水の高さはどう変わる？':'コップの口だけ水につけて、空気の管をつなごう。';$('handleVisual').toggleAttribute('hidden',!st.handle);
  const shallow=r.edge>M.TOP+10;
  $('tank').dataset.wet=String(r.wet);
@@ -246,11 +252,18 @@ cup.onkeydown=e=>{const keys={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12
 $('tiltL').onclick=()=>move(r.x,r.y,-72);$('tiltR').onclick=()=>move(r.x,r.y,72);$('upright').onclick=()=>move(r.x,r.y,0);
 $('lift').onclick=()=>move(r.x,145,0);$('retry').onclick=()=>{r=M.fresh();fed=false;lastLabWet=false;labPose('idle');lab(false)};
 $('feedConnect').onclick=()=>{if(st.fit!=='tube'||fed||!M.canConnectFeed(r))return;fed=true;lab(false);cue('item');};
-$('feedStroke').onclick=()=>{
- if(!fed||r.edge<=M.TOP+1)return;
+function stroke(){
+ if($('feedStroke').disabled)return;
+ if(!reduced.matches&&$('pumpHandle').animate){
+  for(const a of $('pumpHandle').getAnimations())a.cancel();
+  $('pumpHandle').animate([{transform:'translateY(0)'},{transform:'translateY(12px)',offset:.44},{transform:'translateY(0)'}],{duration:245});
+ }
  const before=r.water;r=M.pump(r);
  if(before-r.water>M.full*.03){st=M.add(st,'pumped');cue('item');}
  lab(true,true);
-};
+}
+$('feedStroke').onclick=stroke;
+$('feedPump').onclick=stroke;
+$('feedPump').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stroke()}};
 display();
 })();

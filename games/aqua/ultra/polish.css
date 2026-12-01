@@ -37,6 +37,11 @@ button[aria-pressed=true]:not(#walkSurface) {border-color:#ffdf87;box-shadow:ins
 #bench .socket.grip::before {content:"";position:absolute;top:50%;right:100%;width:clamp(8px,2.1vw,18px);border-top:1px dashed #f3d79a;pointer-events:none;}
 #bench .socket.port::after {height:clamp(8px,4vh,42px);}
 
-#hoseGlass {stroke:#bc8c58;stroke-width:5;stroke-linecap:round;filter:drop-shadow(1px 2px 0 #332a1d);}
+#hoseRim {stroke:#402e27;stroke-width:7;stroke-linecap:round;}
+#hoseGlass {stroke:#dda76a;stroke-width:4;stroke-linecap:round;}
+#feedPump {cursor:pointer;outline:none;}
+#feedPump[aria-disabled=true] {cursor:default;}
+#feedPump:not([aria-disabled=true]):hover .pumpHit,#feedPump:focus-visible .pumpHit {stroke:#f5d591;stroke-width:1.4;stroke-dasharray:4 3;}
+#feedPump:not([aria-disabled=true]) #pumpNeedle {stroke:#fff5c7;stroke-width:1.5;}
 .airFeed:not([hidden]) {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0;padding:8px;border:1px solid #94764c;border-radius:9px;background:#382f23;}
 #feedRead {color:#ffebbc;font-size:.86rem;}
