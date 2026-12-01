@@ -93,11 +93,19 @@ function display(){
   $('pairHeading').textContent=delta<=.5?'同じくらいの深さで比べた記録':'少しだけ深さがちがう二つの記録';
   $('pairSameGrip').hidden=!sameGrip;
   const limits=$('pairLimits');
-  limits.hidden=grip==='same'&&angle==='same';
-  limits.textContent=grip==='changed'?'取っ手も変わっているね。穴だけ変えて、もう一度くらべられるかな？':
-   angle==='changed'?'コップの向きも少しちがうよ。どちらもまっすぐにして、もう一度くらべよう。':
-   grip==='unknown'?'この記録では、取っ手が同じだったか分からないよ。':
-   angle==='unknown'?'この記録には、コップの向きがのこっていないよ。':'';
+  const changes=[];
+  if(delta>.5)changes.push('深さ');
+  if(grip==='changed')changes.push('取っ手');
+  if(angle==='changed')changes.push('向き');
+  const unknown=[];
+  if(grip==='unknown')unknown.push('取っ手');
+  if(angle==='unknown')unknown.push('向き');
+  limits.hidden=!changes.length&&!unknown.length;
+  const difference=changes.length===1&&changes[0]==='向き'?'コップの向きも少しちがうよ。':
+   changes.length===1&&changes[0]==='取っ手'?'取っ手も変わっているね。':
+   changes.length?changes.join('・')+'もちがうよ。':'';
+  const missing=unknown.length?'この記録では、'+unknown.join('・')+'が同じか分からないよ。':'';
+  limits.textContent=!limits.hidden?difference+missing+'そろえて、穴だけを変えてくらべられるかな？':'';
 
 
   const title={plain:'穴のないコップ',plug:'せんをつけたとき',tape:'テープをはったとき',open:'穴が開いているとき',tube:'管をつないだとき'};

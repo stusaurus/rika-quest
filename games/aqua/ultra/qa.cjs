@@ -36,6 +36,18 @@ test('observe matched depths rather than treating any dry and wet trials as a fa
  record('plug',305,12);A.equal(!!s.matched,false);
  record('tape',305);A.equal(s.matched,true);
 });
+test('a repair finding needs the same depth, angle and grip, even though confounded trials still count as play',()=>{
+ let s=M.init();
+ const record=(fit,y,a,handle)=>{s={...s,fit,handle};s=M.trial(s,M.sim({...M.fresh(),x:343,y,a},fit));};
+ record('open',301,0,true);
+ record('plug',303,0,true);A.equal(s.matched,true);A.equal(!!s.repair,false);
+ record('plug',301,3,true);A.equal(!!s.repair,false);
+ record('plug',301,0,false);A.equal(!!s.repair,false);
+ record('plain',301,0,true);A.equal(M.repairComparison(s.trials).controlled,true);A.equal(!!s.repair,false);
+ record('tape',301,0,true);A.equal(s.repair,true);A.equal(M.repairComparison(s.trials,{repairOnly:true}).controlled,true);
+ A.equal(s.won,false,'notebook evidence never grants delivery');
+});
+
 test('arc tilt handles wrapping, a dead center and model collision until the gate actually opens',()=>{
  const o={x:174,y:145};
  A.equal(M.tiltDelta({x:269,y:145},o,{x:174,y:225},0),84);

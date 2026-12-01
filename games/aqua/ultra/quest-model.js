@@ -155,7 +155,10 @@ const AquaUltra=(()=>{
   if((st.trials??[]).some(t=>sameSetup(t)&&t.handle===handle&&Number.isFinite(t.angle)&&validTurnViews([t.view,t.view])))return st;
   trials.push({kind,depth:r.y,fit:st.fit,handle,angle,view:observedView(r,r.x)});
   const paired=trials.filter(a=>a.kind==='dry'&&trials.some(b=>b.kind==='wet'&&Math.abs(a.depth-b.depth)<=4));
-  const matched=paired.length>0, repair=paired.some(t=>t.fit!=='plain');
+  // A nearby-depth pair is useful to keep exploring, but only a controlled
+  // comparison earns the repair finding. A no-hole replacement is another
+  // winning design and must not be mislabeled as having plugged a hole.
+  const matched=paired.length>0,repair=repairComparison(trials,{repairOnly:true})?.controlled===true;
   return {...st,trials:trials.slice(-32),matched:!!st.matched||matched,repair:!!st.repair||repair};
  }
  // An observed change in the same vessel at the same axle height.
@@ -199,12 +202,12 @@ const AquaUltra=(()=>{
     ([x,y])=>Math.hypot(x-p[0],y-p[1])<=4.51);
  }
  // Preserve different setups at the same gauge; prefer a controlled comparison with evidence.
- function repairComparison(trials){
+ function repairComparison(trials,{repairOnly=false}={}){
   if(!Array.isArray(trials))return null;
   let best=null;
   for(let i=trials.length-1;i>=0;i--){
    const dry=trials[i];
-   if(dry?.kind!=='dry'||!['plain','plug','tape'].includes(dry.fit)||!Number.isFinite(dry.depth))continue;
+   if(dry?.kind!=='dry'||!['plain','plug','tape'].includes(dry.fit)||repairOnly&&dry.fit==='plain'||!Number.isFinite(dry.depth))continue;
    for(let j=trials.length-1;j>=0;j--){
     const wet=trials[j];
     if(wet?.kind!=='wet'||!['open','tube'].includes(wet.fit)||!Number.isFinite(wet.depth))continue;

@@ -941,6 +941,8 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
     A.equal(await p.locator('#pairLimits').isVisible(),true);
     const first=await p.evaluate(()=>AquaUltra.repairComparison(JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).trials));
     A.ok(first.angle==='changed'&&!first.controlled&&Math.abs(first.dry.angle)>1,JSON.stringify(first));
+    A.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).seen.includes('repair')),false);
+    A.match(await p.locator('#pairLimits').textContent(),/そろえて、穴だけ/);
     if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'comparison-angle-confound-834.png'),animations:'disabled'});
     await click('noteBtn');await p.locator('#tiltWheel').focus();await p.keyboard.press('Home');
     A.equal(await p.locator('#tiltWheel').getAttribute('aria-valuenow'),'0');
@@ -955,6 +957,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await p.locator('#keptFit').textContent(),'せんをつけたとき');
    A.equal(await p.locator('#pairSameGrip').isVisible(),true);
    A.equal(await p.locator('#pairLimits').isVisible(),false);
+   A.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).seen.includes('repair')),true);
    const savedWet=await p.evaluate(()=>JSON.parse(localStorage.getItem('rika-quest.aqua.ultra1.v1')).trials.filter(t=>t.kind==='wet'&&t.fit==='open').map(({handle,depth})=>({handle,depth})));
    A.ok(savedWet.some(plain=>plain.handle===false&&savedWet.some(grip=>grip.handle===true&&Math.abs(grip.depth-plain.depth)<=.5)),JSON.stringify(savedWet));
    A.match(await p.locator('#pairSameGrip').textContent(),/取っ手はどちらも/);
