@@ -503,7 +503,7 @@ main:not(.closeup) .mission #task{color:#d8ebdd;line-height:1.42}
    usable when a player prefers navigation outside the illustration. */
 #experiment .sceneWaterGate[hidden]{display:none}
 #experiment .sceneWaterGate{
- position:absolute;left:61.6%;top:34.5%;z-index:3;transform:translate(-50%,-50%);
+ position:absolute;left:64.5%;top:34.5%;z-index:3;transform:translate(-50%,-50%);
  display:grid;place-items:center;width:clamp(80px,12.5%,108px);
  min-height:48px;aspect-ratio:112 / 78;isolation:isolate;border-radius:16%;
  color:#ffefba;text-decoration:none;touch-action:manipulation;cursor:pointer;
@@ -514,7 +514,7 @@ main:not(.closeup) .mission #task{color:#d8ebdd;line-height:1.42}
 .sceneWaterGate:is(:hover,:focus-visible) svg{filter:drop-shadow(0 0 8px #b9ffc680)}
 #experiment.restored .gateAureole{animation:gate-light .84s ease-in-out 4 alternate both}
 @keyframes gate-light{from{opacity:.46}to{opacity:1}}
-@media(max-width:650px){#experiment .sceneWaterGate{left:56.9%;top:41.2%;width:clamp(72px,12.7%,86px)}}
+@media(max-width:650px){#experiment .sceneWaterGate{left:min(59.3%, calc(84% - 94px));top:41.2%;width:clamp(72px,12.7%,86px)}}
 @media(prefers-reduced-motion:reduce){#experiment.restored .gateAureole{animation:none}}
 #experiment #runeReward .questExit{
  background:none;box-shadow:none;color:#ecf5ba;border-color:transparent;text-decoration:underline;

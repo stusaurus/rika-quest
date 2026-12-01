@@ -1,9 +1,10 @@
 const A=require('node:assert/strict'),{readFileSync,mkdirSync}=require('node:fs'),{createServer}=require('node:http'),{join}=require('node:path'),{pathToFileURL}=require('node:url');
 const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
-const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','quest-model.js','assets/temple.webp','assets/tyranon-idle.webp','assets/tyranon-walk.webp','assets/lab-alcove.webp','assets/workbench.webp','assets/tyranon-react.webp','polish.css','immersive.css','mechanism.css','shore.css','adventure.css','assets/shore-distant-hall.webp','assets/submerged-ruins.webp'];
+const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','quest-model.js','assets/temple.webp','assets/tyranon-idle.webp','assets/tyranon-walk.webp','assets/lab-alcove.webp','assets/workbench.webp','assets/tyranon-react.webp','polish.css','immersive.css','mechanism.css','shore.css','adventure.css','assets/shore-distant-hall.webp','assets/submerged-ruins.webp','cistern.html','cistern.css','cistern.js','cistern-model.js','assets/cistern.webp'];
 (async()=>{
  const s=createServer((q,r)=>{
-  const n=q.url==='/ '?'index.html':q.url==='/'?'index.html':q.url.slice(1);
+  const requested=new URL(q.url,'http://127.0.0.1').pathname;
+  const n=requested==='/'?'index.html':requested.slice(1);
   if(!names.includes(n)){r.writeHead(404);r.end();return;}
   const types={html:'text/html',js:'text/javascript',css:'text/css',webp:'image/webp'};
   r.setHeader('Content-Type',types[n.split('.').at(-1)]);r.end(readFileSync(join(__dirname,n)));
@@ -533,8 +534,13 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   await shot('restored');
   if(width===390&&!offline){
    // Real touch enters the next chamber, and returning rereads the prior win.
-   await sceneGate.tap();await p.locator('#hoseConnect').waitFor();
+   const entering=p.waitForResponse(r=>r.request().isNavigationRequest()&&new URL(r.url()).pathname==='/cistern.html');
+   await sceneGate.tap();
+   const destination=await entering;
+   A.equal(destination.status(),200,'the local server must serve the actual next stage');
+   await p.locator('#hoseConnect').waitFor();
    A.match(p.url(),/cistern[.]html(?:[?]sfx=off)?$/);
+   A.equal(await p.locator('#vesselState').getAttribute('data-air'),'0');
    await p.locator('.brand').click();await p.locator('#nextCistern').waitFor();
    A.equal(await p.locator('#count').textContent(),'4');
   }else{
