@@ -189,7 +189,23 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   A.equal(await p.locator('#findPlug').getAttribute('data-found'),'false');A.equal(await p.locator('#count').textContent(),'0');
   if(width===834){
    await scoutBeforeWater({briefVisit:true,persist:!offline});await shot('before-water-search');await click('findPlug');await p.waitForFunction(()=>document.querySelector('#findPlug').dataset.found==='true');
-   await click('workshop');await click('benchRestore');await click('fromBench');
+   await click('workshop');const spare=p.locator('#benchRestore'),vessel=p.locator('#benchVessel');
+   await spare.waitFor();const a=await spare.boundingBox(),b=await vessel.boundingBox();
+   A.ok(a.width>=44&&a.height>=44);
+   const sx=a.x+a.width/2,sy=a.y+a.height*.42,ex=b.x+b.width*.5,ey=b.y+b.height*.58;
+   async function dragSpare(x,y){
+    if(touch){
+     await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:sx,y:sy}]});
+     for(let i=1;i<=16;i++)await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:sx+(x-sx)*i/16,y:sy+(y-sy)*i/16}]});
+     await touch.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    }else{await p.mouse.move(sx,sy);await p.mouse.down();await p.mouse.move(x,y,{steps:16});await p.mouse.up();}
+   }
+   await dragSpare(a.x+a.width/2,a.y+a.height+20);
+   A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
+   if(offline)await click('benchRestore');else await dragSpare(ex,ey);
+   A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'plain');
+   await shot('bench-spare-replacement');
+   await click('fromBench');
    await drag([174,145],[343,328]);await drag([343,328],[659,328]);
    await p.locator('#runeReward .questExit').waitFor({timeout:5000});
    A.equal(await tank.getAttribute('data-matched'),'false');

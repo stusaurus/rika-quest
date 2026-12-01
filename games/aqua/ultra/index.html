@@ -56,7 +56,7 @@
  <p id="benchHint" role="status">部品を選ぶ。次に、コップの光った場所をタップ。</p>
  <div class="benchScene">
   <div class="inventory benchTray" id="parts" aria-label="工房の部品"></div>
-  <svg class="benchCup" viewBox="0 0 280 230" aria-hidden="true">
+  <svg class="benchCup" id="benchVessel" viewBox="0 0 280 230" aria-hidden="true">
    <defs>
     <linearGradient id="benchGlass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d3fff3" stop-opacity=".63"/><stop offset=".06" stop-color="#effff7" stop-opacity=".76"/><stop offset=".16" stop-color="#71bdce" stop-opacity=".28"/><stop offset=".35" stop-color="#e7ffff" stop-opacity=".06"/><stop offset=".72" stop-color="#e7ffff" stop-opacity=".04"/><stop offset=".88" stop-color="#79b7c8" stop-opacity=".23"/><stop offset=".96" stop-color="#e5fff7" stop-opacity=".63"/><stop offset="1" stop-color="#9dd8df" stop-opacity=".40"/></linearGradient>
     <linearGradient id="benchEdge" x2="0" y2="1"><stop stop-color="#f7edc1"/><stop offset=".21" stop-color="#b2ebdf"/><stop offset=".69" stop-color="#498682"/><stop offset="1" stop-color="#e5ffe5"/></linearGradient>
@@ -90,7 +90,16 @@
   <div class="benchAlly sceneAlly" data-pose="idle" aria-hidden="true"><img src="assets/tyranon-idle.webp" alt=""><span></span></div>
   <button class="socket port" id="socket-port" data-socket="port" aria-label="コップの上の穴">穴の場所</button>
   <button class="socket grip" id="socket-grip" data-socket="grip" aria-label="取っ手を取りつける場所">取っ手</button>
-  <div class="sceneRoutes benchRoutes"><button id="benchRestore" class="scenePlaque"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="m6 5 2 15h8l2-15M5 5h14M8 13h8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg> 予備のコップ</button><button id="fromBench" class="scenePlaque"><span aria-hidden="true">≋</span> 水辺へ</button></div>
+  <button id="benchRestore" class="spareVessel" type="button" aria-label="予備のコップに替える">
+   <svg viewBox="0 0 55 61" class="spareGlass" aria-hidden="true">
+    <defs><linearGradient id="spareGlassFill"><stop stop-color="#76ae9b" stop-opacity=".67"/><stop offset=".20" stop-color="#e7fff1" stop-opacity=".70"/><stop offset=".43" stop-color="#9df1dc" stop-opacity=".20"/><stop offset=".77" stop-color="#ffd897" stop-opacity=".30"/><stop offset="1" stop-color="#eafff1" stop-opacity=".76"/></linearGradient></defs>
+    <ellipse cx="27.5" cy="55" rx="21" ry="4" fill="#1c1610" opacity=".78"/>
+    <path d="M10 13 14 49q13 8 27 0l4-36Z" fill="url(#spareGlassFill)" stroke="#e2f5de" stroke-width="1.7"/>
+    <ellipse cx="27.5" cy="13" rx="17.5" ry="6" fill="#577468" fill-opacity=".63" stroke="#dff7e6" stroke-width="1.35"/>
+    <path d="m15 19 3 24m22-25-2 15M18 48q9 5 18 0M18 13q8 3 16 0" fill="none" stroke="#edffea" stroke-opacity=".76" stroke-width="1.5" stroke-linecap="round"/>
+   </svg><span>予備のコップ</span>
+  </button>
+  <div class="sceneRoutes benchRoutes"><button id="fromBench" class="scenePlaque"><span aria-hidden="true">≋</span> 水辺へ</button></div>
  </div>
  </section>
  <section class="panel" id="experiment" hidden><div class="expHead"><h2>古文書の水辺</h2><div class="expActions"><button id="labHint" class="quietAction" aria-expanded="false" aria-controls="labHelp">観察のヒント</button></div></div>

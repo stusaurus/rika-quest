@@ -95,3 +95,16 @@ main.closeup #experiment,main.closeup #bench{padding:0;background:none;border:0;
  #bench .benchCup{height:calc(100% - 118px);margin-top:41px}
  #bench .socket.port{top:39%}
 }
+
+#bench .benchRoutes{justify-content:flex-end}
+#bench .spareVessel{
+ position:absolute;right:clamp(10px,11%,100px);bottom:clamp(47px,12%,71px);z-index:5;
+ display:grid;place-items:center;gap:0;min-width:56px;min-height:52px;padding:0 3px 3px;
+ border:0;background:none;color:#f6e9b6;font-size:clamp(.69rem,1.65vw,.9rem);
+ touch-action:none;cursor:grab;user-select:none;
+}
+#bench .spareGlass{display:block;width:clamp(38px,8vw,68px);height:auto;filter:drop-shadow(0 4px 8px #100f0994);pointer-events:none}
+#bench .spareVessel span{padding:2px 5px;border:1px solid #c9ad7088;border-radius:5px;background:#1f2823eb;pointer-events:none}
+#bench.swapping .spareVessel{z-index:8;cursor:grabbing}
+#bench.swapping .benchCup{filter:drop-shadow(0 0 8px #f7dda58a)}
+@media(max-width:440px){#bench .spareVessel{right:8px;bottom:54px}}
