@@ -537,6 +537,16 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
     A.ok(box.width>=44&&box.height>=44);
     A.ok(await button.evaluate(e=>{const r=e.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===e;}));
    }
+   await p.evaluate(()=>{
+    const tank=document.querySelector('#tank'),c=document.querySelector('#cup');
+    window.trialWitness=[];
+    new MutationObserver(()=>{
+     if(!tank.dataset.trialMotion)return;
+     const list=c.transform.baseVal;
+     window.trialWitness.push({kind:tank.dataset.trialMotion,x:list.getItem(0).matrix.e,y:list.getItem(0).matrix.f,a:list.getItem(1).angle});
+    }).observe(c,{attributeFilter:['transform']});
+   });
+   const origin=await p.locator('#cup').evaluate(c=>c.transform.baseVal.getItem(0).matrix.f);
    await shot('physical-test-choices');
    if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'physical-test-choices-390.png'),animations:'disabled'});
    if(width===390){
@@ -547,7 +557,10 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
      },true);
     });
     await p.locator('#trialTurn').tap();
-    await p.waitForFunction(()=>document.querySelector('#tank').dataset.wet==='true');
+    await p.waitForFunction(()=>{const {dataset:d}=document.querySelector('#tank');return d.wet==='true'&&!d.trialMotion;});
+    const turnTrace=await p.evaluate(()=>window.trialWitness.filter(i=>i.kind==='turn'));
+    A.ok(turnTrace.some(i=>i.a>8&&i.a<62&&Math.abs(i.x-343)<.15));
+    A.ok(turnTrace.every(i=>Math.abs(i.y-origin)<.15),'the tilt test never changes depth');
     A.match(await p.locator('#observation').textContent(),/向きだけ/);
     const retry=p.locator('#retry');
     await retry.waitFor({timeout:4000}).catch(async err=>{
@@ -577,8 +590,12 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    // This choice physically lowers the cup but does not take the player across.
    A.equal(await tank.getAttribute('data-wet'),'false');
    A.equal(await tank.getAttribute('data-dock-seat'),'false');
-   // WebKit click is synchronous; on some mobile Chromium runs the
-   // compatibility click occurs after the touch event has completed.
+   await p.waitForFunction(()=>{const t=document.querySelector('#tank'),c=document.querySelector('#cup');
+    return !t.dataset.trialMotion&&Math.abs(c.transform.baseVal.getItem(0).matrix.f-328)<.1;
+   },{},{timeout:4200});
+   const depthTrace=await p.evaluate(()=>window.trialWitness.filter(i=>i.kind==='depth'));
+   A.ok(depthTrace.some(i=>i.y>302&&i.y<327));
+   A.ok(depthTrace.every(i=>Math.abs(i.x-depthTrace[0].x)<.1&&Math.abs(i.a-depthTrace[0].a)<.1),'the depth test does not also carry or turn the cup');
    await trial.waitFor({state:'hidden',timeout:3500}).catch(async err=>{
     throw Error(err.message+' position: '+await p.locator('#cup').getAttribute('transform')+' inputs: '+JSON.stringify(await p.evaluate(()=>window.tideInputs??[])));
    });

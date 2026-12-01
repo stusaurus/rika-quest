@@ -8,7 +8,7 @@ let st=M.init(),r=M.fresh(),target=12,frame=0,callback=null,prev=0,drag=null,gat
 try{const q=JSON.parse(localStorage.getItem(K));if(M.safe(q))st=q;}catch{}
 target=st.actor;
 if(!st.turnComparison||!['plain','plug','tape'].includes(st.turnComparison.fit)||!Number.isFinite(st.turnComparison.angle)||Math.abs(st.turnComparison.angle)<55||Math.abs(st.turnComparison.angle)>84)delete st.turnComparison;
-let turnBaseline=null,turnJustObserved=false,pairJustObserved=false,routeChoiceSeen=false;
+let turnBaseline=null,turnJustObserved=false,pairJustObserved=false,routeChoiceSeen=false,tide=null,tideFrame=0;
 if(!Array.isArray(st.trials)){st.trials=[];st.seen=st.seen.filter(q=>q!=='repair');st.won=false;}
 st.trials=st.trials.filter(t=>t&&['dry','wet'].includes(t.kind)&&Number.isFinite(t.depth)&&M.options.includes(t.fit)).slice(-32);
 // Keep workshops available to older saves that already found a tool or observed water ingress.
@@ -69,7 +69,7 @@ function display(){
   }
  }
  const compare=$('turnRead'),atGauge=r.x>=272&&r.x<=395&&Math.abs(r.a)<=4&&r.top>=M.TOP+9&&r.y<=320;
- const review=!st.won&&!drag&&(turn&&turnJustObserved&&r.wet?'turnReview':pairJustObserved&&atGauge?'pairReview':'');
+ const review=!st.won&&!drag&&!tide&&(turn&&turnJustObserved&&r.wet?'turnReview':pairJustObserved&&atGauge?'pairReview':'');
  compare.hidden=!review;
  if(review)compare.dataset.review=review;else delete compare.dataset.review;
  if(lastReview===st.trials)return;lastReview=st.trials;
@@ -124,7 +124,7 @@ document.addEventListener('keydown',e=>{
 });
 function panel(n,show){
  $(n).hidden=!show;
- if(n==='experiment'&&!show){closeBell(false);if($('notebook').dataset.compare){panel('notebook',false);notebookMode('');}}
+ if(n==='experiment'&&!show){stopTide(true);closeBell(false);if($('notebook').dataset.compare){panel('notebook',false);notebookMode('');}}
  if(n==='experiment'||n==='bench'){
   const room=!$('experiment').hidden?'water':!$('bench').hidden?'workshop':'hall';
   stage.classList.toggle('closeup',room!=='hall');stage.dataset.room=room;
@@ -346,7 +346,7 @@ const goWorkshop=()=>{if(haveTools())travel('workshop','workshopDoor',16,openBen
 const goWater=()=>{if(st.parts.includes('cup'))travel('water','launch',73,startTank);};
 $('workshopDoor').onclick=goWorkshop;$('workshop').onclick=goWorkshop;$('fromBench').onclick=goWater;$('launch').onclick=goWater;
 $('hint').onclick=()=>say(!st.parts.length?'台の上のコップをタップしてみよう。':!canSearch()?'そのまま水辺で試しても、神殿のものを調べてもいいよ。':!haveTools()?'神殿の台や水辺のそばを見てみよう。':$('experiment').hidden?'見つけた部品は工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
-window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();routeChoiceSeen=false;resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);notebookMode('');display();try{localStorage.removeItem(K)}catch{}});
+window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;stopTide(false);clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();routeChoiceSeen=false;resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);notebookMode('');display();try{localStorage.removeItem(K)}catch{}});
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
 let escapeTimer=0,lastPuff=-999;
 function resetEscapeClue(){
@@ -525,9 +525,9 @@ function lab(record=true,settle=false){
  $('findTools').hidden=!searchNow||!!drag;
  svg.closest('.labScene').classList.toggle('needsTools',searchNow&&!drag);
  $('leaveWater').hidden=st.won||haveTools()||(searchNow&&!drag);
- $('retry').hidden=st.won||!r.wet||!!drag;
+ $('retry').hidden=st.won||!r.wet||!!drag||!!tide;
  $('tideTrial').hidden=!routeChoiceSeen||!canTryTide()||!!drag;
- if(drag)$('turnRead').hidden=true;
+ if(drag||tide)$('turnRead').hidden=true;
  else if(!record)display();
  const coach=st.won?'光った水門から、次の神殿へ。':r.wet?(haveTools()?'工房に戻るか、入れ直してもう一度。':'ぬれてしまった。神殿に使える道具はないかな？'):!movedCup?'コップを指でつかんで、水まで動かそう。':shallow?'ぬらさず、右の台へ運ぼう。':'コップはつかんで動かせる。丸い取っ手で回せるよ。';
  if($('labCoachText').textContent!==coach)$('labCoachText').textContent=coach;
@@ -536,19 +536,21 @@ function lab(record=true,settle=false){
  $('dockLight').setAttribute('fill',st.won?'#e8f7b2':'#cfa95b');
  $('observation').textContent=st.won?'古文書が台に届いた。水門が開いた！':r.wet?(turnJustObserved?'同じコップなのに、向きだけで結果が変わった。気づいたことをノートに記録したよ。':'古文書がぬれた。何がコップの中に入った？'):shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':'コップをつかんで水へ。';
 }
-function move(x,y,a=r.a){
+function move(x,y,a=r.a,preview=false){
+ if(tide&&!preview)return;
  const q=M.traverse(r,{x:Math.max(80,Math.min(683,x)),y:Math.max(107,Math.min(333,y)),a},effectiveFit(),st.won&&performance.now()>=gateReadyAt);
  if(Math.hypot(q.x-r.x,q.y-r.y)>1)movedCup=true;
  const contact=M.surfaceContact(q);
  if(contact&&!M.surfaceContact(r)&&r.top<M.TOP&&q.y>=r.y){
   reactToEntry(contact,Math.hypot(q.x-r.x,q.y-r.y));
  }
- r=q;lab(true,!drag);r.blocked=q.blocked;
+ r=q;lab(!preview,!drag&&!preview);r.blocked=q.blocked;
+ if(preview){const clue=M.escapeClue(r);if(clue)showEscape(clue);}
  if(r.lost)r.lost=0;
  if(q.blocked&&!st.won)showWallChoice();
 }
 function canTryTide(){
- return !st.won&&!fed&&!r.wet&&['plain','plug','tape'].includes(st.fit)&&
+ return !tide&&!st.won&&!fed&&!r.wet&&['plain','plug','tape'].includes(st.fit)&&
    r.x>=265&&r.x<=420&&r.y>=252&&r.y<=314&&Math.abs(r.a)<=4;
 }
 function showWallChoice(){
@@ -556,18 +558,47 @@ function showWallChoice(){
   '石の壁に当たった。向きか深さ、どちらを変えて試す？':
   '石の壁に当たった。光った場所を見て、コップの動かし方を考えよう。';
 }
+function stopTide(restore){
+ if(!tide)return;
+ const old=tide;tide=null;cancelAnimationFrame(tideFrame);tideFrame=0;
+ delete svg.dataset.trialMotion;svg.removeAttribute('aria-busy');
+ if(restore){r=old.initial;turnBaseline=old.baseline;movedCup=old.moved;}
+}
 function tryTide(kind,focusAfter=true){
  if(!routeChoiceSeen||!canTryTide()||drag||hoseDrag)return;
- if(kind==='turn'){
-  // Use the same shallow height, in the open space left of the wall.
-  // The vessel is really turned by the simulation and not told a result.
-  move(343,r.y,0);
-  move(r.x,r.y,72);
- }else{
-  // Move only down. The player must still carry it horizontally to the dock.
-  move(r.x,328,r.a);
+ if(reduced.matches){
+  if(kind==='turn'){move(343,r.y,0);move(r.x,r.y,72);}
+  else move(r.x,328,r.a);
+  if(focusAfter)cup.focus({preventScroll:true});
+  return;
  }
+ const initial=r,active={initial,baseline:turnBaseline,moved:movedCup};tide=active;
+ svg.dataset.trialMotion=kind;svg.setAttribute('aria-busy','true');
  if(focusAfter)cup.focus({preventScroll:true});
+ const start=performance.now(),slope=t=>t*t*(3-2*t);
+ let aligned=false;
+ function step(now){
+  if(tide!==active)return;
+  if($('experiment').hidden){stopTide(true);return;}
+  const elapsed=Math.max(0,now-start);
+  const direction=kind==='turn';
+  const travel=direction?150:310,sweep=direction?375:0;
+  if(elapsed>=travel+sweep){
+   if(direction&&!aligned){move(343,initial.y,0,true);turnBaseline=r;}
+   stopTide(false);move(direction?343:initial.x,direction?initial.y:328,direction?72:initial.a);
+   return;
+  }
+  if(!direction){
+   move(initial.x,initial.y+(328-initial.y)*slope(elapsed/travel),initial.a,true);
+  }else if(elapsed<travel){
+   move(initial.x+(343-initial.x)*slope(elapsed/travel),initial.y,initial.a*(1-slope(elapsed/travel)),true);
+  }else{
+   if(!aligned){move(343,initial.y,0,true);turnBaseline=r;aligned=true;}
+   move(343,initial.y,72*slope((elapsed-travel)/sweep),true);
+  }
+  tideFrame=requestAnimationFrame(step);
+ }
+ tideFrame=requestAnimationFrame(step);
 }
 // Treat the brass levers like the other direct manipulations: commit a
 // completed touch, not a synthetic click a browser may suppress after a drag.
@@ -607,7 +638,7 @@ for(const [id,kind] of [['trialTurn','turn'],['trialDepth','depth']]){
  });
 }
 const currentGesture=()=>({start:r,priorMove:movedCup,seen:new Set(),wet:false,clue:svg.dataset.escapeMedium,turnBaseline,turnJustObserved,pairJustObserved});
-cup.onpointerdown=e=>{if(e.button!==0||drag||hoseDrag)return;e.preventDefault();const p=px(e);drag={id:e.pointerId,dx:p.x-r.x,dy:p.y-r.y,last:p,...currentGesture()};cup.setPointerCapture(e.pointerId);lab(false)};
+cup.onpointerdown=e=>{if(e.button!==0||drag||hoseDrag||tide)return;e.preventDefault();const p=px(e);drag={id:e.pointerId,dx:p.x-r.x,dy:p.y-r.y,last:p,...currentGesture()};cup.setPointerCapture(e.pointerId);lab(false)};
 function sampleCup(e,release=false){
  const p=px(e);
  if(release&&Math.hypot(p.x-drag.last.x,p.y-drag.last.y)<.4)return;
@@ -615,7 +646,7 @@ function sampleCup(e,release=false){
 }
 cup.onpointermove=e=>{if(e.pointerId===drag?.id&&!drag.spin)sampleCup(e);};
 tilt.onpointerdown=e=>{
- if(e.button!==0||drag||hoseDrag)return;e.preventDefault();
+ if(e.button!==0||drag||hoseDrag||tide)return;e.preventDefault();
  const p=px(e);drag={id:e.pointerId,spin:true,p,origin:{x:r.x,y:r.y},a:r.a,...currentGesture()};tilt.setPointerCapture(e.pointerId);lab(false);
 };
 tilt.onpointermove=e=>{
@@ -647,6 +678,7 @@ cup.onkeydown=e=>{const keys={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12
 $('tiltL').onclick=()=>move(r.x,r.y,-72);$('tiltR').onclick=()=>move(r.x,r.y,72);$('upright').onclick=()=>move(r.x,r.y,0);
 $('lift').onclick=()=>move(r.x,145,0);
 function newParchment(){
+ stopTide(false);
  const focusCup=document.activeElement===$('retry');
  r=M.fresh();movedCup=false;fed=false;clearHoseDrag();lastLabWet=false;resetEscapeClue();labPose('idle');lab(false);
  if(focusCup)cup.focus({preventScroll:true});
@@ -661,7 +693,7 @@ function connectFeed(){
 }
 $('feedConnect').onclick=connectFeed;
 hoseConnector.onpointerdown=e=>{
- if(e.button!==0||drag||hoseDrag||!M.canConnectFeed(r)||fed)return;
+ if(e.button!==0||drag||hoseDrag||tide||!M.canConnectFeed(r)||fed)return;
  e.preventDefault();hoseDrag={id:e.pointerId,at:[132,75]};hoseConnector.setPointerCapture(e.pointerId);lab(false);
 };
 hoseConnector.onpointermove=e=>{
