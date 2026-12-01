@@ -34,3 +34,21 @@ test('arc tilt handles wrapping, a dead center and model collision until the gat
  A.equal(M.traverse(a,b,'plug',false).blocked,true);
  A.equal(M.traverse(a,b,'plug',true).x,635);
 });
+
+test('the physical requirement, not a completed notebook, opens the route: repair and replacement pass; vent and tube fail',()=>{
+ const points=[{x:330,y:305,a:0},{x:330,y:330,a:0},{x:644,y:330,a:0},{x:655,y:312,a:0}];
+ for(const [fit,expected] of [['plain',true],['plug',true],['tape',true],['open',false],['tube',false]]){
+  let r=M.fresh();
+  for(const p of points)r=M.traverse(r,p,fit);
+  A.equal(M.canDeliver(r),expected,fit);
+ }
+ A.equal(M.canDeliver(M.sim({...M.fresh(),x:616,y:328,a:0},'plug')),false);
+ A.equal(M.canDeliver({...M.sim({...M.fresh(),x:659,y:328,a:0},'plug'),blocked:true}),false);
+});
+test('after a valid delivery, comparing at the gauge is still available',()=>{
+ let s={...M.init(),won:true,fit:'open'};
+ s=M.trial(s,M.sim({...M.fresh(),x:343,y:301,a:0},'open'));
+ s={...s,fit:'plain'};
+ s=M.trial(s,M.sim({...M.fresh(),x:343,y:301,a:0},'plain'));
+ A.equal(s.matched,true);A.equal(s.won,true);
+});

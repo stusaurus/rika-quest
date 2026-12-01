@@ -1,17 +1,17 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>アクアクエスト｜ぬらしてはいけない古文書</title><link rel="stylesheet" href="ultra.css"><script src="sound.js" defer></script><script src="quest-model.js" defer></script><script src="ultra.js" defer></script></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>アクアクエスト｜ぬらしてはいけない古文書</title><link rel="stylesheet" href="ultra.css"><script src="sound.js" defer></script><script src="quest-model.js" defer></script><script src="ultra.js" defer></script><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="immersive.css"><link rel="stylesheet" href="mechanism.css"><link rel="stylesheet" href="shore.css"><link rel="stylesheet" href="adventure.css"></head>
 <body><main>
  <header><div><span class="rune" aria-hidden="true">◇</span><span>AQUA QUEST<small>アクアクエスト</small></span></div><div class="headerControls"><button id="sound" type="button" aria-pressed="false" aria-label="効果音をつける" title="効果音をつける">音：切</button><button id="noteBtn" aria-expanded="false" aria-controls="notebook">はっけんノート <span id="count">0</span></button></div></header>
- <section class="mission"><p>第一の神殿</p><h1>ぬらしてはいけない古文書</h1><p id="task">光っている「コップ」を調べよう。</p></section>
+ <section class="mission"><p>第一の神殿</p><h1>ぬらしてはいけない古文書</h1><p id="task">古文書を運んで、神殿の水門を開こう。</p></section>
  <section class="world" id="world" aria-label="ティラノンが歩く古代神殿">
   <div class="temple" aria-hidden="true"></div><div class="rays" aria-hidden="true"></div>
   <div class="fall fl" aria-hidden="true"></div><div class="fall fr" aria-hidden="true"></div><div class="ripples" aria-hidden="true"></div><div class="templeAwake" aria-hidden="true"></div>
   <svg class="footpath" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 28 Q140 20 235 32 T470 32 Q610 16 796 30L829 57Q493 90 0 76" fill="#22190e" opacity=".17"/></svg>
-  <button id="findCup" class="discovery" style="--x:16%;--y:47%" aria-label="コップをしらべる" aria-describedby="task"><span aria-hidden="true">◈</span><b>コップ</b></button>
+  <button id="findCup" class="discovery" style="--x:16%;--y:47%" aria-label="コップをしらべる" aria-describedby="task"><span aria-hidden="true">◈</span><b>こわれたコップ</b></button>
   <button id="findPlug" class="discovery" style="--x:28%;--y:51%" aria-label="ふたの部品をしらべる"><span aria-hidden="true">◈</span><b>せん</b></button>
   <button id="findTube" class="discovery" style="--x:42%;--y:55%" aria-label="チューブと取っ手をしらべる"><span aria-hidden="true">◈</span><b>空気の道具</b></button>
-  <button id="launch" class="discovery" style="--x:73%;--y:59%" aria-label="水そうを調べる"><span aria-hidden="true">◇</span><b>水そうへ</b></button>
+  <button id="launch" class="discovery" style="--x:73%;--y:59%" aria-label="水そうを調べる"><span aria-hidden="true">◇</span><b>水辺へ</b></button>
   <div class="actor" id="actor" data-state="idle" aria-label="ティラノン"><div class="oval"></div><img src="assets/tyranon-idle.webp" alt=""><span class="walkSprite" aria-hidden="true"></span><span class="reactionSprite" aria-hidden="true"></span></div>
   <button id="walkSurface" aria-label="この場所へ歩く" tabindex="-1"></button>
   <span class="sceneHint" id="speech" role="status"></span>
@@ -30,7 +30,7 @@
  <div class="benchScene">
   <svg class="benchCup" viewBox="0 0 280 230" aria-hidden="true">
    <defs>
-    <linearGradient id="benchGlass"><stop stop-color="#94d3cb" stop-opacity=".42"/><stop offset=".34" stop-color="#325455" stop-opacity=".12"/><stop offset=".84" stop-color="#e1e4b0" stop-opacity=".23"/><stop offset="1" stop-color="#a8e3df" stop-opacity=".63"/></linearGradient>
+    <linearGradient id="benchGlass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d3fff3" stop-opacity=".63"/><stop offset=".06" stop-color="#effff7" stop-opacity=".76"/><stop offset=".16" stop-color="#71bdce" stop-opacity=".28"/><stop offset=".35" stop-color="#e7ffff" stop-opacity=".06"/><stop offset=".72" stop-color="#e7ffff" stop-opacity=".04"/><stop offset=".88" stop-color="#79b7c8" stop-opacity=".23"/><stop offset=".96" stop-color="#e5fff7" stop-opacity=".63"/><stop offset="1" stop-color="#9dd8df" stop-opacity=".40"/></linearGradient>
     <linearGradient id="benchEdge" x2="0" y2="1"><stop stop-color="#f7edc1"/><stop offset=".21" stop-color="#b2ebdf"/><stop offset=".69" stop-color="#498682"/><stop offset="1" stop-color="#e5ffe5"/></linearGradient>
     <linearGradient id="benchPaper" x2="1" y2="1"><stop stop-color="#fbdfa3"/><stop offset=".67" stop-color="#daae73"/><stop offset="1" stop-color="#a46f3f"/></linearGradient>
     <radialGradient id="benchShadow"><stop stop-color="#0c120b" stop-opacity=".9"/><stop offset="1" stop-color="#0a170b" stop-opacity="0"/></radialGradient>
@@ -44,28 +44,73 @@
    <path d="m106 135 64 2 4 14-4 16-61-2q-10-7-3-30Z" fill="url(#benchPaper)" stroke="#97704b" stroke-width="1.5"/>
    <path d="m114 141 35 2m-36 5 33 2m-33 5 29 2m-29 5 16 1" stroke="#986845" stroke-opacity=".83" stroke-width="1.6"/>
    <path d="m158 151-1 12 5-2 3 4 1-14" fill="#7f3530"/><circle cx="161" cy="151" r="6.4" fill="#9b4338" stroke="#682f2a"/><path d="m158 151 3-3 3 3-3 3Z" fill="#d48660"/>
+   <g id="benchAttached" pointer-events="none">
+    <ellipse id="benchVent" cx="140" cy="58" rx="8" ry="4" fill="#10262b" stroke="#e5d5a2" stroke-width="2" hidden=""/>
+    <g id="benchPlug" hidden=""><path d="M130 48h20l-3 13h-14z" fill="#b27b45" stroke="#754a2c" stroke-width="1.5"/><ellipse cx="140" cy="48" rx="10" ry="4" fill="#e4bf83" stroke="#976c43"/><path d="M133 52l2 5m10-5-1 5" stroke="#8b5c37"/></g>
+    <g id="benchTape" hidden=""><path d="M125 55q15-5 30 0l-1 7q-14-4-28 0Z" fill="#e5c58b" stroke="#96703d"/></g>
+    <g id="benchTube" hidden=""><path d="M140 58v-13q0-14 15-14h35q20 0 20 18v31" fill="none" stroke="#342c24" stroke-width="11"/><path d="M140 58v-13q0-14 15-14h35q20 0 20 18v31" fill="none" stroke="#d5c092" stroke-width="7"/><path d="M140 56v-12q0-12 15-12h35q18 0 18 18v27" fill="none" stroke="#f9e2b0" stroke-width="1.5"/></g>
+    <g id="benchHandle" hidden=""><path d="M157 57v-19q17-19 34 0v22" fill="none" stroke="#6d472a" stroke-width="10"/><path d="M157 57v-19q17-19 34 0v22" fill="none" stroke="#d8ac65" stroke-width="6"/></g>
+   </g>
   </svg>
+  <div class="benchAlly sceneAlly" data-pose="idle" aria-hidden="true"><img src="assets/tyranon-idle.webp" alt=""><span></span></div>
   <button class="socket port" id="socket-port" data-socket="port" aria-label="コップの上の穴">穴の場所</button>
   <button class="socket grip" id="socket-grip" data-socket="grip" aria-label="取っ手を取りつける場所">取っ手</button>
  </div>
- <div class="benchBottom"><button id="benchRestore">コップを元に戻す</button><button id="fromBench">水そうへ</button></div>
+ <div class="benchBottom"><button id="benchRestore">穴のないコップに交換</button><button id="fromBench">水辺へ</button></div>
  </section>
- <section class="panel" id="experiment" hidden><div class="expHead"><h2>古文書の水そう</h2><div class="expActions"><button id="labHint" class="quietAction" aria-expanded="false" aria-controls="labHelp">観察のヒント</button><button data-close="experiment">工房へ戻る</button></div></div>
+ <section class="panel" id="experiment" hidden><div class="expHead"><h2>古文書の水辺</h2><div class="expActions"><button id="labHint" class="quietAction" aria-expanded="false" aria-controls="labHelp">観察のヒント</button><button data-close="experiment">工房へ戻る</button></div></div>
  <p id="labHelp" class="labHelp" role="status" hidden></p>
+ <div class="missionTrail" aria-label="冒険の進み具合"><span id="trailTest"><i>◉</i> くらべる（任意）</span><span id="trailDry"><i>◇</i> 古文書を運ぶ</span><span id="trailGate"><i>▥</i> 水門を開く</span></div>
  <div class="labScene"><svg id="tank" viewBox="0 0 760 435" role="group" aria-label="コップをドラッグして水にしずめる実験">
-  <defs><linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#2ad2d2" stop-opacity=".58"/><stop offset="1" stop-color="#124367" stop-opacity=".95"/></linearGradient><linearGradient id="glass" x1="0" x2="1" y2="1"><stop stop-color="#bffaea" stop-opacity=".44"/><stop offset=".5" stop-color="#87d9e8" stop-opacity=".04"/><stop offset="1" stop-color="#a0e9ff" stop-opacity=".32"/></linearGradient><linearGradient id="frameGold" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f0d9a2"/><stop offset=".18" stop-color="#785432"/><stop offset=".47" stop-color="#bb9465"/><stop offset="1" stop-color="#382d2d"/></linearGradient><linearGradient id="gateStone" x2="1" y2="0"><stop stop-color="#374743"/><stop offset=".53" stop-color="#767369"/><stop offset="1" stop-color="#2f403c"/></linearGradient><pattern id="cutstone" width="54" height="37" patternUnits="userSpaceOnUse"><path d="M0 1h54M0 18h54M31 1v18M17 18v19" fill="none" stroke="#102831" stroke-opacity=".7" stroke-width="2"/></pattern><clipPath id="tankClip"><rect x="26" y="221" width="708" height="175" rx="3"/></clipPath></defs>
-  <rect x="23" y="56" width="714" height="345" rx="18" fill="#0e2931" fill-opacity=".47" stroke="url(#frameGold)" stroke-width="7"/>
-  <path id="tankWater" d="M26 222Q98 215 170 222T316 222T462 222T606 222T734 222V395H26Z" fill="url(#ocean)" stroke="#a3fbf1" stroke-width="3"/>
+  <defs><linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#2ad2d2" stop-opacity=".36"/><stop offset="1" stop-color="#124367" stop-opacity=".55"/></linearGradient><linearGradient id="glass" x1="0" x2="1" y2="1"><stop stop-color="#bffaea" stop-opacity=".44"/><stop offset=".5" stop-color="#87d9e8" stop-opacity=".04"/><stop offset="1" stop-color="#a0e9ff" stop-opacity=".32"/></linearGradient><linearGradient id="frameGold" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f0d9a2"/><stop offset=".18" stop-color="#785432"/><stop offset=".47" stop-color="#bb9465"/><stop offset="1" stop-color="#382d2d"/></linearGradient><linearGradient id="gateStone" x2="1" y2="0"><stop stop-color="#374743"/><stop offset=".53" stop-color="#767369"/><stop offset="1" stop-color="#2f403c"/></linearGradient><pattern id="cutstone" width="54" height="37" patternUnits="userSpaceOnUse"><path d="M0 1h54M0 18h54M31 1v18M17 18v19" fill="none" stroke="#102831" stroke-opacity=".7" stroke-width="2"/></pattern><clipPath id="tankClip"><rect x="-135" y="222" width="895" height="213"/></clipPath></defs>
+
+  <defs>
+    <linearGradient id="poolDepth" x2="0" y2="1"><stop stop-color="#60d1c2" stop-opacity=".14"/><stop offset="1" stop-color="#071d36" stop-opacity=".68"/></linearGradient>
+    <linearGradient id="beamGold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fce5a5"/><stop offset=".3" stop-color="#b88749"/><stop offset=".54" stop-color="#644324"/><stop offset=".8" stop-color="#b38a50"/><stop offset="1" stop-color="#392b22"/></linearGradient>
+    <linearGradient id="plinthFace" x2="0" y2="1"><stop stop-color="#61766c"/><stop offset="1" stop-color="#243b3d"/></linearGradient>
+    <linearGradient id="lightShaft" x2="0" y2="1"><stop stop-color="#f9ffe0" stop-opacity=".25"/><stop offset="1" stop-color="#9bffea" stop-opacity="0"/></linearGradient>
+  </defs>
+  <g id="shoreEnvironment" aria-hidden="true" pointer-events="none">
+    <defs>
+      <radialGradient id="hallFade"><stop offset=".26" stop-color="white"/><stop offset=".72" stop-color="white" stop-opacity=".65"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="hallMask"><rect x="22" y="0" width="713" height="222" fill="url(#hallFade)"/></mask>
+      <linearGradient id="shoreDepth" x2="0" y2="1"><stop stop-color="#168d9c" stop-opacity=".14"/><stop offset=".44" stop-color="#135d77" stop-opacity=".48"/><stop offset="1" stop-color="#071e31" stop-opacity=".86"/></linearGradient>
+      <linearGradient id="shoreFloor" x2="0" y2="1"><stop stop-color="#739d8d"/><stop offset=".25" stop-color="#43666a"/><stop offset="1" stop-color="#142b3c"/></linearGradient>
+      <linearGradient id="shoreSurface" x2="0" y2="1"><stop stop-color="#b6ffea" stop-opacity=".64"/><stop offset="1" stop-color="#b6ffea" stop-opacity="0"/></linearGradient>
+    </defs>
+    <g mask="url(#hallMask)"><image href="assets/shore-distant-hall.webp" x="22" y="0" width="713" height="222" preserveAspectRatio="xMidYMid slice" opacity=".65"/><rect x="22" y="0" width="713" height="222" fill="#0c4250" opacity=".24"/></g>
+    <g clip-path="url(#tankClip)">
+      <image href="assets/submerged-ruins.webp" x="-135" y="222" width="895" height="213" preserveAspectRatio="xMidYMid slice" opacity=".78"/>
+      <rect x="-135" y="222" width="895" height="213" fill="url(#shoreDepth)"/>
+      <path d="M-135 423-95 409-35 415 21 404 84 416 139 411 207 425 266 414 335 421 420 410 480 422 551 410 612 418 667 405 715 411 760 400V435H-135Z" fill="url(#shoreFloor)" stroke="#79988a" stroke-width="1.2"/>
+      <path d="M-135 431H760M-53 416l9 19m125-19 9 19m118-8 8 8m119-14 8 14m137-13 8 13m124-17 8 17m95-23 9 23" stroke="#102f3b" stroke-width="2" opacity=".6"/>
+      <g class="shoreRays" fill="url(#lightShaft)"><path d="M24 222h62l-46 200h-90ZM255 222h28l58 200H214ZM552 222h52l103 200h-110Z"/></g>
+      <g class="shorePlants" fill="none" stroke-linecap="round"><path d="M-64 423q-11-30-30-41m30 41q7-39 26-56m-26 56q-2-37-8-65M723 425q-19-34-34-42m34 42q9-39 29-51m-29 51q-4-31-8-58M39 424q-11-17-25-24m25 24q6-26 13-31" stroke="#4c9685" stroke-width="5" opacity=".65"/><path d="M-64 423q7-39 26-56M723 425q9-39 29-51" stroke="#80beb0" stroke-width="1.4" opacity=".7"/></g>
+    </g>
+    <path d="M-135 222H760V239Q635 235 520 240T280 237T40 239T-135 236Z" fill="url(#shoreSurface)" opacity=".23"/>
+  </g>
+  <path id="tankWater" d="M-135 222H760V435H-135Z" fill="url(#ocean)" stroke="none"/>
+  <path id="shoreWaterline" d="M-135 222H760" stroke="#b1fff0" stroke-width="1.7" opacity=".84" fill="none" pointer-events="none"/>
+  <g class="shoreRipples" aria-hidden="true" pointer-events="none" stroke="#c8fff3" stroke-linecap="round" fill="none"><path d="M-120 225h60m30 0h48m120 0h45m115 0h62m76 0h45m92 0h80m45 0h40" stroke-width="1.6" opacity=".6"/><path d="M-80 231h85m154 0h54m126 0h84m123 0h62m85 0h50" stroke-width=".9" opacity=".45"/></g>
   <g aria-hidden="true" clip-path="url(#tankClip)" class="lab-caustics"><path d="M40 259q58-19 117 1t117 0 117 0 117 0 117 0 94 0M10 318q50-22 100 0t110 0 110 0 110 0 110 0 110 0 110 0M50 377q55-19 110 0t110 0 110 0 110 0 110 0 110 0" fill="none" stroke="#9bece3" stroke-width="3" opacity=".25"/></g>
-  <g class="depthGauge" aria-hidden="true"><path d="M278 301h120m-120-7v14m120-14v14" stroke="#ebe1a3" stroke-opacity=".47" stroke-dasharray="4 5" fill="none"/><text x="338" y="330" text-anchor="middle" fill="#f4e3bb" font-size="15">深さの目じるし</text></g>
-  <g class="silt" fill="#d4f4de" aria-hidden="true" clip-path="url(#tankClip)"><circle cx="115" cy="304" r="1.7"/><circle cx="154" cy="385" r="1.2"/><circle cx="255" cy="342" r="1.5"/><circle cx="390" cy="363" r="1.4"/><circle cx="557" cy="247" r="1.5"/><circle cx="633" cy="367" r="2"/><circle cx="702" cy="320" r="1.2"/></g><g id="gateFx" aria-hidden="true"><path d="M482 64V265" fill="none" stroke="#e9e59a" stroke-width="31" opacity=".16"/><path d="M482 64V265" fill="none" stroke="#f4e6a5" stroke-width="2" stroke-dasharray="3 8"/></g><g id="barrier" aria-label="水中に下りた石の壁"><rect x="458" y="55" width="49" height="197" rx="3" fill="url(#gateStone)" stroke="#6f705c" stroke-width="3"/><rect x="459" y="56" width="47" height="194" fill="url(#cutstone)"/><path d="M458 246h49m-19-192v194" stroke="#b49769" opacity=".56"/><circle cx="482" cy="227" r="7" fill="#b49c71" stroke="#454b44"/></g>
-  <g id="dock" aria-hidden="true"><path d="M614 385h94v10h-94z" fill="#68573e" stroke="#c5aa71" stroke-width="2"/><path d="m661 268 13 18-13 18-13-18Z" fill="#334f51" stroke="#bdac73" stroke-width="3"/><circle id="dockLight" cx="661" cy="286" r="5" fill="#cfa95b"/></g>
+  <g class="depthGauge" aria-hidden="true"><path d="M278 301h120m-120-7v14m120-14v14" stroke="#ebe1a3" stroke-opacity=".47" stroke-dasharray="4 5" fill="none"/><text x="270" y="306" text-anchor="end" fill="#f4e3bb" font-size="15">深さの目じるし</text></g>
+  <g class="silt" fill="#d4f4de" aria-hidden="true" clip-path="url(#tankClip)"><circle cx="115" cy="304" r="1.7"/><circle cx="154" cy="385" r="1.2"/><circle cx="255" cy="342" r="1.5"/><circle cx="390" cy="363" r="1.4"/><circle cx="557" cy="247" r="1.5"/><circle cx="633" cy="367" r="2"/><circle cx="702" cy="320" r="1.2"/></g><g id="gateFx" aria-hidden="true"><path d="M482 64V265" fill="none" stroke="#e9e59a" stroke-width="31" opacity=".16"/><path d="M482 64V265" fill="none" stroke="#f4e6a5" stroke-width="2" stroke-dasharray="3 8"/></g><g id="barrier" aria-label="水中に下りた石の壁"><rect x="458" y="55" width="49" height="197" rx="3" fill="url(#gateStone)" stroke="#6f705c" stroke-width="3"/><rect x="459" y="56" width="47" height="194" fill="url(#cutstone)"/><path d="M458 246h49m-19-192v194" stroke="#b49769" opacity=".56"/><path d="M461 59h5v184h-5z" fill="#c9c7a0" opacity=".24"/><path d="M503 59h3v184h-3z" fill="#091d24" opacity=".5"/><path d="M462 76l7 3 8-2m-12 36 9-4 9 2m-14 39 7 4 12-3m-23 31 9 5" stroke="#b9c7a7" opacity=".32" fill="none"/><circle cx="482" cy="227" r="7" fill="#b49c71" stroke="#454b44"/></g>
+  <g id="questFlow" aria-hidden="true" pointer-events="none"><path d="M661 286V388H490L440 412H70" fill="none" stroke="#042f3c" stroke-width="12" stroke-linejoin="round"/><path class="flowLine" d="M661 286V388H490L440 412H70" fill="none" stroke="#b3ffff" stroke-width="3" stroke-linejoin="round" stroke-dasharray="7 12"/><g fill="#f7e7a0" stroke="#d2ad62" stroke-width="2"><path d="m534 388 7-7 7 7-7 7z"/><path d="m445 410 7-7 7 7-7 7z"/><path d="m345 412 7-7 7 7-7 7z"/><path d="m230 412 7-7 7 7-7 7z"/></g></g><g id="dock" aria-hidden="true"><g id="dockBeacon" pointer-events="none"><rect x="610" y="230" width="104" height="118" rx="21" fill="#d6ef9e" fill-opacity=".035" stroke="#e5ce7b" stroke-width="1.4" stroke-dasharray="5 7"/><path d="M641 218h40l-20 11z" fill="#f8e1a3"/><text x="661" y="210" text-anchor="middle" fill="#ffe6a3" font-size="14" paint-order="stroke" stroke="#143a40" stroke-width="3">古文書の台</text></g><path d="M614 385h94l12 9-9 18H608l-7-18Z" fill="url(#shoreFloor)" stroke="#a5b899" stroke-width="1.6"/><path d="M614 385h94l12 9H601Z" fill="#9baf90" stroke="#54766d"/><path d="M614 396h94m-78 0v14m27-14v14m26-14v14" stroke="#244b50" stroke-width="1.5"/><path d="m661 268 13 18-13 18-13-18Z" fill="#334f51" stroke="#bdac73" stroke-width="3"/><circle id="dockLight" cx="661" cy="286" r="5" fill="#cfa95b"/></g>
+  <g id="craneRail" aria-hidden="true" pointer-events="none">
+    <path d="M34 51V25h692v26" stroke="#332720" stroke-width="13" fill="none" stroke-linejoin="round"/>
+    <path d="M34 51V25h692v26" stroke="url(#beamGold)" stroke-width="8" fill="none" stroke-linejoin="round"/>
+    <path d="M40 22h680" stroke="#ffe5a4" stroke-width="1.4" opacity=".8"/>
+    <path d="M50 31h660" stroke="#321f18" stroke-width="2" opacity=".7"/>
+    <g id="craneCarriage"><rect x="-21" y="15" width="42" height="21" rx="5" fill="url(#beamGold)" stroke="#423021" stroke-width="1.5"/><circle cx="-13" cy="25" r="5" fill="#382e29" stroke="#f0cc80"/><circle cx="13" cy="25" r="5" fill="#382e29" stroke="#f0cc80"/><circle cx="0" cy="35" r="5" fill="#b99154" stroke="#f2ce85"/></g>
+    <path id="craneCableShadow" stroke="#183239" stroke-width="3" fill="none"/><path id="craneCable" stroke="#f0d6a0" stroke-width="1.25" stroke-dasharray="3 1" fill="none"/>
+    <g id="craneClamp"><path d="M-29 2V-5L0-16 29-5V2" fill="none" stroke="#493325" stroke-width="5"/><path d="M-29 2V-5L0-16 29-5V2" fill="none" stroke="url(#beamGold)" stroke-width="3"/></g>
+  </g>
   <g id="bubbleFx" aria-hidden="true"></g>
+  <polygon id="insideAir" fill="#122f37" fill-opacity=".78" pointer-events="none" aria-hidden="true"/>
   <polygon id="insideWater" fill="#2096b6" opacity=".62"/>
   <line id="boundary" stroke="#d5fff7" stroke-width="2" hidden/>
   <g id="cup" role="button" tabindex="0" aria-label="古文書の入ったコップ">
    <defs>
-    <linearGradient id="cupSkin"><stop stop-color="#d6fffa" stop-opacity=".55"/><stop offset=".13" stop-color="#6dabc6" stop-opacity=".29"/><stop offset=".47" stop-color="#effffa" stop-opacity=".04"/><stop offset=".84" stop-color="#8adbfa" stop-opacity=".17"/><stop offset="1" stop-color="#e0fff5" stop-opacity=".59"/></linearGradient>
+    <linearGradient id="cupSkin" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d3fff3" stop-opacity=".63"/><stop offset=".06" stop-color="#effff7" stop-opacity=".76"/><stop offset=".16" stop-color="#71bdce" stop-opacity=".28"/><stop offset=".35" stop-color="#e7ffff" stop-opacity=".06"/><stop offset=".72" stop-color="#e7ffff" stop-opacity=".04"/><stop offset=".88" stop-color="#79b7c8" stop-opacity=".23"/><stop offset=".96" stop-color="#e5fff7" stop-opacity=".63"/><stop offset="1" stop-color="#9dd8df" stop-opacity=".40"/></linearGradient>
     <linearGradient id="cupEdge" x2="1" y2="1"><stop stop-color="#fff0bd"/><stop offset=".3" stop-color="#e9fff6"/><stop offset=".63" stop-color="#6bb0c3"/><stop offset=".93" stop-color="#c5f6eb"/><stop offset="1" stop-color="#e7fff0"/></linearGradient>
     <linearGradient id="scrollDry" x2=".2" y2="1"><stop stop-color="#fff0b2"/><stop offset=".5" stop-color="#e2ae68"/><stop offset="1" stop-color="#a36537"/></linearGradient>
     <linearGradient id="scrollWet" x2=".2" y2="1"><stop stop-color="#b9c3a5"/><stop offset=".55" stop-color="#6d9d9d"/><stop offset="1" stop-color="#335f70"/></linearGradient>
@@ -76,9 +121,10 @@
    <ellipse cx="0" cy="60" rx="52" ry="5.5" fill="#a3ffe3" fill-opacity=".11" stroke="url(#cupEdge)" stroke-width="2.8"/>
    <path d="M-29 60q29 3 57 0M23-58q12-2 15 7" fill="none" stroke="#edfff1" stroke-opacity=".8" stroke-width="2"/>
    <path d="M-41 48-34-49Q-30-53-20-53M-52 61h104" fill="none" stroke="#fff" opacity=".49" stroke-width="3"/>
+   <g class="glass-detail" aria-hidden="true"><path d="M-48 57-40-52Q-36-60-26-59H26Q36-60 40-52L48 57" fill="none" stroke="#061f2c" stroke-width="1.1" opacity=".76"/><path d="M-39 42-33-45Q-31-51-23-51" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".91"/><path d="M36-37l5 69" stroke="#e9ffff" stroke-width="1.2" stroke-linecap="round" opacity=".76"/><ellipse cy="60" rx="49" ry="4.1" fill="none" stroke="#133d4c" stroke-width="1" opacity=".7"/><ellipse cy="58" rx="46" ry="3.5" fill="none" stroke="#f4fff0" stroke-width=".9" opacity=".73"/></g>
    <g id="paper" data-wet="false">
     <path fill="url(#scrollDry)" class="paperSurface" d="M-28-42Q-18-45-10-42L23-42Q30-41 29-31Q29-23 22-23H-25Q-31-25-31-32Q-31-38-28-42Z" stroke="#a47b4d" stroke-width="1.7"/>
-    <ellipse cx="-25" cy="-33" rx="5" ry="10" fill="#402b24" opacity=".42"/><path d="M-24-40q-5 3-3 12M-16-38h26m-26 5h24m-22 5h16" fill="none" stroke="#875637" stroke-width=".9" opacity=".75"/>
+    <path class="dry-metal" d="M-28-42q-6 9 0 19l6 0q-5-9 0-19Zm51 0q7 9 0 19h5q6-9 0-19Z" fill="url(#frameGold)" stroke="#81572c" stroke-width=".65"/><ellipse cx="-25" cy="-33" rx="5" ry="10" fill="#402b24" opacity=".42"/><path d="M-24-40q-5 3-3 12M-16-38h26m-26 5h24m-22 5h16" fill="none" stroke="#875637" stroke-width=".9" opacity=".75"/>
     <path d="m18-31-1 8 3-2 3 2 1-8" fill="#863e39"/><circle cx="21" cy="-33" r="5.5" fill="url(#sealGem)" stroke="#713437"/><path d="m21-35 2 2-2 2-2-2Z" fill="#e79d70"/>
    </g>
    <g id="ventVisual" hidden aria-hidden="true"><ellipse cy="-59" rx="7.2" ry="3.5" fill="#183b4d" stroke="#fff0ae" stroke-width="1.7"/><path d="M-4-60Q0-62 4-60" fill="none" stroke="#d7f3d8"/></g>
@@ -92,9 +138,17 @@
    <circle r="19" stroke="#f0cc83" stroke-width="2" fill="#214247" pointer-events="none"/>
    <path d="M-8 4a9 9 0 1 1 15 1M7-3 8 6 15 3" fill="none" stroke="#f3d491" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" pointer-events="none"/>
   </g>
+ <g id="labAlly" aria-hidden="true" pointer-events="none" transform="translate(-116 251)">
+   <defs><linearGradient id="ledgeStone" x2="0" y2="1"><stop stop-color="#909b78"/><stop offset=".2" stop-color="#4f6150"/><stop offset="1" stop-color="#203d3d"/></linearGradient></defs>
+   <path d="M-3 1 102 1 116 10 112 34H0L-6 10Z" fill="url(#ledgeStone)" stroke="#6e8268" stroke-width="2"/>
+   <path d="M-3 2h105l14 8H-6Z" fill="#a0a887" stroke="#344b40"/><path d="M23 12v19m39-19v19m35-19v19M1 23h111" stroke="#1a3337" stroke-width="2" opacity=".65"/>
+   <foreignObject x="-16" y="-108" width="126" height="126"><div xmlns="http://www.w3.org/1999/xhtml" class="sceneAlly labSprite" id="labSprite" data-pose="idle"><img src="assets/tyranon-idle.webp" alt=""/><span></span></div></foreignObject>
+   <g transform="translate(100 -15)"><path d="M-5 18v-12h10v12" fill="#806345" stroke="#dbbc7a"/><circle r="15" fill="#302f29" stroke="#b99154" stroke-width="3"/><g id="labWheel"><path d="M-13 0H13" stroke="#edc88c" stroke-width="3"/><circle cx="13" cy="0" r="3" fill="#8b5232" stroke="#ffdb9b"/><circle r="11" fill="none" stroke="#f1ca7d" stroke-width="2"/><path d="M0-11v22M-11 0h22" stroke="#e3b76c" stroke-width="2.3"/><circle r="4" fill="#ba7048" stroke="#f3d58d"/></g></g>
+   <g id="crankMotion" opacity="0" fill="none" stroke="#ffdb84" stroke-width="2" stroke-linecap="round"><path d="M108-40q12 3 17 15m-1-20 7 6"/></g><g id="labSignal" opacity="0"><path d="M80-91l6-8m4 15 10-3" stroke="#ffda76" stroke-width="3" stroke-linecap="round"/></g>
+ </g>
  </svg></div>
  <div class="bar experimentBar"><button id="tiltL">左にかたむける</button><button id="tiltR">右にかたむける</button><button id="upright">まっすぐ</button><button id="lift">水から出す</button><button id="retry">古文書を入れ直す</button></div>
- <div id="runeReward" hidden><span>古文書を守った</span><button id="returnTemple">神殿を見る</button></div>
+ <div id="runeReward" hidden><span>水門が開いた！</span><a class="questExit" href="cistern.html">地下の水路へ →</a><button id="returnTemple">神殿を見る</button></div>
  <p id="observation" role="status">コップをつかんで水へ。</p>
  </section>
 </main></body></html>

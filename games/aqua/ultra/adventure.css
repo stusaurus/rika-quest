@@ -1,0 +1,10 @@
+/* Objective and reward belong to the world, not an answer screen. */
+.missionTrail{display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 0 9px;color:#b9c7bd;font-size:clamp(.68rem,1.4vw,.88rem)}
+.missionTrail span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid #637e7a;border-radius:24px;background:#12353b;white-space:nowrap}
+.missionTrail span i{font-style:normal;color:#d4b77d}.missionTrail [data-active=true]{border-color:#e7ce88;background:#31524d;color:#ffedbb}.missionTrail [data-done=true]{color:#e0f5cc;border-color:#8dbd91;background:#244b40}.missionTrail [data-done=true] i{font-size:0}.missionTrail [data-done=true] i::before{content:'✓';font-size:1rem;color:#e1f7b3}
+#dockBeacon{opacity:.4;transition:opacity .35s}#tank[data-target=true] #dockBeacon{opacity:1;animation:dock-glow 2.2s ease-in-out infinite alternate}.restored #dockBeacon{opacity:0;animation:none!important}
+@keyframes dock-glow{to{filter:drop-shadow(0 0 8px #ffeea6);opacity:.68}}
+#questFlow{opacity:0;transition:opacity .5s}.restored #questFlow{opacity:1}.restored .flowLine{animation:flow 1.1s linear infinite;filter:drop-shadow(0 0 6px #74fff0)}@keyframes flow{to{stroke-dashoffset:-38}}
+.questExit{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;text-decoration:none;border:1px solid #f4d18a;border-radius:10px;background:linear-gradient(#476950,#21493e);color:#fff0b4;font-weight:800;letter-spacing:0;box-shadow:0 0 18px #cde98d35}
+@media(max-width:480px){.missionTrail{gap:3px}.missionTrail span{padding:4px 5px;font-size:.69rem}}
+@media(prefers-reduced-motion:reduce){#dockBeacon,.flowLine{animation:none!important}}

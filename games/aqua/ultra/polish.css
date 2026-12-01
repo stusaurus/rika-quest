@@ -1,0 +1,32 @@
+/* AQUA QUEST | brass, parchment & glass art pass. All hit geometry is preserved. */
+:root {--aq-ivory:#fff0c7;--aq-gold:#e5b76a;--aq-dark:#2e2319;}
+body {background:radial-gradient(ellipse at 48% -10%,#315956 0%,#122d35 42%,#0a1b24 100%);}
+main>header {padding:5px 5px 8px; border-bottom:1px solid #b98b5055;}
+.brand,header>div:first-child {text-shadow:0 2px 1px #17150e,0 0 14px #eac07835;}
+.rune,.brand b,.seal {background:radial-gradient(circle at 32% 25%,#f9dda0,#ad7738 46%,#5d4128 78%);border:1px solid #f2ce84;color:#fff5c7;box-shadow:inset 0 0 0 3px #51351e91,0 2px 6px #050d14;}
+.mission {color:#33251a;background:radial-gradient(ellipse at 24% 5%,#fff3c9,transparent 60%),repeating-linear-gradient(6deg,#bc914009 0px,#bc914009 1px,transparent 1px,transparent 5px),linear-gradient(100deg,#e3bd83,#f5deb0 55%,#c99b62);border:2px solid #ad7b40;box-shadow:inset 0 0 0 2px #fff0bd88,inset 0 -5px 12px #78522524,0 3px 9px #07171b77;}
+.mission h1,.mission p,.mission #task,.mission p:first-child,.mission p.kicker {color:#382819;text-shadow:none;}
+.mission p:first-child,.mission p.kicker {font-weight:800;color:#795126;}
+.visual,.world,.labScene,.benchScene {border-color:#b98a50;box-shadow:inset 0 0 0 2px #d4ad6c40;}
+.bar,.controls {background:linear-gradient(180deg,#58402a,#2e2924 17%,#17383c 100%);border-color:#a97e48;box-shadow:inset 0 2px 0 #e9c08255;}
+button:not(#walkSurface):not(.discovery),.arrival a,#nextCistern {background:linear-gradient(180deg,#3d6663,#234244 48%,#183037);border:1px solid #b58c54;color:#fff0cb;box-shadow:inset 0 1px 0 #fff0b335,0 2px 3px #07151a80;text-shadow:0 1px #142326;}
+button:not(#walkSurface):not(.discovery):hover,.arrival a:hover {filter:brightness(1.12);}
+button.primary,.arrival a.primaryLink,#fromBench,#nextCistern {background:linear-gradient(#fff0b8,#dfb66f 56%,#c18c4c);border-color:#ffe3a0;color:#352618;text-shadow:0 1px #fff4c455;}
+button[aria-pressed=true]:not(#walkSurface) {border-color:#ffdf87;box-shadow:inset 0 0 0 1px #ffdb8055,0 0 10px #f9c97044;background:linear-gradient(#557b67,#29483d);color:#ffedb2;}
+#notebook,.discover article {background:radial-gradient(ellipse at 30% 0%,#fff2cf,transparent 72%),linear-gradient(135deg,#edcfa0,#d4ad74);border:2px solid #a47c49;color:#3b2b1d;box-shadow:inset 0 0 0 2px #fff0c588,0 4px 9px #0003;}
+#notebook h2,#notebook h3,.discover h2 {color:#624323;}
+#notebook li,.discover p {color:#382b20;}
+#notebook .sampleCard {background:#273b3c;color:#fff1c9;}
+#notebook .sampleCard small {color:#e9e0c9;}
+#experiment,#bench {border:2px solid #a57a43;box-shadow:inset 0 0 0 2px #d8b16c30,0 4px 12px #0005;}
+.inventory button[data-part] {background:linear-gradient(155deg,#fff0c7,#dbb680);color:#3f2c1b;border:2px solid #ac7c42;text-shadow:none;box-shadow:inset 0 0 0 1px #fff4ca,0 3px 4px #0006;}
+.inventory button[data-part][aria-pressed=true] {border-color:#ffd66a;box-shadow:inset 0 0 0 2px #fff5b1,0 0 11px #ffc969;}
+.inventory .partIcon {width:26px;height:23px;}
+#bench .socket {border:2px dashed #edc77b;background:#183136e8;}
+#bench .socket[data-fit=plug],#bench .socket[data-fit=tape],#bench .socket[data-fit=tube] {border-style:solid;background:#3a5544;}
+#tank #insideWater {fill:#27a8c5;opacity:.67;}
+#tank .glass-detail {pointer-events:none;}
+#tank #boundary {stroke:#e8fff9;stroke-width:2.2;}
+#tank #cup:active {cursor:grabbing;}
+#tank #paper[data-wet=true] .dry-metal {opacity:.56;}
+@media(max-width:480px){main>header{padding:3px 1px 6px}.inventory .partIcon{width:22px;height:19px}}

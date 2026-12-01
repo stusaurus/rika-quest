@@ -66,7 +66,7 @@ const server=createServer((req,res)=>{
   const fit=async id=>{await f('[data-close=experiment]').click();await f('[data-part='+id+']').click();await click('socket-port');await click('fromBench');};
   await fit('plug');await stat('socket-port','fit','open');await drag('tank',[174,145],[343,301]);await stat('tank','matched',true);await stat('tank','wet',true);
   await fit('tape');await stat('socket-port','fit','tape');await drag('tank',[174,145],[343,328]);await drag('tank',[343,328],[659,328]);await stat('tank','wet',false);
-  A.match(await e('task').textContent(),/古文書を守れた/);await click('returnTemple');await shot('01');await gate('nextCistern','cistern');
+  A.match(await e('task').textContent(),/水門が開いた/);await click('returnTemple');await shot('01');await gate('nextCistern','cistern');
   // Stage 2: connect hose, aim at the submerged vessel and pump.
   await ready('hoseConnect');A.equal(await e('nextShaft').isVisible(),false);await click('hoseConnect');
   await drag('stageScene',[433,285],[600,365]);for(let i=0;i<4;i++)await click('pumpPress');
@@ -100,7 +100,7 @@ const server=createServer((req,res)=>{
   A.equal(await e('meter7').textContent(),'5 / 5');
   const checkpoints=[['mix','mixWon'],['reservoir','reservoirWon'],['relay','relayWon'],['shaft','shaftPassed'],['cistern','passed'],['index','nextCistern']];
   for(const [name,win] of checkpoints){await f('a.brand').click();await p.waitForURL(url(name));await vis(win);}
-  A.match(await e('task').textContent(),/古文書を守れた/);A.deepEqual(errors,[]);A.deepEqual(missing,[]);
+  A.match(await e('task').textContent(),/水門が開いた/);A.deepEqual(errors,[]);A.deepEqual(missing,[]);
   if(process.env.ULTRA_SHOTS)writeFileSync(join(process.env.ULTRA_SHOTS,'campaign-frame-sample-'+width+'.json'),JSON.stringify({
    browser:eng,width,delivery:offline?'file':'http',scope:'headless CI requestAnimationFrame scheduling after stage completion; not GPU FPS or physical-device results',timing
   },null,2));

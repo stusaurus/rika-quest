@@ -60,7 +60,7 @@ const AquaUltra=(()=>{
  }
  // Compare like with like: upright, submerged at nearly the same depth, and beside the gauge.
  function trial(st,r) {
-  if(st.won||r.x<272||r.x>395||Math.abs(r.a)>4||r.top<TOP+9||r.y>320)return st;
+  if(r.x<272||r.x>395||Math.abs(r.a)>4||r.top<TOP+9||r.y>320)return st;
   const kind=['plug','tape','plain'].includes(st.fit)&&!r.wet&&r.water<full*.14?'dry':
    ['open','tube'].includes(st.fit)&&r.wet&&r.water>full*.75?'wet':null;
   if(!kind)return st;
@@ -71,6 +71,11 @@ const AquaUltra=(()=>{
   const matched=paired.length>0, repair=paired.some(t=>t.fit!=='plain');
   return {...st,trials:trials.slice(-32),matched:!!st.matched||matched,repair:!!st.repair||repair};
  }
+ // The water gate responds to a dry delivery, not to following the hint order.
+ function canDeliver(r){
+  return !r.blocked&&r.x>=617&&r.x<=683&&r.y>=279&&r.y<=333&&Math.abs(r.a)<15&&
+   r.edge>TOP+10&&!r.wet&&r.water<full*.22;
+ }
  function tiltDelta(start,origin,p,angle0) {
   const phi=q=>Math.atan2(q.y-origin.y,q.x-origin.x)*180/Math.PI;
   const v=phi(p)-phi(start),delta=(v+540)%360-180;
@@ -78,7 +83,7 @@ const AquaUltra=(()=>{
   return Math.max(-84,Math.min(84,angle0+delta));
  }
  const safe=s=>s&&s.version===1&&Number.isFinite(s.actor)&&Array.isArray(s.parts)&&Array.isArray(s.seen)&&options.includes(s.fit)&&typeof s.handle==='boolean'&&typeof s.won==='boolean';
- return {TOP,init,options,take,add,world,area,clip,fresh,sim,safe,full,fits,traverse,trial,tiltDelta};
+ return {TOP,init,options,take,add,world,area,clip,fresh,sim,safe,full,fits,traverse,trial,canDeliver,tiltDelta};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;

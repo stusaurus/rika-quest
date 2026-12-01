@@ -1,6 +1,6 @@
 const A=require('node:assert/strict'),{readFileSync,mkdirSync}=require('node:fs'),{createServer}=require('node:http'),{join}=require('node:path'),{pathToFileURL}=require('node:url');
 const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
-const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','assets/temple.webp','assets/tyranon-idle.webp','assets/tyranon-walk.webp','assets/lab-alcove.webp','assets/workbench.webp','assets/tyranon-react.webp'];
+const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','assets/temple.webp','assets/tyranon-idle.webp','assets/tyranon-walk.webp','assets/lab-alcove.webp','assets/workbench.webp','assets/tyranon-react.webp','polish.css','immersive.css','mechanism.css','shore.css','adventure.css','assets/shore-distant-hall.webp','assets/submerged-ruins.webp'];
 (async()=>{
  const s=createServer((q,r)=>{
   const n=q.url==='/ '?'index.html':q.url==='/'?'index.html':q.url.slice(1);
@@ -40,7 +40,7 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   await p.waitForFunction(()=>document.querySelector('#actor').dataset.state==='delight');
   A.match(await p.locator('.reactionSprite').evaluate(e=>getComputedStyle(e).backgroundPosition),/^100%\s/);
   await click('workshop');
-  await p.locator('[data-part=plug]').click();await click('socket-port');A.match(await p.locator('#benchHint').textContent(),/まだない/);
+  A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
   await p.locator('[data-part=open]').click();await click('socket-port');A.equal(await p.locator('#socket-port').getAttribute('data-fit'),'open');
   if(width===834){
    const e=p.locator('[data-part=plug]'),f=p.locator('#socket-port'),a=await e.boundingBox(),b=await f.boundingBox();
@@ -86,7 +86,7 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   await shot('tank');
   await drag([343,301],[662,301],1);
   A.match(await p.locator('#observation').textContent(),/石の壁/);
-  A.doesNotMatch(await p.locator('#task').textContent(),/古文書を守れた/);
+  A.doesNotMatch(await p.locator('#task').textContent(),/水門が開いた/);
   await fit('plug'); // same part again opens the existing hole.
   A.equal(await p.locator('#ventVisual').isVisible(),true);
   await drag([174,145],[343,301]);
@@ -94,12 +94,12 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
   A.equal(await tank.getAttribute('data-matched'),'true');
   await shot('flooded');
   await drag([343,301],[343,328]);await drag([343,328],[659,328]);
-  A.doesNotMatch(await p.locator('#task').textContent(),/古文書を守れた/);
+  A.doesNotMatch(await p.locator('#task').textContent(),/水門が開いた/);
   await fit(width===390?'tape':'plug');
   await drag([174,145],[343,328]);await drag([343,328],[659,328]);
-  await p.waitForFunction(()=>document.querySelector('#task').textContent.includes('古文書を守れた'));
+  await p.waitForFunction(()=>document.querySelector('#task').textContent.includes('水門が開いた'));
   A.equal(await tank.getAttribute('data-wet'),'false');
-  A.equal(await p.locator('#count').textContent(),'3');
+  A.equal(await p.locator('#count').textContent(),'4');
   await p.waitForFunction(()=>+getComputedStyle(document.querySelector('#barrier')).opacity<.05);
   await shot('restored');
   await click('returnTemple');A.match(await p.locator('#speech').textContent(),/水路に光/);
@@ -113,16 +113,25 @@ const names=['index.html','sound.js','ultra.css','ultra.js','quest-model.js','as
    A.match(p.url(),/cistern[.]html(?:\?sfx=off)?$/);
    A.equal(await p.locator('#vesselState').getAttribute('data-air'),'0');
    await p.locator('.brand').click();await p.locator('#nextCistern').waitFor();
-   A.equal(await p.locator('#count').textContent(),'3');
+   A.equal(await p.locator('#count').textContent(),'4');
   }
-  await p.reload();await p.locator('#findPlug').waitFor();A.equal(await p.locator('#findPlug').getAttribute('data-found'),'true');A.equal(await p.locator('#count').textContent(),'3');
-  A.match(await p.locator('#task').textContent(),/古文書を守れた/);
+  await p.reload();await p.locator('#findPlug').waitFor();A.equal(await p.locator('#findPlug').getAttribute('data-found'),'true');A.equal(await p.locator('#count').textContent(),'4');
+  A.match(await p.locator('#task').textContent(),/水門が開いた/);
   await click('noteBtn');A.match(await p.locator('#findings').textContent(),/同じ深さ/);
   A.equal(await p.locator('#pairReview').isVisible(),true);A.match(await p.locator('#wetFit').textContent(),/穴をあけた/);
   A.match(await p.locator('#keptFit').textContent(),/せんをつけた/);await shot('notebook-match');
   await click('noteBtn');
   p.once('dialog',d=>d.accept());await click('reset');await p.reload();
   A.equal(await p.locator('#findPlug').getAttribute('data-found'),'false');A.equal(await p.locator('#count').textContent(),'0');
+  if(width===834){
+   await click('findCup');await p.waitForFunction(()=>document.querySelector('#findCup').dataset.found==='true');
+   await click('workshop');await click('benchRestore');await click('fromBench');
+   await drag([174,145],[343,328]);await drag([343,328],[659,328]);
+   await p.locator('#nextCistern').waitFor();A.equal(await tank.getAttribute('data-matched'),'false');
+   await click('noteBtn');A.match(await p.locator('#findings').textContent(),/水の中でもぬらさず/);
+   A.equal(await p.locator('#pairReview').isVisible(),false);
+   await shot('alternate-replacement');
+  }
   A.deepEqual(errors,[]);console.log(process.env.ENGINE,width,offline?'file':'http','exploration/assembly, fair comparison, wall collision, wet failure, dry route, notes, save and reset');await p.close();
  }}finally{await browser.close();s.close();}
 })().catch(e=>{console.error(e);process.exit(1)});
