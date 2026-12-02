@@ -119,7 +119,9 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 @keyframes bellClink2{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
 @media(prefers-reduced-motion:reduce){#bellSource2,#bellFloat2{transition:none}.bellAlcove2[data-rung=true] #strikeBell2{animation:none}}
 
-.bellTap2{cursor:pointer;outline:none;touch-action:manipulation}
+.bellTap2{cursor:grab;outline:none;touch-action:none}
+.bellTap2:active{cursor:grabbing}
+#bellSource2[data-preview=true]{transition:none}
 .bellTap2 rect{fill:transparent;stroke:transparent;stroke-width:2.5}
 .bellTap2 path{stroke:#f3dc9c;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .bellTap2:hover rect,.bellTap2:focus-visible rect{stroke:#ffdf94;stroke-dasharray:4 4}

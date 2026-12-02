@@ -106,10 +106,44 @@ function chooseBell(direction){
  window.AquaSound?.('drop');noteBell('ガラスから出たあわを追ってみよう。');
  paintBell();bellLast=performance.now();bellRAF=requestAnimationFrame(frameBell);
 }
-for(const [id,direction] of [['bellTapLeft2',-1],['bellTapRight2',1],['bellLeft2',-1],['bellRight2',1]]){
- $(id).onclick=()=>chooseBell(direction);
- if(id.startsWith('bellTap'))$(id).onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();chooseBell(direction);}};
+// Lift the rim with a finger, rather than pressing an abstract direction.
+const bellGlass=$('bellSource2');
+let rimDrag=null,lastRimPointer=-Infinity;
+function trackRim(q,event){
+ const dx=event.clientX-q.x,dy=q.y-event.clientY;
+ if(!q.moved&&Math.hypot(dx,dy)<6)return;
+ q.moved=true;
+ q.progress=dy>0&&Math.abs(dx)<dy*1.45?M.clamp(dy/(45*q.k),0,1):0;
+ bellGlass.dataset.preview='true';
+ bellGlass.setAttribute('transform',`rotate(${q.direction*-24*q.progress} 170 219)`);
 }
+for(const [id,direction] of [['bellTapLeft2',-1],['bellTapRight2',1]]){
+ const rim=$(id);
+ rim.addEventListener('pointerdown',event=>{
+  if(rimDrag||!state.won||!bellRoom.open||!bell.air||!event.isPrimary||(event.pointerType==='mouse'&&event.button!==0))return;
+  const k=Math.abs($('bellTank2').getScreenCTM()?.d)||1;
+  rimDrag={id:event.pointerId,y:event.clientY,x:event.clientX,k,direction,progress:0,moved:false};
+  try{rim.setPointerCapture(event.pointerId)}catch{}
+ });
+ rim.addEventListener('pointermove',event=>{if(rimDrag?.id===event.pointerId)trackRim(rimDrag,event)});
+ for(const type of ['pointerup','pointercancel','lostpointercapture'])rim.addEventListener(type,event=>{
+  const q=rimDrag;if(q?.id!==event.pointerId)return;
+  if(type==='pointerup')trackRim(q,event);
+  rimDrag=null;delete bellGlass.dataset.preview;
+  if(type==='pointerup'){
+   lastRimPointer=performance.now();
+   if(!q.moved||q.progress>=.62)chooseBell(direction);
+  }
+  paintBell();
+ });
+ rim.onclick=event=>{
+  if(performance.now()-lastRimPointer<600&&(event.detail||event.pointerType||event.clientX||event.clientY))return;
+  chooseBell(direction);
+ };
+ rim.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();chooseBell(direction);}};
+}
+$('bellLeft2').onclick=()=>chooseBell(-1);
+$('bellRight2').onclick=()=>chooseBell(1);
 function shiftFloat(side){
  if(!state.won||!bellRoom.open)return;
  const q=M.bellDock(bell,side);if(q===bell)return;

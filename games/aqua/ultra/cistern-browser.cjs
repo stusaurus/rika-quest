@@ -175,6 +175,31 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  }
  const bubbleAlive=()=>p.waitForFunction(()=>document.querySelector('#bellBubbles2').children.length>0);
  const lose=p.locator('#bellTapLeft2'),win=p.locator('#bellTapRight2');
+ const source=p.locator('#bellSource2');
+ async function rim(target,{reverse=false,cancel=false,holdShot=false}={}){
+  const rect=await target.locator('rect').boundingBox(),x=rect.x+rect.width/2,y=rect.y+rect.height/2;
+  const amount=(await p.locator('#bellTank2').boundingBox()).width/420*48*(reverse?1:-1);
+  if(engine==='chromium'){
+   const c=await p.context().newCDPSession(p);
+   await c.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+   for(let i=1;i<=6;i++)await c.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y+amount*i/6}]});
+   if(holdShot&&process.env.ULTRA_SHOTS)await alcove.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-air-bell-hold-'+width+'.png'),animations:'disabled'});
+   A.equal(await source.getAttribute('data-preview'),'true');
+   if(!reverse)A.notEqual(await source.getAttribute('transform'),'rotate(0 170 219)');
+   await c.send('Input.dispatchTouchEvent',{type:cancel?'touchCancel':'touchEnd',touchPoints:[]});
+   await c.detach();
+  }else{
+   await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x,y+amount,{steps:6});
+   if(holdShot&&process.env.ULTRA_SHOTS)await alcove.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-air-bell-hold-'+width+'.png'),animations:'disabled'});
+   A.equal(await source.getAttribute('data-preview'),'true');
+   await p.mouse.up();
+  }
+  A.equal(await source.getAttribute('data-preview'),null);
+ }
+ await rim(lose,{reverse:true});
+ A.equal(await source.getAttribute('transform'),'rotate(0 170 219)');
+ if(engine==='chromium'){await rim(lose,{cancel:true});A.equal(await source.getAttribute('transform'),'rotate(0 170 219)');}
+ A.equal(await p.locator('#bellBubbles2').locator('circle').count(),0);
  for(const target of [lose,win]){
   const b=await target.boundingBox();A.ok(b&&b.width>44&&b.height>44,JSON.stringify(b));
  }
@@ -187,7 +212,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  await p.locator('#bellRetry2').tap();
  A.equal(await alcove.getAttribute('data-lost'),'0');
  const dock=p.locator('#bellDockLeft2');
- if(width===834){await win.tap();}
+ if(width===834){await rim(win,{holdShot:true});}
  else{
   const b=await dock.boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify(b));
   await dock.tap();
