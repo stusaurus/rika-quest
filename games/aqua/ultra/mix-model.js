@@ -16,6 +16,16 @@
   const c=APERTURES.cup;
   return Math.abs(x-c.x)<=c.half&&y>=c.mouth-14&&y<c.floor?'cup':'air';
  }
+ const TIP_BOUNDS=Object.freeze({minX:100,maxX:800,minY:155,maxY:324});
+ function position(x,y){
+  if(!Number.isFinite(x)||!Number.isFinite(y))return null;
+  const b=TIP_BOUNDS;
+  return {x:Math.max(b.minX,Math.min(b.maxX,x)),y:Math.max(b.minY,Math.min(b.maxY,y))};
+ }
+ function savedPose(p){
+  const exact=position(p?.x,p?.y);
+  return exact&&exact.x===p.x&&exact.y===p.y?exact:null;
+ }
  const fresh=()=>({water:0,gold:0,escaped:0,drawn:0,pressed:false,contents:null,wrongAir:false,observed:false,won:false,event:'idle'});
  const valid=s=>s&&['water','gold',null].includes(s.contents)&&['water','gold','escaped','drawn'].every(k=>Number.isInteger(s[k])&&s[k]>=0)&&s.drawn===s.water+s.gold+s.escaped+(s.contents?1:0);
  function push(s,loc){
@@ -30,10 +40,10 @@
  function release(s,loc){
   if(!cups.includes(loc)||!s.pressed||s.won)return s;
   const liquid=loc==='water'||loc==='gold'?loc:null;
-  return {...s,pressed:false,contents:liquid,drawn:s.drawn+(liquid?1:0),wrongAir:s.wrongAir||!liquid,
-   observed:s.observed||!!liquid,event:liquid?'draw':'air'};
+  return {...s,pressed:false,contents:liquid,drawn:s.drawn+(liquid?1:0),wrongAir:s.wrongAir||loc==='air',
+   observed:s.observed||!!liquid,event:liquid?'draw':loc==='cup'?'resetAir':'air'};
  }
  function check(s){return {...s,won:s.won||(s.observed&&s.water===recipe.water&&s.gold===recipe.gold),event:'recipe'};}
  function rinse(s){return {...s,water:0,gold:0,escaped:s.escaped+s.water+s.gold,won:false,event:'rinse'};}
- return {recipe,APERTURES,locateTip,fresh,push,release,check,rinse,valid};
+ return {recipe,APERTURES,locateTip,position,savedPose,fresh,push,release,check,rinse,valid};
 });

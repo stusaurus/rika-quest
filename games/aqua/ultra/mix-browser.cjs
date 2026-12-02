@@ -62,6 +62,12 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await contact.isVisible(),true);A.equal(await contact.getAttribute('data-liquid'),'water');
   const contactAt=(await contact.getAttribute('transform')).match(/^translate\(([0-9.]+) 275\)/);A.ok(contactAt&&Math.abs(Number(contactAt[1])-208)<3);
   A.equal(await e('handle6').getAttribute('aria-pressed'),'true','drag must never release the bulb');
+  const dippedPose=await e('pipette6').getAttribute('transform');
+  await p.reload();await p.waitForFunction(()=>document.getElementById('mixroom').dataset.ready==='true');
+  A.equal(await e('pipette6').getAttribute('transform'),dippedPose,'reload preserves the actual drag endpoint, not a preset bay');
+  A.equal(await scene.getAttribute('data-tip'),'water');
+  A.equal(await e('bulb6').getAttribute('aria-pressed'),'true');
+  A.equal(await e('liquid6').isVisible(),false);
   await tap('bulb6');
   await p.waitForFunction(()=>document.getElementById('liquid6').dataset.liquid==='water',null,{timeout:2000}).catch(async ex=>{throw Error('Release after drag: '+await e('note6').textContent()+' / '+await e('handle6').getAttribute('aria-pressed'),{cause:ex})});
   await e('liquid6').waitFor({state:'visible',timeout:2000});
@@ -88,6 +94,16 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await p.locator('a.brand').tap();await p.waitForURL(/mix\.html$/);A.equal(await e('mixWon').isVisible(),true);
   await p.reload();A.equal(await e('mixWon').isVisible(),true);A.equal(await e('pipetteCompare6').isVisible(),true);A.equal(await e('sealExit6').isVisible(),true);
   await tap('reset6');await p.locator('#aquaReplayYes').click();A.equal(await e('mixWon').isVisible(),false);A.equal(await e('pipetteCompare6').isVisible(),false);
+  // A new round with no air experiment: release in the receiving flask
+  // only resets the bulb. It must not turn on the comparison.
+  await tap('bulb6');await tap('wellWater');await tap('bulb6');
+  await tap('mixVessel');await tap('bulb6');await tap('bulb6');
+  A.equal(await e('recipe6').getAttribute('data-water'),'1');
+  A.equal(await e('airWitness6').isVisible(),false);
+  A.equal(await e('pipetteCompare6').isVisible(),false);
+  A.match(await e('note6').textContent(),/ゴムが元の形/);
+  await tap('reset6');await p.locator('#aquaReplayYes').click();
+  A.equal(await e('recipe6').getAttribute('data-water'),'0');
   if(width===390){
    await p.emulateMedia({reducedMotion:'reduce'});
    await tap('wellWater');A.equal(await contact.isVisible(),true);A.equal(await contact.evaluate(o=>o.getAnimations().length),0);await tap('bulb6');await e('bubbles6').waitFor({state:'visible'});

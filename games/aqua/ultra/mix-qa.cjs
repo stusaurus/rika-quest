@@ -24,3 +24,17 @@ test('a tip just above the visible surface draws air, not water, and the flask m
  s=M.release(s,M.locateTip(208,275));A.equal(s.contents,'water');
  A.equal(M.push(s,M.locateTip(704,196)).water,0);A.equal(M.push(s,M.locateTip(670,196)).water,1);
 });
+
+test('the flask reset admits air without claiming an above-source comparison',()=>{
+ let s=M.release(M.push(M.fresh(),'air'),'water');
+ s=M.push(s,'cup');A.equal(s.water,1);
+ s=M.release(s,'cup');A.equal(s.event,'resetAir');A.equal(s.contents,null);
+ A.equal(s.wrongAir,false);A.equal(s.observed,true);A.ok(M.valid(s));
+ s=M.release(M.push(s,'cup'),'air');A.equal(s.event,'air');A.equal(s.wrongAir,true);A.ok(M.valid(s));
+});
+test('the saved in-progress pose keeps the immersed tip and rejects absent or out-of-scene input',()=>{
+ A.deepEqual(M.savedPose({x:208,y:292}),{x:208,y:292});
+ A.equal(M.locateTip(208,292-5),'water');
+ for(const p of [undefined,null,{}, {x:208,y:999},{x:'208',y:292},{x:NaN,y:292}])A.equal(M.savedPose(p),null);
+ A.deepEqual(M.position(1000,25),{x:800,y:155});
+});

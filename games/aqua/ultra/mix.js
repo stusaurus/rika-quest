@@ -26,8 +26,11 @@ function resizeGrip(){
  placeGrip(s.won?bays.air:p);
 }
 let s=M.fresh(),p={...bays.air},drag=null,fx=[],stillTimer=0;
-try{const q=JSON.parse(localStorage.getItem(K));if(M.valid(q))s=q;}catch{}
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
+try{
+ const q=JSON.parse(localStorage.getItem(K));
+ if(M.valid(q)){const {tipPose,...model}=q;s=model;p=M.savedPose(tipPose)??p;}
+}catch{}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify({...s,tipPose:drag?.old??p}))}catch{}};
 const msg=v=>$('note6').textContent=v;
 const site=()=>M.locateTip(p.x,p.y-TIP_OFFSET);
 const surface=()=>333-Math.min(56,(s.water+s.gold)*10);
@@ -126,12 +129,12 @@ function handle(){
  if(s.won)return;
  const from=s.contents;
  const q=s.pressed?M.release(s,site()):M.push(s,site());if(q===s)return;s=q;
- const lines={expelled:'空気を押し出した。',bubbles:'先から空気のあわが出た。',draw:'先を液の中に入れたままはなすと、液が入った。',air:'先が液の外にあったので、空気が入った。',drop:'調合びんに、ひとしずく入った。',lost:'液が調合びんの外へ出た。'};
+ const lines={expelled:'空気を押し出した。',bubbles:'先から空気のあわが出た。',draw:'先を液の中に入れたままはなすと、液が入った。',air:'先が液の外にあったので、空気が入った。',resetAir:'ゴムが元の形に戻り、空気が入った。',drop:'調合びんに、ひとしずく入った。',lost:'液が調合びんの外へ出た。'};
  msg(lines[s.event]);if(s.event==='bubbles')window.AquaSound?.('glug');
  if(['draw','drop'].includes(s.event))window.AquaSound?.('drop');
  if(s.event==='draw')window.AquaCompanion?.('inspect');else if(['lost','air'].includes(s.event))window.AquaCompanion?.('surprise');draw();feedback(s.event,from);save();
 }
-function choose(label){if(s.won)return;effectsStop();p={...bays[label]};draw()}
+function choose(label){if(s.won)return;effectsStop();p={...bays[label]};draw();save()}
 function button(id,fn){const e=$(id);e.onclick=fn;e.onkeydown=k=>{if(k.key===' '||k.key==='Enter'){k.preventDefault();fn();}}}
 for(const label of Object.keys(bays))$(''+label+'6').onclick=()=>choose(label);
 button('wellWater',()=>choose('water'));button('wellGold',()=>choose('gold'));button('mixVessel',()=>choose('cup'));
@@ -172,8 +175,8 @@ function startGrip(e){
 }
 svgGrip.addEventListener('pointerdown',startGrip);
 touchGrip.addEventListener('pointerdown',startGrip);
-document.addEventListener('pointermove',e=>{if(e.pointerId===drag?.id){const q=point(e);p={x:Math.max(100,Math.min(800,q.x-drag.dx)),y:Math.max(155,Math.min(324,q.y-drag.dy))};draw();}});
-for(const e of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(e,k=>{if(k.pointerId===drag?.id){if(e==='pointercancel')p=drag.old;drag=null;draw();}});
+document.addEventListener('pointermove',e=>{if(e.pointerId===drag?.id){const q=point(e);p=M.position(q.x-drag.dx,q.y-drag.dy)??p;draw();}});
+for(const e of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(e,k=>{if(k.pointerId===drag?.id){if(e!=='pointerup')p=drag.old;drag=null;draw();if(e==='pointerup')save();}});
 $('grip6').onkeydown=e=>{const keys=Object.keys(bays),v=keys.indexOf(site());if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();choose(keys[(v+(e.key==='ArrowLeft'?3:1))%4]);}};
 draw();resizeGrip();scene.dataset.ready='true';
 if(window.ResizeObserver)new ResizeObserver(resizeGrip).observe(scene);
