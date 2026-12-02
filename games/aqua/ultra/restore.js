@@ -32,6 +32,10 @@ function paint(){
  for(const [i,mark] of [...$('chargeBars7').children].entries())mark.classList.toggle('chargeOn7',s.turbine>i&&s.libraryDry);
  for(const [group,button,state] of [['bookCase7','plug7',s.seal],['mouth7','vent7',s.vent],['sluice7','gate7',s.flow]]){
   $(group).setAttribute('aria-pressed',String(state));$(button).setAttribute('aria-pressed',String(state));}
+ const mustReset=!s.city&&(!s.libraryDry||!s.reservoir);
+ $('resetWater7').classList.toggle('primary',mustReset);
+ const cue=s.city?'町にあかりがともった。水車と古文書を見てみよう。':mustReset?'「水を入れ直す」で、つぎ手やふたの設定を残して再挑戦。':'画面のふた・空気口・つぎ手・レバーに触れて動かす。';
+ if($('cityTapCue').textContent!==cue)$('cityTapCue').textContent=cue;
  $('gate7').textContent=s.city?'水車が回った':s.flow?'水の出口を閉じる':'水の出口を開ける';
  $('hose7').textContent='つぎ手：'+names[s.hose];
  $('branch7').setAttribute('aria-label','分かれ道のつぎ手：'+names[s.hose]);
