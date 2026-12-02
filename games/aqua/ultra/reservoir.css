@@ -181,9 +181,9 @@ html[data-reservoir-won=true] .targetLine5{stroke:#fff2a1;stroke-dasharray:none}
 .ventRig5 .benchBottom5:not(.steady5){stroke-width:1.2;stroke-dasharray:2.2 4.2}
 .ventRig5 .benchAir5{fill:none;stroke:#f3e9b8;stroke-width:2;stroke-linecap:round}
 /* The tap target is centered on the illustrated cap, not on a panel button. */
-#thresholdBench5 .benchPlugTap5{position:absolute;top:55.814%;left:75.625%;width:44px;height:44px;translate:-50% -50%;padding:0;background:transparent;border:1px solid transparent;border-radius:50%;box-shadow:none}
-#thresholdBench5 .benchPlugTap5:not([aria-disabled=true]):is(:hover,:active){border-color:#edc984;background:#e5c38a25}
-#thresholdBench5 .benchPlugTap5[aria-disabled=true]{cursor:default;pointer-events:none}
+#thresholdBench5 .ventTrial5 .benchPlugTap5{position:absolute;top:55.814%;left:75.625%;width:44px;height:44px;translate:-50% -50%;padding:0;background:transparent;border:1px solid transparent;border-radius:50%;box-shadow:none}
+#thresholdBench5 .ventTrial5 .benchPlugTap5:not([aria-disabled=true]):is(:hover,:active){border-color:#edc984;background:#e5c38a25}
+#thresholdBench5 .ventTrial5 .benchPlugTap5[aria-disabled=true]{cursor:default;pointer-events:none}
 .benchCap5{transform-origin:121px 96px;transition:transform .22s cubic-bezier(.18,.76,.43,1.1)}
 .benchCap5.lifted5{transform:translate(14px,-16px) rotate(18deg)}
 #benchStation5 .largeTap{cursor:pointer}
