@@ -28,7 +28,7 @@ function resizeGrip(){
 let s=M.fresh(),p={...bays.air},drag=null,fx=[],stillTimer=0;
 try{
  const q=JSON.parse(localStorage.getItem(K));
- if(M.valid(q)){const {tipPose,...model}=q;s=model;p=M.savedPose(tipPose)??p;}
+ if(M.valid(q)){const {tipPose,...model}=q;s={dose:1,carried:M.load(model),...model};p=M.savedPose(tipPose)??p;}
 }catch{}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify({...s,tipPose:drag?.old??p}))}catch{}};
 const msg=v=>$('note6').textContent=v;
@@ -51,11 +51,22 @@ function draw(){
   contact.setAttribute('transform',`translate(${p.x} ${a.surface}) scale(${span} 1)`);
   contact.dataset.liquid=where;
  }
+ const dose=s.dose??1,carried=M.load(s),limit=s.won||s.pressed||!!s.contents;
+ scene.dataset.dose=String(dose);
+ const knob=$('doseCam6'),choice=$('doseButton6');
+ for(const e of [knob,choice])e.setAttribute('aria-pressed',String(dose===2));
+ knob.setAttribute('aria-disabled',String(limit));knob.setAttribute('tabindex',s.won?'-1':'0');
+ knob.setAttribute('aria-label',dose===1?'スポイトの量のつまみ。しずく一つ分。二つ分に切り替える':'スポイトの量のつまみ。しずく二つ分。一つ分に切り替える');
+ choice.textContent='採る量：'+dose+'しずく分';choice.disabled=limit;
+ const ridge=carried===2?-88:-56;
+ $('liquid6').setAttribute('d',`M-8 ${ridge}Q0 ${ridge-4} 8 ${ridge}V-44Q8-39 5-34L2-8H-2L-5-34Q-8-39-8-44Z`);
+ $('liquid6').dataset.amount=String(carried);
+ $('carriedDose6').textContent=carried?'スポイトの中：'+carried+'しずく分':'';
  $('liquid6').style.display=s.contents?'inline':'none';$('liquid6').dataset.liquid=s.contents??'';$('liquid6').setAttribute('fill',shade(s.contents));
  $('handle6').setAttribute('aria-pressed',String(s.pressed));$('bulb6').setAttribute('aria-pressed',String(s.pressed));
  $('handle6').textContent=s.pressed?'ゴムをはなす':'ゴムを押す';
  $('bulb6').setAttribute('aria-label',s.pressed?'スポイトのゴムをはなす':'スポイトのゴムを押す');
- const cue=s.won?'光ったしるしから、さいごの神殿へ。':s.water+s.gold?'丸いゴムはタップ。調合は、びんの横の真鍮レバーで確認。':'スポイトの管をつかんで動かす。丸いゴムはタップ。';
+ const cue=s.won?'光ったしるしから、さいごの神殿へ。':s.water+s.gold?'丸いゴムはタップ。調合は、びんの横の真鍮レバーで確認。':'管をつかんで動かす。丸いゴムはタップ。壁のつまみで量を変えられる。';
  if($('mixTouchCue').textContent!==cue)$('mixTouchCue').textContent=cue;
  $('grip6').setAttribute('aria-valuenow',String(Object.keys(bays).indexOf(where)));
  $('grip6').setAttribute('aria-valuetext',({air:'空中',water:'水',gold:'金色の水',cup:'調合びん'})[where]);
@@ -75,14 +86,14 @@ function effectsStop(){
  if(stillTimer)clearTimeout(stillTimer);stillTimer=0;
  for(const a of fx)a.cancel();fx=[];
  $('ripple6').classList.remove('static6');
- for(const id of ['drop6','bubbles6','ripple6','airWitness6'])$(id).toggleAttribute('hidden',true);
+ for(const id of ['drop6','dropExtra6','bubbles6','ripple6','airWitness6'])$(id).toggleAttribute('hidden',true);
 }
 function play(id,k,duration,wait=0){
  const e=$(id);e.toggleAttribute('hidden',false);
  const a=e.animate(k,{duration,delay:wait,easing:'ease-out',fill:'both'});
  fx.push(a);a.onfinish=()=>{if(fx.includes(a)&&id!=='liquid6')e.toggleAttribute('hidden',true);};
 }
-function feedback(event,from){
+function feedback(event,from,amount){
  effectsStop();
  const x=p.x,y=p.y-TIP_OFFSET;
  // Atmosphere remains distinguishable from liquid without requiring motion or audio.
@@ -100,6 +111,9 @@ function feedback(event,from){
    $('drop6').setAttribute('fill',shade(from));
    $('drop6').setAttribute('transform',`translate(${x} ${event==='drop'?Math.max(y+4,surface()):Math.min(429,y+48)})`);
    $('drop6').toggleAttribute('hidden',false);
+   if(amount===2){
+    const b=$('dropExtra6');b.setAttribute('fill',shade(from));b.setAttribute('transform',`translate(${x} ${Math.max(y+4,(event==='drop'?surface():Math.min(429,y+48))-13)})`);b.toggleAttribute('hidden',false);
+   }
    if(event==='drop'){
     $('ripple6').setAttribute('cx',x);$('ripple6').setAttribute('cy',surface());
     $('ripple6').classList.add('static6');$('ripple6').toggleAttribute('hidden',false);
@@ -109,7 +123,7 @@ function feedback(event,from){
   return;
  }
  // Clear attributes used by a previous reduced-motion witness before re-enabling animation.
- for(const id of ['drop6','bubbles6'])$(id).removeAttribute('transform');
+ for(const id of ['drop6','dropExtra6','bubbles6'])$(id).removeAttribute('transform');
  if(event==='bubbles'){
   const x=p.x,y=p.y-TIP_OFFSET;
   play('bubbles6',[{transform:`translate(${x}px,${y+2}px)`,opacity:.8},{transform:`translate(${x}px,${y-21}px)`,opacity:0}],420);
@@ -120,6 +134,7 @@ function feedback(event,from){
   const end=event==='drop'?Math.max(y+4,surface()):Math.min(429,y+48);
   $('drop6').setAttribute('fill',shade(from));
   play('drop6',[{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x}px,${end}px)`,opacity:.92}],275);
+  if(amount===2){$('dropExtra6').setAttribute('fill',shade(from));play('dropExtra6',[{transform:`translate(${x}px,${y}px)`,opacity:1},{transform:`translate(${x}px,${end}px)`,opacity:.92}],275,100);}
   if(event==='drop'){
    $('ripple6').setAttribute('cx',x);$('ripple6').setAttribute('cy',surface());
    play('ripple6',[{opacity:0},{opacity:.9,offset:.4},{opacity:0}],380,250);
@@ -128,12 +143,12 @@ function feedback(event,from){
 }
 function handle(){
  if(s.won)return;
- const from=s.contents;
+ const from=s.contents,amount=M.load(s);
  const q=s.pressed?M.release(s,site()):M.push(s,site());if(q===s)return;s=q;
- const lines={expelled:'空気を押し出した。',bubbles:'先から空気のあわが出た。',draw:'先を液の中に入れたままはなすと、液が入った。',air:'先が液の外にあったので、空気が入った。',resetAir:'ゴムが元の形に戻り、空気が入った。',drop:'調合びんに、ひとしずく入った。',lost:'液が調合びんの外へ出た。'};
+ const lines={expelled:'空気を押し出した。',bubbles:'先から空気のあわが出た。',draw:'先を液の中に入れたままはなすと、液が'+M.load(s)+'しずく分入った。',air:'先が液の外にあったので、空気が入った。',resetAir:'ゴムが元の形に戻り、空気が入った。',drop:'調合びんに、'+amount+'しずく分入った。',lost:'液が調合びんの外へ出た。'};
  msg(lines[s.event]);if(s.event==='bubbles')window.AquaSound?.('glug');
  if(['draw','drop'].includes(s.event))window.AquaSound?.('drop');
- if(s.event==='draw')window.AquaCompanion?.('inspect');else if(['lost','air'].includes(s.event))window.AquaCompanion?.('surprise');draw();feedback(s.event,from);save();
+ if(s.event==='draw')window.AquaCompanion?.('inspect');else if(['lost','air'].includes(s.event))window.AquaCompanion?.('surprise');draw();feedback(s.event,from,amount);save();
 }
 function choose(label){if(s.won)return;effectsStop();p={...bays[label]};draw();save()}
 function button(id,fn){const e=$(id);e.onclick=fn;e.onkeydown=k=>{if(k.key===' '||k.key==='Enter'){k.preventDefault();fn();}}}
@@ -164,6 +179,13 @@ pressControl.onclick=e=>{
 };
 }
 bindPress($('handle6'));bindPress($('bulb6'),true);
+function changeDose(){
+ if(s.won||drag)return;
+ const q=M.doseMode(s,(s.dose??1)===1?2:1);
+ if(q===s){msg('量を変えるときは、スポイトを空にして、ゴムを元の形に戻そう。');return;}
+ s=q;window.AquaSound?.('contact');msg('つまみを'+s.dose+'に合わせた。今度は、どこまで液が入るかな？');draw();save();
+}
+bindPress($('doseCam6'),true,changeDose);bindPress($('doseButton6'),false,changeDose);
 function assay(){
  if(s.won)return;
  const lever=$('assay6'),arm=$('assayArm6');

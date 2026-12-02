@@ -38,3 +38,21 @@ test('the saved in-progress pose keeps the immersed tip and rejects absent or ou
  for(const p of [undefined,null,{}, {x:208,y:999},{x:'208',y:292},{x:NaN,y:292}])A.equal(M.savedPose(p),null);
  A.deepEqual(M.position(1000,25),{x:800,y:155});
 });
+test('calibrated large draw and two small draws produce the same recipe without skipping liquid contact',()=>{
+ const ink=(s,liquid)=>M.release(M.push(M.release(M.push(s,'air'),liquid),'cup'),'air');
+ let s=M.doseMode(M.fresh(),2);
+ s=M.release(M.push(s,'air'),'air');A.equal(M.load(s),0);A.equal(s.drawn,0);
+ s=ink(s,'water');A.ok(M.valid(s));A.equal(s.water,2);A.equal(s.gold,0);
+ s=M.doseMode(s,1);s=ink(s,'gold');A.ok(M.valid(s));A.ok(M.check(s).won);
+ const normal=ink(ink(ink(M.fresh(),'water'),'water'),'gold');A.equal(M.check(normal).won,true);
+ A.deepEqual([s.water,s.gold,s.drawn],[normal.water,normal.gold,normal.drawn]);
+});
+test('calibration never adds liquid to a filled pipette or mid-squeeze; spill and legacy saves conserve dose',()=>{
+ let s=M.push(M.doseMode(M.fresh(),2),'air');
+ A.equal(M.doseMode(s,1),s);
+ s=M.release(s,'gold');A.equal(M.doseMode(s,1),s);
+ A.equal(M.load(s),2);A.equal(M.valid({...s,carried:1}),false);
+ const extra=M.push(s,'air');A.equal(extra.escaped,2);A.ok(M.valid(extra));A.equal(extra.gold,0);
+ const legacy={...M.fresh(),contents:'gold',drawn:1};delete legacy.dose;delete legacy.carried;
+ A.ok(M.valid(legacy));A.equal(M.load(legacy),1);A.equal(M.push(legacy,'cup').gold,1);
+});

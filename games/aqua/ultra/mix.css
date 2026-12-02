@@ -102,3 +102,14 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 #assay6:hover #assayHit6,#assay6:focus-visible #assayHit6{stroke:#fee8b6;stroke-width:2;stroke-dasharray:7 5}
 #assay6[data-reading=retry] #assayLamp6{fill:#eaa86c;filter:drop-shadow(0 0 5px #f2a56e)}
 #assay6[data-reading=open] #assayLamp6{fill:#c1f5b7;filter:drop-shadow(0 0 6px #c5ffb7)}
+
+#doseCam6{cursor:pointer;outline:none;touch-action:manipulation}
+#doseCam6:focus-visible #doseCamHit6,#doseCam6:hover #doseCamHit6{stroke:#ffdd94;stroke-width:2;stroke-dasharray:4 4}
+#doseCam6[aria-disabled=true]{cursor:default}
+#doseCamLever6{transform-origin:486px 105px;transition:transform .20s ease-out}
+#doseCam6[aria-pressed=true] #doseCamLever6{transform:rotate(79deg)}
+#mixroom[data-dose="2"] #bulb6[aria-pressed=true] #bulbShape6{transform:scale(1.17,.33)}
+#dropExtra6{pointer-events:none}
+#dropExtra6[hidden]{display:none!important}
+#carriedDose6{font-size:.81rem;margin:.42em 0 0;color:#594429}
+@media(prefers-reduced-motion:reduce){#doseCamLever6{transition:none}}

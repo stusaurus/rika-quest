@@ -40,6 +40,20 @@
  </g>
  </g>
 </g>
+<g id="doseCam6" role="button" tabindex="0" aria-label="スポイトの調節つまみ、しずく二つ分に切り替える" aria-pressed="false">
+ <rect id="doseCamHit6" x="430" y="55" width="111" height="108" rx="15" fill="transparent" pointer-events="all"/>
+ <g aria-hidden="true" pointer-events="none">
+  <path d="M439 77h93v65h-93Z" fill="url(#tabletStone6)" stroke="#a37a50" stroke-width="2.7"/>
+  <path d="M443 81h85v57h-85Z" fill="none" stroke="#bfa07a" stroke-opacity=".69" stroke-width="1.2"/>
+  <path d="M453 126h62" fill="none" stroke="#a8875f" stroke-width="2" stroke-linecap="round"/>
+  <path d="M463 124v-8m15 8v-8m17 8v-8m14 8v-8" stroke="#eaca93" stroke-width="1.4"/>
+  <circle cx="486" cy="105" r="17" fill="url(#metal6)" stroke="#f1ce91" stroke-width="2"/>
+  <g id="doseCamLever6"><path d="M486 105l-13-15" fill="none" stroke="#e7be84" stroke-width="6" stroke-linecap="round"/><circle cx="473" cy="90" r="4" fill="#eac98c" stroke="#6c4d37" stroke-width="1.45"/></g>
+  <circle cx="486" cy="105" r="4" fill="#674a34" stroke="#ebc990" stroke-width="1.4"/>
+  <text x="456" y="103" text-anchor="middle" fill="#fff0bd" font-size="14">1</text><text x="513" y="103" text-anchor="middle" fill="#fff0bd" font-size="14">2</text>
+  <text x="484" y="137" text-anchor="middle" fill="#f0d8aa" font-size="10">しずくの量</text>
+ </g>
+</g>
 <g id="wellWater" role="button" tabindex="0" aria-label="水のびんにスポイトを入れる"><path d="M163 209h89v35q13 10 13 26v65H150v-65q0-16 13-26Z" fill="url(#glass6)" stroke="#dedfbb" stroke-width="4"/><path d="M154 275h108v55H154Z" fill="url(#aqua6)" opacity=".83"/><path d="M163 214h89m-83 9v32" stroke="#f4dfaa" stroke-width="4"/><path d="M160 275h93" class="meniscus6" stroke="#adf0eb"/><path d="M159 206h96v8h-96Z" fill="url(#metal6)" stroke="#e2ba86"/>
 <ellipse cx="208" cy="207" rx="47" ry="8.3" fill="url(#metal6)" stroke="#f1cb96" stroke-width="1.8"/><ellipse cx="208" cy="207" rx="39" ry="5.5" fill="#203640" stroke="#9eb6ae" stroke-width="1.55"/><text x="207" y="359" text-anchor="middle" fill="#fde2b5" font-size="21">水</text></g>
 <g id="wellGold" role="button" tabindex="0" aria-label="金色の水のびんにスポイトを入れる"><path d="M393 209h89v35q13 10 13 26v65H380v-65q0-16 13-26Z" fill="url(#glass6)" stroke="#dedfbb" stroke-width="4"/><path d="M384 275h108v55H384Z" fill="url(#golden6)" opacity=".90"/><path d="M393 214h89m-83 9v32" stroke="#f4dfaa" stroke-width="4"/><path d="M390 275h93" class="meniscus6" stroke="#fae3a5"/><path d="M389 206h96v8h-96Z" fill="url(#metal6)" stroke="#e2ba86"/>
@@ -81,7 +95,7 @@
 <g id="pipette6" role="group" aria-label="動かせるスポイト">
  <g aria-hidden="true" pointer-events="none">
   <path id="pipetteStem6" d="M-13-103H13V-44Q13-36 9-29L4-8Q3-4 0-4Q-3-4-4-8L-9-29Q-13-36-13-44Z" fill="url(#pipetteGlass6)" stroke="#f0ebcb" stroke-width="2.8"/>
-  <path id="liquid6" d="M-8-77Q0-81 8-77V-44Q8-39 5-34L2-8H-2L-5-34Q-8-39-8-44Z" fill="#78cad4"/>
+  <path id="liquid6" data-amount="0" d="M-8-77Q0-81 8-77V-44Q8-39 5-34L2-8H-2L-5-34Q-8-39-8-44Z" fill="#78cad4"/>
   <path d="M-9-87v44q0 5 3 14M9-84v38" fill="none" stroke="#effff1" stroke-opacity=".73" stroke-width="1.25" stroke-linecap="round"/>
   <path d="M-4-70H4M-3-61H4M-4-52H4" fill="none" stroke="#faf5cf" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round"/>
   <path d="M-13-107h26l-2 12h-22Z" fill="url(#metal6)" stroke="#966941" stroke-width="1.25"/>
@@ -115,6 +129,7 @@
  </g>
 </g>
 <g id="bubbles6" hidden aria-hidden="true"><circle cy="-4" r="4"/><circle cx="9" cy="-11" r="3.5"/><circle cx="-11" cy="-15" r="3"/></g>
+<path id="dropExtra6" d="M0-8Q7 .5 5 4Q0 10-5 4Q-7 .5 0-8Z" fill="#a2e9e9" stroke="#e8fff8" stroke-width="1.4" hidden aria-hidden="true"/>
 <path id="drop6" d="M0-8Q7 .5 5 4Q0 10-5 4Q-7 .5 0-8Z" fill="#a2e9e9" stroke="#e8fff8" stroke-width="1.4" hidden aria-hidden="true"/>
 <g id="airWitness6" aria-hidden="true" pointer-events="none" hidden>
  <path d="M-15 9q-6-7-1-15m32 15q6-7 1-15" fill="none" stroke="#e0fff6" stroke-width="2.5" stroke-linecap="round"/>
@@ -133,10 +148,10 @@
  <p id="mixTouchCue">スポイトの管をつかんで動かす。丸いゴムはタップ。</p>
  <button id="inspect6">調合を確認</button><button id="rinse6">びんを空ける</button><button id="reset6">やり直す</button>
  <details id="mixAssist"><summary id="mixAssistToggle">ボタンで操作する</summary>
- <div class="mixFallback"><button id="air6">先を上げる</button><button id="water6">水へ</button><button id="gold6">金色の水へ</button><button id="cup6">調合びんへ</button><button id="handle6">ゴムを押す</button></div>
+ <div class="mixFallback"><button id="doseButton6" type="button" aria-pressed="false">採る量：1しずく分</button><button id="air6">先を上げる</button><button id="water6">水へ</button><button id="gold6">金色の水へ</button><button id="cup6">調合びんへ</button><button id="handle6">ゴムを押す</button></div>
  </details>
 </div>
-<section class="discover"><article><h2>びんの中</h2><p id="recipe6">水 0 ／ 金色の水 0</p></article><article><h2>はっけんノート</h2><p id="note6" aria-live="polite">スポイトのゴムを押したり、はなしたりしてみよう。</p>
+<section class="discover"><article><h2>びんの中</h2><p id="recipe6">水 0 ／ 金色の水 0</p><p id="carriedDose6" aria-live="off"></p></article><article><h2>はっけんノート</h2><p id="note6" aria-live="polite">スポイトのゴムを押したり、はなしたりしてみよう。</p>
  <div id="pipetteCompare6" hidden><b>ゴムをはなした場所で、中身が変わった</b><ul><li>先が液の外：空気が入った。</li><li>先が液の中：液が入った。</li></ul></div></article></section>
 <section class="arrival" id="mixWon" hidden><h2>光のしるしが現れた！</h2><p>先を液の中に入れたままゴムをはなして、ねらった量を集められた。</p><a href="restore.html" class="primaryLink" id="nextFromMix">さいごの神殿へ進む</a> <a href="reservoir.html">深い貯水殿にもどる</a></section>
 </main></body></html>

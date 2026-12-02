@@ -195,6 +195,31 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    await p.setViewportSize({width:390,height:844});
    A.equal(await e('recipe6').textContent(),state);
   }
+  await tap('reset6');await p.locator('#aquaReplayYes').click();
+  await p.emulateMedia({reducedMotion:'reduce'});
+  const cock=await e('doseCamHit6').boundingBox();A.ok(cock.width>=44&&cock.height>=44,JSON.stringify(cock));
+  A.equal(await scene.getAttribute('data-dose'),'1');
+  await tap('doseCam6');A.equal(await scene.getAttribute('data-dose'),'2');
+  await tap('bulb6');await tap('bulb6'); // release in open air, even the large choice draws none
+  A.equal(await e('liquid6').getAttribute('data-amount'),'0');A.equal(await e('airWitness6').isVisible(),true);
+  await tap('bulb6');await tap('wellWater');await tap('bulb6');
+  A.equal(await e('liquid6').getAttribute('data-amount'),'2');
+  A.match(await e('carriedDose6').textContent(),/2しずく/);
+  A.equal(await e('doseCam6').getAttribute('aria-disabled'),'true');
+  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-dose2-loaded-'+width+'.png'),animations:'disabled'});
+  await p.reload();A.equal(await e('liquid6').getAttribute('data-amount'),'2');A.equal(await scene.getAttribute('data-dose'),'2');
+  await tap('mixVessel');await tap('bulb6');
+  A.equal(await e('recipe6').getAttribute('data-water'),'2');A.equal(await e('dropExtra6').isVisible(),true);
+  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-dose2-dispensed-'+width+'.png'),animations:'disabled'});
+  await tap('bulb6');
+  if(width===390){await e('doseCam6').focus();await e('doseCam6').press('Enter');}else await tap('doseCam6');
+  A.equal(await scene.getAttribute('data-dose'),'1');
+  await tap('bulb6');await tap('wellGold');await tap('bulb6');
+  A.equal(await e('liquid6').getAttribute('data-amount'),'1');
+  await tap('mixVessel');await tap('bulb6');
+  A.equal(await e('recipe6').getAttribute('data-gold'),'1');A.equal(await e('dropExtra6').isVisible(),false);
+  await tap('assay6');A.equal(await e('mixWon').isVisible(),true);
+  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-dose2-alternate-clear-'+width+'.png'),animations:'disabled'});
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);A.deepEqual(errors,[]);await p.close();
   console.log(eng,width,'mix offline actual pipette drag, immersed draw, counted dispense, check/reload/reset');
  }}finally{await b.close();}

@@ -26,24 +26,31 @@
   const exact=position(p?.x,p?.y);
   return exact&&exact.x===p.x&&exact.y===p.y?exact:null;
  }
- const fresh=()=>({water:0,gold:0,escaped:0,drawn:0,pressed:false,contents:null,wrongAir:false,observed:false,won:false,event:'idle'});
- const valid=s=>s&&['water','gold',null].includes(s.contents)&&['water','gold','escaped','drawn'].every(k=>Number.isInteger(s[k])&&s[k]>=0)&&s.drawn===s.water+s.gold+s.escaped+(s.contents?1:0);
+ const fresh=()=>({water:0,gold:0,escaped:0,drawn:0,dose:1,carried:0,pressed:false,contents:null,wrongAir:false,observed:false,won:false,event:'idle'});
+ const load=s=>s?.contents?(s.carried??1):0;
+ function doseMode(s,amount){
+  if(![1,2].includes(amount)||s.contents||s.pressed||s.won)return s;
+  return s.dose===amount?s:{...s,dose:amount};
+ }
+ const valid=s=>s&&['water','gold',null].includes(s.contents)&&['water','gold','escaped','drawn'].every(k=>Number.isInteger(s[k])&&s[k]>=0)&&[1,2].includes(s.dose??1)&&
+  (s.carried===undefined||(s.contents?[1,2].includes(s.carried):s.carried===0))&&s.drawn===s.water+s.gold+s.escaped+load(s);
  function push(s,loc){
   if(!cups.includes(loc)||s.pressed||s.won)return s;
   const liquid=s.contents;const pour=!!liquid&&loc==='cup';
-  const q={...s,pressed:true,contents:null,event:liquid?(pour?'drop':'lost'):loc==='water'||loc==='gold'?'bubbles':'expelled'};
+  const q={...s,pressed:true,contents:null,carried:0,event:liquid?(pour?'drop':'lost'):loc==='water'||loc==='gold'?'bubbles':'expelled'};
   if(liquid){
-   if(pour)q[liquid]++;else q.escaped++;
+   if(pour)q[liquid]+=load(s);else q.escaped+=load(s);
   }
   return q;
  }
  function release(s,loc){
   if(!cups.includes(loc)||!s.pressed||s.won)return s;
   const liquid=loc==='water'||loc==='gold'?loc:null;
-  return {...s,pressed:false,contents:liquid,drawn:s.drawn+(liquid?1:0),wrongAir:s.wrongAir||loc==='air',
+  const amount=liquid?(s.dose??1):0;
+  return {...s,pressed:false,contents:liquid,carried:amount,drawn:s.drawn+amount,wrongAir:s.wrongAir||loc==='air',
    observed:s.observed||!!liquid,event:liquid?'draw':loc==='cup'?'resetAir':'air'};
  }
  function check(s){return {...s,won:s.won||(s.observed&&s.water===recipe.water&&s.gold===recipe.gold),event:'recipe'};}
  function rinse(s){return {...s,water:0,gold:0,escaped:s.escaped+s.water+s.gold,won:false,event:'rinse'};}
- return {recipe,APERTURES,locateTip,position,savedPose,fresh,push,release,check,rinse,valid};
+ return {recipe,APERTURES,locateTip,position,savedPose,fresh,push,release,check,rinse,valid,load,doseMode};
 });
