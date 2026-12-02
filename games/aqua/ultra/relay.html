@@ -19,6 +19,7 @@
 <path d="M170 284h487m-459 6h431" fill="none" stroke="#f9d7a4" stroke-opacity=".35" stroke-width="1.5" pointer-events="none"/>
 <ellipse cx="396" cy="361" rx="249" ry="13" fill="#061c21" opacity=".32" pointer-events="none"/>
 <path id="sealedSpace" d="" fill="none" stroke="#fff1ba" stroke-opacity=".7" stroke-width="2" stroke-dasharray="5 4"/>
+<path id="pocketLines" d="" fill="none" stroke="#c2eee1" stroke-linecap="round" stroke-width="2.2" aria-hidden="true" pointer-events="none"/>
 <g id="rearKnob" role="slider" tabindex="0" aria-label="後ろの玉" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
  <rect x="122" y="213" width="93" height="12" rx="6" fill="url(#brass4)" stroke="#ead8a2" stroke-width="2"/>
  <circle cx="209" cy="220" r="19" fill="#ce9958" stroke="#fce7ad" stroke-width="3"/>
@@ -27,10 +28,18 @@
 </g>
 <g id="frontMarker" aria-hidden="true"><circle r="17" fill="#ba795b" stroke="#fce5b4" stroke-width="3"/><circle r="7" fill="#dca971"/><path d="m-3 0 4-4 4 4-4 4Z" fill="#853f34"/></g>
 <text id="pocketTag" x="310" y="268" text-anchor="middle" fill="#f3eed3" font-size="14" hidden aria-hidden="true">空気の場所</text>
+<path id="ventPipe" d="M351 190v-18q0-8-8-8h-23" fill="none" stroke="#715132" stroke-width="7" stroke-linecap="round" pointer-events="none"/>
+<path id="ventPipeLight" d="M351 190v-18q0-8-8-8h-23" fill="none" stroke="#d7af71" stroke-width="2.5" stroke-linecap="round" pointer-events="none"/>
+<circle cx="351" cy="190" r="4" fill="#a98453" stroke="#e2bf81" stroke-width="1.6" pointer-events="none"/>
 <g id="gateValve" transform="translate(320 169)" role="button" tabindex="0" aria-label="空気の口を開ける" aria-pressed="true">
  <circle class="valveHit" cy="-32" r="58" fill="transparent" pointer-events="all"/>
  <g pointer-events="none"><path d="M0 0v-20" stroke="#bd9b54" stroke-width="6"/><circle cy="-23" r="16" fill="#473a31" stroke="#edc689" stroke-width="2"/>
  <circle cy="-23" r="12" fill="url(#brass4)" stroke="#7b5439" stroke-width="2"/><path id="valveSlot" d="M-7-23H7" stroke="#4c3528" stroke-width="3" stroke-linecap="round"/></g>
+</g>
+<g id="ventWisps" aria-hidden="true" pointer-events="none" hidden>
+ <path class="ventNear" d="M320 125q0-11 5-18m-9 21q-5-9-3-14" fill="none" stroke="#e0fff8" stroke-width="3" stroke-linecap="round"/>
+ <path class="ventFar" d="M325 105q8-4 11-12m-19 15q-4-8-2-13" fill="none" stroke="#bdecdf" stroke-width="2.8" stroke-linecap="round"/>
+ <circle cx="327" cy="92" r="2.6" fill="#ecfff0"/>
 </g>
 <g id="nearSeal" transform="translate(524 239)"><circle class="bloom" r="36" fill="url(#pulse4)"/><rect class="rune4" x="-14" y="-13" width="28" height="26" rx="5" fill="#645b53" stroke="#f5d193" stroke-width="3"/><path d="M-6 0H6" stroke="#f7db9b" stroke-width="3"/></g>
 <g id="farSeal" transform="translate(650 185)"><circle class="bloom" r="36" fill="url(#pulse4)"/><rect class="rune4" x="-14" y="-13" width="28" height="26" rx="5" fill="#645b53" stroke="#f5d193" stroke-width="3"/><path d="M-7 3 0-5 7 3" stroke="#f7db9b" stroke-width="3" fill="none"/></g>

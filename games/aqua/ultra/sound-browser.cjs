@@ -5,7 +5,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  try{
   const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true});
   await p.addInitScript(()=>{
-   window.__qaOscillators=0;window.__qaFlow={start:0,stop:0};
+   window.__qaOscillators=0;window.__qaFlow={start:0,stop:0};window.__qaOneShot=0;
    const E=window.AudioContext||window.webkitAudioContext;
    if(!E)return;
    const createFlow=E.prototype.createBufferSource;
@@ -13,7 +13,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
     const source=createFlow.call(this);
     for(const name of ['start','stop']){
      const orig=source[name].bind(source);
-     source[name]=(...args)=>{if(source.loop)window.__qaFlow[name]++;return orig(...args);};
+     source[name]=(...args)=>{if(source.loop)window.__qaFlow[name]++;else if(name==='start')window.__qaOneShot++;return orig(...args);};
     }
     return source;
    };
@@ -61,6 +61,15 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
 
   await p.locator('.brand').tap();await p.waitForURL(/relay\.html\?sfx=off$/);
   A.equal(await e('sceneSound').getAttribute('aria-pressed'),'false');
+  await tap('gateValve');
+  await e('rearKnob').focus();await p.keyboard.press('ArrowRight');
+  A.equal(await p.evaluate(()=>window.__qaOneShot),0,'muted vent stays silent');
+  await tap('sceneSound');await p.waitForFunction(()=>window.__qaOscillators>=2);
+  // Let the muted visual puff settle so this is a new physical push.
+  await e('ventWisps').waitFor({state:'hidden'});
+  await e('rearKnob').focus();await p.keyboard.press('ArrowRight');
+  await p.waitForFunction(()=>window.__qaOneShot===1);
+  A.deepEqual(await flow(),{start:0,stop:0},'relay uses a short hiss, never the water loop');
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   console.log(eng,'actual Web Audio scheduled opt-in cue and liquid release; preference carried both ways, default and muted remain silent');
  }finally{await b.close();}

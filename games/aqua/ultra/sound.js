@@ -58,6 +58,30 @@ window.AquaSound=function(name){
  };
  if(flight)flight.then(render);else render();
 };
+let airBuffer=null,airAt=-999;
+window.AquaAirEscape=function(){
+ if(!on||document.hidden||!ctx||!mix||voices>10)return;
+ const t=performance.now();if(t-airAt<190)return;airAt=t;
+ const render=()=>{
+  if(!on||document.hidden||ctx.state!=='running'||voices>10)return;
+  try{
+   if(!airBuffer){
+    const n=Math.floor(ctx.sampleRate*.23);airBuffer=ctx.createBuffer(1,n,ctx.sampleRate);
+    const a=airBuffer.getChannelData(0);let seed=7629,low=0,high=0;
+    for(let i=0;i<n;i++){
+     seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+     const q=seed/2147483648-1;
+     low+=.016*(q-low);high+=.23*(q-high);
+     const x=i/n;a[i]=(high-low)*.29*Math.min(1,x*13)*(1-x)**2;
+    }
+   }
+   const source=ctx.createBufferSource();source.buffer=airBuffer;
+   source.onended=()=>{voices--;source.disconnect();};
+   source.connect(mix);source.start();voices++;
+  }catch{}
+ };
+ if(flight)flight.then(render);else render();
+};
 // This optional loop is local, finite in CPU and only alive during connected flow.
 function updateWaterFlow(){
  if(!on||!flowWanted||document.hidden){

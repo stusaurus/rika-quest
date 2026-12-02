@@ -82,3 +82,12 @@ html[data-relay-won=true] #bridgeLanterns{opacity:1;}
 #relayAssistToggle{width:max-content;max-width:100%;min-height:44px;cursor:pointer;padding:10px 5px 9px;font-weight:650;touch-action:manipulation}
 #relayAssistToggle:focus-visible{outline:3px solid #ffdf94;outline-offset:2px;border-radius:4px}
 .relayFallback{display:flex;gap:6px;flex-wrap:wrap;padding:3px 0 4px}
+
+/* A dry vent can only breathe while the rear marker pushes air toward it. */
+#ventWisps:not([hidden]) .ventNear{animation:relayBreath .26s ease-out infinite}
+#ventWisps:not([hidden]) .ventFar{animation:relayBreath .26s .10s ease-out infinite}
+#ventPipeLight.venting{stroke:#c2eee1}
+@keyframes relayBreath{0%{transform:translateY(6px);opacity:.37}48%{opacity:1}100%{transform:translateY(-6px);opacity:.33}}
+@media(prefers-reduced-motion:reduce){
+ #ventWisps:not([hidden]) .ventNear,#ventWisps:not([hidden]) .ventFar{animation:none}
+}
