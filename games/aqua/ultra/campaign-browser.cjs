@@ -97,9 +97,16 @@ const server=createServer((req,res)=>{
   await click('second');await e('rearKnob').focus();for(let i=0;i<8;i++)await p.keyboard.press('ArrowRight');await p.keyboard.press('Enter');
   await vis('relayWon');await shot('04');await gate('nextReservoir','reservoir');
   // Stage 5: compare the intermittent outlet with a separate open air passage.
-  await ready('reservoir');A.equal(await e('nextFromReservoir').isVisible(),false);
-  await tapTouch('chute5');await tapTouch('valve5');await stat('reservoir','phase','bubble');await click('ventHigh5');
-  await vis('reservoirWon');await shot('05');await gate('nextFromReservoir','mix');
+  await ready('reservoir');await stat('reservoir','ready','true');
+  A.equal(await e('nextFromReservoir').isVisible(),false);
+  await tapTouch('chute5');await tapTouch('valve5');await stat('reservoir','outlet','true');
+  A.equal(await e('chute5').getAttribute('aria-pressed'),'true');
+  // Validate the observed shared-mouth pulse rather than polling for one
+  // transient painted frame when browsers are busy compressing screenshots.
+  await p.waitForFunction(()=>document.getElementById('note5').textContent.includes('とぎれた'),null,{polling:25,timeout:4100});
+  A.equal(await e('nextFromReservoir').isVisible(),false);
+  await click('ventHigh5');await vis('reservoirWon');await vis('flowCompare5');
+  await shot('05');await gate('nextFromReservoir','mix');
   // Stage 6: direct drag into an immersed position, then release the soft bulb.
   await ready('mixroom');A.equal(await e('nextFromMix').isVisible(),false);
   await click('mixAssistToggle');await tapTouch('handle6');await drag('mixroom',[310,124],[208,239]);
