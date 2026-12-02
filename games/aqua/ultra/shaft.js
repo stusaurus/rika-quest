@@ -34,7 +34,7 @@ const lines={air:'空気は、押すと体積が小さくなった。',water:'�
 function render(){
  const run=M.drive(s.material,input*M.STROKE,s);
  const scale=run.out,light=s.cargo==='basket';
- stage.dataset.cargo=s.cargo;
+ stage.dataset.cargo=s.cargo;stage.dataset.medium=s.material;
  stage.dataset.lightLanding=String(!s.won&&light&&run.gate);
  $('liftStone3').toggleAttribute('hidden',light);$('dockBasket3').toggleAttribute('hidden',light);
  $('liftBasket3').toggleAttribute('hidden',!light);$('dockStone3').toggleAttribute('hidden',!light);
@@ -75,7 +75,11 @@ function render(){
  }
  $('shaftCoupler').setAttribute('aria-pressed',String(s.linked));$('shaftCoupler').setAttribute('aria-label',s.linked?'管をはずす':'管をつなぐ');
  $('couple').textContent=s.linked?'管をはずす':'管をつなぐ';$('couple').setAttribute('aria-pressed',String(s.linked));
- for(const i of ['air','water'])$(i).setAttribute('aria-pressed',String(s.material===i));
+ for(const i of ['air','water']){
+  const selected=String(s.material===i),b=$(i==='air'?'chargeAir3':'chargeWater3');
+  $(i).setAttribute('aria-pressed',selected);b.setAttribute('aria-pressed',selected);
+  b.setAttribute('aria-disabled',String(s.won));b.setAttribute('tabindex',s.won?'-1':'0');
+ }
  const compare=s.locked&&s.linked;
  $('forceTitle').textContent=compare?'かけた力':'押し棒を動かした量';
  plunger.setAttribute('aria-label',compare?'押し棒にかける力':'押し棒を動かす量');
@@ -147,8 +151,22 @@ function swapCargo(){
 }
 $('cargoSwap3').onclick=$('cargoDock3').onclick=swapCargo;
 $('cargoDock3').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();swapCargo();}};
-function medium(key){if(s.won)return;cancelRebound();s.material=key;input=0;say((key==='air'?'空気':'水')+'を入れた。');save();render();}
-for(const k of ['air','water'])$(k).onclick=()=>medium(k);
+function medium(key){if(s.won||drag)return;cancelRebound();s.material=key;input=0;say((key==='air'?'空気':'水')+'を入れた。');save();render();}
+for(const k of ['air','water']){
+ $(k).onclick=()=>medium(k);
+ const b=$(k==='air'?'chargeAir3':'chargeWater3');
+ let touch=null,last=-Infinity;
+ b.addEventListener('pointerdown',e=>{if(e.isPrimary&&e.pointerType==='touch')touch={id:e.pointerId,x:e.clientX,y:e.clientY};else if(e.isPrimary)last=-Infinity;});
+ b.addEventListener('pointercancel',e=>{if(touch?.id===e.pointerId)touch=null});
+ b.addEventListener('pointerup',e=>{
+  if(touch?.id!==e.pointerId)return;
+  const a=touch;touch=null;
+  if(Math.hypot(e.clientX-a.x,e.clientY-a.y)>12||!b.contains(document.elementFromPoint(e.clientX,e.clientY)))return;
+  last=performance.now();medium(k);
+ });
+ b.onclick=e=>{if(performance.now()-last<700&&(e.detail||e.pointerType==='touch'||e.clientX||e.clientY))return;medium(k);};
+ b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();medium(k);}};
+}
 function latch(){if(s.won)return;cancelRebound();s.locked=!s.locked;input=0;say(s.locked?'止め金でかごを固定した。':'止め金がはずれた。');save();render();}
 // The SVG control must take exactly one tap following a captured grip gesture.
  // Some touch engines delay or suppress the compatibility click after rotation.

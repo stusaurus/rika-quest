@@ -139,3 +139,11 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 .cargoCompare3 b{position:absolute;inset:0 auto 0 0;border-radius:6px;background:#d7b980}
 .cargoCompare3 output{font-size:.75rem;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){#cargoArrival3{transition:none}}
+
+.chargeBottle3{cursor:pointer;touch-action:manipulation;outline:none}
+.chargeBottle3[aria-disabled=true]{cursor:default;pointer-events:none}
+#shaft .chargeBottle3[aria-disabled=true] .chargeHit3{pointer-events:none}
+.chargeBottle3 .chargeRing3,.chargeFeed3{opacity:0}
+.chargeBottle3[aria-pressed=true] .chargeRing3,.chargeBottle3:focus-visible .chargeRing3{opacity:1}
+.chargeBottle3[aria-pressed=true] .chargeValve3{fill:#ffe2a4}
+#shaft[data-medium=air] #chargeAirPath3,#shaft[data-medium=water] #chargeWaterPath3{opacity:.83}

@@ -21,7 +21,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   }
   const shot=async n=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'.png'),animations:'disabled'});}};
   A.deepEqual(errors,[]);A.equal(await svg.getAttribute('data-ready'),'true');
-  for(const selector of ['.plungerHit', '.pinHit','.shaftCoupleHit']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}
+  for(const selector of ['.plungerHit', '.pinHit','.shaftCoupleHit','#chargeAir3 .chargeHit3','#chargeWater3 .chargeHit3']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}
   A.equal(await notes.isVisible(),false);A.equal(await p.locator('#sameForce').isVisible(),false);A.equal(await p.locator('#nextRelay').isVisible(),false);
   A.equal(await p.locator('#press').isVisible(),false);
   A.equal(await p.locator('#shaftPalmGrip').isVisible(),true);
@@ -38,6 +38,19 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await sleeve.getAttribute('data-position'),'joined');
   A.ok(await separation()<0,'closed faces overlap');
   const lowest=await rollerGeometry();await shot('shaft-initial');
+  const airBottle=p.locator('#chargeAir3'),waterBottle=p.locator('#chargeWater3');
+  for(const [control,id] of [[airBottle,'chargeAir3'],[waterBottle,'chargeWater3']]){
+   const hit=await control.locator('.chargeHit3').evaluate(n=>{const b=n.getBoundingClientRect();return document.elementFromPoint(b.x+b.width/2,b.y+b.height/2)?.closest('[role=button]')?.id;});
+   A.equal(hit,id);
+  }
+  A.equal(await airBottle.getAttribute('aria-pressed'),'true');
+  await waterBottle.tap();A.equal(await svg.getAttribute('data-medium'),'water');
+  A.equal(await waterBottle.getAttribute('aria-pressed'),'true');A.equal(await airBottle.getAttribute('aria-pressed'),'false');
+  A.equal(await gel.getAttribute('fill'),'url(#fluid3)');
+  if(process.env.ULTRA_SHOTS)await svg.screenshot({path:join(process.env.ULTRA_SHOTS,'shaft-bottles-water-'+width+'.png'),animations:'disabled'});
+  await p.reload();A.equal(await waterBottle.getAttribute('aria-pressed'),'true');
+  await airBottle.focus();await p.keyboard.press('Enter');A.equal(await svg.getAttribute('data-medium'),'air');A.equal(await gel.getAttribute('fill'),'transparent');
+  A.equal(await notes.isVisible(),false,'selecting a source is not an observation');
   const hold=p.locator('#shaftTouchGrip');
   const aligned=async()=>{
    const actual=await hold.boundingBox(),target=await input.locator('.plungerHit').boundingBox();
@@ -85,7 +98,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await p.reload();A.equal(await svg.getAttribute('data-cargo'),'basket');A.equal(await record.isVisible(),true);
   if(width===390){await cargo.focus();await cargo.press('Enter');}else await cargo.tap();
   A.equal(await svg.getAttribute('data-cargo'),'stone');
-  await click('water');
+  await waterBottle.tap();A.equal(await svg.getAttribute('data-medium'),'water');
   const witness=p.locator('#forceWitness'),label=p.locator('#forceWitnessLabel');
   A.equal(await witness.isVisible(),false,'force witness must not compare while the lift is unlocked');
   await joint.tap();await press();A.equal(await cage.getAttribute('transform'),c0);

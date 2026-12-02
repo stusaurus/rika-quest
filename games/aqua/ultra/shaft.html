@@ -25,7 +25,42 @@
  </g>
 </defs>
  <ellipse cx="469" cy="408" rx="120" ry="13" fill="#1c1720" opacity=".55" pointer-events="none"/>
- <g id="shaftGuideRails" aria-hidden="true" pointer-events="none">
+
+ <g id="chargeManifold3" aria-hidden="true" pointer-events="none">
+  <path d="M81 88v25q0 9 12 9h59m57-34v25q0 9-12 9h-45v210q0 10 19 10" fill="none" stroke="#2a2529" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M81 88v25q0 9 12 9h59m57-34v25q0 9-12 9h-45v210q0 10 19 10" fill="none" stroke="url(#metal)" stroke-width="6" stroke-linejoin="round"/>
+  <path id="chargeAirPath3" class="chargeFeed3" d="M81 88v25q0 9 12 9h59v210q0 10 19 10" fill="none" stroke="#fbe3a8" stroke-width="2.3"/>
+  <path id="chargeWaterPath3" class="chargeFeed3" d="M209 88v25q0 9-12 9h-45v210q0 10 19 10" fill="none" stroke="#9cced4" stroke-width="2.7"/>
+  <circle cx="152" cy="123" r="8" fill="url(#metal)" stroke="#e7c890" stroke-width="1.5"/>
+  <circle cx="152" cy="123" r="2.5" fill="#392d2c"/>
+ </g>
+
+ <g id="chargeAir3" class="chargeBottle3" role="button" tabindex="0" aria-label="空気を管に入れる" aria-pressed="false" transform="translate(81 0)">
+  <rect class="chargeHit3" x="-55" y="7" width="110" height="111" rx="12" fill="transparent" pointer-events="all"/>
+  <g aria-hidden="true" pointer-events="none">
+   <path d="M-36 25h72l6 9v57l-6 9h-72l-6-9V34Z" fill="#262632" fill-opacity=".92" stroke="#a57e52" stroke-width="2.4"/>
+   <path class="chargeRing3" d="M-36 25h72l6 9v57l-6 9h-72l-6-9V34Z" fill="none" stroke="#ffe399" stroke-width="3"/>
+   <path d="M-23 41h46q4 0 4 6v32l-4 6h-46l-4-6V47q0-6 4-6Z" fill="url(#glass3)" stroke="#d8dbc2" stroke-width="2.2"/>
+
+   <path d="M-21 47v25m41-20v23" fill="none" stroke="#f5f3d8" stroke-opacity=".83" stroke-width="1.15" stroke-linecap="round"/>
+   <path d="M-18 37h36v5h-36zM-18 84h36v6h-36Z" fill="url(#metal)" stroke="#e3ba7b" stroke-width="1.25"/>
+   <circle class="chargeValve3" cy="90" r="4.6" fill="#584538" stroke="#f3d191" stroke-width="1.2"/>
+   <text x="0" y="35" text-anchor="middle" font-size="17" font-family="system-ui,sans-serif" font-weight="700" fill="#f9e4b4">空気</text>
+  </g>
+ </g>
+ <g id="chargeWater3" class="chargeBottle3" role="button" tabindex="0" aria-label="水を管に入れる" aria-pressed="false" transform="translate(209 0)">
+  <rect class="chargeHit3" x="-55" y="7" width="110" height="111" rx="12" fill="transparent" pointer-events="all"/>
+  <g aria-hidden="true" pointer-events="none">
+   <path d="M-36 25h72l6 9v57l-6 9h-72l-6-9V34Z" fill="#262632" fill-opacity=".92" stroke="#a57e52" stroke-width="2.4"/>
+   <path class="chargeRing3" d="M-36 25h72l6 9v57l-6 9h-72l-6-9V34Z" fill="none" stroke="#ffe399" stroke-width="3"/>
+   <path d="M-23 41h46q4 0 4 6v32l-4 6h-46l-4-6V47q0-6 4-6Z" fill="url(#glass3)" stroke="#d8dbc2" stroke-width="2.2"/>
+   <path d="M-26 61q13 4 28 0t24 0v21H-26Z" fill="url(#fluid3)"/><path d="M-24 61q13 4 26 0t22 0" fill="none" stroke="#9ae5e2" stroke-width="2"/>
+   <path d="M-21 47v25m41-20v23" fill="none" stroke="#f5f3d8" stroke-opacity=".83" stroke-width="1.15" stroke-linecap="round"/>
+   <path d="M-18 37h36v5h-36zM-18 84h36v6h-36Z" fill="url(#metal)" stroke="#e3ba7b" stroke-width="1.25"/>
+   <circle class="chargeValve3" cy="90" r="4.6" fill="#584538" stroke="#f3d191" stroke-width="1.2"/>
+   <text x="0" y="35" text-anchor="middle" font-size="17" font-family="system-ui,sans-serif" font-weight="700" fill="#f9e4b4">水</text>
+  </g>
+ </g> <g id="shaftGuideRails" aria-hidden="true" pointer-events="none">
   <path d="M373 60v343m208-343v343" fill="none" stroke="#2a2434" stroke-width="17"/>
   <path d="M373 60v343m208-343v343" fill="none" stroke="url(#guideIron3)" stroke-width="11"/>
   <path d="M375 61v342m204-342v342" fill="none" stroke="#e0b989" stroke-width="2.3" stroke-opacity=".75"/>
@@ -147,7 +182,7 @@
  </a>
  </svg><div id="shaftTouchGrip" hidden aria-hidden="true"></div><img class="shaftActor" src="assets/tyranon-idle.webp" alt="ティラノン"><span class="shaftWinPose" aria-hidden="true"></span></section>
  <div class="controls shaftControls">
-  <p id="shaftCue">押し棒を下へドラッグ。止め金・管の金具・右の荷台はタップ。</p>
+  <p id="shaftCue">左上のびんで中身を選び、押し棒を下へ。止め金・管の金具・荷台もタップ。</p>
   <div class="mediumSet" role="group" aria-label="中につめるもの"><button id="air" type="button" aria-pressed="true">空気</button><button id="water" type="button" aria-pressed="false">水</button></div>
   <button id="release" type="button">手をはなす</button><button id="shaftReset" type="button">やり直す</button>
   <details id="shaftAssist"><summary id="shaftAssistToggle">ボタンで操作する</summary><div class="shaftFallback">
