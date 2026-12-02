@@ -442,6 +442,30 @@ $('assistToggle').onclick=()=>showAssist($('labControls').hidden);
 let movedCup=false,returningComparison=false;
 function startTank(fromWorkshop=false){returningComparison=fromWorkshop&&M.workshopRecheck(st)!==null;routeChoiceSeen=false;if(!st.parts.includes('cup'))return;showLabHelp(false);showAssist(false);panel('bench',false);panel('experiment',true);r=M.fresh();movedCup=false;fed=false;clearHoseDrag();lastLabWet=false;lastLabWon=st.won;resetEscapeClue();labPose('idle');lab(false);}
 $('returnTemple').onclick=()=>{panel('experiment',false);panel('bench',false);say('水路に光がもどった！');actorState('delight');$('worldWaterGate').focus({preventScroll:true})};
+// A touch just after closing the lab can finish without a compatibility click.
+// Commit a complete tap on this same visible arch; keyboard and mouse keep the link.
+const hallArch=$('worldWaterGate');
+let archTap=null,archTouchAt=-Infinity;
+const archAvailable=()=>st.won&&!hallArch.hidden&&$('experiment').hidden&&$('bench').hidden;
+hallArch.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch'&&e.isPrimary&&archAvailable())archTap={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+hallArch.addEventListener('pointermove',e=>{
+ if(archTap?.id===e.pointerId&&Math.hypot(e.clientX-archTap.x,e.clientY-archTap.y)>13)archTap=null;
+});
+for(const ev of ['pointercancel','lostpointercapture'])hallArch.addEventListener(ev,e=>{if(archTap?.id===e.pointerId)archTap=null;});
+hallArch.addEventListener('pointerup',e=>{
+ if(archTap?.id!==e.pointerId)return;
+ const p=archTap;archTap=null;
+ const t=hallArch.getBoundingClientRect(),x=e.clientX,y=e.clientY;
+ if(!archAvailable()||Math.hypot(x-p.x,y-p.y)>13||x<t.left||x>t.right||y<t.top||y>t.bottom)return;
+ archTouchAt=e.timeStamp;e.preventDefault();
+ location.assign(hallArch.href);
+});
+hallArch.addEventListener('click',e=>{
+ if(e.detail!==0&&(e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents)&&e.timeStamp-archTouchAt<650)e.preventDefault();
+});
+
 function returnToTemple(message){
  panel('experiment',false);panel('bench',false);say(message);display();
 }
