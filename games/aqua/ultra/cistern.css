@@ -78,3 +78,9 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 #cisternAssistToggle:focus-visible{outline:3px solid #ffdf94;outline-offset:2px;border-radius:4px}
 .cisternFallback{display:flex;gap:6px;flex-wrap:wrap;padding:3px 0 4px}
 #hoseCoupler[aria-pressed=true] .couplerRing{stroke:#a5e3c5;stroke-dasharray:none;fill-opacity:.9}
+
+#surfaceWake2[hidden]{display:none!important}
+#surfaceWake2 path{transform-box:fill-box;transform-origin:center}
+#surfaceWake2:not([hidden]) path{animation:surfaceTrace2 .4s ease-out both}
+@keyframes surfaceTrace2{from{transform:scaleX(.47);opacity:1}to{transform:scaleX(1.15);opacity:.34}}
+@media(prefers-reduced-motion:reduce){#surfaceWake2:not([hidden]) path{animation:none}}

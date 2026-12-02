@@ -2,7 +2,7 @@
 'use strict';
 const M=window.AquaCistern,$=x=>document.getElementById(x),NS='http://www.w3.org/2000/svg',KEY='rika-quest.aqua.ultra2.v1';
 const stage=$('stageScene'),nozzle=$('hoseTip'),piston=$('pumpHandle');
-let state=M.initial(), handle={...M.HANDLE}, tip={x:433,y:285,linked:false},raf=0,last=0,drag=null,trial=null,observed=[];
+let state=M.initial(), handle={...M.HANDLE}, tip={x:433,y:285,linked:false},raf=0,last=0,drag=null,trial=null,observed=[],wakeTimer=0;
 try{
  const v=JSON.parse(localStorage.getItem(KEY));
  if(v?.t&&Number.isFinite(v.t.x+v.t.y)&&typeof v.t.linked==='boolean'&&M.validLedger(v.s)) {
@@ -22,6 +22,18 @@ function showComparison(){
  const found=observed.some((a,i)=>observed.slice(i+1).some(b=>a.caught!==b.caught&&Math.abs(a.y-b.y)<=9));
  $('hoseComparison').hidden=!found;
 }
+const surface=$('surfaceWake2');
+function clearSurface(){
+ if(wakeTimer)clearTimeout(wakeTimer);
+ wakeTimer=0;surface.toggleAttribute('hidden',true);
+}
+function surfaceHit(x){
+ if(!wakeTimer)window.AquaSound?.('drop');
+ else clearTimeout(wakeTimer);
+ surface.setAttribute('transform',`translate(${M.clamp(x,350,802)} ${M.TOP})`);
+ surface.toggleAttribute('hidden',false);
+ wakeTimer=setTimeout(clearSurface,440);
+}
 function film(){
  $('piston').setAttribute('transform',`translate(0 ${177-handle.travel*96})`);
  $('shaft').setAttribute('d',`M209 ${181-handle.travel*96} V202`);
@@ -38,7 +50,7 @@ function film(){
  $('cupLevel2').setAttribute('d',`M542 ${waterY}h114`);
  $('airMeter').style.width=100*state.air/M.CAP+'%';
  $('vesselState').dataset.air=String(state.air);$('vesselState').textContent=state.air===0?'水でいっぱい':state.water===0?'空気でいっぱい':'上に空気、下に水';
- $('effects2').replaceChildren(...state.bubbles.map(p=>{const n=document.createElementNS(NS,'circle');n.setAttribute('cx',p.x);n.setAttribute('cy',p.y);n.setAttribute('r','4');n.setAttribute('fill','none');n.setAttribute('stroke','#d9fcf7');n.setAttribute('stroke-width','1.4');return n;}));
+ $('effects2').replaceChildren(...state.bubbles.map((p,i)=>{const n=document.createElementNS(NS,'circle');n.setAttribute('cx',p.x);n.setAttribute('cy',p.y);n.setAttribute('r',String(5.1+i%4*.8));n.setAttribute('fill','#d5fff02b');n.setAttribute('stroke','#d9fcf7');n.setAttribute('stroke-width','2.1');return n;}));
  document.documentElement.dataset.open=String(state.won);
  $('gateExit').setAttribute('tabindex',state.won?'0':'-1');
  $('gateExit').setAttribute('aria-hidden',String(!state.won));
@@ -53,7 +65,14 @@ function film(){
  $('stageSeal').setAttribute('aria-label',state.won?'水門は開いています':'水門は閉まっています');$('passed').hidden=!state.won;
 }
 function advance(time){
- const old=state;state=M.tick(state,(time-last)/1000);last=time;
+ const old=state,step=Math.max(0,Math.min(.12,(time-last)/1000));
+ state=M.tick(state,step);last=time;
+ // Reuse the same surface threshold and velocity as the model, in screen space.
+ // A successful catch is never treated as a bubble surfacing.
+ if(state.vented>old.vented){
+  const popped=old.bubbles.find(p=>p.y>=M.TOP&&p.y-M.BUBBLE_SPEED*step<=M.TOP);
+  if(popped)surfaceHit(popped.x+popped.dx*(popped.y-M.TOP)/M.BUBBLE_SPEED);
+ }
  if(state.air!==old.air){window.AquaSound?.(state.won?'win':'water');msg(state.won?'コップが浮いて、つないだ縄が水門を引いた！':'空気がコップに入ると、中の水面が下がった。');}
  else if(old.bubbles.length&&!state.bubbles.length&&state.air===0)msg('あわは水面まで上がった。コップの中はどうかな？');
  film();if(state.bubbles.length)raf=requestAnimationFrame(advance);else{raf=0;recordTrial();save();}
@@ -61,6 +80,7 @@ function advance(time){
 function pump(v,end){
  const a=M.handle(handle,v,end);handle=a.state;
  if(a.discharge&&!state.won){
+  clearSurface();
   window.AquaSound?.('pump');
   state=M.pump(state,{...tip,x:tip.x+13,y:tip.y-9});
   if(!tip.linked)msg('空気はポンプの口から出た。ホースはつながっているかな？');
@@ -101,6 +121,6 @@ function step(n){const a=arrows[n];if(a){move(tip.x+a[0],tip.y+a[1]);save();}}
 nozzle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();step(e.key.slice(5).toLowerCase());}};
 for(const b of document.querySelectorAll('[data-move]'))b.onclick=()=>step(b.dataset.move);
 window.AquaReplay.bind($('stageReset'),()=>{if(raf)cancelAnimationFrame(raf);
- raf=0;trial=null;observed=[];showComparison();state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();});
+ clearSurface();raf=0;trial=null;observed=[];showComparison();state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();});
 film();showComparison();
 })();

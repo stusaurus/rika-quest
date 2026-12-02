@@ -6,12 +6,12 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  const p=await b.newPage({viewport:{width,height},hasTouch:true});const errors=[];p.on('pageerror',x=>errors.push(x.message));
  await p.goto(pathToFileURL(join(__dirname,'cistern.html')).href);
  const air=p.locator('#vesselState'),pump=p.locator('#pumpPress'),h=p.locator('#hoseConnect');
- const stage=p.locator('#stageScene');
+ const stage=p.locator('#stageScene'),wake=p.locator('#surfaceWake2');
  const stroke=async()=>{await drag([209,177],[209,81]);await drag([209,81],[209,177]);};
  const airIs=n=>p.waitForFunction(v=>document.querySelector('#vesselState').dataset.air===String(v),n);
  await airIs(0);A.equal(await pump.isVisible(),false);
   for(const selector of ['.pumpHit', '.hoseHit','.couplerTarget']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}
- await stroke();A.match(await p.locator('#clue').textContent(),/ポンプの口/);
+ await stroke();A.match(await p.locator('#clue').textContent(),/ポンプの口/);A.equal(await wake.isVisible(),false);
  const coupler=p.locator('#hoseCoupler'),entry=p.locator('#gateExit');
  A.equal(await entry.isVisible(),false);
  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-direct-first.png'),animations:'disabled'});}
@@ -30,12 +30,17 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps});await p.mouse.up();}
  }
  await drag([433,285],[710,365]);
- await stroke();await p.waitForFunction(()=>!document.querySelector('#effects2').childElementCount);await airIs(0);
+ if(width===390)await p.emulateMedia({reducedMotion:'reduce'});
+ await stroke();await wake.waitFor({state:'visible'});await airIs(0);
+ A.match(await wake.getAttribute('transform'),/^translate\(7[01-4][0-9](?:\.[0-9]+)? 211\)$/);
+ if(width===390)A.equal(await wake.locator('path').first().evaluate(x=>getComputedStyle(x).animationName),'none');
+ if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-surface-escape.png'),animations:'disabled'});
+ await p.waitForFunction(()=>!document.querySelector('#effects2').childElementCount);
  const comparison=p.locator('#hoseComparison');
  A.equal(await comparison.isVisible(),false);
  await drag([710,365],[600,365]);
  await drag([209,177],[209,81]); await drag([209,81],[209,177]);
- await airIs(8);await comparison.waitFor();A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'0');A.equal(await p.locator('#passed').isVisible(),false);
+ await airIs(8);await comparison.waitFor();A.equal(await wake.isVisible(),false);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'0');A.equal(await p.locator('#passed').isVisible(),false);
  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-half.png'),animations:'disabled'});}
  await stroke();await airIs(16);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'35');A.equal(await p.locator('#floatPulley').getAttribute('transform'),'rotate(143.5 610 198)');A.equal(await p.locator('#passed').isVisible(),true);A.match(await p.locator('#clue').textContent(),/縄/);
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
