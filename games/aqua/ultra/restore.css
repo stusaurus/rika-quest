@@ -124,3 +124,9 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 #cityView7:focus-visible{outline:3px solid #fff1b2;outline-offset:2px}
 @media(max-width:420px){#cityView7{top:8px;left:8px;padding-inline:8px}}
 @media(prefers-reduced-motion:reduce){#cityMachine7,.districtReflection7{transition:none}}
+#catchControls7:not([hidden]){flex:1 0 100%;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;padding:6px 8px;border:1px solid #90764d;border-radius:8px;background:#243738;color:#ffe2ac}
+#catchControls7[hidden]{display:none}
+#catchControls7 span{min-width:0}
+#catchControls7 strong,#catchControls7 small{display:block}
+#catchControls7 small{color:#d5ede3;font-size:.76rem;line-height:1.2}
+#catchControls7 button{flex-shrink:0}

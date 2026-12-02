@@ -11,7 +11,7 @@ try{
  }
 }catch{}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify({...s,cityEvidence:[...evidence]}));}catch{}};
-const text={ready:'まだ水を流していない。',noAir:'水そうの空気口が閉じていて、水は流れなかった。',garden:'水が庭に届いた。水車の方へは流れていない。',gardenReady:'庭に水がたまり、花が開いた。',wheelReady:'水車に必要な水が届いた。',spill:'つぎ手がつながっていない。水が下にこぼれた。',bookWet:'ふたが開いていたので、古文書がぬれた。',turning:'空気が入り、水が水車に届いた。',empty:'水そうの水を使いきった。',restored:'水車でためた力が、町のあかりをともした！'};
+const text={ready:'まだ水を流していない。',noAir:'水そうの空気口が閉じていて、水は流れなかった。',garden:'水が庭に届いた。水車の方へは流れていない。',gardenReady:'庭に水がたまり、花が開いた。',wheelReady:'水車に必要な水が届いた。',spill:'水がこぼれた。受け皿に入るのは二つ分まで。',recovered:'受け皿の水を、水そうに戻した。',bookWet:'ふたが開いていたので、古文書がぬれた。',turning:'空気が入り、水が水車に届いた。',empty:'水そうの水を使いきった。',restored:'水車でためた力が、町のあかりをともした！'};
 const names={none:'なし',garden:'庭',wheel:'水車'};
 const paths={none:'M454 331H529q18 0 31 27l11 24',garden:'M454 331h70q30 0 58 9q20 1 40 23l13 12h27',wheel:'M454 331h70q30 0 58 9h117'};
 function paintNow(v){
@@ -48,7 +48,7 @@ function paint(){
  window.AquaWaterFlow?.(v.route!==null);
  room.dataset.runningWheel=String(v.wheel);room.dataset.lampPhase=String(v.lamps);room.dataset.wheelCharge=String(v.power);
  room.dataset.current=v.route??'stopped';
- room.dataset.branch=s.hose;room.dataset.garden=String(s.garden??'legacy');
+ room.dataset.branch=s.hose;room.dataset.catchWater=String(s.catchWater);room.dataset.garden=String(s.garden??'legacy');
  $('gardenWet7').toggleAttribute('hidden',!(s.garden>0));
  $('gardenDry7').toggleAttribute('hidden',s.garden>=2);
  $('gardenBloom7').toggleAttribute('hidden',!(s.garden>=2));
@@ -73,7 +73,15 @@ function paint(){
  for(const [i,mark] of [...$('chargeBars7').children].entries())mark.classList.toggle('chargeOn7',v.power>i);
  for(const [group,button,state] of [['bookCase7','plug7',s.seal],['mouth7','vent7',s.vent],['sluice7','gate7',s.flow]]){
   $(group).setAttribute('aria-pressed',String(state));$(button).setAttribute('aria-pressed',String(state));}
- const mustReset=!s.city&&(!s.libraryDry||!s.reservoir);
+ const hasCatch=!s.city&&s.catchWater>0;
+ $('catchControls7').hidden=!hasCatch;
+ $('catchSurface7').toggleAttribute('hidden',!s.catchWater);
+ $('catchFull7').toggleAttribute('hidden',s.catchWater<M.CATCH);
+ $('catchOverflow7').toggleAttribute('hidden',v.route!=='none'||s.catchWater<M.CATCH);
+ $('recover7').disabled=s.flow||!hasCatch;
+ const catchNote=s.catchWater+' / '+M.CATCH+'　'+(s.flow?'出口を閉じると戻せる':'たまった分だけ戻せる');
+ if($('catchNote7').textContent!==catchNote)$('catchNote7').textContent=catchNote;
+ const mustReset=!s.city&&(!s.libraryDry||(!s.reservoir&&!s.catchWater));
  $('resetWater7').classList.toggle('primary',mustReset);
  const cue=s.city?'町にあかりがともった。町を見渡してみよう。':mustReset?'「水を入れ直す」で、つぎ手やふたの設定を残して再挑戦。':'画面のふた・空気口・つぎ手・レバーに触れて動かす。';
  if($('cityTapCue').textContent!==cue)$('cityTapCue').textContent=cue;
@@ -101,6 +109,11 @@ function act(cmd,v){const q=M.act(s,cmd,v);if(q===s)return;s=q;if(cmd==='tick'&&
 function direct(id,fn){const o=$(id);o.onclick=fn;o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}}}
 const actions=[['bookCase7','plug7',()=>act('plug',!s.seal)],['mouth7','vent7',()=>act('vent',!s.vent)],['branch7','hose7',()=>act('hose',M.HOSES[(M.HOSES.indexOf(s.hose)+1)%M.HOSES.length])],['sluice7','gate7',()=>act('flow',!s.flow)]];
 for(const [g,b,f] of actions){direct(g,f);$(b).onclick=f;}
+$('recover7').onclick=()=>{
+ const hadFocus=document.activeElement===$('recover7');
+ act('recover');
+ if(hadFocus&&$('catchControls7').hidden)$('branch7').focus({preventScroll:true});
+};
 $('resetWater7').onclick=()=>act('newWater');
 window.AquaReplay.bind($('reset7'),()=>{s={...M.INITIAL};evidence.clear();paint();save();syncClock();});
 paint();syncClock();

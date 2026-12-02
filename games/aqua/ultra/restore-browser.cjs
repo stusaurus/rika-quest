@@ -168,6 +168,34 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    A.equal(await room.getAttribute('data-city'),'true');
    A.equal(await e('meter7').textContent(),'5 / 5');
   }
+  // An unconnected outlet loses one portion after the basin fills. Catch and reuse
+  // only what was physically collected, without resetting either destination.
+  await tap('reset7');await p.locator('#aquaReplayYes').click();
+  A.equal(await e('catchControls7').isVisible(),false);
+  await tap('bookCase7');await tap('mouth7');await tap('sluice7');
+  await p.waitForFunction(()=>+document.getElementById('cityRoom').dataset.catchWater===2);
+  A.equal(await e('recover7').isDisabled(),true);A.equal(await e('catchOverflow7').isVisible(),true);
+  await p.waitForFunction(()=>+document.getElementById('cityRoom').dataset.water<=6);
+  await tap('sluice7');
+  const retained=+(await room.getAttribute('data-water'));
+  A.ok(retained>=5&&retained<=6);
+  A.equal(await e('catchSurface7').isVisible(),true);A.equal(await e('catchFull7').isVisible(),true);A.equal(await e('catchOverflow7').isVisible(),false);
+  A.equal(await e('recover7').isEnabled(),true);
+  await shot('city-catch-full');
+  await p.reload();
+  A.equal(await room.getAttribute('data-catch-water'),'2');
+  const reuse=await e('recover7').boundingBox();A.ok(reuse.width>=44&&reuse.height>=44);
+  if(width===1280){await e('recover7').focus();await p.keyboard.press('Enter');A.equal(await p.evaluate(()=>document.activeElement.id),'branch7');}
+  else await tap('recover7');
+  A.equal(+(await room.getAttribute('data-water')),retained+2);
+  A.equal(await room.getAttribute('data-catch-water'),'0');
+  A.equal(await e('catchControls7').isVisible(),false);
+  A.equal(await e('catchSurface7').isVisible(),false);
+  A.equal(await e('meter7').textContent(),'0 / 5');A.equal(await e('gardenMeter7').textContent(),'0 / 2');
+  A.match(await e('note7').textContent(),/水そうに戻した/);await shot('city-catch-returned');
+  await tap('branch7');await tap('sluice7');await state('gardenReady');
+  await tap('branch7');await tap('sluice7');await won.waitFor();
+  A.equal(+(await room.getAttribute('data-water')),retained-5);
   A.deepEqual(errors,[]);await p.close();console.log(eng,width,'city exact offline, no vent, wet relic, wrong branch, restoration animation, reload/reset');
  }}finally{await b.close();}
 })().catch(e=>{console.error(e);process.exit(1)});

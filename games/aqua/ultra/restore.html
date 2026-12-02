@@ -131,6 +131,18 @@
   <path d="M208 306l-3 4m108 6 2 4M267 288l2-5" stroke="#e5ffed" stroke-width="2.6"/>
  </g>
 </g>
+<g id="catchBasin7" aria-hidden="true" pointer-events="none">
+ <g id="catchOverflow7" hidden>
+  <ellipse cx="584" cy="402" rx="17" ry="3" fill="#77c9d5" opacity=".68"/>
+  <path d="M578 380q9 3 8 13l-2 9" fill="none" stroke="#86dce0" stroke-width="3" stroke-linecap="round"/>
+ </g>
+ <ellipse cx="557" cy="394" rx="36" ry="10" fill="#24353b" opacity=".78"/>
+ <path d="M528 379h57l-7 14q-19 7-43 0Z" fill="url(#brass7)" stroke="#563d30" stroke-width="2.6"/>
+ <ellipse cx="556.5" cy="378" rx="30" ry="9" fill="#2c3738" stroke="#e7c785" stroke-width="3"/>
+ <ellipse id="catchSurface7" cx="556.5" cy="379" rx="22" ry="3.7" fill="url(#water7)" stroke="#b2e9de" stroke-width="1.7" hidden/>
+ <path d="M537 390q16 4 36 0" fill="none" stroke="#edc876" opacity=".72" stroke-width="1.7"/>
+ <path id="catchFull7" d="M537 379q10 3 23 1t15-1" fill="none" stroke="#e2f7e7" stroke-width="1.5" hidden/>
+</g>
 <g id="wheelGauge7" aria-hidden="true" pointer-events="none">
  <path d="M744 365h19q7 0 7 8v28h-11" fill="none" stroke="#3f3532" stroke-width="8" stroke-linejoin="round"/>
  <path d="M744 365h19q7 0 7 8v28h-11" fill="none" stroke="url(#brass7)" stroke-width="4" stroke-linejoin="round"/>
@@ -145,11 +157,15 @@
 <section class="controls cityControls" aria-label="装置">
  <p id="cityTapCue">画面のふた・空気口・つぎ手・レバーに触れて動かす。</p>
  <button id="resetWater7">水を入れ直す</button><button id="reset7">やり直す</button>
+ <div id="catchControls7" hidden>
+  <span><strong>水受け皿</strong><small id="catchNote7"></small></span>
+  <button id="recover7" type="button">水そうに戻す</button>
+ </div>
  <details id="cityAssist"><summary id="cityAssistToggle">ボタンで操作する</summary>
  <div class="cityFallback"><button id="plug7" aria-pressed="false">文書のふた</button><button id="vent7" aria-pressed="false">上の空気口</button><button id="hose7">つぎ手：なし</button><button id="gate7" aria-pressed="false">水の出口を開ける</button></div>
  </details>
 </section>
 <section class="discover"><article><h2>水車に届いた水</h2><p id="meter7">0 / 5</p><h2>庭に届いた水</h2><p id="gardenMeter7">0 / 2</p></article><article><h2>はっけんノート</h2><p id="cityLastLabel7" hidden>直前の結果</p><p id="note7" role="status" aria-atomic="true">まだ水を流していない。</p>
- <ul id="cityReadings7" hidden aria-label="これまでに見た結果"><li id="witness-noAir" hidden>空気口が閉じていると、水が流れなかった。</li><li id="witness-bookWet" hidden>古文書のふたが開いていると、古文書がぬれた。</li><li id="witness-garden" hidden>つぎ手が庭を向くと、庭にだけ水が届いた。</li><li id="witness-spill" hidden>つぎ手がないと、水が途中でこぼれた。</li></ul></article></section>
+ <ul id="cityReadings7" hidden aria-label="これまでに見た結果"><li id="witness-noAir" hidden>空気口が閉じていると、水が流れなかった。</li><li id="witness-bookWet" hidden>古文書のふたが開いていると、古文書がぬれた。</li><li id="witness-garden" hidden>つぎ手が庭を向くと、庭にだけ水が届いた。</li><li id="witness-spill" hidden>つぎ手がないと水がこぼれ、受け皿に入った分だけ回収できる。</li></ul></article></section>
 <section class="arrival" id="cityWon" hidden><p class="kicker">AQUA QUEST　さいごのはっけん</p><h2>水の文明が、よみがえった！</h2><p>空気が入る道をつくり、水を庭と水車に分けた。町にあかりがともり、庭と古文書も守れた！</p><p id="gardenLegacy7" hidden>以前のクリア記録。庭への給水は、この記録には含まれていない。</p><p class="citySummary7">古文書のふたは水を防ぐため。水そうの空気口は水を流し続けるため。ふたと空気口で、役目がちがった。</p><a class="primaryLink" href="index.html">最初の神殿へ</a> <a href="mix.html">調合室にもどる</a></section>
 </main></body></html>

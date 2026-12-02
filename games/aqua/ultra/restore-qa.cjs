@@ -60,3 +60,21 @@ t('wheel charge is the same with wet and dry paper; the town remains a separate 
  a.equal(visual(tick(setup(INITIAL,route),4)).lamps,0);
  a.equal(visual(tick(setup(INITIAL,{...route,plug:true}),4)).lamps,2);
 });
+
+t('only actual caught overflow can be routed back, once and with the outlet shut',()=>{
+ const start=setup(INITIAL,{plug:true,vent:true,flow:true});
+ a.equal(act(start,'recover'),start);
+ const p=tick(start,3);
+ a.equal(p.reservoir,6);a.equal(p.catchWater,2);
+ a.equal(act(p,'recover'),p);
+ const q=act(act(p,'flow',false),'recover');
+ a.equal(q.reservoir,8);a.equal(q.catchWater,0);a.equal(q.status,'recovered');
+ a.equal(act(q,'recover'),q);
+ const wheel=tick(setup(q,{hose:'wheel',flow:true}),5);
+ const garden=tick(setup(wheel,{hose:'garden',flow:true}),2);
+ a.equal(garden.city,true);a.equal(garden.reservoir,1);
+ const reset=act(p,'newWater');a.equal(reset.reservoir,9);a.equal(reset.catchWater,0);
+ a.equal(restore({...q,catchWater:2}),null);
+ const wet=tick(setup(INITIAL,{vent:true,flow:true}),2);
+ a.equal(act(act(wet,'flow',false),'recover').libraryDry,false);
+});
