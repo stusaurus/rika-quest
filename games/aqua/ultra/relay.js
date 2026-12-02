@@ -1,6 +1,21 @@
 (() => {
 'use strict';
 const M=window.AquaSignal,$=v=>document.getElementById(v),scene=$('relay'),knob=$('rearKnob'),key='rika-quest.aqua.ultra4.v1',reduce=matchMedia('(prefers-reduced-motion:reduce)');
+const grip=$('relayTouchGrip'),frame=scene.parentElement,box=scene.viewBox.baseVal;
+let projection=null;
+function positionGrip(){
+ grip.hidden=!projection||running||s.active.length===2;
+ if(!grip.hidden){
+  grip.style.left=projection.x+(205.5+116*rear)*projection.k+'px';
+  grip.style.top=projection.y+220*projection.k+'px';
+ }
+}
+function sizeGrip(){
+ const a=scene.getBoundingClientRect(),b=frame.getBoundingClientRect(),k=Math.min(a.width/box.width,a.height/box.height);
+ projection=k>0?{k,x:a.left-b.left-frame.clientLeft+(a.width-box.width*k)/2,y:a.top-b.top-frame.clientTop+(a.height-box.height*k)/2}:null;
+ if(projection){grip.style.width=109*k+'px';grip.style.height=108*k+'px';}
+ positionGrip();
+}
 const fresh=()=>({lane:'first',front:true,seal:true,active:[],compared:false});
 let s=fresh(),rear=0,drag=null,running=false,anim=0,outcome='',mark={x:373,y:219},lastTrials={},ventTimer=0;
 try{const j=JSON.parse(localStorage.getItem(key));if(j&&['first','second'].includes(j.lane)&&Array.isArray(j.active)&&typeof j.seal==='boolean'&&typeof j.front==='boolean')s=j;}catch{}
@@ -36,6 +51,7 @@ function paint(){
   witness.dataset.matched=String(Math.abs(memory.rear-rear)<=.026);
  }
 
+ positionGrip();
  knob.setAttribute('transform',`translate(${x-209} 0)`);knob.setAttribute('aria-valuenow',String(Math.round(rear*100)));
  $('sealedSpace').setAttribute('d',s.front&&s.seal&&!running&&mark.x===373?`M${x+20} 191H355v58H${x+20}Z`:'');
  const gap=355-(x+21);
@@ -90,10 +106,17 @@ function release(){
  }
  anim=requestAnimationFrame(go);
 }
-function point(e){const p=scene.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(scene.getScreenCTM().inverse());}
-scene.onpointerdown=e=>{if(drag||running||(e.pointerType==='mouse'&&e.button!==0)||!e.target.closest('#rearKnob'))return;e.preventDefault();drag={id:e.pointerId,x:point(e).x,v:rear};try{scene.setPointerCapture(e.pointerId);}catch{}};
-document.addEventListener('pointermove',e=>{if(e.pointerId===drag?.id)move(drag.v+(point(e).x-drag.x)/116);});
-for(const ev of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(ev,e=>{if(e.pointerId===drag?.id){const q=drag;drag=null;if(ev==='pointercancel')move(q.v);}});
+function startGrip(e){
+ if(drag||running||s.active.length===2||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
+ const k=projection?.k||Math.abs(scene.getScreenCTM()?.a)||1;
+ e.preventDefault();drag={id:e.pointerId,x:e.clientX,v:rear,k};
+ try{e.currentTarget.setPointerCapture(e.pointerId);}catch{}
+}
+knob.addEventListener('pointerdown',startGrip);grip.addEventListener('pointerdown',startGrip);
+document.addEventListener('pointermove',e=>{if(e.pointerId===drag?.id)move(drag.v+(e.clientX-drag.x)/(116*drag.k));});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(ev,e=>{
+ if(e.pointerId===drag?.id){const q=drag;drag=null;if(ev!=='pointerup')move(q.v);}
+});
 knob.onkeydown=e=>{const a={ArrowRight:rear+.1,ArrowLeft:rear-.1,Home:0,End:1}[e.key];if(a!==undefined){e.preventDefault();move(a);}else if(e.key==='Enter'||e.key===' '){e.preventDefault();release();}};
 $('forceDown').onclick=()=>move(Math.round((rear-.1)*100)/100);$('forceUp').onclick=()=>move(Math.round((rear+.1)*100)/100);$('relayFire').onclick=release;
 for(const i of ['first','second'])$(i).onclick=()=>{if(running)return;s.lane=i;mark=dock();outcome='';paint();save();};
@@ -103,5 +126,8 @@ $('relaySeal').onclick=switchValve;
 $('gateValve').onclick=switchValve;
 $('gateValve').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();switchValve()}};
 window.AquaReplay.bind($('relayReset'),()=>{if(anim)cancelAnimationFrame(anim);clearBreath();running=false;drag=null;s=fresh();lastTrials={};rear=0;mark=dock();outcome='';msg('後ろの玉を押して、間の空気を見よう。');paint();save();});
-paint();scene.dataset.ready='true';
+paint();sizeGrip();
+if(window.ResizeObserver)new ResizeObserver(sizeGrip).observe(scene);
+else window.addEventListener('resize',sizeGrip);
+scene.dataset.ready='true';
 })();

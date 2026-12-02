@@ -32,7 +32,7 @@ button.primary{background:#efd092;border-color:#ffe0a7;color:#1e352f;min-width:1
 body{background:radial-gradient(ellipse at 40% 0,#25494e,#061b25 78%)}
 body{background:radial-gradient(ellipse at 38% 0,#3b5543,#101e29 70%);min-height:100dvh}
 .visual{background:#2b3b30 url("assets/relay.webp") center center/cover;isolation:isolate}
-#relay{width:100%;height:auto;display:block;touch-action:none}
+#relay{width:100%;height:auto;display:block;touch-action:pan-y}
 #rearKnob{touch-action:none;cursor:grab;outline:none}
 #rearKnob:focus-visible .rearHit{stroke:#ffe59c;stroke-width:3}
 .mediumSet{display:flex;gap:4px}.mediumSet button[aria-pressed=true]{background:#435c3c;color:#fff0c4;border-color:#d4a76e}
@@ -97,3 +97,14 @@ html[data-relay-won=true] #bridgeLanterns{opacity:1;}
 #relayForceWitness[hidden]{display:none!important}
 #relayForceWitness text{paint-order:stroke;stroke:#25332e;stroke-width:3px;stroke-linejoin:round}
 #relayForceWitness[data-matched=true] path{stroke:#ceffe1}
+
+@media (orientation:landscape) and (max-height:520px){
+ main{padding-top:8px;padding-bottom:12px}
+ header{margin-bottom:6px}
+ .mission{padding-block:6px}
+ #relay{max-height:clamp(182px,54vh,276px)}
+ .relayActor,.relayJoy{max-width:21vh}
+}
+#relayTouchGrip{position:absolute;z-index:3;min-width:44px;min-height:44px;transform:translate(-50%,-50%);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#relayTouchGrip[hidden]{display:none}
+#relayTouchGrip:active{cursor:grabbing}
