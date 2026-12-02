@@ -30,7 +30,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await e('sceneSound').getAttribute('aria-pressed'),'true');
   A.equal(await count(),0,'game never plays a cue automatically during page load');
   await tap('sceneSound');A.equal(await e('sceneSound').getAttribute('aria-pressed'),'false');
-  await tap('outlet');await tap('ventHigh5');await p.waitForFunction(()=>document.querySelector('#reservoir').dataset.water!=='24');
+  await tap('valve5');await tap('ventHigh5');await p.waitForFunction(()=>document.querySelector('#reservoir').dataset.water!=='24');
   A.equal(await count(),0,'silent audio remains silent while the apparatus animates');
   await p.locator('.brand').tap();await p.waitForURL(/relay\.html\?sfx=off$/);
   A.equal(await e('sceneSound').getAttribute('aria-pressed'),'false');

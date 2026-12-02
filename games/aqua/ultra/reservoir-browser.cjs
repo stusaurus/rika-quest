@@ -13,6 +13,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    const tapBox=await e(id).locator('.largeTap').boundingBox();
    A.ok(tapBox.width>=44&&tapBox.height>=44,JSON.stringify({id,width,tapBox}));
   }A.equal(await e('nextFromReservoir').isVisible(),false);A.equal(await e('gateExit5').isVisible(),false);
+  A.equal(await e('outlet').isVisible(),false);await shot('reservoir-direct-first');
   await tap('ventLow5');await test(()=>+document.querySelector('#reservoir').dataset.spill>0);
   A.match(await e('note5').textContent(),/もれた/);A.match(await e('sideFlow5').getAttribute('d'),/^M323 /);A.equal(await e('flow5').getAttribute('d'),'');A.equal(await e('lowInlet5').isVisible(),false);await shot('reservoir-low-leak');
   await tap('refill');await tap('chute5');A.equal(await e('chute5').getAttribute('aria-pressed'),'true');await tap('valve5');
@@ -32,6 +33,8 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await p.reload();A.equal(await e('reservoirWon').isVisible(),true);A.equal(await e('flowCompare5').isVisible(),true);
   await tap('reservoirReset');await p.locator('#aquaReplayYes').click();
   A.equal(await e('reservoirWon').isVisible(),false);A.equal(await e('flowCompare5').isVisible(),false);A.equal(await e('gateExit5').isVisible(),false);A.equal(await e('reservoir').getAttribute('data-water'),'24');A.equal(await e('outlet').isDisabled(),false);
+  await e('reservoirAssistToggle').focus();await p.keyboard.press('Enter');A.equal(await e('outlet').isVisible(),true);
+  await tap('outlet');A.equal(await e('valve5').getAttribute('aria-pressed'),'true');
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);A.deepEqual(errors,[]);await p.close();
   console.log(eng,width,'reservoir offline pointer valve/sockets, side leakage, intermittent alternate and steady separate air/water, win/reset');
  }}finally{await b.close();}

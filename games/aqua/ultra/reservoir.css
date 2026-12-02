@@ -84,3 +84,9 @@ html[data-reservoir-linked=true] #chuteTrack5{transform:none}
 
 #flowCompare5:not([hidden]){border-top:1px solid #8a6236;margin-top:8px;padding-top:6px;color:#422c1d;font-size:.83rem;line-height:1.5}
 #flowCompare5 ul{margin:3px 0 0;padding-left:1.1em}
+
+.reservoirControls #reservoirCue{width:100%;margin:0 0 2px;font-size:.86rem;line-height:1.4;color:#fff1c7}
+#reservoirAssist{flex:1 0 100%;color:#ecddb7}
+#reservoirAssistToggle{width:max-content;max-width:100%;min-height:44px;cursor:pointer;padding:10px 5px 9px;font-weight:650;touch-action:manipulation}
+#reservoirAssistToggle:focus-visible{outline:3px solid #ffdf94;outline-offset:2px;border-radius:4px}
+.reservoirFallback{display:flex;gap:6px;flex-wrap:wrap}

@@ -67,9 +67,13 @@
 <path id="inlet5" class="airTrace5" d="M477 99q-27-9-61 14m7-11-7 11 12-1" fill="none" hidden/>
 <path id="lowInlet5" class="airTrace5" d="M375 278q-25-4-52 14m8-11-8 11 13-2" fill="none" hidden/>
 </svg><figure class="reservoirActor companion" data-companion="idle"><img src="assets/tyranon-idle.webp" alt=""><span class="pose" aria-hidden="true"></span></figure></section>
-<div class="controls">
+<div class="controls reservoirControls">
+ <p id="reservoirCue">画面の栓、出口のハンドル、水路のつぎ手に触れて試そう。</p>
+ <button id="refill">水を入れ直す</button><button id="reservoirReset">やり直す</button>
+ <details id="reservoirAssist"><summary id="reservoirAssistToggle">ボタンで操作する</summary><div class="reservoirFallback">
  <div class="ventChoices" role="group" aria-label="空気を入れる口"><button id="sealed" aria-pressed="true">両方閉じる</button><button id="low" aria-pressed="false">下の栓</button><button id="high" aria-pressed="false">上の栓</button></div>
- <button id="waterRoute" aria-pressed="false">水路をつなぐ</button><button id="outlet" class="primary" aria-pressed="false">出口を開ける</button><button id="refill">水を入れ直す</button><button id="reservoirReset">やり直す</button>
+ <button id="waterRoute" aria-pressed="false">水路をつなぐ</button><button id="outlet" class="primary" aria-pressed="false">出口を開ける</button>
+ </div></details>
 </div>
 <section class="discover"><article><h2>水路にとどいた水</h2><div class="meter" aria-hidden="true"><i id="basinMeter5"></i></div><p id="basin5">まだ流れていない</p></article>
 <article><h2>はっけんノート</h2><p id="note5" aria-live="polite">まず出口を開けて、流れ方を見よう。</p>

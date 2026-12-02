@@ -27,6 +27,13 @@ function draw(){
 
  for(const id of ['flow5','flowBody5'])$(id).setAttribute('d',s.water?f:'');
  $('sideFlow5').setAttribute('d',sideFlow&&s.water?'M323 292q16 2 26 23t23 77':'');
+ const cue=s.won?'水路に水がとどいた。光った門から次の神殿へ。':!s.water?'「水を入れ直す」で、もう一度試せるよ。':'画面の栓、出口のハンドル、水路のつぎ手に触れて試そう。';
+ if($('reservoirCue').textContent!==cue)$('reservoirCue').textContent=cue;
+ $('refill').classList.toggle('primary',!s.won&&!s.water);
+ for(const [id,place] of [['ventHigh5','high'],['ventLow5','low']]){
+  const v=vent===place;$(id).setAttribute('aria-pressed',String(v));$(id).setAttribute('aria-label',(place==='high'?'上':'下')+'の栓を'+(v?'閉じる':'外す'));
+ }
+ $('valve5').setAttribute('aria-pressed',String(open));$('valve5').setAttribute('aria-label',open?'出口を閉じる':'出口を開ける');
  $('ventHigh5').classList.toggle('ventOpen',vent==='high');$('ventLow5').classList.toggle('ventOpen',vent==='low');
  for(const v of ['sealed','low','high'])$(v).setAttribute('aria-pressed',String(vent===v));
  $('waterRoute').setAttribute('aria-pressed',String(aligned));$('waterRoute').textContent=aligned?'水路をはずす':'水路をつなぐ';
