@@ -46,3 +46,19 @@ test('a saved pocket can be poured out either side, only bubbling through the ot
   A.equal(M.bellTilt(s,-side),s);
  }
 });
+
+test('opening the glass vent releases only previously caught air, replacing it with water',()=>{
+ const start=M.initial(),p=M.pump(start,{linked:true,x:600,y:370});
+ A.equal(M.bleed(start),start);A.equal(M.bleed(p),p);
+ let s=settle(p);A.equal(s.air,8);
+ let previous=s.issued;
+ for(let i=0;i<4;i++){
+  s=M.bleed(s);A.ok(M.validLedger(s));A.equal(s.air,6-2*i);
+  A.equal(s.issued,previous);A.equal(s.bubbles.at(-1).relief,true);
+ }
+ s=settle(s);A.equal(s.air,0);A.equal(s.water,M.CAP);A.equal(s.vented,previous);
+ A.equal(s.won,false);
+ const again=settle(M.pump(s,{linked:true,x:600,y:370}));A.equal(again.air,8);
+ const won=settle(M.pump(again,{linked:true,x:600,y:370}));A.equal(won.won,true);
+ A.equal(M.bleed(won),won);
+});

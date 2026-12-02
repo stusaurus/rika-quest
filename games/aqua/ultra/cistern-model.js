@@ -21,6 +21,11 @@
   const batch=usable?Array.from({length:4},(_,n)=>({x:tip.x+(n-1.5)*3.1,y:tip.y+n*4,dx:(n-1.5)*3.5,units:2,canEnter:tip.y>=MOUTH_Y-rise(s.air)+3})): [];
   return {...s,strokes:s.strokes+1,issued:s.issued+STROKE,vented:s.vented+(usable?0:STROKE),bubbles:[...s.bubbles,...batch]};
  }
+ function bleed(s){
+  if(s.won||!s.air||s.bubbles.some(b=>!b.relief))return s;
+  const units=Math.min(2,s.air),air=s.air-units;
+  return {...s,air,water:CAP-air,bubbles:[...s.bubbles,{x:660,y:235-rise(s.air),dx:13,units,canEnter:false,relief:true}]};
+ }
  function tick(s,seconds){
   if(!Number.isFinite(seconds)||seconds<=0||!s.bubbles.length)return s;
   let air=s.air,vented=s.vented;const bubbles=[],dt=Math.min(seconds,.12);
@@ -65,5 +70,5 @@
   return {...s,caught,lost,bubbles};
  }
  const bellValid=s=>s.air+s.caught+s.lost+s.bubbles.reduce((n,b)=>n+b.units,0)===BELL_AIR;
- return {TOP,BUBBLE_SPEED,MOUTH_Y,MOUTH_LEFT,MOUTH_RIGHT,CAP,STROKE,LIFT,RISE_START,MAX_RISE,rise,initial,HANDLE,clamp,handle,pump,tick,validLedger,BELL_AIR,bellInitial,bellTilt,bellTick,bellValid};
+ return {TOP,BUBBLE_SPEED,MOUTH_Y,MOUTH_LEFT,MOUTH_RIGHT,CAP,STROKE,LIFT,RISE_START,MAX_RISE,rise,initial,HANDLE,clamp,handle,pump,bleed,tick,validLedger,BELL_AIR,bellInitial,bellTilt,bellTick,bellValid};
 });

@@ -93,7 +93,7 @@ $('bellRetry2').onclick=()=>{
 };
 if(bell.caught===M.BELL_AIR)noteBell('右の浮きに集まった空気で、鐘が鳴った。');
 paintBell();
-let state=M.initial(), handle={...M.HANDLE}, tip={x:433,y:285,linked:false},raf=0,last=0,drag=null,trial=null,observed=[],wakeTimer=0;
+let state=M.initial(), handle={...M.HANDLE}, tip={x:433,y:285,linked:false},raf=0,last=0,drag=null,trial=null,observed=[],wakeTimer=0,bleedAt=0;
 try{
  const v=JSON.parse(localStorage.getItem(KEY));
  if(v?.t&&Number.isFinite(v.t.x+v.t.y)&&typeof v.t.linked==='boolean'&&M.validLedger(v.s)) {
@@ -159,6 +159,14 @@ function film(){
  $('pistonRodInside2').setAttribute('d',`M209 230V${disk}`);
  $('pistonDisk2').setAttribute('transform',`translate(0 ${disk})`);
  $('pumpPress').textContent=handle.primed?'ポンプを押す':'ポンプをひく';
+ const canVent=!state.won&&state.air>0&&!raf&&!drag;
+ $('cupVent2').setAttribute('aria-disabled',String(!canVent));
+ $('cupVent2').setAttribute('tabindex',canVent?'0':'-1');
+ $('cupVent2').setAttribute('transform',`translate(0 ${-M.rise(state.air)})`);
+ $('cupVentHandle2').setAttribute('transform',bleedAt?'rotate(28 630 219)':'');
+ $('cupVentFallback2').hidden=!canVent;
+ const cue=canVent?'コップの上の金具で、空気をぬいて同じ水面から試せる。':'ホースの金具はタップ。ホースの先とポンプの取っ手はドラッグ。';
+ if($('cisternTouchCue').textContent!==cue)$('cisternTouchCue').textContent=cue;
  nozzle.setAttribute('transform',`translate(${tip.x} ${tip.y})`);
  paintTouch();
  paintDepth();
@@ -190,6 +198,9 @@ function film(){
 }
 function advance(time){
  const old=state,step=Math.max(0,Math.min(.12,(time-last)/1000));
+ if(bleedAt&&time>=bleedAt&&state.air){
+  state=M.bleed(state);bleedAt=time+110;
+ }
  state=M.tick(state,step);last=time;
  // Reuse the same surface threshold and velocity as the model, in screen space.
  // A successful catch is never treated as a bubble surfacing.
@@ -197,11 +208,18 @@ function advance(time){
   const popped=old.bubbles.find(p=>p.y>=M.TOP&&p.y-M.BUBBLE_SPEED*step<=M.TOP);
   if(popped)surfaceHit(popped.x+popped.dx*(popped.y-M.TOP)/M.BUBBLE_SPEED);
  }
- if(state.air!==old.air){window.AquaSound?.(state.won?'win':'water');msg(state.won?'コップが浮いて、つないだ縄が水門を引いた！':'空気がコップに入ると、中の水面が下がった。');}
- else if(old.bubbles.length&&!state.bubbles.length&&state.air===0)msg('あわは水面まで上がった。コップの中はどうかな？');
- film();if(state.bubbles.length)raf=requestAnimationFrame(advance);else{raf=0;recordTrial();save();}
+ if(state.air>old.air){window.AquaSound?.(state.won?'win':'water');msg(state.won?'コップが浮いて、つないだ縄が水門を引いた！':'空気がコップに入ると、中の水面が下がった。');}
+ else if(!bleedAt&&old.bubbles.length&&!state.bubbles.length&&state.air===0)msg('あわは水面まで上がった。コップの中はどうかな？');
+ if(state.bubbles.length||(bleedAt&&state.air)){
+  raf=requestAnimationFrame(advance);film();
+ }else{
+  raf=0;
+  if(bleedAt){bleedAt=0;msg('空気が出た分だけ水が入り、最初と同じ水面に戻った。');}
+  film();recordTrial();save();
+ }
 }
 function pump(v,end){
+ if(bleedAt)return;
  const a=M.handle(handle,v,end);handle=a.state;
  if(a.discharge&&!state.won){
   clearSurface();
@@ -235,6 +253,16 @@ for(const [el,isPump] of [[piston,true],[nozzle,false],[pumpPad,true],[hosePad,f
  });
 }
 function toggleHose(){tip={...tip,linked:!tip.linked};msg(tip.linked?'ホースをつないだ。':'ホースをはずした。');film();save();}
+function ventCup(){
+ if(raf||drag||state.won||!state.air)return;
+ if(document.activeElement===$('cupVent2')||document.activeElement===$('cupVentFallback2'))piston.focus({preventScroll:true});
+ clearSurface();
+ bleedAt=performance.now();last=bleedAt;
+ window.AquaSound?.('drop');msg('上の空気抜きからあわが出る。コップの中の水面を見よう。');
+ raf=requestAnimationFrame(advance);film();
+}
+$('cupVentFallback2').onclick=$('cupVent2').onclick=ventCup;
+$('cupVent2').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();ventCup();}};
 $('hoseConnect').onclick=toggleHose;
 $('hoseCoupler').onclick=toggleHose;
 $('hoseCoupler').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleHose()}};
@@ -245,7 +273,7 @@ function step(n){const a=arrows[n];if(a){move(tip.x+a[0],tip.y+a[1]);save();}}
 nozzle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();step(e.key.slice(5).toLowerCase());}};
 for(const b of document.querySelectorAll('[data-move]'))b.onclick=()=>step(b.dataset.move);
 window.AquaReplay.bind($('stageReset'),()=>{if(raf)cancelAnimationFrame(raf);
- clearSurface();raf=0;trial=null;observed=[];showComparison();
+ clearSurface();raf=0;bleedAt=0;trial=null;observed=[];showComparison();
  if(bellRAF)cancelAnimationFrame(bellRAF);bellRAF=0;bell=M.bellInitial();sawMiss=false;bellRoom.open=false;
  noteBell('ポンプを使わずに、ガラスにたまった空気で鐘を鳴らせるかな？');
  paintBell();bellSave();state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();});

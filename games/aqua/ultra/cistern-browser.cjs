@@ -101,6 +101,24 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-real-observations-'+width+'.png'),animations:'disabled'});
  A.equal(await wake.isVisible(),false);A.equal(await depth.isVisible(),false);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'0');A.equal(await p.locator('#passed').isVisible(),false);
  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-half.png'),animations:'disabled'});}
+ const valve=p.locator('#cupVent2'),knob=p.locator('#cupVentHandle2');
+ A.equal(await valve.getAttribute('aria-disabled'),'false');
+ const valveBox=await valve.locator('.cupVentHit2').boundingBox();A.ok(valveBox.width>=44&&valveBox.height>=44,JSON.stringify(valveBox));
+ const snapVent=async k=>{if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-valve-'+k+'-'+width+'.png'),animations:'disabled'});};
+ const raisedTip=await p.locator('#hoseTip').getAttribute('transform');
+ await snapVent('caught');
+ if(width===834)await valve.tap();else{await valve.focus();await p.keyboard.press('Enter');}
+ await p.waitForFunction(()=>document.getElementById('effects2').childElementCount>0);
+ A.match(await knob.getAttribute('transform'),/rotate/);
+ await airIs(0);await p.waitForFunction(()=>!document.getElementById('effects2').childElementCount);
+ A.match(await p.locator('#clue').textContent(),/水が入り、最初と同じ水面/);
+ A.equal(await valve.getAttribute('aria-disabled'),'true');A.equal(await p.locator('#cupWater2').getAttribute('y'),'224');
+ A.equal(await p.locator('#hoseTip').getAttribute('transform'),raisedTip);
+ A.equal(await h.getAttribute('aria-pressed'),'true');A.deepEqual(await rows(),actual);
+ await snapVent('refilled');await p.reload();
+ A.equal(await p.locator('#hoseTip').getAttribute('transform'),raisedTip);
+ A.equal(await h.getAttribute('aria-pressed'),'true');await airIs(0);A.deepEqual(await rows(),actual);
+ await stroke();await airIs(8);
  await stroke();await airIs(16);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'35');A.equal(await p.locator('#floatPulley').getAttribute('transform'),'rotate(143.5 610 198)');A.equal(await p.locator('#passed').isVisible(),true);A.match(await p.locator('#clue').textContent(),/縄/);
  A.equal(await weight.getAttribute('transform'),'translate(0 26)');
  A.equal(await roller.getAttribute('transform'),'rotate(143.5 796 198)');

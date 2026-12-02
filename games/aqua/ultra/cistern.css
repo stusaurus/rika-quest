@@ -125,3 +125,9 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 .bellTap2:hover rect,.bellTap2:focus-visible rect{stroke:#ffdf94;stroke-dasharray:4 4}
 .bellTap2[aria-hidden=true]{display:none}
 #bellBubbles2{pointer-events:none}
+
+#cupVent2[aria-disabled=true] .cupVentHit2{pointer-events:none}
+#cupVent2[aria-disabled=false] .cupVentHit2{pointer-events:all;cursor:pointer}
+#cupVent2[aria-disabled=false] #cupVentHandle2{filter:drop-shadow(0 0 2px #f6cc7c)}
+#cupVent2:focus-visible .cupVentHit2{stroke:#ffdf9a;stroke-width:3;stroke-dasharray:6 5}
+#cupVentFallback2[hidden]{display:none}

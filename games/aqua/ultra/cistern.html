@@ -137,6 +137,19 @@
 <g id="hoseTip" role="button" tabindex="0" aria-label="ホースの先。ドラッグか矢印キーで動かす。">
  <circle class="focusRing" r="26" fill="none" stroke="#f9dfa6" stroke-width="3"/><path d="M-11 6Q-5-12 13-9" fill="none" stroke="#dfb780" stroke-width="11" stroke-linecap="round"/><circle cx="13" cy="-9" r="5" fill="#433b2c" stroke="#f5d69c" stroke-width="2"/><circle class="hoseHit" r="59" fill="transparent" pointer-events="all"/>
 </g>
+<g id="cupVent2" role="button" tabindex="-1" aria-label="コップの空気抜き。押すと空気が抜ける" aria-disabled="true">
+ <g aria-hidden="true" pointer-events="none">
+  <path d="M660 239V223h-33" stroke="#483d2f" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <path d="M660 239V223h-33" stroke="url(#pbronze)" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <ellipse cx="660" cy="235" rx="5.4" ry="3.4" fill="#19313c" stroke="#e0c382" stroke-width="1.4"/>
+  <g id="cupVentHandle2"><rect x="625" y="213" width="10" height="19" rx="4" fill="#b27543" stroke="#422f29" stroke-width="2"/>
+   <path d="M617 214h25" stroke="#503d2e" stroke-width="8" stroke-linecap="round"/>
+   <path d="M617 214h25" stroke="#d2a95e" stroke-width="5" stroke-linecap="round"/>
+   <path d="M620 213h18" stroke="#f0d79c" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+ </g>
+ <rect class="cupVentHit2" x="575" y="148" width="125" height="116" rx="44" fill="transparent"/>
+</g>
 <a id="gateExit" href="shaft.html" tabindex="-1" aria-label="開いた水門から上の階へ" aria-hidden="true">
  <rect x="820" y="190" width="116" height="194" rx="26" fill="transparent"/>
  <path d="M868 338h22m-7-7 7 7-7 7" fill="none" stroke="#e7ffe2" stroke-width="3" stroke-linecap="round" pointer-events="none"/>
@@ -149,6 +162,7 @@
  <button id="hoseConnect" aria-pressed="false" class="primary">ホースをつなぐ</button>
  <div class="movePad" aria-label="ホースを動かす"><button data-move="left" aria-label="ホースを左へ">←</button><button data-move="up" aria-label="ホースを上へ">↑</button><button data-move="down" aria-label="ホースを下へ">↓</button><button data-move="right" aria-label="ホースを右へ">→</button></div>
  <button id="pumpPress" class="primary">ポンプをひく</button>
+ <button id="cupVentFallback2" hidden>コップの空気をぬく</button>
  </div></details>
 </div>
 <section class="discover" aria-label="観察メモ">
