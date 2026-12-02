@@ -42,7 +42,7 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 #cityRoom:is([data-lamp-phase="2"],[data-lamp-phase="3"]) .lampTerrace7,
 #cityRoom[data-lamp-phase="3"] .lampCrown7,
 #cityRoom:not([data-lamp-phase="0"]) #canals7{opacity:1}
-#routeStream7,#leak7{stroke-dasharray:9 5;animation:stream7 .8s linear infinite}
+#routeStream7,#leak7,.caseMotion7{stroke-dasharray:9 5;animation:stream7 .8s linear infinite}
 #wheel7{transform-origin:703px 343px;animation:wheel7 1.12s linear infinite paused}
 #cityRoom[data-running-wheel="true"] #wheel7{animation-play-state:running}
 #chargeBars7 rect{fill:#51432f;stroke:#9c8152}

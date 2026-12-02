@@ -28,7 +28,10 @@ function paint(){
  $('lever7').setAttribute('transform',s.flow||s.city?'rotate(45 508 308)':'');
   $('routeStream7').setAttribute('d',v.route===null?'':paths[v.route]);
  $('routeBed7').setAttribute('d',v.route===null?'':paths[v.route]);
+ // The same nearby splash is visible with either lid position. Only an open case admits it.
+ $('caseSpray7').toggleAttribute('hidden',v.route===null);
  $('leak7').toggleAttribute('hidden',!v.leak);
+ $('lidDeflect7').toggleAttribute('hidden',v.route===null||!s.seal);
   $('meter7').textContent=Math.min(5,s.turbine)+' / 5';
  for(const [i,mark] of [...$('chargeBars7').children].entries())mark.classList.toggle('chargeOn7',s.turbine>i&&s.libraryDry);
  for(const [group,button,state] of [['bookCase7','plug7',s.seal],['mouth7','vent7',s.vent],['sluice7','gate7',s.flow]]){
