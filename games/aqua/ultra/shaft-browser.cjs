@@ -79,11 +79,27 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
     }else await click('release');
     await drag([220,180],[220,262]);A.equal(await input.getAttribute('aria-valuenow'),'100');
    }
-   await p.setViewportSize({width:390,height:844});A.equal(await notes.textContent(),saved);
+   await p.setViewportSize({width:390,height:844});await p.evaluate(()=>scrollTo(0,0));
+   await p.waitForFunction(()=>Math.abs(document.querySelector('#shaftTouchGrip').getBoundingClientRect().width-Math.max(44,112*Math.min(document.querySelector('#shaft').getBoundingClientRect().width/880,document.querySelector('#shaft').getBoundingClientRect().height/455)))<2);
+   await aligned();
+   A.equal(await notes.textContent(),saved);
+   A.equal(await p.locator('#sameForce').isVisible(),true);
+   A.equal(await p.locator('#shaftPin').getAttribute('aria-pressed'),'true');
+
   }
   await shot('shaft-water-fixed');
   await shot('shaft-comparison');
-  await p.locator('#shaftPin').tap();await input.focus();await p.keyboard.press('End');A.equal(await won.isVisible(),true);A.match(await trace.getAttribute('d'),/^M255 /);await shot('shaft-landing');
+  const clampPin=p.locator('#shaftPin');
+  await clampPin.scrollIntoViewIfNeeded();
+  if(touch){
+   const b=await clampPin.locator('.pinHit').boundingBox(),x=b.x+b.width/2,y=b.y+b.height/2;
+   A.equal(await p.evaluate(([x,y])=>document.elementFromPoint(x,y)?.closest('#shaftPin')?.id,[x,y]),'shaftPin');
+   await send('touchStart',[{x,y}]);await send('touchEnd',[]);
+  }else await clampPin.tap();
+  await p.waitForFunction(()=>document.querySelector('#shaftPin').getAttribute('aria-pressed')==='false',null,{timeout:2400});
+  await input.focus();await p.keyboard.press('End');
+  A.equal(await won.isVisible(),true,JSON.stringify({eng,width,observe:await p.locator('#observe').textContent(),value:await input.getAttribute('aria-valuenow'),locked:await clampPin.getAttribute('aria-pressed'),coupled:await p.locator('#shaftCoupler').getAttribute('aria-pressed')}));
+  A.match(await trace.getAttribute('d'),/^M255 /);await shot('shaft-landing');
   if(width===834)await click('liftExit');else await click('nextRelay');await p.waitForFunction(()=>document.querySelector('#relay')?.dataset.ready==='true');
   A.match(p.url(),/relay[.]html$/);await p.locator('.brand').click();await won.waitFor();
   await p.reload();A.equal(await won.isVisible(),true);A.match(await notes.textContent(),/かごまで伝えた/);

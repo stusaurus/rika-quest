@@ -111,7 +111,27 @@ function act(v,ended){cancelRebound();input=ended&&s.locked&&s.linked?M.detent(v
 function medium(key){if(s.won)return;cancelRebound();s.material=key;input=0;say((key==='air'?'空気':'水')+'を入れた。');save();render();}
 for(const k of ['air','water'])$(k).onclick=()=>medium(k);
 function latch(){if(s.won)return;cancelRebound();s.locked=!s.locked;input=0;say(s.locked?'止め金でかごを固定した。':'止め金がはずれた。');save();render();}
-pin.onclick=latch;$('pin').onclick=latch;
+// The SVG control must take exactly one tap following a captured grip gesture.
+ // Some touch engines delay or suppress the compatibility click after rotation.
+let pinTouch=null,lastPinTouch=-Infinity;
+pin.addEventListener('pointerdown',e=>{
+ if(e.isPrimary&&e.pointerType==='touch')pinTouch={id:e.pointerId,x:e.clientX,y:e.clientY};
+ else if(e.isPrimary)lastPinTouch=-Infinity;
+});
+pin.addEventListener('pointercancel',e=>{if(pinTouch?.id===e.pointerId)pinTouch=null;});
+pin.addEventListener('pointerup',e=>{
+ if(pinTouch?.id!==e.pointerId)return;
+ const a=pinTouch;pinTouch=null;
+ if(Math.hypot(e.clientX-a.x,e.clientY-a.y)>12)return;
+ const t=document.elementFromPoint(e.clientX,e.clientY);
+ if(!t||!pin.contains(t))return;
+ lastPinTouch=performance.now();latch();
+});
+pin.onclick=e=>{
+ if(performance.now()-lastPinTouch<700&&(e?.detail||e?.pointerType==='touch'||e?.clientX||e?.clientY))return;
+ latch();
+};
+$('pin').onclick=latch;
 pin.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();latch();}};
 function toggleTube(){if(s.won)return;cancelRebound();s.linked=!s.linked;input=0;say(s.linked?'管がつながった。':'管をはずした。');save();render();}
 $('couple').onclick=$('shaftCoupler').onclick=toggleTube;
