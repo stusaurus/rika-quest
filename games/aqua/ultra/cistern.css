@@ -70,4 +70,4 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 #gateExit:hover rect,#gateExit:focus-visible rect{stroke:#f7d591;stroke-width:2;stroke-dasharray:6 4;}
 @media(prefers-reduced-motion:reduce){#restoredCanal{transition:none;}html[data-open=true] .canalGlints{animation:none;}}
 
-#hoseComparison:not([hidden]){margin-top:8px;padding-top:8px;border-top:1px solid #537575;color:#ffdfa2}
+#hoseComparison:not([hidden]){margin-top:8px;padding-top:8px;border-top:1px solid #8a6236;color:#422c1d;font-weight:650}

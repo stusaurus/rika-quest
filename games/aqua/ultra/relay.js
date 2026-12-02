@@ -1,14 +1,19 @@
 (() => {
 'use strict';
 const M=window.AquaSignal,$=v=>document.getElementById(v),scene=$('relay'),knob=$('rearKnob'),key='rika-quest.aqua.ultra4.v1',reduce=matchMedia('(prefers-reduced-motion:reduce)');
-const fresh=()=>({lane:'first',front:true,seal:true,active:[]});
-let s=fresh(),rear=0,drag=null,running=false,anim=0,outcome='',mark={x:373,y:219};
+const fresh=()=>({lane:'first',front:true,seal:true,active:[],compared:false});
+let s=fresh(),rear=0,drag=null,running=false,anim=0,outcome='',mark={x:373,y:219},lastTrials={};
 try{const j=JSON.parse(localStorage.getItem(key));if(j&&['first','second'].includes(j.lane)&&Array.isArray(j.active)&&typeof j.seal==='boolean'&&typeof j.front==='boolean')s=j;}catch{}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify(s));}catch{}};
 const msg=t=>$('relayNote').textContent=t;
 const clamp=v=>Math.min(1,Math.max(0,v));
 const dock=()=>({x:373,y:219});
+function finishTrial(t){
+ if(t.front&&M.pairedVent(lastTrials[t.lane],t))s.compared=true;
+ if(t.front)lastTrials[t.lane]=t;
+}
 function paint(){
+ $('relayCompare').hidden=!s.compared;
  scene.dataset.outcome=outcome;
  const m=M.compress({rear,seal:s.seal,front:s.front}),x=209+rear*116;
  scene.dataset.pocket=String(m.pocket);
@@ -40,9 +45,10 @@ function move(n){if(running||s.active.length===2)return;rear=clamp(n);mark=dock(
  paint();}
 function release(){
  if(running||s.active.length===2)return;
- const q=M.cycle({rear,front:s.front,seal:s.seal},s.lane);rear=0;mark=dock();outcome='';
+ const t={rear,front:s.front,seal:s.seal,lane:s.lane};
+ const q=M.cycle(t,t.lane);t.pulse=q.pulse;rear=0;mark=dock();outcome='';
  const say={noFront:'前の玉がなく、間に空気をとじこめられなかった。',leak:'開いた口から空気が出て、前の玉は動かなかった。',small:'押し方が弱く、前の玉はほとんど動かなかった。',short:'前の玉は動いたけれど、印まで届かなかった。',over:'印より先まで動いた。今度は少し弱く押してみよう。',hit:'ちぢんだ空気がもどり、前の玉が印を動かした。'};
- if(!q.pulse){outcome=q.note;msg(say[q.note]);paint();return;}
+ if(!q.pulse){finishTrial(t);outcome=q.note;msg(say[q.note]);paint();save();return;}
  window.AquaSound?.('relay');running=true;paint();const t0=performance.now();
  // Normalized travel is only rendered inside the glass guide.
  const goalX=q.hit?(s.lane==='first'?524:650):373+344*q.transfer;
@@ -52,7 +58,7 @@ function release(){
   const eased=1-(1-t)**2;
   mark=M.track(373+(goalX-373)*eased,s.lane);paint();
   if(t<1)anim=requestAnimationFrame(go);else{
-   running=false;outcome=q.note;
+   running=false;finishTrial(t);outcome=q.note;
    if(q.hit&&!s.active.includes(s.lane)){s.active.push(s.lane);window.AquaSound?.(s.active.length===2?'win':'metal');}
    msg(s.active.length===2?'二つの印が光って、橋が下りた！':say[q.note]);paint();save();
   }
@@ -71,6 +77,6 @@ function switchValve(){if(running)return;s.seal=!s.seal;outcome='';msg(s.seal?'�
 $('relaySeal').onclick=switchValve;
 $('gateValve').onclick=switchValve;
 $('gateValve').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();switchValve()}};
-window.AquaReplay.bind($('relayReset'),()=>{if(anim)cancelAnimationFrame(anim);running=false;drag=null;s=fresh();rear=0;mark=dock();outcome='';msg('後ろの玉を押して、間の空気を見よう。');paint();save();});
+window.AquaReplay.bind($('relayReset'),()=>{if(anim)cancelAnimationFrame(anim);running=false;drag=null;s=fresh();lastTrials={};rear=0;mark=dock();outcome='';msg('後ろの玉を押して、間の空気を見よう。');paint();save();});
 paint();scene.dataset.ready='true';
 })();

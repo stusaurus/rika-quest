@@ -20,3 +20,12 @@ test('front marker stays on closed track, branches only past the junction and ca
  const middle=M.track(600,'second');
  A.ok(middle.y<219&&middle.y>184);
 });
+test('the vent comparison requires the same lane, nearly equal push and a real change in movement',()=>{
+ const a={rear:.50,lane:'first',front:true,seal:false,pulse:false};
+ const b={...a,rear:.52,seal:true,pulse:true};
+ A.ok(M.pairedVent(a,b));A.ok(M.pairedVent(b,a));
+ A.equal(M.pairedVent(a,{...b,rear:.55}),false);
+ A.equal(M.pairedVent(a,{...b,lane:'second'}),false);
+ A.equal(M.pairedVent(a,{...b,front:false}),false);
+ A.equal(M.pairedVent(a,{...b,pulse:false}),false);
+});

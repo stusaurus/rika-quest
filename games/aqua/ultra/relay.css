@@ -73,3 +73,6 @@ html[data-relay-won=true] #bridgeLanterns{opacity:1;}
 #bridgeExit{cursor:pointer;outline:none;}
 #bridgeExit:hover rect,#bridgeExit:focus-visible rect{stroke:#fff0b1;stroke-width:1.7;stroke-dasharray:5 4;}
 @media(prefers-reduced-motion:reduce){.signalCable.live{animation:none;}#bridgeCog,#bridgeLanterns{transition:none;}}
+#relayCompare:not([hidden]){border-top:1px solid #8a6236;margin-top:8px;padding-top:7px;color:#422c1d;font-size:.83rem;line-height:1.5}
+#relayCompare div{display:flex;flex-wrap:wrap;gap:5px 12px}
+#relayCompare span{display:block}

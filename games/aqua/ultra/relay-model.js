@@ -23,5 +23,12 @@
   x=clamp(x,373,700);const q=clamp((x-567)/71,0,1),r=q*q*(3-2*q);
   return {x,y:219+(lane==='second'?-35:20)*r};
  }
- return {compress,cycle,track};
+ function pairedVent(prior,next){
+  return !!prior&&!!next&&prior.front===true&&next.front===true&&
+   typeof prior.seal==='boolean'&&typeof next.seal==='boolean'&&prior.seal!==next.seal&&
+   ['first','second'].includes(prior.lane)&&prior.lane===next.lane&&
+   Number.isFinite(prior.rear)&&Number.isFinite(next.rear)&&Math.abs(prior.rear-next.rear)<=.026&&
+   (prior.seal?prior:next).pulse===true&&(prior.seal?next:prior).pulse===false;
+ }
+ return {compress,cycle,track,pairedVent};
 });
