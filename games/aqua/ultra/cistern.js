@@ -18,9 +18,18 @@ function recordTrial(){
  observed=[...observed,{caught:state.air>trial.air,y:trial.y}].slice(-8);
  trial=null;showComparison();
 }
+function paintDepth(){
+ const g=$('hoseDepthWitness2'),prior=observed.at(-1);
+ const show=!!prior&&tip.linked&&!state.won&&$('hoseComparison').hidden;
+ g.toggleAttribute('hidden',!show);
+ if(show){
+  g.setAttribute('transform',`translate(0 ${prior.y-9})`);
+  g.dataset.matched=String(Math.abs(tip.y-prior.y)<=9);
+ }
+}
 function showComparison(){
  const found=observed.some((a,i)=>observed.slice(i+1).some(b=>a.caught!==b.caught&&Math.abs(a.y-b.y)<=9));
- $('hoseComparison').hidden=!found;
+ $('hoseComparison').hidden=!found;paintDepth();
 }
 const surface=$('surfaceWake2');
 function clearSurface(){
@@ -39,6 +48,7 @@ function film(){
  $('shaft').setAttribute('d',`M209 ${181-handle.travel*96} V202`);
  $('pumpPress').textContent=handle.primed?'ポンプを押す':'ポンプをひく';
  nozzle.setAttribute('transform',`translate(${tip.x} ${tip.y})`);
+ paintDepth();
  const a=tip.linked?322:354,s=`M${a},310 C${a+70},335 ${tip.x-54},${tip.y+54} ${tip.x},${tip.y}`;
  for(const nm of ['hoseBack','hosePath'])$(nm).setAttribute('d',s);
  $('hoseCoupler').setAttribute('transform',`translate(${a} 310)`);

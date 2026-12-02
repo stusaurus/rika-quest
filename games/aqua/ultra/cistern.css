@@ -84,3 +84,7 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 #surfaceWake2:not([hidden]) path{animation:surfaceTrace2 .4s ease-out both}
 @keyframes surfaceTrace2{from{transform:scaleX(.47);opacity:1}to{transform:scaleX(1.15);opacity:.34}}
 @media(prefers-reduced-motion:reduce){#surfaceWake2:not([hidden]) path{animation:none}}
+
+#hoseDepthWitness2[hidden]{display:none!important}
+#hoseDepthWitness2 text{paint-order:stroke;stroke:#245160;stroke-width:3.5px;stroke-linejoin:round}
+#hoseDepthWitness2[data-matched=true] .depthStroke2{stroke:#cbfff2;stroke-opacity:.95}
