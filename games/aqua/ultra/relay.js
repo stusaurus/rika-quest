@@ -28,6 +28,14 @@ function paint(){
  scene.dataset.outcome=outcome;
  const m=M.compress({rear,seal:s.seal,front:s.front}),x=209+rear*116;
  scene.dataset.pocket=String(m.pocket);
+ const memory=lastTrials[s.lane],witness=$('relayForceWitness');
+ const pairable=!s.compared&&!running&&s.front&&memory?.front&&memory.seal!==s.seal&&M.cycle({...memory,seal:true},s.lane).pulse;
+ witness.toggleAttribute('hidden',!pairable);
+ if(pairable){
+  witness.setAttribute('transform',`translate(${209+116*memory.rear} 0)`);
+  witness.dataset.matched=String(Math.abs(memory.rear-rear)<=.026);
+ }
+
  knob.setAttribute('transform',`translate(${x-209} 0)`);knob.setAttribute('aria-valuenow',String(Math.round(rear*100)));
  $('sealedSpace').setAttribute('d',s.front&&s.seal&&!running&&mark.x===373?`M${x+20} 191H355v58H${x+20}Z`:'');
  const gap=355-(x+21);

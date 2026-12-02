@@ -93,3 +93,7 @@ html[data-relay-won=true] #bridgeLanterns{opacity:1;}
 }
 
 #ventWisps[hidden]{display:none!important}
+
+#relayForceWitness[hidden]{display:none!important}
+#relayForceWitness text{paint-order:stroke;stroke:#25332e;stroke-width:3px;stroke-linejoin:round}
+#relayForceWitness[data-matched=true] path{stroke:#ceffe1}

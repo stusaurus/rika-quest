@@ -35,12 +35,20 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   const wind=loc('ventWisps'),pocketLines=loc('pocketLines');
   A.equal(await wind.isVisible(),false,'release does not create backwards air escape');
   const compare=loc('relayCompare');A.equal(await compare.isVisible(),false);
-  await loc('gateValve').tap();await click('relayFront');A.equal(await front.isVisible(),false);await advance(8);await releaseAndSettle();A.match(await note.textContent(),/前の玉がなく/);
+  const priorForce=loc('relayForceWitness');A.equal(await priorForce.isVisible(),false,'does not suggest a second trial with the same vent');
+
+  await loc('gateValve').tap();
+  A.equal(await priorForce.isVisible(),true);
+  A.equal(await priorForce.getAttribute('data-matched'),'false');
+  await shot('relay-prior-stroke');
+  await click('relayFront');A.equal(await front.isVisible(),false);A.equal(await priorForce.isVisible(),false);await advance(8);await releaseAndSettle();A.match(await note.textContent(),/前の玉がなく/);
   await click('relayFront');await drag(.52);A.ok(+await knob.getAttribute('aria-valuenow')>=46);A.notEqual(await loc('sealedSpace').getAttribute('d'),init);A.equal(await loc('pocketTag').isVisible(),true);
   A.notEqual(await pocketLines.getAttribute('d'),'','sealed marks compress into the actual inter-marker pocket');
+  A.equal(await priorForce.getAttribute('data-matched'),'true');
+
   A.equal(await wind.isVisible(),false,'a sealed chamber cannot show escaping air');
   await shot('relay-compression');
-  await releaseAndSettle();A.equal(await compare.isVisible(),true);await shot('relay-vent-comparison');A.match(await loc('nearSeal').getAttribute('class'),/lit/);A.equal(await loc('relayWon').isVisible(),false);
+  await releaseAndSettle();A.equal(await compare.isVisible(),true);A.equal(await priorForce.isVisible(),false);await shot('relay-vent-comparison');A.match(await loc('nearSeal').getAttribute('class'),/lit/);A.equal(await loc('relayWon').isVisible(),false);
   A.match(await loc('nearCable').getAttribute('class'),/live/);A.doesNotMatch(await loc('farCable').getAttribute('class'),/live/);
   await click('second');await advance(3);await releaseAndSettle();A.match(await note.textContent(),/届かなかった/);
   A.equal(await scene.getAttribute('data-outcome'),'short');
