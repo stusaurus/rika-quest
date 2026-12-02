@@ -5,7 +5,9 @@ let s=M.fresh(),vent='sealed',open=false,aligned=false,job=0,sideFlow=false,note
 try{const a=JSON.parse(localStorage.getItem(SAVE));if(a&&M.valid(a.s)&&Object.hasOwn(M.vents,a.vent)&&typeof a.aligned==='boolean'){s=a.s;vent=a.vent;aligned=a.aligned;noted=new Set(a.notes??[]);}}catch{}
 function save(){try{localStorage.setItem(SAVE,JSON.stringify({s,vent,aligned,notes:[...noted]}));}catch{}}
 const msg=t=>$('note5').textContent=t;
+const running=()=>!!s.water&&open&&(s.phase==='stream'||s.phase==='spill')&&M.vents[vent]!==null&&M.vents[vent]>s.water;
 function draw(){
+ window.AquaWaterFlow?.(running());
  const y=343-8.45*s.water;
  $('tankWater5').setAttribute('d',s.water?`M142 ${y}q40 -6 75 0t75 0 75 0 73 0V347H142Z`:'');
  const z=405-s.channel*2.1;
@@ -52,7 +54,8 @@ function step(){
  if(s.phase==='spill')observe('spill','水は流れたけれど、水路を外れてしまった。');
  if(s.priorSlow&&!before.priorSlow)observe('slow','同じ口から水が出たり、空気が入ったりして、流れがとぎれた。');
  if(s.phase==='bubble'&&before.phase!=='bubble')window.AquaSound?.('glug');
- if(s.upperObserved&&!before.upperObserved){window.AquaSound?.('water');window.AquaCompanion?.('inspect');observe('upper','上の口から空気が入り、下の出口の流れが続いた。');}
+ if((s.phase==='stream'||s.phase==='spill')&&!running()&&!s.won)window.AquaSound?.('drop');
+ if(s.upperObserved&&!before.upperObserved){window.AquaCompanion?.('inspect');observe('upper','上の口から空気が入り、下の出口の流れが続いた。');}
  if(s.won&&!before.won){window.AquaSound?.('win');window.AquaCompanion?.('delight',true);msg('流れがつづいて、水路に必要な水がとどいた！');}
  if(!s.water){if(!s.won)msg('水そうが空になった。水を入れ直して、ちがうやり方を試そう。');open=false;clearInterval(job);job=0;}
  draw();save();

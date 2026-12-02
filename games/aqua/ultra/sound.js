@@ -5,6 +5,7 @@ const key='rika-quest.aqua.ultra.audio.v1',legacy='rika-quest.aqua.ultra1.v1.aud
 const search=new URLSearchParams(location.search),incoming=search.get('sfx');
 const scenes=/^(?:index|cistern|shaft|relay|reservoir|mix|restore)\.html$/;
 let on=false,chosen=false,ctx,mix,flight=null,voices=0,last=new Map();
+let flowWanted=false,flowSource=null,flowBuffer=null;
 try{
  const v=localStorage.getItem(key)??localStorage.getItem(legacy);
  if(v==='on'||v==='off'){on=v==='on';chosen=true;}
@@ -39,10 +40,10 @@ function unlock(){
  }catch{return null;}
 }
 window.AquaSound=function(name){
- const list=cues[name];if(!on||!list||!ctx||!mix||voices>10)return;
+ const list=cues[name];if(!on||document.hidden||!list||!ctx||!mix||voices>10)return;
  const t=performance.now();if(t-(last.get(name)??-999)<115)return;
  const render=()=>{
-  if(!on||ctx.state!=='running'||voices>10)return;
+  if(!on||document.hidden||ctx.state!=='running'||voices>10)return;
   last.set(name,t);
   try{
    for(const [hz,wait,duration,type] of list){
@@ -57,10 +58,39 @@ window.AquaSound=function(name){
  };
  if(flight)flight.then(render);else render();
 };
+// This optional loop is local, finite in CPU and only alive during connected flow.
+function updateWaterFlow(){
+ if(!on||!flowWanted||document.hidden){
+  if(flowSource){const old=flowSource;flowSource=null;try{old.stop();old.disconnect();}catch{}}
+  return;
+ }
+ if(!ctx||!mix||flowSource)return;
+ if(flight){flight.then(updateWaterFlow);return;}
+ if(ctx.state!=='running')return;
+ try{
+  if(!flowBuffer){
+   const n=ctx.sampleRate*2;flowBuffer=ctx.createBuffer(1,n,ctx.sampleRate);
+   const a=flowBuffer.getChannelData(0);let seed=33869,low=0,high=0;
+   for(let i=0;i<n;i++){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    const q=seed/2147483648-1;
+    low+=.025*(q-low);high+=.29*(q-high);
+    const env=Math.min(1,i/450,(n-i-1)/450);
+    a[i]=env*(high-low)*(.135+.027*Math.sin(Math.PI*3*i/n)**2);
+   }
+  }
+  const source=ctx.createBufferSource();source.buffer=flowBuffer;source.loop=true;
+  source.connect(mix);source.start();flowSource=source;
+ }catch{}
+}
+window.AquaWaterFlow=want=>{flowWanted=!!want;updateWaterFlow();};
+document.addEventListener('visibilitychange',updateWaterFlow);
+window.addEventListener('pagehide',()=>{flowWanted=false;updateWaterFlow();});
 button.addEventListener('click',()=>{
  on=!on;chosen=true;show();try{localStorage.setItem(key,on?'on':'off')}catch{}
  if(on){unlock();if(mix)mix.gain.value=.17;window.AquaSound('item');}
  else if(mix){mix.gain.value=0;last.clear();}
+ updateWaterFlow();
 });
 for(const e of ['pointerdown','keydown'])document.addEventListener(e,unlock,{capture:true,passive:true});
 document.addEventListener('click',e=>{
