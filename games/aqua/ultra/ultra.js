@@ -813,11 +813,14 @@ for(const [id,kind] of [['trialTurn','turn'],['trialDepth','depth']]){
  });
 }
 const currentGesture=()=>({start:r,priorMove:movedCup,seen:new Set(),wet:false,clue:svg.dataset.escapeMedium,turnBaseline,turnJustObserved,pairJustObserved,previousVent:firstVent,firstVent:null});
-cup.onpointerdown=e=>{if(e.button!==0||drag||hoseDrag||tide)return;e.preventDefault();const p=px(e);drag={id:e.pointerId,dx:p.x-r.x,dy:p.y-r.y,last:p,...currentGesture()};cup.setPointerCapture(e.pointerId);lab(false)};
+cup.onpointerdown=e=>{if(e.button!==0||drag||hoseDrag||tide)return;e.preventDefault();const p=px(e);drag={id:e.pointerId,dx:p.x-r.x,dy:p.y-r.y,last:p,sampleTime:e.timeStamp,lean:0,...currentGesture()};cup.setPointerCapture(e.pointerId);lab(false)};
 function sampleCup(e,release=false){
  const p=px(e);
  if(release&&Math.hypot(p.x-drag.last.x,p.y-drag.last.y)<.4)return;
- drag.last=p;move(p.x-drag.dx,p.y-drag.dy);
+ const dx=p.x-drag.last.x,dy=p.y-drag.last.y;
+ drag.lean=M.dragLean(dx,dy,e.timeStamp-drag.sampleTime,drag.lean);
+ drag.last=p;drag.sampleTime=e.timeStamp;
+ move(p.x-drag.dx,p.y-drag.dy,Math.max(-84,Math.min(84,drag.start.a+drag.lean)));
 }
 cup.onpointermove=e=>{if(e.pointerId===drag?.id&&!drag.spin)sampleCup(e);};
 tilt.onpointerdown=e=>{
@@ -837,6 +840,7 @@ for(const control of [cup,tilt])for(const name of ['pointerup','pointercancel','
  const a=drag;
  if(name==='pointerup'&&!a.spin){
   sampleCup(e,true);
+  if(Math.abs(a.lean)>.01&&!st.won)move(r.x,r.y,a.start.a);
   if(Math.hypot(r.x-a.start.x,r.y-a.start.y)>.45&&!fed&&!st.won){
    const seat=M.gaugeDepth(r,M.comparisonDepth(st));
    if(seat!==null&&Math.abs(seat-r.y)>.03){move(r.x,seat);cue('contact');}

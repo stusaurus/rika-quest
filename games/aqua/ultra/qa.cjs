@@ -283,3 +283,16 @@ test('the brass gauge only seats a nearby upright cup in the observation bay',()
  A.equal(M.gaugeDepth(r,Number.NaN),null);
  A.equal(M.gaugeDepth(r,null),null);
 });
+test('a brisk sideways cup drag can vent underwater without making careful lowering unstable',()=>{
+ A.equal(M.dragLean(2,30,16),0);
+ A.equal(M.dragLean(10,0,16),0);
+ A.equal(M.dragLean(52,0,100),0);
+ A.ok(M.dragLean(-56,0,16)<-60);
+ const r=M.sim({...M.fresh(),x:300,y:301},'plug');
+ A.equal(r.wet,false);
+ const q=M.traverse(r,{x:356,y:301,a:M.dragLean(56,0,16)},'plug');
+ A.ok(q.wet);
+ A.equal(q.escapeSample?.port,'rim');
+ A.equal(q.escapeSample?.medium,'water');
+ A.equal(M.traverse(q,{...q,a:0},'plug').wet,true);
+});

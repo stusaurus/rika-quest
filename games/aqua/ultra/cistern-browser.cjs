@@ -28,9 +28,13 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    await d.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await d.detach();
   }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps});await p.mouse.up();}
  }
- await drag([433,285],[600,365]);
+ await drag([433,285],[710,365]);
+ await stroke();await p.waitForFunction(()=>!document.querySelector('#effects2').childElementCount);await airIs(0);
+ const comparison=p.locator('#hoseComparison');
+ A.equal(await comparison.isVisible(),false);
+ await drag([710,365],[600,365]);
  await drag([209,177],[209,81]); await drag([209,81],[209,177]);
- await airIs(8);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'0');A.equal(await p.locator('#passed').isVisible(),false);
+ await airIs(8);await comparison.waitFor();A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'0');A.equal(await p.locator('#passed').isVisible(),false);
  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-half.png'),animations:'disabled'});}
  await stroke();await airIs(16);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'35');A.equal(await p.locator('#floatPulley').getAttribute('transform'),'rotate(143.5 610 198)');A.equal(await p.locator('#passed').isVisible(),true);A.match(await p.locator('#clue').textContent(),/縄/);
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -39,8 +43,8 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  await p.waitForFunction(()=>Number(getComputedStyle(document.getElementById('restoredCanal')).opacity)>.95);
  if(width===834)await entry.click();else await p.locator('#nextShaft').click();await p.waitForFunction(()=>document.querySelector('#shaft')?.dataset.ready==='true');
  A.match(p.url(),/shaft[.]html$/);await p.locator('.brand').click();await airIs(16);
- await p.reload();await airIs(16);A.equal(await h.getAttribute('aria-pressed'),'true');
- await p.locator('#stageReset').click();await p.locator('#aquaReplayYes').click();await airIs(0);A.equal(await h.getAttribute('aria-pressed'),'false');
+ await p.reload();await airIs(16);A.equal(await comparison.isVisible(),true);A.equal(await h.getAttribute('aria-pressed'),'true');
+ await p.locator('#stageReset').click();await p.locator('#aquaReplayYes').click();await airIs(0);A.equal(await comparison.isVisible(),false);A.equal(await h.getAttribute('aria-pressed'),'false');
  A.deepEqual(errors,[]);console.log(engine,width,'cistern offline hose/piston drag, detached and missed, caught bubbles, gate, save/reset');await p.close();
  }}finally{await b.close();}
 })().catch(e=>{console.error(e);process.exit(1)});

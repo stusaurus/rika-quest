@@ -2,15 +2,26 @@
 'use strict';
 const M=window.AquaCistern,$=x=>document.getElementById(x),NS='http://www.w3.org/2000/svg',KEY='rika-quest.aqua.ultra2.v1';
 const stage=$('stageScene'),nozzle=$('hoseTip'),piston=$('pumpHandle');
-let state=M.initial(), handle={...M.HANDLE}, tip={x:433,y:285,linked:false},raf=0,last=0,drag=null;
+let state=M.initial(), handle={...M.HANDLE}, tip={x:433,y:285,linked:false},raf=0,last=0,drag=null,trial=null,observed=[];
 try{
  const v=JSON.parse(localStorage.getItem(KEY));
  if(v?.t&&Number.isFinite(v.t.x+v.t.y)&&typeof v.t.linked==='boolean'&&M.validLedger(v.s)) {
-  tip=v.t;state={...v.s,bubbles:[],vented:v.s.vented+v.s.bubbles.reduce((n,p)=>n+p.units,0)};
+  tip=v.t;
+  if(Array.isArray(v.observed))observed=v.observed.filter(o=>o&&Number.isFinite(o.y)&&typeof o.caught==='boolean').slice(-8);
+  state={...v.s,bubbles:[],vented:v.s.vented+v.s.bubbles.reduce((n,p)=>n+p.units,0)};
  }
 }catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({s:state,t:tip}));}catch{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({s:state,t:tip,observed}));}catch{}};
 const msg=t=>$('clue').textContent=t;
+function recordTrial(){
+ if(!trial)return;
+ observed=[...observed,{caught:state.air>trial.air,y:trial.y}].slice(-8);
+ trial=null;showComparison();
+}
+function showComparison(){
+ const found=observed.some((a,i)=>observed.slice(i+1).some(b=>a.caught!==b.caught&&Math.abs(a.y-b.y)<=9));
+ $('hoseComparison').hidden=!found;
+}
 function film(){
  $('piston').setAttribute('transform',`translate(0 ${177-handle.travel*96})`);
  $('shaft').setAttribute('d',`M209 ${181-handle.travel*96} V202`);
@@ -45,7 +56,7 @@ function advance(time){
  const old=state;state=M.tick(state,(time-last)/1000);last=time;
  if(state.air!==old.air){window.AquaSound?.(state.won?'win':'water');msg(state.won?'コップが浮いて、つないだ縄が水門を引いた！':'空気がコップに入ると、中の水面が下がった。');}
  else if(old.bubbles.length&&!state.bubbles.length&&state.air===0)msg('あわは水面まで上がった。コップの中はどうかな？');
- film();if(state.bubbles.length)raf=requestAnimationFrame(advance);else{raf=0;save();}
+ film();if(state.bubbles.length)raf=requestAnimationFrame(advance);else{raf=0;recordTrial();save();}
 }
 function pump(v,end){
  const a=M.handle(handle,v,end);handle=a.state;
@@ -54,7 +65,13 @@ function pump(v,end){
   state=M.pump(state,{...tip,x:tip.x+13,y:tip.y-9});
   if(!tip.linked)msg('空気はポンプの口から出た。ホースはつながっているかな？');
   else if(!state.bubbles.length)msg('ホースの先から空気が出た。でも、水そうにあわは見えない。');
-  else{msg('あわがどこへ行くか見てみよう。');if(!raf){last=performance.now();raf=requestAnimationFrame(advance);}}
+  else{
+   msg('あわがどこへ行くか見てみよう。');
+   if(!raf){
+    if(state.air<=M.RISE_START)trial={air:state.air,y:tip.y};
+    last=performance.now();raf=requestAnimationFrame(advance);
+   }else trial=null; // overlapping strokes are not a controlled comparison
+  }
   save();
  }
  film();
@@ -84,6 +101,6 @@ function step(n){const a=arrows[n];if(a){move(tip.x+a[0],tip.y+a[1]);save();}}
 nozzle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();step(e.key.slice(5).toLowerCase());}};
 for(const b of document.querySelectorAll('[data-move]'))b.onclick=()=>step(b.dataset.move);
 window.AquaReplay.bind($('stageReset'),()=>{if(raf)cancelAnimationFrame(raf);
- raf=0;state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();});
-film();
+ raf=0;trial=null;observed=[];showComparison();state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();});
+film();showComparison();
 })();
