@@ -13,6 +13,7 @@ function draw(){
  $('basinMeter5').style.width=s.channel/M.MAX*100+'%';
  $('basin5').textContent=s.channel===0?'まだ流れていない':s.channel<M.ENOUGH?'水がたまってきた':'水がとどいた';
  $('basin5').dataset.channel=String(s.channel);
+ $('flowCompare5').hidden=!(s.priorSlow&&s.upperObserved);
  $('reservoir').dataset.phase=s.phase;
  $('reservoir').dataset.outlet=String(open);
  $('reservoir').dataset.water=String(s.water);

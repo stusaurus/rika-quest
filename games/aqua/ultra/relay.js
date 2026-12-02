@@ -45,10 +45,10 @@ function move(n){if(running||s.active.length===2)return;rear=clamp(n);mark=dock(
  paint();}
 function release(){
  if(running||s.active.length===2)return;
- const t={rear,front:s.front,seal:s.seal,lane:s.lane};
- const q=M.cycle(t,t.lane);t.pulse=q.pulse;rear=0;mark=dock();outcome='';
+ const trial={rear,front:s.front,seal:s.seal,lane:s.lane};
+ const q=M.cycle(trial,trial.lane);trial.pulse=q.pulse;rear=0;mark=dock();outcome='';
  const say={noFront:'前の玉がなく、間に空気をとじこめられなかった。',leak:'開いた口から空気が出て、前の玉は動かなかった。',small:'押し方が弱く、前の玉はほとんど動かなかった。',short:'前の玉は動いたけれど、印まで届かなかった。',over:'印より先まで動いた。今度は少し弱く押してみよう。',hit:'ちぢんだ空気がもどり、前の玉が印を動かした。'};
- if(!q.pulse){finishTrial(t);outcome=q.note;msg(say[q.note]);paint();save();return;}
+ if(!q.pulse){finishTrial(trial);outcome=q.note;msg(say[q.note]);paint();save();return;}
  window.AquaSound?.('relay');running=true;paint();const t0=performance.now();
  // Normalized travel is only rendered inside the glass guide.
  const goalX=q.hit?(s.lane==='first'?524:650):373+344*q.transfer;
@@ -58,7 +58,7 @@ function release(){
   const eased=1-(1-t)**2;
   mark=M.track(373+(goalX-373)*eased,s.lane);paint();
   if(t<1)anim=requestAnimationFrame(go);else{
-   running=false;finishTrial(t);outcome=q.note;
+   running=false;finishTrial(trial);outcome=q.note;
    if(q.hit&&!s.active.includes(s.lane)){s.active.push(s.lane);window.AquaSound?.(s.active.length===2?'win':'metal');}
    msg(s.active.length===2?'二つの印が光って、橋が下りた！':say[q.note]);paint();save();
   }

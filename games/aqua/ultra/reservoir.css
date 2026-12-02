@@ -81,3 +81,6 @@ html[data-reservoir-linked=true] #chuteTrack5{transform:none}
 .sceneTools button{min-inline-size:53px;min-block-size:44px;padding:4px 6px;font-size:.745rem}
 .sceneTools button[aria-pressed=true]{border-color:#e3c98a;color:#ffe4a2}
 @media(max-width:420px){.sceneTools{gap:4px}.sceneTools .chapter{font-size:.69rem;padding-inline:6px}.brand small{display:none}}
+
+#flowCompare5:not([hidden]){border-top:1px solid #8a6236;margin-top:8px;padding-top:6px;color:#422c1d;font-size:.83rem;line-height:1.5}
+#flowCompare5 ul{margin:3px 0 0;padding-left:1.1em}
