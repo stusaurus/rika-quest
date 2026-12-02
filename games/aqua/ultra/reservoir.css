@@ -97,3 +97,16 @@ html[data-reservoir-linked=true] #chuteTrack5{transform:none}
 .airHead5{stroke-width:3.5}
 @keyframes airTravel5{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.airLane5{animation:none}}
+
+/* Separate the bronze countdown from the cyan receiving-level line. */
+.windowPlate5{fill:#25383a;stroke:#c1a271;stroke-width:2.4}
+.windowRim5{fill:#152f35;stroke:#d9b880;stroke-width:2}
+.windowTicks5{fill:none;stroke:#f7db9b;stroke-width:2.2;stroke-linecap:round}
+.windowDigits5,.windowLabel5{fill:#fff0c6;font-weight:700;dominant-baseline:middle}
+.windowLabel5{font-size:14px}.windowDigits5{font-size:25px}
+#windowDial5[data-window=open] .windowPlate5{stroke:#f6d17b;fill:#465041}
+#windowDial5[data-window=spent] .windowPlate5{stroke:#d1936a}
+#windowDial5[data-window=met] .windowPlate5{stroke:#95ddcd}
+.targetLine5{stroke:#d3fff2;stroke-width:3.3;stroke-dasharray:9 6}
+.targetMarker5{fill:#d3fff2;stroke:#254649;stroke-width:1.5}
+#windowStatus5{width:100%;margin:0;font-weight:700;color:#f7ddb0;font-size:.86rem}

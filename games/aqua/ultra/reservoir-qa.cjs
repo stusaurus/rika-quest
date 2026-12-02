@@ -11,10 +11,38 @@ test('dry upper vent gives steady flow and wet lower opening spills before it be
  A.equal(run(M.fresh(),3,{vent:'high',open:true}).channel,9);
  const x=run(M.fresh(),3,{vent:'low',open:true});A.ok(x.spill>=6);A.equal(x.upperObserved,false);
 });
-test('a valid repair uses observation plus sufficient water through the connected route',()=>{
- const s=run(M.fresh(),3,{vent:'sealed',open:true});
- const good=run(s,12,{vent:'high',open:true,aligned:true});
- A.equal(good.channel,24);A.equal(good.won,true);
- const poor=run(s,12,{vent:'high',open:true,aligned:false});A.equal(poor.won,false);A.ok(poor.spill>20);
- const guessed=run(M.fresh(),12,{vent:'high',open:true,aligned:true});A.equal(guessed.won,false);
+test('the gate opens at the actual right-hand level, even on a prepared first attempt',()=>{
+ const observed=run(M.fresh(),3,{vent:'sealed',open:true,aligned:true});
+ const good=run(observed,12,{vent:'high',open:true,aligned:true});
+ A.equal(good.channel,22);A.equal(good.water,2);A.equal(good.won,true);
+ A.equal(good.priorSlow,true);A.equal(good.upperObserved,true);
+ const ready=run(M.fresh(),7,{vent:'high',open:true,aligned:true});
+ A.equal(ready.channel,21);A.equal(ready.won,true);A.equal(ready.priorSlow,false);
+ const wrong=run(M.fresh(),12,{vent:'high',open:true,aligned:false});
+ A.equal(wrong.won,false);A.equal(wrong.channel,0);A.equal(wrong.spill,24);
+});
+test('sealed or low-only combinations cannot fill the basin, even with pauses or reconnecting the chute',()=>{
+ const start=M.fresh(),todo=[start],seen=new Set();let best=0;
+ while(todo.length){
+  const s=todo.pop();
+  if(s.expired||!s.water)continue;
+  const key=[s.water,s.channel,s.spill,s.cycle%5,s.remaining].join();
+  if(seen.has(key))continue;seen.add(key);
+  for(const vent of ['sealed','low'])for(const aligned of [false,true])for(const open of [false,true]){
+   const x=M.tick(s,{vent,open,aligned});A.equal(M.valid(x),true);
+   A.equal(x.won,false);best=Math.max(best,x.channel);
+   if(open||vent==='low'&&s.water>M.vents.low)todo.push(x);
+  }
+ }
+ A.ok(seen.size>500);A.ok(best<M.ENOUGH);
+});
+test('closing pauses but never refills the window; time-out freezes the attempt',()=>{
+ const route={vent:'sealed',open:true,aligned:true};
+ const started=run(M.fresh(),3,route);
+ const held=run(started,15,{...route,open:false});
+ A.equal(held.remaining,M.WINDOW-3);
+ const expired=run(held,M.WINDOW-3,route);
+ A.equal(expired.expired,true);A.equal(expired.remaining,0);A.ok(expired.channel>0&&expired.channel<M.ENOUGH);
+ A.equal(M.tick(expired,{vent:'high',open:true,aligned:true}),expired);
+ A.equal(M.fresh().remaining,M.WINDOW);
 });

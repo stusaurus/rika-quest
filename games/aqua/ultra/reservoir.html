@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>水が流れない貯水そう｜AQUA QUEST ULTRA</title><link rel="stylesheet" href="reservoir.css"><link rel="stylesheet" href="companion.css"><script src="sound.js" defer></script><script src="replay-dialog.js" defer></script><script src="companion.js" defer></script><script src="reservoir-model.js" defer></script><script src="reservoir.js" defer></script><link rel="stylesheet" href="polish.css"></head><body><main>
 <header><a class="brand" href="relay.html" aria-label="第4の神殿へ戻る"><b aria-hidden="true">◇</b><span>AQUA QUEST<small>アクアクエスト　失われた水の文明</small></span></a><div class="sceneTools"><button id="sceneSound" type="button" aria-label="効果音をつける" aria-pressed="false">音：切</button><span class="chapter">第5の神殿</span></div></header>
-<section class="mission"><div><p class="kicker">深い貯水殿</p><h1>水が流れない貯水そう</h1><p>となりの水路まで、水を届けよう。水が出る口と、空気が入る道を見くらべよう。</p></div><span class="seal">Ⅴ</span></section>
+<section class="mission"><div><p class="kicker">深い貯水殿</p><h1>水が流れない貯水そう</h1><p>出口が閉じる前に、右の水そうの目印まで水を届けよう。</p></div><span class="seal">Ⅴ</span></section>
 <section class="visual" aria-label="出口と空気の口がある水そう"><svg id="reservoir" width="880" height="450" viewBox="0 0 880 450" role="group" aria-label="貯水そう、水路と空気の口">
 <defs>
  <linearGradient id="pool5" x2="0" y2="1"><stop stop-color="#65d4cd" stop-opacity=".78"/><stop offset="1" stop-color="#185c84" stop-opacity=".83"/></linearGradient>
@@ -28,6 +28,14 @@
 <path d="M440 336h90q8 0 8 7v5" fill="none" stroke="#4c3b2b" stroke-width="22"/>
 <path d="M440 336h90q8 0 8 7v5" fill="none" stroke="url(#bronze5)" stroke-width="14"/>
 <path d="M447 331h81q10 0 12 7" fill="none" stroke="#d4c88e" stroke-opacity=".65" stroke-width="2"/>
+<g id="windowDial5" aria-hidden="true" pointer-events="none" data-window="ready">
+ <rect x="555" y="102" width="154" height="74" rx="12" class="windowPlate5"/>
+ <circle cx="602" cy="137" r="17" class="windowRim5"/>
+ <path d="M602 123v4m14 10h-4m-10 14v-4m-14-10h4" class="windowTicks5"/>
+ <path d="M602 137v-10" id="windowHand5" class="windowTicks5"/>
+ <text x="640" y="127" class="windowLabel5">出口の時計</text>
+ <text id="windowDigits5" x="640" y="153" class="windowDigits5">5 秒</text>
+</g>
 <g id="valve5" role="button" tabindex="0" aria-label="出口のハンドル"><circle cx="482" cy="336" r="21" fill="#69453f" stroke="#eac68c" stroke-width="3"/><path id="wheel5" d="M469 336h26m-13-13v26" stroke="#f4cd85" stroke-width="4" stroke-linecap="round"/><circle cx="482" cy="336" r="54" class="largeTap" fill="transparent" pointer-events="all"/></g>
 <g id="chute5" role="button" tabindex="0" aria-label="水路をつなぐ" aria-pressed="false">
  <path d="M525 362v32h30v-32" fill="#765e47" stroke="#42392d" stroke-width="4"/><circle cx="539" cy="371" r="7" fill="#c6a06c" stroke="#614b36" stroke-width="3"/>
@@ -53,6 +61,10 @@
 </g>
 <path d="M650 339h159l-13 70H662Z" fill="#18343d" stroke="#af9d70" stroke-width="5" pointer-events="none"/>
 <path id="poolWater5" clip-path="url(#basinClip5)" d="" fill="url(#pool5)" stroke="#a1dad8" stroke-width="3" pointer-events="none"/>
+<g class="targetCue5" aria-hidden="true" pointer-events="none">
+ <path d="M657 363H802" class="targetLine5"/>
+ <path d="M809 363l10-7v14Z" class="targetMarker5"/>
+</g>
 <a id="gateExit5" href="mix.html" aria-label="古代の調合室へ進む" tabindex="-1" hidden>
  <rect x="673" y="215" width="110" height="121" rx="14" fill="transparent" pointer-events="all"/>
  <circle cx="728" cy="275" r="21" fill="#3b4438" stroke="#fbe2a1" stroke-width="3" pointer-events="none"/>
@@ -76,6 +88,7 @@
 <path id="lowInlet5" class="airTrace5" d="M375 278q-25-4-52 14m8-11-8 11 13-2" fill="none" hidden/>
 </svg><figure class="reservoirActor companion" data-companion="idle"><img src="assets/tyranon-idle.webp" alt=""><span class="pose" aria-hidden="true"></span></figure></section>
 <div class="controls reservoirControls">
+ <p id="windowStatus5">出口を開けるまで時計は動かない</p>
  <p id="reservoirCue">画面の栓、出口のハンドル、水路のつぎ手に触れて試そう。</p>
  <button id="refill">水を入れ直す</button><button id="reservoirReset">やり直す</button>
  <details id="reservoirAssist"><summary id="reservoirAssistToggle">ボタンで操作する</summary><div class="reservoirFallback">
@@ -86,5 +99,5 @@
 <section class="discover"><article><h2>水路にとどいた水</h2><div class="meter" aria-hidden="true"><i id="basinMeter5"></i></div><p id="basin5">まだ流れていない</p></article>
 <article><h2>はっけんノート</h2><p id="note5" aria-live="polite">まず出口を開けて、流れ方を見よう。</p>
  <div id="flowCompare5" hidden><b>空気が入る場所で、流れ方が変わった</b><ul><li>上の口を閉じる：下の出口で、流れがとぎれた。</li><li>上の口を開ける：下の出口から、流れが続いた。</li></ul></div></article></section>
-<section class="arrival" id="reservoirWon" hidden><h2>水路に水が届いた！</h2><p>空気の入り口と水の出口を分けたら、流れがつづいた。</p><a href="mix.html" class="primaryLink" id="nextFromReservoir">古代の調合室へ進む</a> <a href="relay.html">空の連らく橋にもどる</a></section>
+<section class="arrival" id="reservoirWon" hidden><h2>右の目印まで水が届いた！</h2><p>空気の入り口と水の出口を分けたら、流れがつづいた。</p><a href="mix.html" class="primaryLink" id="nextFromReservoir">古代の調合室へ進む</a> <a href="relay.html">空の連らく橋にもどる</a></section>
 </main></body></html>
