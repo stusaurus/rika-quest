@@ -200,3 +200,10 @@ html[data-reservoir-won=true] .targetLine5{stroke:#fff2a1;stroke-dasharray:none}
  #reservoirAssistToggle{padding:9px 2px;font-size:.73rem}
  main>.discover,main>.arrival,main>.thresholdBench5,main>.tip{grid-column:1/-1;min-width:0;margin-top:4px}
 }
+
+/* The sight glass distinguishes inward air from outward water without color alone. */
+#outletLens5[hidden],#lensAir5[hidden],#lensWater5[hidden]{display:none!important}
+.lensTitle5,.lensReading5{font:700 13px system-ui,sans-serif;fill:#fce5b8}
+.lensReading5{font-size:15px}
+#outletLens5[data-reading=water] .lensReading5{fill:#dcfff2}
+#outletLens5[data-steady=false] #lensWaterBody5{opacity:.64}

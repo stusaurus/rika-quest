@@ -129,6 +129,18 @@ function draw(){
  $('outletIntake5').toggleAttribute('hidden',!atOutlet);
  $('upperIntake5').toggleAttribute('hidden',!atTop);
  $('reservoir').dataset.airSource=atOutlet?'outlet':atTop?'upper':vent==='low'&&running()?'lower':'none';
+ const carriesWater=s.water>0&&open&&['stream','spill'].includes(s.phase);
+ const mode=atOutlet?'air':carriesWater?'water':'waiting';
+ const lens=$('outletLens5');
+ lens.toggleAttribute('hidden',!open||!s.water);
+ lens.dataset.reading=mode;
+ lens.dataset.steady=String(carriesWater&&running());
+ $('lensAir5').toggleAttribute('hidden',mode!=='air');
+ $('lensWater5').toggleAttribute('hidden',mode!=='water');
+ const reading=mode==='air'?'空気が入る':mode==='water'?'水が出る':'動きなし';
+ $('lensReading5').textContent=reading;
+ lens.setAttribute('aria-label','出口の中。'+reading+'。');
+
  $('inlet5').toggleAttribute('hidden',!s.water||!open||vent!=='high'||s.phase==='idle');
  $('lowInlet5').toggleAttribute('hidden',!s.water||!open||vent!=='low'||s.water>=M.vents.low||!['stream','spill'].includes(s.phase));
  let f='';

@@ -11,6 +11,13 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await e('reservoir').getAttribute('data-ready'),'true');A.equal(await e('thresholdBench5').isVisible(),false);
   const bars=()=>e('outletPattern5').locator('i').evaluateAll(a=>a.map(x=>x.dataset.drop));
   A.equal(await e('outletRecord5').isVisible(),false);
+  A.equal(await e('outletLens5').isVisible(),false);
+  const lens=e('outletLens5');
+  const glass=()=>lens.evaluate(q=>({
+   mode:q.dataset.reading,steady:q.dataset.steady,closed:q.hasAttribute('hidden'),
+   air:!q.querySelector('#lensAir5').hasAttribute('hidden'),water:!q.querySelector('#lensWater5').hasAttribute('hidden'),
+   pointer:getComputedStyle(q).pointerEvents
+  }));
   A.equal(await e('outletPattern5').locator('i').count(),12);
   for(const id of ['ventLow5','ventHigh5','valve5','chute5']){
    const tapBox=await e(id).locator('.largeTap').boundingBox();
@@ -52,7 +59,11 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await tap('reservoirReset');await p.locator('#aquaReplayYes').click();
   A.equal(await e('missedPool5').isVisible(),false);
   await tap('refill');await tap('chute5');A.equal(await e('chute5').getAttribute('aria-pressed'),'true');await tap('valve5');
+  await test(()=>document.querySelector('#outletLens5').dataset.reading==='water');
+  A.deepEqual(await glass(),{mode:'water',steady:'false',closed:false,air:false,water:true,pointer:'none'});
   await test(()=>document.querySelector('#reservoir').dataset.phase==='bubble');
+  A.deepEqual(await glass(),{mode:'air',steady:'false',closed:false,air:true,water:false,pointer:'none'});
+  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'reservoir-nozzle-air-'+width+'.png'),animations:'disabled'});
   A.equal(await e('basin5').getAttribute('data-channel'),'1');A.equal(await e('bubbles5').isVisible(),true);A.equal(await e('inlet5').isVisible(),false);A.match(await e('note5').textContent(),/とぎれた/);A.equal(await e('flowCompare5').isVisible(),false);
   A.equal(await e('outletIntake5').isVisible(),true);
   A.equal(await e('upperIntake5').isVisible(),false);
@@ -60,6 +71,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.match(await e('reservoirCue').textContent(),/もう一度.*時計が止まる/);
   await tap('valve5');
   A.equal(await e('windowDial5').getAttribute('data-window'),'paused');
+  A.equal(await lens.isVisible(),false);
   A.match(await e('windowStatus5').textContent(),/一時停止中/);
   const held=await e('reservoir').getAttribute('data-remaining');
   await tap('ventHigh5');
@@ -68,6 +80,8 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await e('reservoir').getAttribute('data-air-source'),'upper');
   A.equal(await e('outletIntake5').isVisible(),false);
   A.equal(await e('upperIntake5').isVisible(),true);
+  A.deepEqual(await glass(),{mode:'water',steady:'true',closed:false,air:false,water:true,pointer:'none'});
+  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'reservoir-nozzle-steady-'+width+'.png'),animations:'disabled'});
   const witness=await p.evaluate(()=>({
    channel:+document.getElementById('basin5').dataset.channel,
    y:parseFloat(document.getElementById('sluiceFloat5').style.getPropertyValue('--float-5'))
@@ -77,7 +91,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await e('sluiceSignal5').evaluate(n=>getComputedStyle(n).opacity),'0');
   await test(()=>getComputedStyle(document.querySelector('#ventHigh5 .pulledPlug5')).transform!=='none');
   A.equal(await e('inlet5').isVisible(),true);A.match(await e('flowBody5').getAttribute('d'),/^M538 /);A.equal(await e('sideFlow5').getAttribute('d'),'');await shot('reservoir-separate-paths');
-  await e('reservoirWon').waitFor();A.equal(await e('reservoir').getAttribute('data-air-source'),'none');A.equal(await p.locator('.companion').getAttribute('data-companion'),'delight');A.ok(+await e('basin5').getAttribute('data-channel')>=20);
+  await e('reservoirWon').waitFor();A.equal(await lens.isVisible(),false);A.equal(await e('reservoir').getAttribute('data-air-source'),'none');A.equal(await p.locator('.companion').getAttribute('data-companion'),'delight');A.ok(+await e('basin5').getAttribute('data-channel')>=20);
   A.ok(+await e('reservoir').getAttribute('data-water')<5);A.equal(await e('flow5').getAttribute('d'),'');
   A.equal(await e('outlet').textContent(),'水がとどいた');A.equal(await e('outlet').isDisabled(),true);
   A.equal(await e('ventHigh5').getAttribute('tabindex'),'-1');
