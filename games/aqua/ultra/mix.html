@@ -3,7 +3,8 @@
 <section class="mission"><div><p class="kicker">古代の調合室</p><h1>さいごのカギを調合しよう</h1><p>スポイトで<strong>水を2しずく、金色の水を1しずく</strong>入れよう。</p></div><span class="seal">Ⅵ</span></section>
 <section class="visual"><svg id="mixroom" width="880" height="440" viewBox="0 0 880 440" role="group" aria-label="水と金色の水のびん、調合びんとスポイト">
 <defs><linearGradient id="glass6" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d3fff3" stop-opacity=".63"/><stop offset=".06" stop-color="#effff7" stop-opacity=".76"/><stop offset=".16" stop-color="#71bdce" stop-opacity=".28"/><stop offset=".35" stop-color="#e7ffff" stop-opacity=".06"/><stop offset=".72" stop-color="#e7ffff" stop-opacity=".04"/><stop offset=".88" stop-color="#79b7c8" stop-opacity=".23"/><stop offset=".96" stop-color="#e5fff7" stop-opacity=".63"/><stop offset="1" stop-color="#9dd8df" stop-opacity=".40"/></linearGradient><radialGradient id="amber6"><stop stop-color="#f8f4b9" stop-opacity=".75"/><stop offset="1" stop-color="#f7ed9d" stop-opacity="0"/></radialGradient>
-<linearGradient id="rubber6" x2="1" y2="1"><stop stop-color="#d38877"/><stop offset=".34" stop-color="#a75f56"/><stop offset="1" stop-color="#5d3237"/></linearGradient>
+<radialGradient id="rubber6" cx=".32" cy=".23" r=".8"><stop stop-color="#73afa8"/><stop offset=".3" stop-color="#427a77"/><stop offset=".72" stop-color="#294749"/><stop offset="1" stop-color="#182e31"/></radialGradient>
+<linearGradient id="pipetteGlass6"><stop stop-color="#bfedda" stop-opacity=".56"/><stop offset=".22" stop-color="#dbfff1" stop-opacity=".13"/><stop offset=".66" stop-color="#78b9b6" stop-opacity=".17"/><stop offset="1" stop-color="#e1f9de" stop-opacity=".55"/></linearGradient>
 <linearGradient id="metal6"><stop stop-color="#896047"/><stop offset=".46" stop-color="#edc382"/><stop offset="1" stop-color="#7c5139"/></linearGradient>
 <linearGradient id="aqua6" x2="0" y2="1"><stop stop-color="#73dce1"/><stop offset="1" stop-color="#2b829a"/></linearGradient>
 <linearGradient id="golden6" x2="0" y2="1"><stop stop-color="#ffe197"/><stop offset="1" stop-color="#926225"/></linearGradient>
@@ -37,12 +38,24 @@
  <path d="M-11 8Q0 13 11 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity=".68" stroke-linecap="round"/>
 </g>
 <g id="pipette6" role="group" aria-label="動かせるスポイト">
- <path d="M-11-102h22v64L3-5H-3l-8-33Z" fill="url(#glass6)" stroke="#fcf1d0" stroke-width="3"/>
- <path id="liquid6" d="M-7-73H7v35L2-8H-2l-5-30Z" fill="#78cad4"/>
- <path d="M-7-97h14v10H-7Z" fill="url(#metal6)" opacity=".94"/>
- <path d="M-6-74h5m-5 10h3m-3 10h5" stroke="#eaffeb" opacity=".55" stroke-width="1.2"/>
+ <g aria-hidden="true" pointer-events="none">
+  <path id="pipetteStem6" d="M-13-103H13V-44Q13-36 9-29L4-8Q3-4 0-4Q-3-4-4-8L-9-29Q-13-36-13-44Z" fill="url(#pipetteGlass6)" stroke="#f0ebcb" stroke-width="2.8"/>
+  <path id="liquid6" d="M-8-77Q0-81 8-77V-44Q8-39 5-34L2-8H-2L-5-34Q-8-39-8-44Z" fill="#78cad4"/>
+  <path d="M-9-87v44q0 5 3 14M9-84v38" fill="none" stroke="#effff1" stroke-opacity=".73" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M-4-70H4M-3-61H4M-4-52H4" fill="none" stroke="#faf5cf" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M-13-107h26l-2 12h-22Z" fill="url(#metal6)" stroke="#966941" stroke-width="1.25"/>
+  <path d="M-11-104h22m-10 2v4m-6-4v4m12-4v4" fill="none" stroke="#f9d599" stroke-opacity=".75" stroke-width="1.15"/>
+ </g>
  <path id="tipSpark6" transform="translate(0 -5)" d="M-7 0Q0 -3 7 0Q0 3-7 0Z" hidden pointer-events="none" fill="#e1fdf4"/>
- <g id="bulb6" role="button" tabindex="0" aria-label="スポイトのゴム"><ellipse cy="-117" rx="17" ry="23" fill="url(#rubber6)" stroke="#ffd5a1" stroke-width="3"/><circle id="bulbHit6" cy="-117" r="54" fill="transparent" pointer-events="all"/></g>
+ <g id="bulb6" role="button" tabindex="0" aria-pressed="false" aria-label="スポイトのゴム">
+  <g id="bulbShape6" aria-hidden="true" pointer-events="none">
+   <path id="rubberShell6" d="M-10-104C-9-111-25-113-26-126C-28-139-17-149 0-149S28-139 26-126C25-113 9-111 10-104Z" fill="url(#rubber6)" stroke="#b7ded1" stroke-width="2.35"/>
+   <path d="M-19-136q8-8 19-8m-17 8q-5 7-1 14" fill="none" stroke="#b5d7c8" stroke-opacity=".57" stroke-width="1.75" stroke-linecap="round"/>
+   <path d="M7-139q10 2 13 10m-16-7q10 2 13 10m-12-4q7 3 9 7" fill="none" stroke="#b3c5ae" stroke-opacity=".56" stroke-width="1.7" stroke-linecap="round"/>
+   <path d="M-11-107q11 3 22 0" fill="none" stroke="#102426" stroke-width="2.8"/>
+  </g>
+  <circle id="bulbHit6" cy="-117" r="54" fill="transparent" pointer-events="all"/>
+ </g>
  <rect id="grip6" x="-54" y="-77" width="108" height="108" fill="transparent" pointer-events="all" role="slider" tabindex="0" aria-label="スポイトを動かす" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"/>
 </g>
 <g id="bubbles6" hidden aria-hidden="true"><circle cy="-4" r="4"/><circle cx="9" cy="-11" r="3.5"/><circle cx="-11" cy="-15" r="3"/></g>

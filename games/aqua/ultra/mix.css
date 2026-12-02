@@ -85,7 +85,10 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 #mixAssistToggle{width:max-content;max-width:100%;min-height:44px;cursor:pointer;padding:10px 5px 9px;font-weight:650;touch-action:manipulation}
 #mixAssistToggle:focus-visible{outline:3px solid #ffdf94;outline-offset:2px;border-radius:4px}
 .mixFallback{display:flex;gap:6px;flex-wrap:wrap;padding:3px 0 4px}
-#bulb6:hover ellipse,#bulb6:focus-visible ellipse{stroke:#fff5be;stroke-width:4}
+#bulbShape6{transform-box:view-box;transform-origin:0 -104px;transition:transform .18s cubic-bezier(.21,.7,.23,1.25)}
+#bulb6[aria-pressed=true] #bulbShape6{transform:scale(1.11,.54)}
+#bulb6:hover #rubberShell6,#bulb6:focus-visible #rubberShell6{stroke:#fff5be;stroke-width:3.4}
+@media(prefers-reduced-motion:reduce){#bulbShape6{transition:none}}
 #grip6{cursor:grab}#grip6:active{cursor:grabbing}
 
 #airWitness6[hidden]{display:none!important}

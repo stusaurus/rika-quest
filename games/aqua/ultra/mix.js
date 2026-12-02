@@ -36,7 +36,6 @@ function draw(){
  const at=s.won?bays.air:p;
  $('pipette6').setAttribute('transform',`translate(${at.x} ${at.y})`);
  placeGrip(at);
- $('bulb6').firstElementChild.setAttribute('ry',s.pressed?14:23);
  const where=site(),wet=!s.won&&(where==='water'||where==='gold');
  scene.dataset.tip=where;
  $('tipSpark6').toggleAttribute('hidden',!wet);
