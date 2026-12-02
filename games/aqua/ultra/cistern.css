@@ -137,3 +137,10 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 .hoseSketchCurrent2{stroke:#b8f4ee}
 .hoseSketchStart2{paint-order:stroke}
 #hoseLineLegend2:not([hidden]){margin-top:5px;font-size:.8rem}
+
+
+/* A short schematic trace identifies where the unseen air went, not its speed. */
+#airTrail2[hidden],#airEscape2[hidden]{display:none!important}
+#airTrail2{pointer-events:none}
+#airTrailPath2{filter:drop-shadow(0 0 3px #fff0aa)}
+#airEscape2{filter:drop-shadow(0 0 3px #2c3e32)}

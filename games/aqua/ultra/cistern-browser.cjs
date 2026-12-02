@@ -6,6 +6,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  const p=await b.newPage({viewport:{width,height},hasTouch:true});const errors=[];p.on('pageerror',x=>errors.push(x.message));
  await p.goto(pathToFileURL(join(__dirname,'cistern.html')).href);
  const air=p.locator('#vesselState'),pump=p.locator('#pumpPress'),h=p.locator('#hoseConnect');
+ const trail=p.locator('#airTrail2'),path=p.locator('#airTrailPath2'),escape=p.locator('#airEscape2');
  const stage=p.locator('#stageScene'),wake=p.locator('#surfaceWake2'),depth=p.locator('#hoseDepthWitness2');
  const touchPairs=[['#pumpTouch2','.pumpHit'],['#hoseTouch2','.hoseHit']];
  async function aligned(){
@@ -30,6 +31,9 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-pump-raised.png'),animations:'disabled'});}
  await drag([209,81],[209,177]);A.equal(await disk.getAttribute('transform'),'translate(0 310)');
  A.match(await p.locator('#clue').textContent(),/ポンプの口/);A.equal(await wake.isVisible(),false);
+ A.equal(await trail.getAttribute('data-outlet'),'pump');A.equal(await escape.isVisible(),true);
+ A.equal(await escape.getAttribute('transform'),'translate(322 310)');
+ A.equal(await path.getAttribute('d'),'M250 318h47l10-8h15');
  const coupler=p.locator('#hoseCoupler'),entry=p.locator('#gateExit');
  const weight=p.locator('#gateCounter'),roller=p.locator('#gatePulley2'),rope=p.locator('#gateRope');
  const guide=p.locator('#gateWeightGuide2');
@@ -43,7 +47,14 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-direct-first.png'),animations:'disabled'});}
  await coupler.tap();
  A.equal(await h.getAttribute('aria-pressed'),'true');
- await stroke();await p.waitForFunction(()=>!document.querySelector('#effects2').childElementCount);await airIs(0);
+ await drag([433,285],[433,172]);await stroke();
+ A.equal(await trail.getAttribute('data-outlet'),'air');A.equal(await escape.isVisible(),true);
+ A.match(await path.getAttribute('d'),/C392 335.*q4-11 13-9$/);
+ A.equal(await p.locator('#effects2 circle').count(),0);
+ await drag([433,172],[433,285]);A.equal(await trail.getAttribute('data-outlet'),'none');
+ await stroke();A.equal(await trail.getAttribute('data-outlet'),'water');A.equal(await escape.isVisible(),false);
+ if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-visible-air-route.png'),animations:'allow'});
+ await p.waitForFunction(()=>!document.querySelector('#effects2').childElementCount);await airIs(0);
  A.equal(await p.locator('#nextShaft').isVisible(),false);
  if(width===390){
   for(const [w,h] of [[844,390],[1112,834]]){
@@ -69,7 +80,9 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  }
  await drag([433,285],[710,365]);
  if(width===390)await p.emulateMedia({reducedMotion:'reduce'});
- await stroke();await wake.waitFor({state:'visible'});await airIs(0);
+ await stroke();
+ if(width===390)A.equal(await trail.evaluate(n=>n.getAnimations().length),0);
+ await wake.waitFor({state:'visible'});await airIs(0);
  A.match(await wake.getAttribute('transform'),/^translate\(7[01-4][0-9](?:\.[0-9]+)? 211\)$/);
  if(width===390)A.equal(await wake.locator('path').first().evaluate(x=>getComputedStyle(x).animationName),'none');
  if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-surface-escape.png'),animations:'disabled'});

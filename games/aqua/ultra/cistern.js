@@ -137,6 +137,27 @@ function showComparison(){
   f.querySelector('.hoseSketchCurrent2').setAttribute('d',`M544 ${surface}H655`);
  });
 }
+const airTrail=$('airTrail2'),airPath=$('airTrailPath2'),airEscape=$('airEscape2');
+let airTraceTimer=0,airFX=null;
+const stillAir=matchMedia('(prefers-reduced-motion: reduce)');
+function clearAirTrace(){
+ clearTimeout(airTraceTimer);airTraceTimer=0;airFX?.cancel();airFX=null;
+ airTrail.toggleAttribute('hidden',true);airTrail.dataset.outlet='none';
+}
+function showAirTrace(){
+ clearAirTrace();
+ const wet=state.bubbles.length>0&&(tip.y-9)>M.TOP+4;
+ const connected=tip.linked;
+ const x=connected?tip.x+13:322,y=connected?tip.y-9:310;
+ const path=`M250 318h47l10-8h15${connected?` C392 335 ${tip.x-54} ${tip.y+54} ${tip.x} ${tip.y}q4-11 13-9`:''}`;
+ airPath.setAttribute('d',path);
+ airEscape.setAttribute('transform',`translate(${x} ${y})`);
+ airEscape.toggleAttribute('hidden',connected&&wet);
+ airTrail.dataset.outlet=connected?(wet?'water':'air'):'pump';
+ airTrail.toggleAttribute('hidden',false);
+ if(!stillAir.matches)airFX=airTrail.animate([{opacity:.7},{opacity:1,offset:.16},{opacity:.92,offset:.65},{opacity:.26}],{duration:620,easing:'ease-out'});
+ airTraceTimer=setTimeout(clearAirTrace,640);
+}
 const surface=$('surfaceWake2');
 function clearSurface(){
  if(wakeTimer)clearTimeout(wakeTimer);
@@ -223,6 +244,7 @@ function pump(v,end){
   clearSurface();
   window.AquaSound?.('pump');
   state=M.pump(state,{...tip,x:tip.x+13,y:tip.y-9});
+  showAirTrace();
   if(!tip.linked)msg('空気はポンプの口から出た。ホースはつながっているかな？');
   else if(!state.bubbles.length)msg('ホースの先から空気が出た。でも、水そうにあわは見えない。');
   else{
@@ -236,7 +258,7 @@ function pump(v,end){
  }
  film();
 }
-function move(x,y){tip={...tip,x:M.clamp(x,349,808),y:M.clamp(y,160,374)};film();}
+function move(x,y){if(airTraceTimer)clearAirTrace();tip={...tip,x:M.clamp(x,349,808),y:M.clamp(y,160,374)};film();}
 function point(e){const p=stage.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(stage.getScreenCTM().inverse());}
 for(const [el,isPump] of [[piston,true],[nozzle,false],[pumpPad,true],[hosePad,false]]){
  el.onpointerdown=e=>{if(drag||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();const p=point(e);
@@ -250,7 +272,7 @@ for(const [el,isPump] of [[piston,true],[nozzle,false],[pumpPad,true],[hosePad,f
   else if(name==='pointerup'){if(isPump)pump(handle.travel,true);save();}
  });
 }
-function toggleHose(){tip={...tip,linked:!tip.linked};msg(tip.linked?'ホースをつないだ。':'ホースをはずした。');film();save();}
+function toggleHose(){if(airTraceTimer)clearAirTrace();tip={...tip,linked:!tip.linked};msg(tip.linked?'ホースをつないだ。':'ホースをはずした。');film();save();}
 function ventCup(){
  if(raf||drag||state.won||!state.air)return;
  if(document.activeElement===$('cupVent2')||document.activeElement===$('cupVentFallback2'))piston.focus({preventScroll:true});
@@ -271,7 +293,7 @@ function step(n){const a=arrows[n];if(a){move(tip.x+a[0],tip.y+a[1]);save();}}
 nozzle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();step(e.key.slice(5).toLowerCase());}};
 for(const b of document.querySelectorAll('[data-move]'))b.onclick=()=>step(b.dataset.move);
 window.AquaReplay.bind($('stageReset'),()=>{if(raf)cancelAnimationFrame(raf);
- clearSurface();raf=0;bleedAt=0;trial=null;observed=[];showComparison();
+ clearSurface();clearAirTrace();raf=0;bleedAt=0;trial=null;observed=[];showComparison();
  if(bellRAF)cancelAnimationFrame(bellRAF);bellRAF=0;bell=M.bellInitial();sawMiss=false;bellRoom.open=false;
  noteBell('ポンプを使わずに、ガラスにたまった空気で鐘を鳴らせるかな？');
  paintBell();bellSave();state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();});
