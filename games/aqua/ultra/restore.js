@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const M=window.AquaRestore,$=x=>document.getElementById(x),room=$('cityRoom'),key='rika-quest.aqua.ultra7.v1';
 const evidenceKeys=['noAir','bookWet','garden','spill'];
-let s={...M.INITIAL},last='',evidence=new Set();
+let s={...M.INITIAL},last='',evidence=new Set(),flowClock=0;
 try{
  const q=JSON.parse(localStorage.getItem(key));
  if(M.valid(q)){
@@ -10,12 +10,13 @@ try{
  }
 }catch{}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify({...s,cityEvidence:[...evidence]}));}catch{}};
-const text={ready:'水はどこに流れるかな。',noAir:'ふたの閉じた水そうでは、水の流れが続かない。',garden:'水は庭の方へ流れた。水車はまだ回らない。',spill:'つぎ手がつながっていない。水が下にこぼれた。',bookWet:'ふたが開いていたので、古文書がぬれた。水を入れ直して、もう一度。',turning:'空気が入り、水が水車に届いた。',empty:'水がなくなった。つぎ手や空気口を見直そう。',restored:'水車でためた力が、町のあかりをともした！'};
+const text={ready:'水はどこに流れるかな。',noAir:'水そうの空気口が閉じていると、水の流れが続かない。',garden:'水は庭の方へ流れた。水車はまだ回らない。',spill:'つぎ手がつながっていない。水が下にこぼれた。',bookWet:'ふたが開いていたので、古文書がぬれた。水を入れ直して、もう一度。',turning:'空気が入り、水が水車に届いた。',empty:'水がなくなった。つぎ手や空気口を見直そう。',restored:'水車でためた力が、町のあかりをともした！'};
 const names={none:'なし',garden:'庭',wheel:'水車'};
 const paths={none:'M454 331H529q18 0 31 27l11 24',garden:'M454 331h70q30 0 58 9q20 1 40 23l13 12h27',wheel:'M454 331h70q30 0 58 9h117'};
 function paint(){
  room.dataset.ready='true';room.dataset.city=String(s.city);room.dataset.water=String(s.reservoir);room.dataset.status=s.status;
  const v=M.visual(s);
+ window.AquaWaterFlow?.(v.route!==null);
  room.dataset.runningWheel=String(v.wheel);room.dataset.lampPhase=String(v.lamps);
  room.dataset.current=v.route??'stopped';
  const h=78*s.reservoir/9;$('tank7').setAttribute('y',380-h);$('tank7').setAttribute('height',h);
@@ -43,17 +44,23 @@ function paint(){
  for(const id of ['bookCase7','mouth7','branch7','sluice7']){const target=$(id);target.setAttribute('aria-disabled',String(s.city));target.setAttribute('tabindex',s.city?'-1':'0');}
  if(s.status!==last){$('note7').textContent=text[s.status];
   if(s.status==='restored'&&last)window.AquaSound?.('city');
-  else if(s.status==='turning')window.AquaSound?.('water');
+  else if(s.status==='bookWet')window.AquaSound?.('splash');
   const poses={restored:'delight',turning:'inspect',bookWet:'surprise',ready:'idle'};if(poses[s.status])window.AquaCompanion?.(poses[s.status],s.city);last=s.status;}
  $('cityWon').hidden=!s.city;
  $('cityReadings7').hidden=!evidence.size;
  for(const id of evidenceKeys)$('witness-'+id).hidden=!evidence.has(id);
 }
-function act(cmd,v){const q=M.act(s,cmd,v);if(q===s)return;s=q;if(cmd==='tick'&&evidenceKeys.includes(s.status))evidence.add(s.status);paint();save();}
+function syncClock(){
+ // One tick records a blocked inlet; don't wake a motionless city indefinitely.
+ const live=s.flow&&!s.city&&(s.vent||s.status!=='noAir'||!s.reservoir);
+ if(live&&!flowClock)flowClock=setInterval(()=>act('tick'),400);
+ else if(!live&&flowClock){clearInterval(flowClock);flowClock=0;}
+}
+function act(cmd,v){const q=M.act(s,cmd,v);if(q===s)return;s=q;if(cmd==='tick'&&evidenceKeys.includes(s.status))evidence.add(s.status);paint();save();syncClock();}
 function direct(id,fn){const o=$(id);o.onclick=fn;o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}}}
 const actions=[['bookCase7','plug7',()=>act('plug',!s.seal)],['mouth7','vent7',()=>act('vent',!s.vent)],['branch7','hose7',()=>act('hose',M.HOSES[(M.HOSES.indexOf(s.hose)+1)%M.HOSES.length])],['sluice7','gate7',()=>act('flow',!s.flow)]];
 for(const [g,b,f] of actions){direct(g,f);$(b).onclick=f;}
 $('resetWater7').onclick=()=>act('newWater');
-window.AquaReplay.bind($('reset7'),()=>{s={...M.INITIAL};evidence.clear();paint();save();});
-setInterval(()=>{if(s.flow&&!s.city)act('tick')},400);paint();
+window.AquaReplay.bind($('reset7'),()=>{s={...M.INITIAL};evidence.clear();paint();save();syncClock();});
+paint();syncClock();
 })();
