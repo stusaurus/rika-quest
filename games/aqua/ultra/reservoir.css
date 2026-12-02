@@ -167,7 +167,8 @@ html[data-reservoir-won=true] .targetLine5{stroke:#fff2a1;stroke-dasharray:none}
 .ventTrials5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .ventTrial5{margin:0;min-width:0;padding:6px;border:1px solid #947349;border-radius:8px;background:#122f37;text-align:center}
 .ventTrial5 figcaption{font-size:.85rem;font-weight:800}
-.ventRig5{display:block;width:100%;max-width:224px;height:auto;margin:0 auto}
+.benchRigWrap5{position:relative;max-width:224px;margin:0 auto}
+.ventRig5{display:block;width:100%;height:auto;margin:0 auto}
 .ventRig5 .benchBase5{fill:#8b6040;stroke:#e3b776}
 .ventRig5 .benchTank5{fill:#223c47;stroke:#e0c995;stroke-width:2.8}
 .ventRig5 .benchFluid5{fill:#389dbb}
@@ -179,8 +180,16 @@ html[data-reservoir-won=true] .targetLine5{stroke:#fff2a1;stroke-dasharray:none}
 .ventRig5 .benchSideFlow5,.ventRig5 .benchBottom5{fill:none;stroke:#9fe8e3;stroke-width:3.2;stroke-linecap:round}
 .ventRig5 .benchBottom5:not(.steady5){stroke-width:1.2;stroke-dasharray:2.2 4.2}
 .ventRig5 .benchAir5{fill:none;stroke:#f3e9b8;stroke-width:2;stroke-linecap:round}
-.ventTrial5 button{width:100%;max-width:185px;padding:6px 3px;font-size:clamp(.71rem,2vw,.87rem)}
-.ventTrial5 button[aria-disabled=true]{cursor:default;opacity:.56}
+/* The tap target is centered on the illustrated cap, not on a panel button. */
+#thresholdBench5 .benchPlugTap5{position:absolute;top:55.814%;left:75.625%;width:44px;height:44px;translate:-50% -50%;padding:0;background:transparent;border:1px solid transparent;border-radius:50%;box-shadow:none}
+#thresholdBench5 .benchPlugTap5:not([aria-disabled=true]):is(:hover,:active){border-color:#edc984;background:#e5c38a25}
+#thresholdBench5 .benchPlugTap5[aria-disabled=true]{cursor:default;pointer-events:none}
+.benchCap5{transform-origin:121px 96px;transition:transform .22s cubic-bezier(.18,.76,.43,1.1)}
+.benchCap5.lifted5{transform:translate(14px,-16px) rotate(18deg)}
+#benchStation5 .largeTap{cursor:pointer}
+#benchLamp5{filter:drop-shadow(0 0 5px #ffd887)}
+#benchStation5:is(:hover,:focus-visible) #benchLamp5{fill:#fff6c8}
+@media(prefers-reduced-motion:reduce){.benchCap5{transition:none}}
 .benchObserve5{min-height:3.2em;margin:5px 0;color:#d3f3e6;font-size:clamp(.71rem,2vw,.86rem);line-height:1.42}
 #benchConclusion5:not([hidden]){border-top:1px solid #7fa29e;padding-top:8px;margin:10px 0 7px}
 

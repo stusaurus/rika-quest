@@ -46,7 +46,7 @@ function paintBench(key,result){
  const el=benchParts[key],shown=result??M.benchRun(key),level=result?shown.after:shown.start,y=126-5*level;
  el.querySelector('.benchFluid5').setAttribute('d',`M37 ${y}h68v${126-y}H37Z`);
  el.querySelector('.benchWaterline5').setAttribute('d',`M37 ${y}h68`);
- el.querySelector('.benchCap5').toggleAttribute('hidden',!!result);
+ el.querySelector('.benchCap5').classList.toggle('lifted5',!!result);
  el.querySelector('.benchSideFlow5').toggleAttribute('hidden',!result?.side);
  el.querySelector('.benchAir5').toggleAttribute('hidden',!result?.air);
  const bottom=el.querySelector('.benchBottom5');
@@ -92,6 +92,8 @@ function drawOutletRecord(){
 }
 function draw(){
  bench.hidden=!s.won;
+ const station=$('benchStation5');
+ station.toggleAttribute('hidden',!s.won);station.setAttribute('tabindex',s.won?'0':'-1');
  window.AquaWaterFlow?.(running());
  const left=Math.ceil(s.remaining*M.BEAT_MS/1000), paused=!open&&s.remaining<M.WINDOW&&!s.expired&&s.water>0;
  $('windowDial5').setAttribute('data-window',s.won?'met':s.expired||!s.water?'spent':open?'open':paused?'paused':'ready');
@@ -226,6 +228,23 @@ function button(id,fn){
  e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();if(!k.repeat&&enabled())fn();}};
 }
 button('ventHigh5',()=>choose(vent==='high'?'sealed':'high'));button('ventLow5',()=>choose(vent==='low'?'sealed':'low'));button('valve5',toggle);button('chute5',route);
+// Keep the synthetic mouse down after a touch from pulling focus out of the bench.
+$('benchStation5').addEventListener('pointerdown',e=>{if(e.pointerType==='touch')e.preventDefault();});
+button('benchStation5',()=>{
+ if(!s.won)return;
+ bench.open=true;$('benchStation5').setAttribute('aria-expanded','true');
+ const summary=bench.querySelector('summary');
+ summary.scrollIntoView({block:'start',behavior:'instant'});
+ summary.focus({preventScroll:true});
+ window.AquaSound?.('contact');
+});
+$('benchBack5').onclick=()=>{
+ bench.open=false;
+ const station=$('benchStation5');station.setAttribute('aria-expanded','false');
+ station.focus({preventScroll:true});
+ station.scrollIntoView({block:'center',behavior:'instant'});
+};
+bench.addEventListener('toggle',()=>$('benchStation5').setAttribute('aria-expanded',String(bench.open)));
 function refill(all){
  resetBench();bench.open=false;
  supplyPulse?.cancel();for(const id of spillEffects.keys())clearSpill(id);
