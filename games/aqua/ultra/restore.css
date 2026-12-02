@@ -89,3 +89,13 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
  #cityScene{max-height:clamp(182px,55vh,280px)}
  .cityActor{max-width:21vh}
 }
+
+/* Present-time instrument reading stays by the scene, separate from the notebook. */
+.cityNow7{display:flex;gap:.58rem;align-items:baseline;padding:6px 11px;background:#132d43;border:1px solid #496d79;border-top:0;color:#e5f6f2;line-height:1.45;font-size:.86rem}
+.cityNow7 span{flex:none;color:#f2d394;font-size:.76rem;font-weight:750}
+.cityNow7 strong{font-weight:650}
+.cityNow7[data-flow="running"]{border-color:#59988d;background:#183c49}
+.cityNow7[data-flow="lit"]{border-color:#b49a57;background:#314b44;color:#fff0bc}
+.cityNow7:is([data-flow="blocked"],[data-flow="empty"]) strong{color:#ffe3a9}
+#cityLastLabel7:not([hidden]){width:max-content;max-width:100%;border:1px solid #a47a4c;border-radius:99px;padding:1px 6px;margin-bottom:4px;color:#594025;font-size:.73rem;font-weight:750}
+@media(max-width:690px){.cityNow7{font-size:.78rem;padding:5px 8px}}

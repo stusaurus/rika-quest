@@ -10,12 +10,26 @@ try{
  }
 }catch{}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify({...s,cityEvidence:[...evidence]}));}catch{}};
-const text={ready:'水はどこに流れるかな。',noAir:'水そうの空気口が閉じていると、水の流れが続かない。',garden:'水は庭の方へ流れた。水車はまだ回らない。',spill:'つぎ手がつながっていない。水が下にこぼれた。',bookWet:'ふたが開いていたので、古文書がぬれた。水を入れ直して、もう一度。',turning:'空気が入り、水が水車に届いた。',empty:'水がなくなった。つぎ手や空気口を見直そう。',restored:'水車でためた力が、町のあかりをともした！'};
+const text={ready:'まだ水を流していない。',noAir:'水そうの空気口が閉じていて、水は流れなかった。',garden:'水は庭の方へ流れた。水車はまだ回らない。',spill:'つぎ手がつながっていない。水が下にこぼれた。',bookWet:'ふたが開いていたので、古文書がぬれた。',turning:'空気が入り、水が水車に届いた。',empty:'水そうの水を使いきった。',restored:'水車でためた力が、町のあかりをともした！'};
 const names={none:'なし',garden:'庭',wheel:'水車'};
 const paths={none:'M454 331H529q18 0 31 27l11 24',garden:'M454 331h70q30 0 58 9q20 1 40 23l13 12h27',wheel:'M454 331h70q30 0 58 9h117'};
+function paintNow(v){
+ let phase='idle',line='水の出口は閉じている。';
+ if(s.city){phase='lit';line='町にあかりがともっている。';}
+ else if(s.reservoir===0){phase='empty';line='水そうに水がない。';}
+ else if(v.route!==null){
+  phase='running';
+  line={wheel:'水が水車へ流れている。',garden:'水が庭へ流れている。',none:'水が途中でこぼれている。'}[v.route];
+ }else if(s.flow){phase='blocked';line='出口は開いているが、水は流れていない。';}
+ else if(s.vent){phase='primed';line='上の空気口は開いている。水の出口は閉じている。';}
+ const plate=$('cityNow7'),read=$('cityNowText7');
+ if(plate.dataset.flow!==phase)plate.dataset.flow=phase;
+ if(read.textContent!==line)read.textContent=line;
+}
 function paint(){
  room.dataset.ready='true';room.dataset.city=String(s.city);room.dataset.water=String(s.reservoir);room.dataset.status=s.status;
  const v=M.visual(s);
+ paintNow(v);
  window.AquaWaterFlow?.(v.route!==null);
  room.dataset.runningWheel=String(v.wheel);room.dataset.lampPhase=String(v.lamps);room.dataset.wheelCharge=String(v.power);
  room.dataset.current=v.route??'stopped';
@@ -46,6 +60,7 @@ function paint(){
  $('branch7').setAttribute('aria-label','分かれ道のつぎ手：'+names[s.hose]);
  for(const id of ['plug7','vent7','hose7','gate7','resetWater7'])$(id).disabled=s.city;
  for(const id of ['bookCase7','mouth7','branch7','sluice7']){const target=$(id);target.setAttribute('aria-disabled',String(s.city));target.setAttribute('tabindex',s.city?'-1':'0');}
+ $('cityLastLabel7').hidden=s.status==='ready';
  if(s.status!==last){$('note7').textContent=text[s.status];
   if(s.status==='restored'&&last)window.AquaSound?.('city');
   else if(s.status==='bookWet')window.AquaSound?.('splash');
