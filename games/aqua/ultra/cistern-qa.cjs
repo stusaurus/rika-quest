@@ -32,3 +32,17 @@ test('partial lift tracks collected air and submerged bubbles meet the risen ope
  for(let t=0;t<40;t++)s=M.tick(s,.05);
  A.equal(s.air,16);A.equal(s.won,true);A.equal(M.validLedger(s),true);
 });
+test('a saved pocket can be poured out either side, only bubbling through the other mouth transfers it',()=>{
+ for(const side of [-1,1]) for(const step of [.016,.087,.12]){
+  let s=M.bellInitial();
+  A.equal(M.bellTilt(s,0),s);s=M.bellTilt(s,side);
+  A.equal(s.air,0);A.equal(s.caught,0);A.equal(s.bubbles.length,4);
+  A.equal(M.bellTilt(s,-side),s);
+  for(let i=0;i<180&&s.bubbles.length;i++){
+   A.ok(M.bellValid(s));s=M.bellTick(s,step);
+  }
+  A.ok(M.bellValid(s));A.equal(s.bubbles.length,0);
+  A.deepEqual([s.caught,s.lost],side===1?[8,0]:[0,8]);
+  A.equal(M.bellTilt(s,-side),s);
+ }
+});

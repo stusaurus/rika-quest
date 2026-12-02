@@ -19,7 +19,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  await aligned();
  const stroke=async()=>{await drag([209,177],[209,81]);await drag([209,81],[209,177]);};
  const airIs=n=>p.waitForFunction(v=>document.querySelector('#vesselState').dataset.air===String(v),n);
- await airIs(0);A.equal(await pump.isVisible(),false);A.equal(await depth.isVisible(),false);
+ await airIs(0);A.equal(await p.locator('#bellAlcove2').isVisible(),false);A.equal(await pump.isVisible(),false);A.equal(await depth.isVisible(),false);
   for(const selector of ['.pumpHit', '.hoseHit','.couplerTarget']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}
  const disk=p.locator('#pistonDisk2'),wood=p.locator('#pumpWood2');
  A.equal(await wood.isVisible(),true);A.equal(await disk.getAttribute('transform'),'translate(0 310)');
@@ -111,9 +111,33 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-open.png'),animations:'disabled'});
  await entry.waitFor();
  await p.waitForFunction(()=>Number(getComputedStyle(document.getElementById('restoredCanal')).opacity)>.95);
+ const alcove=p.locator('#bellAlcove2'),bellPage=alcove.locator('summary');
+ await bellPage.tap();A.equal(await alcove.getAttribute('data-rung'),'false');
+ const bubbleAlive=()=>p.waitForFunction(()=>document.querySelector('#bellBubbles2').children.length>0);
+ const lose=p.locator('#bellTapLeft2'),win=p.locator('#bellTapRight2');
+ for(const target of [lose,win]){
+  const b=await target.boundingBox();A.ok(b&&b.width>44&&b.height>44,JSON.stringify(b));
+ }
+ if(process.env.ULTRA_SHOTS)await alcove.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-air-bell-before-'+width+'.png'),animations:'disabled'});
+ await lose.tap();await bubbleAlive();
+ await p.locator('#bellRetry2').waitFor();
+ A.equal(await alcove.getAttribute('data-caught'),'0');A.equal(await alcove.getAttribute('data-lost'),'8');
+ A.equal(await p.locator('#bellLight2').isVisible(),false);
+ if(process.env.ULTRA_SHOTS)await alcove.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-air-bell-missed-'+width+'.png'),animations:'disabled'});
+ await p.locator('#bellRetry2').tap();
+ A.equal(await alcove.getAttribute('data-lost'),'0');
+ if(width===834)await win.tap();else{await win.focus();await win.press('Enter');}
+ await bubbleAlive();
+ await p.waitForFunction(()=>document.getElementById('bellAlcove2').dataset.rung==='true');
+ A.equal(await p.locator('#bellFloat2').getAttribute('transform'),'translate(0 -54)');
+ A.equal(await p.locator('#bellLight2').isVisible(),true);
+ A.equal(await alcove.getAttribute('data-caught'),'8');A.equal(await alcove.getAttribute('data-lost'),'0');
+ A.match(await p.locator('#bellMessage2').textContent(),/今度のあわ/);
+ if(process.env.ULTRA_SHOTS)await alcove.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-air-bell-rung-'+width+'.png'),animations:'disabled'});
+ A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  if(width===834)await entry.click();else await p.locator('#nextShaft').click();await p.waitForFunction(()=>document.querySelector('#shaft')?.dataset.ready==='true');
  A.match(p.url(),/shaft[.]html$/);await p.locator('.brand').click();await airIs(16);
- await p.reload();await airIs(16);A.equal(await comparison.isVisible(),true);A.equal(await h.getAttribute('aria-pressed'),'true');
+ await p.reload();await airIs(16);A.equal(await alcove.getAttribute('data-rung'),'true');A.equal(await comparison.isVisible(),true);A.equal(await h.getAttribute('aria-pressed'),'true');
  A.deepEqual(await rows(),actual);
  await p.evaluate(()=>{
   const key='rika-quest.aqua.ultra2.v1',d=JSON.parse(localStorage.getItem(key));
@@ -121,7 +145,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  });
  await p.reload();await airIs(16);
  A.equal(await comparison.isVisible(),true);A.equal(await cards.isVisible(),false,'old observations must not invent horizontal positions');
- await p.locator('#stageReset').click();await p.locator('#aquaReplayYes').click();await airIs(0);A.equal(await comparison.isVisible(),false);A.equal(await cards.isVisible(),false);A.equal(await h.getAttribute('aria-pressed'),'false');
+ await p.locator('#stageReset').click();await p.locator('#aquaReplayYes').click();await airIs(0);A.equal(await alcove.isVisible(),false);A.equal(await alcove.getAttribute('data-rung'),'false');A.equal(await comparison.isVisible(),false);A.equal(await cards.isVisible(),false);A.equal(await h.getAttribute('aria-pressed'),'false');
  const toggle=p.locator('#cisternAssistToggle');await toggle.focus();await p.keyboard.press('Enter');
  A.equal(await weight.getAttribute('transform'),'translate(0 0)');
  A.equal(await h.isVisible(),true);await h.click();A.equal(await coupler.getAttribute('aria-pressed'),'true');

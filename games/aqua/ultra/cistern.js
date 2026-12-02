@@ -23,6 +23,76 @@ function resizeTouch(){
  projection=k>0?{k,x:a.left-b.left-frame.clientLeft+(a.width-view.width*k)/2,y:a.top-b.top-frame.clientTop+(a.height-view.height*k)/2}:null;
  paintTouch();
 }
+const BELL_KEY=KEY+'.bell1',bellRoom=$('bellAlcove2');
+let bell=M.bellInitial(),bellRAF=0,bellLast=0,sawMiss=false;
+try{
+ const saved=JSON.parse(localStorage.getItem(BELL_KEY));
+ sawMiss=saved?.miss===true;
+ if(saved?.rung===true){
+  bell=M.bellTilt(bell,1);
+  while(bell.bubbles.length)bell=M.bellTick(bell,.12);
+ }
+}catch{}
+function bellSave(){try{localStorage.setItem(BELL_KEY,JSON.stringify({rung:bell.caught===M.BELL_AIR,miss:sawMiss}));}catch{}}
+function paintBell(){
+ const rung=bell.caught===M.BELL_AIR;
+ bellRoom.dataset.rung=String(rung);
+ bellRoom.dataset.caught=String(bell.caught);
+ bellRoom.dataset.lost=String(bell.lost);
+ $('bellLight2').toggleAttribute('hidden',!rung);
+ $('bellSource2').setAttribute('transform',`rotate(${bell.side*-24} 170 219)`);
+ $('bellSourceAir2').toggleAttribute('hidden',!bell.air);
+ const raise=bell.caught===M.BELL_AIR?22:0,water=149+bell.caught/M.BELL_AIR*63;
+ $('bellFloat2').setAttribute('transform',`translate(0 ${-32-raise})`);
+ $('bellAir2').setAttribute('d',`M231 149H323V${water}H231Z`);
+ $('bellAirLine2').setAttribute('d',`M232 ${water}h90`);
+ $('bellAirLine2').setAttribute('opacity',bell.caught>0?'1':'0');
+ $('bellLink2').setAttribute('d',`M277 88V${110-raise}`);
+ $('bellBubbles2').replaceChildren(...bell.bubbles.map((b,i)=>{
+  const c=document.createElementNS(NS,'circle');
+  for(const [k,v] of Object.entries({cx:b.x,cy:b.y,r:3+i*.65,fill:'#dffff02b',stroke:'#c5fff1','stroke-width':'1.7'}))c.setAttribute(k,v);
+  return c;
+ }));
+ for(const id of ['bellTapLeft2','bellTapRight2']){
+  $(id).setAttribute('aria-hidden',String(!bell.air));$(id).setAttribute('tabindex',bell.air?'0':'-1');
+ }
+ $('bellLeft2').disabled=$('bellRight2').disabled=!bell.air;
+ $('bellRetry2').hidden=!!bell.air||!!bell.bubbles.length||rung;
+}
+function noteBell(t){$('bellMessage2').textContent=t;}
+function frameBell(time){
+ const before=bell;
+ bell=M.bellTick(bell,Math.max(0,(time-bellLast)/1000));bellLast=time;
+ if(bell.caught===M.BELL_AIR&&before.caught!==bell.caught){
+  window.AquaSound?.('bell');
+  noteBell(sawMiss?'今度のあわは右の浮きに入った。浮きが持ち上がって、鐘が鳴った！':'あわが右の浮きに入った。浮きが持ち上がって、鐘が鳴った！');
+ }
+ paintBell();
+ if(bell.bubbles.length)bellRAF=requestAnimationFrame(frameBell);
+ else{
+  bellRAF=0;
+  if(bell.lost){sawMiss=true;window.AquaSound?.('drop');noteBell('あわは水面に出た。右の浮きの中の水は、まだそのままだ。');}
+  bellSave();
+ }
+}
+function chooseBell(direction){
+ if(!state.won)return;
+ const tilted=M.bellTilt(bell,direction);
+ if(tilted===bell)return;
+ bell=tilted;
+ window.AquaSound?.('drop');noteBell('ガラスから出たあわを追ってみよう。');
+ paintBell();bellLast=performance.now();bellRAF=requestAnimationFrame(frameBell);
+}
+for(const [id,direction] of [['bellTapLeft2',-1],['bellTapRight2',1],['bellLeft2',-1],['bellRight2',1]]){
+ $(id).onclick=()=>chooseBell(direction);
+ if(id.startsWith('bellTap'))$(id).onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();chooseBell(direction);}};
+}
+$('bellRetry2').onclick=()=>{
+ bell=M.bellInitial();noteBell('空気が入ったガラスに戻した。次はどっちからあわが出るかな？');paintBell();
+ $('bellLeft2').focus();
+};
+if(bell.caught===M.BELL_AIR)noteBell('右の浮きに集まった空気で、鐘が鳴った。');
+paintBell();
 let state=M.initial(), handle={...M.HANDLE}, tip={x:433,y:285,linked:false},raf=0,last=0,drag=null,trial=null,observed=[],wakeTimer=0;
 try{
  const v=JSON.parse(localStorage.getItem(KEY));
@@ -116,7 +186,7 @@ function film(){
  $('liftCup').setAttribute('transform',`translate(0 ${-lift})`);
  $('liftCup').dataset.lift=String(lift);
  $('gateCounter').setAttribute('transform',`translate(0 ${26*lift/M.MAX_RISE})`);
- $('stageSeal').setAttribute('aria-label',state.won?'水門は開いています':'水門は閉まっています');$('passed').hidden=!state.won;
+ $('stageSeal').setAttribute('aria-label',state.won?'水門は開いています':'水門は閉まっています');$('passed').hidden=bellRoom.hidden=!state.won;
 }
 function advance(time){
  const old=state,step=Math.max(0,Math.min(.12,(time-last)/1000));
@@ -175,7 +245,10 @@ function step(n){const a=arrows[n];if(a){move(tip.x+a[0],tip.y+a[1]);save();}}
 nozzle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();step(e.key.slice(5).toLowerCase());}};
 for(const b of document.querySelectorAll('[data-move]'))b.onclick=()=>step(b.dataset.move);
 window.AquaReplay.bind($('stageReset'),()=>{if(raf)cancelAnimationFrame(raf);
- clearSurface();raf=0;trial=null;observed=[];showComparison();state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();});
+ clearSurface();raf=0;trial=null;observed=[];showComparison();
+ if(bellRAF)cancelAnimationFrame(bellRAF);bellRAF=0;bell=M.bellInitial();sawMiss=false;bellRoom.open=false;
+ noteBell('ポンプを使わずに、ガラスにたまった空気で鐘を鳴らせるかな？');
+ paintBell();bellSave();state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();});
 film();showComparison();resizeTouch();
 if(window.ResizeObserver)new ResizeObserver(resizeTouch).observe(stage);
 else window.addEventListener('resize',resizeTouch);

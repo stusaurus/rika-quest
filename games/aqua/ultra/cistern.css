@@ -102,3 +102,26 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 .hoseSketchPool2{fill:#226e83}.hoseSketchSurface2{stroke:#b7eee5;stroke-width:3}
 .hoseSketchFill2{fill:#6dc9ca}.hoseSketchCup2{fill:none;stroke:#eeebc2;stroke-width:5;stroke-linejoin:round}
 .hoseSketchTip2 path{fill:none;stroke:#ffd18e;stroke-width:9;stroke-linecap:round}.hoseSketchTip2 circle{fill:#ffe8a5}
+
+.bellAlcove2{margin-top:10px;border:1px solid #9f9361;border-radius:12px;overflow:hidden;background:#19353a;color:#ededd5;}
+.bellAlcove2[hidden],.bellAlcove2 [hidden]{display:none!important}
+.bellAlcove2 summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:49px;padding:9px 14px;cursor:pointer;color:#f8e5ad;font-size:.93rem;font-weight:700;background:linear-gradient(110deg,#274c43,#1d3337);}
+.bellAlcove2 summary small{font-size:.67rem;letter-spacing:.10em;color:#d7ddbd;border:1px solid #8eac91;padding:3px 9px;border-radius:20px;white-space:nowrap}
+.bellAlcove2 summary:focus-visible{outline:3px solid #ffdf94;outline-offset:-4px}
+.bellScene2{max-width:640px;margin:auto;padding:12px 12px 14px;}
+#bellTank2{display:block;width:100%;max-height:390px;background:radial-gradient(ellipse at 50% 15%,#294a44,#10242a 71%);border-radius:8px}
+.bellControls2{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:10px auto 0}
+.bellControls2 button{font-size:.85rem;padding-inline:10px}
+.bellControls2 button:disabled{cursor:default;opacity:.5}
+#bellMessage2{line-height:1.55;font-size:.86rem;margin:9px 0 0;text-align:center;color:#f5e7bd}
+#bellFloat2{transition:transform .27s ease-out}
+.bellAlcove2[data-rung=true] #strikeBell2{transform-origin:277px 34px;animation:bellClink2 .55s ease-in-out 2}
+@keyframes bellClink2{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@media(prefers-reduced-motion:reduce){#bellSource2,#bellFloat2{transition:none}.bellAlcove2[data-rung=true] #strikeBell2{animation:none}}
+
+.bellTap2{cursor:pointer;outline:none;touch-action:manipulation}
+.bellTap2 rect{fill:transparent;stroke:transparent;stroke-width:2.5}
+.bellTap2 path{stroke:#f3dc9c;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.bellTap2:hover rect,.bellTap2:focus-visible rect{stroke:#ffdf94;stroke-dasharray:4 4}
+.bellTap2[aria-hidden=true]{display:none}
+#bellBubbles2{pointer-events:none}
