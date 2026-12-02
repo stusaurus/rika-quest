@@ -9,6 +9,12 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  const trail=p.locator('#airTrail2'),path=p.locator('#airTrailPath2'),escape=p.locator('#airEscape2');
  const stage=p.locator('#stageScene'),wake=p.locator('#surfaceWake2'),depth=p.locator('#hoseDepthWitness2');
  const touchPairs=[['#pumpTouch2','.pumpHit'],['#hoseTouch2','.hoseHit']];
+ const mouth=p.locator('#floatingMouthArt2');
+ const lip=()=>mouth.locator('ellipse').evaluate(n=>{const point=n.ownerSVGElement.createSVGPoint();point.x=n.cx.baseVal.value;point.y=n.cy.baseVal.value;return point.matrixTransform(n.getCTM()).matrixTransform(n.ownerSVGElement.getCTM().inverse()).y;});
+ A.ok(await mouth.isVisible());A.ok(Math.abs(await lip()-337)<.05);
+ A.equal(await mouth.evaluate(n=>getComputedStyle(n).pointerEvents),'none');
+ if(process.env.ULTRA_SHOTS)await stage.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-open-mouth-'+width+'.png'),animations:'disabled'});
+
  async function aligned(){
   for(const [hit,art] of touchPairs){
    const loc=p.locator(hit),a=await loc.boundingBox(),b=await p.locator(art).boundingBox();
@@ -137,7 +143,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  A.equal(await p.locator('#hoseTip').getAttribute('transform'),raisedTip);
  A.equal(await h.getAttribute('aria-pressed'),'true');await airIs(0);A.deepEqual(await rows(),actual);
  await stroke();await airIs(8);
- await stroke();await airIs(16);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'35');A.equal(await p.locator('#floatPulley').getAttribute('transform'),'rotate(143.5 610 198)');A.equal(await p.locator('#passed').isVisible(),true);A.match(await p.locator('#clue').textContent(),/縄/);
+ await stroke();await airIs(16);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'35');await p.waitForFunction(()=>{const n=document.querySelector('#floatingMouthArt2 ellipse'),q=n.ownerSVGElement.createSVGPoint();q.x=598.5;q.y=337;return Math.abs(q.matrixTransform(n.getCTM()).matrixTransform(n.ownerSVGElement.getCTM().inverse()).y-302)<.05});A.equal(await p.locator('#floatPulley').getAttribute('transform'),'rotate(143.5 610 198)');A.equal(await p.locator('#passed').isVisible(),true);A.match(await p.locator('#clue').textContent(),/縄/);
  A.equal(await weight.getAttribute('transform'),'translate(0 26)');
  A.equal(await roller.getAttribute('transform'),'rotate(143.5 796 198)');
  A.match(await rope.getAttribute('d'),/Q807 187 807 203 V257$/);
