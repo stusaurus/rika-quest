@@ -160,3 +160,7 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
  .mixControls summary{padding:9px 2px;font-size:.73rem}
  main>.discover,main>.arrival,main>.tip,main>#assayWitness6{grid-column:1/-1;min-width:0;margin-top:4px}
 }
+
+#assayGlassMemory6[hidden],#memoryBridge6[hidden]{display:none!important}
+.memoryCaption6{fill:#fff0bf;font:700 13px system-ui,sans-serif}
+#assayGlassMemory6[data-match=true] #memoryLevel6{filter:drop-shadow(0 0 3px #ffe0a0)}

@@ -8,6 +8,19 @@ const tint=(water,gold)=>{
 };
 function samples(){
  const sample=M.counterexample(s.assaySample),prior=$('assayPrior6'),after=$('assayAfter6');
+ const memory=$('assayGlassMemory6'),line=$('memoryBridge6');
+ memory.toggleAttribute('hidden',!sample);
+ if(sample){
+  const oldTotal=sample.water+sample.gold,level=surfaceFor(oldTotal);
+  const equal=s.water+s.gold===oldTotal;
+  $('memoryLevel6').setAttribute('d',`M525 ${level}H559`);
+  $('memoryLight6').setAttribute('d',`M524 ${level}H558V327H524Z`);
+  $('memoryLight6').setAttribute('fill',tint(sample.water,sample.gold)[0]);
+  line.toggleAttribute('hidden',!equal);
+  line.setAttribute('d',`M560 ${level}H${585+(333-level)*.77}`);
+  memory.dataset.match=String(equal);
+  memory.setAttribute('aria-label',`前の記録は、水が${sample.water}、金色の水が${sample.gold}。${equal?'今と水面の高さが同じ。':'今とは水面の高さがちがう。'}`);
+ }
  $('assayWitness6').hidden=!sample;
  if(!sample)return;
  after.hidden=!s.won;
@@ -51,7 +64,8 @@ try{
 const save=()=>{try{localStorage.setItem(K,JSON.stringify({...s,tipPose:drag?.old??p}))}catch{}};
 const msg=v=>$('note6').textContent=v;
 const site=()=>M.locateTip(p.x,p.y-TIP_OFFSET);
-const surface=()=>333-Math.min(56,(s.water+s.gold)*10);
+const surfaceFor=total=>333-Math.min(56,total*10);
+const surface=()=>surfaceFor(s.water+s.gold);
 function draw(){
  $('pipetteCompare6').hidden=!(s.wrongAir&&s.observed);
  const at=s.won?rest:p;
