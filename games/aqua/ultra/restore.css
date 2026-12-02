@@ -191,3 +191,16 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 #branch7:active,#branch7:active .cityTap{cursor:grabbing}
 #branch7[aria-disabled=true]{cursor:default}
 #branch7[data-preview=wheel] #branchPortWheel7,#branch7[data-preview=garden] #branchPortGarden7{fill:#f8df9c;stroke:#fff1c8}
+
+/* The recovered drawing stays in the same perspective as the lit town. */
+#cityMap7{position:absolute;right:12px;bottom:12px;z-index:4;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 10px;border:1px solid #dbb17a;border-radius:7px;background:#322b28ec;color:#ffebc1;font-size:.82rem;touch-action:manipulation}
+#cityMap7 span{width:15px;height:13px;border:1px solid currentColor;border-radius:1px 4px 4px 1px;background:linear-gradient(90deg,transparent 46%,currentColor 47% 53%,transparent 54%)}
+#cityMap7[aria-pressed=true]{color:#372a26;background:#f6d6a5}
+#cityMap7:focus-visible{outline:3px solid #ffedb9;outline-offset:2px}
+#cityMap7[hidden],#manuscriptOverlay7[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){#manuscriptOverlay7:not([hidden]){animation:mapLift7 .24s ease-out both}}
+@keyframes mapLift7{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:420px){#cityMap7{right:8px;bottom:8px}}
+#manuscriptOverlay7:not([hidden])+#cityTour7 .cityLookStop7 circle{r:11px;fill:none;stroke:#fff0bf;stroke-width:1.6;stroke-dasharray:17 18}
+#manuscriptOverlay7:not([hidden])+#cityTour7 .cityLookStop7 .cross7{opacity:0}
+#manuscriptOverlay7:not([hidden])+#cityTour7 .cityLookStop7:is([aria-pressed=true],:focus-visible) circle{r:14px;stroke-width:2.8;stroke-dasharray:none}

@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const M=window.AquaRestore,$=x=>document.getElementById(x),room=$('cityRoom'),key='rika-quest.aqua.ultra7.v1';
 const evidenceKeys=['noAir','bookWet','garden','spill'];
-let s={...M.INITIAL},last='',evidence=new Set(),flowClock=0,overlook=false,lookStop='';
+let s={...M.INITIAL},last='',evidence=new Set(),flowClock=0,overlook=false,lookStop='',mapRaised=false;
 try{
  const q=JSON.parse(localStorage.getItem(key));
  const restored=M.restore(q);
@@ -44,7 +44,7 @@ const districts={
 const spots={bank:$('lookBank7'),terrace:$('lookTerrace7'),crown:$('lookCrown7')};
 function paintOverlook(){
  if(!s.city)overlook=false;
- if(!overlook)lookStop='';
+ if(!overlook){lookStop='';mapRaised=false;}
  room.dataset.overlook=String(overlook);
  room.dataset.lookStop=lookStop;
  const panel=$('cityView7');
@@ -52,6 +52,10 @@ function paintOverlook(){
  panel.querySelector('b').textContent=overlook?'水車にもどる':'町を見渡す';
  $('cityMachine7').setAttribute('aria-hidden',String(overlook));
  $('cityTour7').toggleAttribute('hidden',!overlook);
+ $('cityMap7').hidden=!overlook;
+ $('cityMap7').setAttribute('aria-pressed',String(mapRaised));
+ $('cityMap7').querySelector('b').textContent=mapRaised?'古文書をおろす':'古文書をかざす';
+ $('manuscriptOverlay7').toggleAttribute('hidden',!mapRaised);
  $('cityTourNote7').hidden=!overlook;
  $('cityNow7').hidden=overlook;
  for(const [id,spot] of Object.entries(spots)){
@@ -60,12 +64,14 @@ function paintOverlook(){
  }
  const [name,line]=districts[lookStop]??['夜の見晴らし台','光っている目印に触れて、町を見てみよう。'];
  if($('cityTourTitle7').textContent!==name)$('cityTourTitle7').textContent=name;
- if($('cityTourText7').textContent!==line)$('cityTourText7').textContent=line;
+ const message=mapRaised?line+' 紙の絵と、町の灯りを見くらべよう。':line;
+ if($('cityTourText7').textContent!==message)$('cityTourText7').textContent=message;
 }
 $('cityView7').onclick=()=>{
  if(!s.city)return;
  overlook=!overlook;paintOverlook();
 };
+$('cityMap7').onclick=()=>{if(s.city&&overlook){mapRaised=!mapRaised;paintOverlook();}};
 for(const [id,spot] of Object.entries(spots)){
  const visit=()=>{if(s.city&&overlook){lookStop=id;paintOverlook();}};
  spot.onclick=visit;
