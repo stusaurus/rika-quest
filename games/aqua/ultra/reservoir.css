@@ -219,3 +219,11 @@ html[data-reservoir-won=true] .targetLine5{stroke:#fff2a1;stroke-dasharray:none}
 
 #sameRun5:not([hidden]){margin:4px 0}
 #sameRun5 b{display:block;margin:4px 0 2px;font-size:.72rem}
+
+#windowGear5{fill:none;stroke:#c69b60;stroke-width:3;stroke-dasharray:2.6 3.5}
+#windowRemainingRing5{fill:none;stroke:#d4aa61;stroke-width:2.3}
+#windowPawl5{transform-origin:625px 115px;transform:rotate(0deg)}
+#windowPawl5[data-engaged=false]{transform:rotate(38deg)}
+#windowDial5[data-window=met] #windowRemainingRing5{stroke:#a3e6c5}
+#windowDial5[data-window=spent] #windowGear5{stroke:#a67658}
+@media(prefers-reduced-motion:no-preference){#windowPawl5{transition:transform .17s cubic-bezier(.28,.72,.42,1)}}

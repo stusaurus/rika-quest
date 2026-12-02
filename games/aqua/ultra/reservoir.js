@@ -108,7 +108,10 @@ function draw(){
  station.toggleAttribute('hidden',!s.won);station.setAttribute('tabindex',s.won?'0':'-1');
  window.AquaWaterFlow?.(running());
  const left=Math.ceil(s.remaining*M.BEAT_MS/1000), paused=!open&&s.remaining<M.WINDOW&&!s.expired&&s.water>0;
- $('windowDial5').setAttribute('data-window',s.won?'met':s.expired||!s.water?'spent':open?'open':paused?'paused':'ready');
+ const clock=s.won?'met':s.expired||!s.water?'spent':open?'open':paused?'paused':'ready';
+ $('windowDial5').setAttribute('data-window',clock);
+ $('windowPawl5').setAttribute('data-engaged',String(clock!=='open'));
+ $('windowRemainingRing5').setAttribute('stroke-dasharray',`${100*s.remaining/M.WINDOW} 100`);
  $('windowHand5').setAttribute('transform',`rotate(${360*(1-s.remaining/M.WINDOW)} 602 137)`);
  $('windowDigits5').textContent=s.won?'達成':s.expired||!s.water?'閉':`${left} 秒`;
  $('windowStatus5').textContent=s.won?'右の目印まで届いた':s.expired?'時間切れ。水を入れ直そう':open?`出口が閉じるまで 約 ${left} 秒`:paused?`一時停止中・残り 約 ${left} 秒`:'出口を開けるまで時計は動かない';
