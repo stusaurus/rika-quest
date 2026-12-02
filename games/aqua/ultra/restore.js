@@ -17,7 +17,7 @@ function paint(){
  room.dataset.ready='true';room.dataset.city=String(s.city);room.dataset.water=String(s.reservoir);room.dataset.status=s.status;
  const v=M.visual(s);
  window.AquaWaterFlow?.(v.route!==null);
- room.dataset.runningWheel=String(v.wheel);room.dataset.lampPhase=String(v.lamps);
+ room.dataset.runningWheel=String(v.wheel);room.dataset.lampPhase=String(v.lamps);room.dataset.wheelCharge=String(v.power);
  room.dataset.current=v.route??'stopped';
  const h=78*s.reservoir/9;$('tank7').setAttribute('y',380-h);$('tank7').setAttribute('height',h);
  for(const id of ['lid7','lidMark7']) $(id).setAttribute('transform',s.seal?'': 'translate(0 -17) rotate(-7 240 299)');
@@ -32,8 +32,8 @@ function paint(){
  $('caseSpray7').toggleAttribute('hidden',v.route===null);
  $('leak7').toggleAttribute('hidden',!v.leak);
  $('lidDeflect7').toggleAttribute('hidden',v.route===null||!s.seal);
-  $('meter7').textContent=Math.min(5,s.turbine)+' / 5';
- for(const [i,mark] of [...$('chargeBars7').children].entries())mark.classList.toggle('chargeOn7',s.turbine>i&&s.libraryDry);
+  $('meter7').textContent=v.power+' / 5';
+ for(const [i,mark] of [...$('chargeBars7').children].entries())mark.classList.toggle('chargeOn7',v.power>i);
  for(const [group,button,state] of [['bookCase7','plug7',s.seal],['mouth7','vent7',s.vent],['sluice7','gate7',s.flow]]){
   $(group).setAttribute('aria-pressed',String(state));$(button).setAttribute('aria-pressed',String(state));}
  const mustReset=!s.city&&(!s.libraryDry||!s.reservoir);

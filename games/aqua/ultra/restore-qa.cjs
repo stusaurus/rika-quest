@@ -19,12 +19,22 @@ t('correct closure, inlet, wheel route and live flow restore and persist city',(
 
 t('wheel and stream stop at the latch while the progressively charged city stays illuminated',()=>{
  const start=setup(INITIAL,{plug:true,vent:true,hose:'wheel',flow:true});
- a.deepEqual(visual(start),{route:'wheel',wheel:true,lamps:0,leak:false});
- const stage=tick(start,2);a.deepEqual(visual(stage),{route:'wheel',wheel:true,lamps:1,leak:false});
+ a.deepEqual(visual(start),{route:'wheel',wheel:true,power:0,lamps:0,leak:false});
+ const stage=tick(start,2);a.deepEqual(visual(stage),{route:'wheel',wheel:true,power:2,lamps:1,leak:false});
  a.equal(visual(tick(start,4)).lamps,2);
- const p=tick(start,5);a.deepEqual(visual(p),{route:null,wheel:false,lamps:3,leak:false});
+ const p=tick(start,5);a.deepEqual(visual(p),{route:null,wheel:false,power:5,lamps:3,leak:false});
  a.deepEqual(visual(JSON.parse(JSON.stringify(p))),visual(p));
  const wet=tick(setup(INITIAL,{vent:true,hose:'wheel',flow:true}),5);
- a.deepEqual(visual(wet),{route:'wheel',wheel:true,lamps:0,leak:true});
- a.deepEqual(visual(setup(INITIAL,{hose:'wheel',flow:true})),{route:null,wheel:false,lamps:0,leak:false});
+ a.deepEqual(visual(wet),{route:'wheel',wheel:true,power:5,lamps:0,leak:true});
+ a.deepEqual(visual(setup(INITIAL,{hose:'wheel',flow:true})),{route:null,wheel:false,power:0,lamps:0,leak:false});
+});
+
+t('wheel charge is the same with wet and dry paper; the town remains a separate outcome',()=>{
+ const route={vent:true,hose:'wheel',flow:true};
+ for(const n of [0,1,2,3,4]){
+  const wet=visual(tick(setup(INITIAL,route),n)),dry=visual(tick(setup(INITIAL,{...route,plug:true}),n));
+  a.equal(wet.power,n);a.equal(dry.power,n);a.equal(wet.wheel,dry.wheel);
+ }
+ a.equal(visual(tick(setup(INITIAL,route),4)).lamps,0);
+ a.equal(visual(tick(setup(INITIAL,{...route,plug:true}),4)).lamps,2);
 });

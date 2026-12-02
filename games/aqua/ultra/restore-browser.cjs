@@ -58,7 +58,16 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await shot('city-shielded-book');
   for(const id of ['noAir','bookWet','garden'])A.equal(await e('witness-'+id).isVisible(),true);
   A.equal(await e('witness-spill').isVisible(),false);
-  await tap('resetWater7');await tap('branch7');await tap('sluice7');await state('turning');A.equal(await clocks(),1);A.equal(await audible(),true);A.equal(await room.getAttribute('data-running-wheel'),'true');A.equal(await e('breath7').isVisible(),true);A.equal(await e('bookWet7').isVisible(),false);
+  await tap('resetWater7');await tap('branch7');await tap('bookCase7');await tap('sluice7');await state('bookWet');
+  await p.waitForFunction(()=>+document.getElementById('cityRoom').dataset.wheelCharge>=2);
+  const witness=await p.evaluate(()=>{
+   const room=document.getElementById('cityRoom');
+   return {power:+room.dataset.wheelCharge,marks:document.querySelectorAll('#chargeBars7 .chargeOn7').length,lamps:room.dataset.lampPhase};
+  });
+  A.ok(witness.power>=2);A.equal(witness.marks,witness.power);A.equal(witness.lamps,'0');
+  A.equal(await e('bookWet7').isVisible(),true);A.equal(await won.isVisible(),false);await shot('city-wet-wheel');
+  await tap('resetWater7');A.equal(await room.getAttribute('data-wheel-charge'),'0');
+  await tap('bookCase7');await tap('sluice7');await state('turning');A.equal(await clocks(),1);A.equal(await audible(),true);A.equal(await room.getAttribute('data-running-wheel'),'true');A.equal(await e('breath7').isVisible(),true);A.equal(await e('bookWet7').isVisible(),false);
   await p.waitForFunction(()=>Number(document.querySelector('#cityRoom').dataset.lampPhase)>=1);
   A.ok(await e('chargeBars7').locator('.chargeOn7').count()>=2);
   await won.waitFor();A.equal(await clocks(),0);A.equal(await audible(),false);A.equal(await p.locator('.companion').getAttribute('data-companion'),'delight');A.equal(await room.getAttribute('data-city'),'true');A.equal(await e('branch7').getAttribute('tabindex'),'-1');A.equal(await e('meter7').textContent(),'5 / 5');A.equal(await room.getAttribute('data-running-wheel'),'false');A.equal(await e('routeStream7').getAttribute('d'),'');
