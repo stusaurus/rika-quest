@@ -61,3 +61,12 @@ test('lower leakage and a missed chute conserve water in different physical plac
  A.deepEqual([d.spill,d.sideLeak,d.missedChute],[5,0,3]);A.ok(M.valid(d));
  A.equal(M.valid({...d,missedChute:6}),false);
 });
+
+test('same low opening can be either water exit or air entry relative to water line',()=>{
+ const above=M.benchRun('shallow'),below=M.benchRun('full');
+ A.deepEqual(above,{start:4,after:1,side:0,bottom:3,air:true});
+ A.deepEqual(below,{start:14,after:11,side:2,bottom:1,air:false});
+ for(const r of [above,below])A.equal(r.start,r.after+r.side+r.bottom);
+ A.equal(M.benchRun('forged'),null);
+ A.equal(M.fresh().water,24);A.equal(M.fresh().won,false);
+});

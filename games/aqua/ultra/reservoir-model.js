@@ -31,5 +31,13 @@
  const valid=s=>s&&Number.isInteger(s.water)&&Number.isInteger(s.channel)&&Number.isInteger(s.spill)&&[s.water,s.channel,s.spill].every(x=>x>=0&&x<=MAX)&&s.water+s.channel+s.spill===MAX&&
   [s.sideLeak??0,s.missedChute??0].every(n=>Number.isInteger(n)&&n>=0)&&
   (s.sideLeak??0)+(s.missedChute??0)<=s.spill;
- return {MAX,ENOUGH,WINDOW,BEAT_MS,vents,fresh,tick,valid};
+ // Optional post-clear bench. Two independent starts use the identical side
+ // opening; lab volumes never enter the campaign or contribute to its goal.
+ function benchRun(level){
+  if(!['full','shallow'].includes(level))return null;
+  const start=level==='full'?14:4;
+  const state=tick({...fresh(),water:start},{vent:'low',open:true,aligned:true});
+  return {start,after:state.water,side:state.sideLeak,bottom:state.channel,air:vents.low>start};
+ }
+ return {MAX,ENOUGH,WINDOW,BEAT_MS,vents,fresh,tick,valid,benchRun};
 });

@@ -36,6 +36,39 @@ function impact(before){
  ripple=$('basinRipple5').animate([{opacity:steady ? .86 : .54,transform:'scale(.16)'},{opacity:0,transform:'scale(1)'}],{duration:steady?350:265,easing:'ease-out'});
  spray=$('basinSpray5').animate([{opacity:0,transform:'translateY(3px) scale(.58)'},{opacity:steady ? .77 : .42,offset:.22},{opacity:0,transform:'translateY(-7px) scale(1)'}],{duration:360,easing:'ease-out'});
 }
+const bench=$('thresholdBench5'),benchDone=new Set();
+const benchParts=Object.fromEntries([...bench.querySelectorAll('[data-tray]')].map(el=>[el.dataset.tray,el]));
+function paintBench(key,result){
+ const el=benchParts[key],shown=result??M.benchRun(key),level=result?shown.after:shown.start,y=126-5*level;
+ el.querySelector('.benchFluid5').setAttribute('d',`M37 ${y}h68v${126-y}H37Z`);
+ el.querySelector('.benchWaterline5').setAttribute('d',`M37 ${y}h68`);
+ el.querySelector('.benchCap5').toggleAttribute('hidden',!!result);
+ el.querySelector('.benchSideFlow5').toggleAttribute('hidden',!result?.side);
+ el.querySelector('.benchAir5').toggleAttribute('hidden',!result?.air);
+ const bottom=el.querySelector('.benchBottom5');
+ bottom.toggleAttribute('hidden',!result?.bottom);
+ bottom.classList.toggle('steady5',!!result?.air);
+ const note=el.querySelector('.benchObserve5');
+ note.dataset.result=result?(shown.air?'air':'water'):'waiting';
+ note.textContent=result?(shown.air?'穴から空気が入った。下の出口から水が流れた。':'穴から水がこぼれた。下の出口の流れは弱い。'):'まだ開けていない';
+ $('bench5-'+key).setAttribute('aria-disabled',String(!!result));
+}
+function resetBench(){
+ benchDone.clear();
+ for(const name of Object.keys(benchParts))paintBench(name,null);
+ $('benchConclusion5').hidden=$('benchReset5').hidden=true;
+}
+for(const key of Object.keys(benchParts))$('bench5-'+key).onclick=()=>{
+ if(!s.won||!bench.open||benchDone.has(key))return;
+ const result=M.benchRun(key);
+ if(!result)return;benchDone.add(key);
+ paintBench(key,result);$('benchReset5').hidden=false;
+ $('benchConclusion5').hidden=benchDone.size!==2;
+ window.AquaSound?.(result.air?'glug':'drop');
+};
+$('benchReset5').onclick=()=>{resetBench();$('bench5-full').focus({preventScroll:true});};
+resetBench();
+
 const msg=t=>$('note5').textContent=t;
 const recoveredFlow=()=>s.expired&&s.upperObserved&&vent==='high'&&aligned;
 const expiredNote=()=>recoveredFlow()
@@ -54,6 +87,7 @@ function drawOutletRecord(){
  pattern.setAttribute('aria-label','右へ届いた水の記録。最初から順に '+outletBeats.join('、')+'。');
 }
 function draw(){
+ bench.hidden=!s.won;
  window.AquaWaterFlow?.(running());
  const left=Math.ceil(s.remaining*M.BEAT_MS/1000), paused=!open&&s.remaining<M.WINDOW&&!s.expired&&s.water>0;
  $('windowDial5').setAttribute('data-window',s.won?'met':s.expired||!s.water?'spent':open?'open':paused?'paused':'ready');
@@ -154,6 +188,7 @@ $('outlet').onclick=toggle;$('waterRoute').onclick=route;
 function button(id,fn){const e=$(id);e.onclick=fn;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();fn();}}}
 button('ventHigh5',()=>choose(vent==='high'?'sealed':'high'));button('ventLow5',()=>choose(vent==='low'?'sealed':'low'));button('valve5',toggle);button('chute5',route);
 function refill(all){
+ resetBench();bench.open=false;
  supplyPulse?.cancel();for(const id of spillEffects.keys())clearSpill(id);
  if(job)clearInterval(job);job=0;open=false;sideFlow=false;ripple?.cancel();spray?.cancel();window.AquaCompanion?.('idle',true);
  s={...M.fresh(),priorSlow:!all&&s.priorSlow};outletBeats=[];

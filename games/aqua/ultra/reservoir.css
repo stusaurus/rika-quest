@@ -159,3 +159,26 @@ html[data-reservoir-won=true] .targetLine5{stroke:#fff2a1;stroke-dasharray:none}
 
 #missedPool5[hidden],#spillSideImpact5[hidden],#spillChuteImpact5[hidden]{display:none!important}
 #leakTrayWater5,#missedPool5,#spillSideImpact5,#spillChuteImpact5{pointer-events:none}
+.thresholdBench5:not([hidden]){margin:12px 0 0;padding:11px;border:1px solid #9a8356;border-radius:12px;background:#193b3e;color:#f2d7a4}
+.thresholdBench5[hidden],.thresholdBench5 [hidden]{display:none}
+.thresholdBench5 summary{display:list-item;min-height:44px;cursor:pointer;font-weight:800;padding:8px 4px;line-height:1.35}
+.thresholdBench5>p{font-size:.86rem;line-height:1.55;margin:4px 0 9px;color:#e0eee2}
+.ventTrials5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ventTrial5{margin:0;min-width:0;padding:6px;border:1px solid #947349;border-radius:8px;background:#122f37;text-align:center}
+.ventTrial5 figcaption{font-size:.85rem;font-weight:800}
+.ventRig5{display:block;width:100%;max-width:224px;height:auto;margin:0 auto}
+.ventRig5 .benchBase5{fill:#8b6040;stroke:#e3b776}
+.ventRig5 .benchTank5{fill:#223c47;stroke:#e0c995;stroke-width:2.8}
+.ventRig5 .benchFluid5{fill:#389dbb}
+.ventRig5 .benchWaterline5{fill:none;stroke:#b3f8ed;stroke-width:1.6}
+.ventRig5 .benchLevel5{fill:none;stroke:#e4d59e;stroke-width:1.2;stroke-dasharray:2.8 2.4;opacity:.67}
+.ventRig5 .benchTicks5{fill:none;stroke:#dcf9e6;stroke-width:1;opacity:.48}
+.ventRig5 .benchFittings5,.ventRig5 .benchRight5{stroke:#be935b;stroke-width:3;fill:none;stroke-linecap:round}
+.ventRig5 .benchCap5{fill:#ecc57d;stroke:#593f35;stroke-width:1.4}
+.ventRig5 .benchSideFlow5,.ventRig5 .benchBottom5{fill:none;stroke:#9fe8e3;stroke-width:3.2;stroke-linecap:round}
+.ventRig5 .benchBottom5:not(.steady5){stroke-width:1.2;stroke-dasharray:2.2 4.2}
+.ventRig5 .benchAir5{fill:none;stroke:#f3e9b8;stroke-width:2;stroke-linecap:round}
+.ventTrial5 button{width:100%;max-width:185px;padding:6px 3px;font-size:clamp(.71rem,2vw,.87rem)}
+.ventTrial5 button[aria-disabled=true]{cursor:default;opacity:.56}
+.benchObserve5{min-height:3.2em;margin:5px 0;color:#d3f3e6;font-size:clamp(.71rem,2vw,.86rem);line-height:1.42}
+#benchConclusion5:not([hidden]){border-top:1px solid #7fa29e;padding-top:8px;margin:10px 0 7px}
