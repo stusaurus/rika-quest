@@ -126,7 +126,7 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 /* Brass sleeve slides off its physical socket, not a separate mode icon. */
 @media(prefers-reduced-motion:no-preference){#shaftCouplerSleeve{transition:transform .16s cubic-bezier(.28,.72,.34,1)}}
 
-#liftCargo [hidden],#cargoDock3 [hidden],.cargoCompare3[hidden]{display:none!important}
+#shaftHeightRail3 [hidden],#liftCargo [hidden],#cargoDock3 [hidden],.cargoCompare3[hidden]{display:none!important}
 #cargoDock3{cursor:pointer;outline:none;touch-action:manipulation}
 #cargoDock3:focus-visible .cargoHit3,#cargoDock3:hover .cargoHit3{stroke:#fbd99a;stroke-width:2;stroke-dasharray:4 4}
 #cargoDock3[aria-disabled=true]{cursor:default;pointer-events:none}

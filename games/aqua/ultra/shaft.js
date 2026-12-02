@@ -57,6 +57,25 @@ function render(){
  $('liveLevel').setAttribute('d',test||s.material==='water'?`M181 ${live+1}H257`:'');
  $('strokeSpan').setAttribute('d',test&&moved>3?`M296 242h5v${moved}h-5M270 ${live}h24`:'');
  const shift=Math.min(180,s.won?180:scale*180/M.LANDING);
+ // The two sliding flags pin the deck's actual last height at one common
+ // push setting, so resetting the plunger doesn't erase the comparison.
+ const flags={};let lastStroke=null;
+ if(!s.won&&!s.locked&&s.linked)for(let i=s.cargoTrials.length-1;i>=0;i--){
+  const q=s.cargoTrials[i];
+  if(q.material!==s.material)continue;
+  lastStroke??=q.stroke;
+  if(q.stroke===lastStroke&&!flags[q.cargo])flags[q.cargo]=q;
+ }
+ for(const cargo of ['stone','basket']){
+  const flag=$(cargo+'Flag3');
+  const prior=flags[cargo];
+  const show=!!prior;
+  flag.toggleAttribute('hidden',!show);
+  if(show){
+   const observed=M.drive(s.material,prior.stroke*M.STROKE,{cargo});
+   flag.setAttribute('transform',`translate(0 ${375-Math.min(180,observed.out*180/M.LANDING)})`);
+  }
+ }
  $('shaftCage').setAttribute('transform',`translate(0 ${-shift})`);
  for(const id of ['shaftRam','shaftRamGlint'])$(id).setAttribute('y1',373-shift);
  const chain=s.linked?'M255 357H307Q335 357 335 382V413H471V374':'M255 357H302M335 365Q335 378 335 382V413H471V374';
@@ -142,11 +161,11 @@ function sample(){
  }
  save();
 }
-function act(v,ended){cancelRebound();input=ended&&s.locked&&s.linked?M.detent(v):M.clamp(v,0,1);if(ended)sample();render();}
+function act(v,ended){cancelRebound();input=ended&&s.linked?M.detent(v):M.clamp(v,0,1);if(ended)sample();render();}
 function swapCargo(){
  if(s.won||drag)return;
  cancelRebound();input=0;s.cargo=s.cargo==='stone'?'basket':'stone';
- window.AquaSound?.('contact');say(s.cargo==='basket'?'軽いかごに入れ替えた。石箱のときと同じだけ、押し棒を動かすとどうなる？':'石箱に戻した。上の階まで届けよう。');
+ window.AquaSound?.('contact');say(s.cargo==='basket'?'軽いかごに入れ替えた。高さのしるしを見ながら、石箱のときと同じだけ押してみよう。':'石箱に戻した。上の階まで届けよう。');
  save();render();
 }
 $('cargoSwap3').onclick=$('cargoDock3').onclick=swapCargo;
