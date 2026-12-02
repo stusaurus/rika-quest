@@ -308,3 +308,14 @@ test('a workshop recheck uses a real upright wet trial, never a different handle
  A.equal(X.workshopRecheck({...st,trials:[...st.trials,{kind:'wet',depth:302,angle:22,handle:false,fit:'open'}]}),null);
  A.equal(X.workshopRecheck({...st,trials:[...st.trials,{kind:'wet',depth:315,angle:1,handle:true,fit:'open'}]}),null);
 });
+test('a drip comes from the last wet lip when lifted, not from the parchment or a dry move',()=>{
+ const before={...M.fresh(),x:300,y:178};
+ const after={...before,y:145};
+ A.deepEqual(M.lipExit(before,after),{x:300,y:208});
+ A.equal(M.lipExit(after,before),null);
+ A.equal(M.lipExit(after,{...after,y:143}),null);
+ A.equal(M.lipExit(before,{...before,y:191}),null);
+ const left=M.lipExit(before,{...after,a:-12,y:145});
+ A.ok(left.x<before.x&&left.y<222);
+ A.deepEqual(M.lipExit({...before,wet:true},{...after,wet:true}),M.lipExit(before,after));
+});

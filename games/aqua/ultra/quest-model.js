@@ -21,6 +21,15 @@ const AquaUltra=(()=>{
   const left=Math.min(...xs),right=Math.max(...xs);
   return right-left>=2?[left,right]:null;
  }
+ // Last edge to leave the water. This is an exterior cue; the
+ // parchment can be dry and still leave droplets on the glass.
+ function lipExit(before,after){
+  const rim=p=>world(p.x,p.y,p.a,[[-52,62],[0,63],[52,62]]);
+  const prior=rim(before),next=rim(after);
+  const n=next.reduce((a,b)=>a[1]>=b[1]?a:b);
+  if(Math.max(...prior.map(p=>p[1]))<TOP||n[1]>=TOP||n[1]<TOP-58)return null;
+  return {x:n[0],y:n[1]};
+ }
  const full=area(local);
  const fresh=()=>({x:174,y:145,a:0,gas:full,wet:false});
  const press=l=>1+Math.max(0,l-TOP)*.00042;
@@ -284,7 +293,7 @@ const AquaUltra=(()=>{
   const target=elapsed<=65&&lateral>0?Math.sign(dx)*Math.min(78,lateral*54/dt):0;
   return Math.abs(target)>.8?target:Math.abs(previous)<2?0:previous*.42;
  }
- return {dragLean,TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,paperContact,canConnectFeed,pump,fits,traverse,trial,turnComparison,validTurnViews,validTurnMouth,repairComparison,bellTrial,comparisonDepth,workshopRecheck,gaugeDepth,canDeliver,tiltDelta};
+ return {dragLean,TOP,init,options,take,add,world,area,clip,surfaceContact,lipExit,fresh,sim,safe,full,escapeClue,paperContact,canConnectFeed,pump,fits,traverse,trial,turnComparison,validTurnViews,validTurnMouth,repairComparison,bellTrial,comparisonDepth,workshopRecheck,gaugeDepth,canDeliver,tiltDelta};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;

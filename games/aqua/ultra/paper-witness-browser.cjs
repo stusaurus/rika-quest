@@ -18,6 +18,22 @@ const PW=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    }else{await p.mouse.move(...tr[0]);await p.mouse.down();await p.mouse.move(...tr[1],{steps:22});await p.mouse.up();}
   };
   A.equal(await e('paperStain').isVisible(),false);
+  const drips=e('cupDrips');
+  A.equal(await drips.isVisible(),false);
+  await move([174,145],[174,178]);
+  A.equal(await tank.getAttribute('data-wet'),'false');
+  A.equal(await drips.isVisible(),false);
+  await move([174,178],[174,145]);
+  A.equal(await tank.getAttribute('data-wet'),'false');
+  A.equal(await drips.getAttribute('data-witness'),'rim');
+  A.match(await e('cupDripLanding').getAttribute('transform'),/^translate\(.+ 223\)$/);
+  A.equal(await drips.evaluate(n=>[...n.querySelectorAll('*')].flatMap(x=>x.getAnimations()).length),0);
+  A.equal(await drips.evaluate(x=>getComputedStyle(x).pointerEvents),'none');
+  if(process.env.ULTRA_SHOTS&&width===834){
+   mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});
+   await p.screenshot({path:join(process.env.ULTRA_SHOTS,'glass-rim-drip.png'),animations:'disabled'});
+  }
+  await drips.waitFor({state:'hidden'});A.equal(await e('paperStain').isVisible(),false);
   if(eng==='chromium'){
    await move([174,145],[343,271],true);
    A.equal(await tank.getAttribute('data-wet'),'false');

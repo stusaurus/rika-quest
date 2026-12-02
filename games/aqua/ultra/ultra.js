@@ -519,9 +519,32 @@ function showEscape(mark){
 }
 const surface=$('cupSurfaceContact'),waterWaves=$('cupEntryWaves');
 const fullShore='M-135 '+M.TOP+'H760';
-let lastEntry=-Infinity;
+let lastEntry=-Infinity,dripTimer=0,dripAnimation=null,rippleAnimation=null,lastDrip=-Infinity;
+const dripGroup=$('cupDrips'),dripOrigin=$('cupDripOrigin'),dripLanding=$('cupDripLanding');
+function clearLipDrip(reset=false){
+ clearTimeout(dripTimer);dripTimer=0;
+ dripAnimation?.cancel();rippleAnimation?.cancel();dripAnimation=rippleAnimation=null;
+ dripGroup.toggleAttribute('hidden',true);delete dripGroup.dataset.witness;
+ if(reset)lastDrip=-Infinity;
+}
+function reactToLift({x,y}){
+ const now=performance.now();if(now-lastDrip<230)return;
+ clearLipDrip();lastDrip=now;
+ dripOrigin.setAttribute('transform',`translate(${x} ${y})`);
+ dripLanding.setAttribute('transform',`translate(${x} ${M.TOP+1})`);
+ dripGroup.dataset.witness='rim';dripGroup.toggleAttribute('hidden',false);
+ cue('drop');
+ if(!reduced.matches){
+  const depth=M.TOP-y;
+  dripAnimation=dripOrigin.animate([{transform:`translate(${x}px,${y}px)`,opacity:.98},
+   {transform:`translate(${x}px,${y+Math.max(3,depth*.18)}px)`,opacity:.98,offset:.40},
+   {transform:`translate(${x}px,${M.TOP}px)`,opacity:.15}],{duration:250,fill:'both'});
+  rippleAnimation=dripLanding.animate([{opacity:0},{opacity:.78,offset:.46},{opacity:0}],{duration:250,delay:180,fill:'both'});
+ }
+ dripTimer=setTimeout(clearLipDrip,440);
+}
 function clearSurfaceWave(){
- waterWaves.replaceChildren();lastEntry=-Infinity;
+ waterWaves.replaceChildren();lastEntry=-Infinity;clearLipDrip(true);
 }
 function drawSurface(){
  const contact=M.surfaceContact(r),line=$('shoreWaterline'),y=M.TOP;
@@ -768,6 +791,9 @@ function move(x,y,a=r.a,preview=false){
  if(contact&&!M.surfaceContact(r)&&r.top<M.TOP&&q.y>=r.y){
   reactToEntry(contact,Math.hypot(q.x-r.x,q.y-r.y));
  }
+ const lift=!preview&&!st.won?M.lipExit(r,q):null;
+ if(lift)reactToLift(lift);
+ if(contact&&!M.surfaceContact(r)&&q.y>r.y)clearLipDrip();
  r=q;lab(!preview,!drag&&!preview,q.escapeSample);r.blocked=q.blocked;
  if(preview&&q.escapeSample)showEscape(q.escapeSample);
  if(r.lost)r.lost=0;
