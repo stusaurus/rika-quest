@@ -62,7 +62,9 @@ body{background:radial-gradient(ellipse at 45% 0,#323047,#141d29 72%);min-height
 #shaftGate{transition:transform .75s ease-out;transform-box:fill-box}
 html[data-shaft-open=true] #shaftGate{transform:translateY(-125px)}
 .cylinder-mark,#mediumFill{pointer-events:none}
-#shaftPin.off{transform:translateX(32px);opacity:.78}
+#shaftLatchBolt{transform:translateX(0)}
+#shaftPin.off #shaftLatchBolt{transform:translateX(31px)}
+@media(prefers-reduced-motion:no-preference){#shaftLatchBolt{transition:transform .19s cubic-bezier(.26,.79,.33,1)}}
 #circuitCore{transition:stroke .2s}
 .mediumSet{display:flex;gap:5px}
 .mediumSet [aria-pressed=true]{color:#fff0b8;background:#554c59;border-color:#deb875}
