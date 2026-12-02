@@ -91,3 +91,5 @@ html[data-relay-won=true] #bridgeLanterns{opacity:1;}
 @media(prefers-reduced-motion:reduce){
  #ventWisps:not([hidden]) .ventNear,#ventWisps:not([hidden]) .ventFar{animation:none}
 }
+
+#ventWisps[hidden]{display:none!important}
