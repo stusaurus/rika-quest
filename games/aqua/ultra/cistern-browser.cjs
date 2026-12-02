@@ -36,7 +36,8 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  A.ok(await weight.isVisible()&&await guide.isVisible());A.equal(await weight.getAttribute('transform'),'translate(0 0)');
  A.equal(await roller.getAttribute('transform'),'rotate(0 796 198)');
  A.match(await rope.getAttribute('d'),/Q807 187 807 203 V231$/);
- const weightAtRest=await weight.evaluate(n=>n.getBoundingClientRect().top);
+ const weightInScene=()=>weight.evaluate(n=>n.getBoundingClientRect().top-n.ownerSVGElement.getBoundingClientRect().top);
+ const weightAtRest=await weightInScene();
  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-weight-before-'+width+'.png'),animations:'disabled'});
  A.equal(await entry.isVisible(),false);
  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-direct-first.png'),animations:'disabled'});}
@@ -51,7 +52,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    A.equal(await weight.getAttribute('transform'),'translate(0 26)');
  A.equal(await roller.getAttribute('transform'),'rotate(143.5 796 198)');
  A.match(await rope.getAttribute('d'),/Q807 187 807 203 V257$/);
- A.ok(await weight.evaluate(n=>n.getBoundingClientRect().top)>weightAtRest+7);
+ A.ok(await weightInScene()>weightAtRest+7);
  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-weight-open-'+width+'.png'),animations:'disabled'});
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    A.equal(await stage.evaluate(e=>getComputedStyle(e).touchAction),'pan-y');
