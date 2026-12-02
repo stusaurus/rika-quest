@@ -42,6 +42,20 @@
 }
 #world .introNext span{color:#524128}
 
+/* The route to the water is a small landing set against its actual shore. */
+#world #launch.waterLanding{
+ display:grid;place-items:center;width:clamp(79px,12%,104px);min-height:52px;aspect-ratio:1.53;
+ border:0;background:none;padding:0;box-shadow:none;color:#ffeab7;overflow:visible;
+ filter:drop-shadow(0 2px 2px #112526a8)
+}
+#launch .landingArt{width:100%;height:100%;pointer-events:none;position:absolute;inset:0}
+#launch b{position:absolute;top:73%;left:50%;transform:translateX(-50%);background:#253831ed;
+ border:1px solid #b08b56;border-radius:4px;padding:1px 4px;line-height:1.14;pointer-events:none}
+#world #launch.waterLanding:disabled{opacity:.59}
+#world #launch.waterLanding.introNext b{background:#efca85;color:#243c36;border-color:#fce5ae}
+#launch.introNext .landingRipples,#launch.introNext .landingPin{filter:drop-shadow(0 0 3px #bcf4d1)}
+#world #launch.waterLanding:focus-visible{outline:2px solid #fff2ae;outline-offset:2px}
+
 /* The temple points to places to explore, not to a preferred solution. */
 #world .toolDiscovery.searchSpot{
  border-color:#fff0ae;

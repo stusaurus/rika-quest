@@ -59,7 +59,16 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.doesNotMatch(await p.locator('#speech').textContent(),/小さな穴/);
   A.equal(await vessel.locator('.cupInspectRim').isVisible(),false);
   A.equal(await p.locator('#scout').isVisible(),true);
-  await click('launch');await p.locator('#experiment').waitFor();
+  const dock=p.locator('#launch');
+  A.equal(await dock.getAttribute('disabled'),null);
+  A.ok(await dock.evaluate(el=>{
+   const r=el.getBoundingClientRect();
+   return r.width>=44&&r.height>=44&&el.querySelector('.landingRipples').getBBox().width>40&&
+    document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===el;
+  }));
+  if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'water-landing-ready-390.png'),animations:'disabled'});
+  if(width===390)await dock.tap();else await click('launch');
+  await p.locator('#experiment').waitFor();
   A.equal(await p.locator('#leaveWater').isVisible(),true);
   A.equal(await p.locator('#retry').isVisible(),false);
   A.equal(await p.locator('#tiltL').isVisible(),false);
