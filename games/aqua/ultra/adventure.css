@@ -565,3 +565,11 @@ main:not(.closeup) .mission #task{color:#d8ebdd;line-height:1.42}
 }
 #experiment #runeReward .questExit:focus-visible{outline:2px solid #f9df94}
 
+
+/* One repair tray contains both objects the player actually receives. */
+#world .salvageTray{width:55px;padding-inline:2px}
+#world .salvageTray .toolIcon{width:45px;height:33px}
+#world .salvageTray b{font-size:.62rem}
+#world .salvageTray .salvageImprint{opacity:0}
+#world .salvageTray[data-found=true] .salvageContents{visibility:hidden}
+#world .salvageTray[data-found=true] .salvageImprint{opacity:.84}

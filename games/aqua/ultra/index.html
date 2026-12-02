@@ -36,24 +36,45 @@
     </g>
    </svg><i class="toolTick" aria-hidden="true">✓</i><b>古文書のコップ</b>
   </button>
-  <button id="findPlug" hidden class="discovery toolDiscovery" style="--x:28%;--y:51%" aria-label="ふたの部品をしらべる">
-   <svg viewBox="0 0 48 42" class="toolIcon" aria-hidden="true">
-    <defs><linearGradient id="foundCork" x2="1" y2=".8"><stop stop-color="#f5d58f"/><stop offset=".5" stop-color="#b6804a"/><stop offset="1" stop-color="#764c35"/></linearGradient></defs>
-    <path d="M13 15q11-5 22 0l-3 18q-9 5-16 0Z" fill="url(#foundCork)" stroke="#f0cc8c" stroke-width="1.5"/>
-    <ellipse cx="24" cy="15" rx="11" ry="4.4" fill="#e5b574" stroke="#ffe2a6" stroke-width="1.2"/>
-    <path d="m17 24 2 1m2 5 1-1m7-5 2 1m-10-11 2 1m4 0 2 1" stroke="#805a3c" stroke-width="1.2" stroke-linecap="round"/>
-    <path d="M16 32q10 4 16-1" fill="none" stroke="#e1b17a"/>
-   </svg><i class="toolTick" aria-hidden="true">✓</i><b>せん</b>
+  <button id="findPlug" hidden class="discovery toolDiscovery salvageTray" style="--x:28%;--y:51%" aria-label="せんと補修テープの修理セットをしらべる">
+   <svg viewBox="0 0 54 42" class="toolIcon" aria-hidden="true">
+    <defs>
+     <linearGradient id="foundCork" x2="1" y2=".8"><stop stop-color="#f5d58f"/><stop offset=".5" stop-color="#b6804a"/><stop offset="1" stop-color="#764c35"/></linearGradient>
+     <linearGradient id="foundCloth" x2="0" y2="1"><stop stop-color="#f5e4b8"/><stop offset=".7" stop-color="#cbba8c"/><stop offset="1" stop-color="#856846"/></linearGradient>
+     <linearGradient id="salvageWood" x2=".45" y2="1"><stop stop-color="#ae8556"/><stop offset=".5" stop-color="#6c4c34"/><stop offset="1" stop-color="#3b3026"/></linearGradient>
+    </defs>
+    <path d="M4 30h45l4 4-3 6H5l-3-5Z" fill="url(#salvageWood)" stroke="#382721" stroke-width="1.5"/>
+    <path d="M4 31h45l3 3H3Z" fill="#b88e57" stroke="#ead49c" stroke-width=".8"/>
+    <ellipse class="salvageImprint" cx="14" cy="32" rx="6.6" ry="1.7" fill="#624b33"/>
+    <ellipse class="salvageImprint" cx="36" cy="32" rx="10" ry="1.8" fill="#624b33"/>
+    <g class="salvageContents" data-object="cork">
+     <path d="M7 14q7-5 15 0l-2 16q-5 4-11 0Z" fill="url(#foundCork)" stroke="#f0cc8c" stroke-width="1.35"/>
+     <ellipse cx="14.5" cy="14" rx="7.5" ry="3.75" fill="#e5b574" stroke="#ffe2a6" stroke-width="1.1"/>
+     <path d="m10 20 1 2m2 3 1-1m4-5 1 2m-3-9 1 1m-4 1 1-1" stroke="#815637" stroke-width=".9" stroke-linecap="round"/>
+    </g>
+    <g class="salvageContents" data-object="tape">
+     <path d="M24 21h20v5q-1 6-10 6-9 0-10-6Z" fill="url(#foundCloth)" stroke="#867450" stroke-width="1.2"/>
+     <ellipse cx="34" cy="21" rx="10" ry="6.3" fill="#e6d2a5" stroke="#fff0c6" stroke-width="1.1"/>
+     <ellipse cx="34" cy="21" rx="4.25" ry="2.5" fill="#4c4036" stroke="#b39468" stroke-width=".9"/>
+     <path d="M42 24l9 2-1.2 4-9-2Z" fill="#ead9ae" stroke="#b7a27b" stroke-width=".8"/>
+     <path d="M27 26q8 4 14 0" fill="none" stroke="#fff3c9" stroke-opacity=".8" stroke-width=".85"/>
+    </g>
+   </svg><i class="toolTick" aria-hidden="true">✓</i><b>修理セット</b>
   </button>
-  <button id="findTube" hidden class="discovery toolDiscovery" style="--x:42%;--y:55%" aria-label="チューブをしらべる">
-   <svg viewBox="0 0 48 42" class="toolIcon" aria-hidden="true">
+  <button id="findTube" hidden class="discovery toolDiscovery salvageTray" style="--x:42%;--y:55%" aria-label="曲がったチューブをしらべる">
+   <svg viewBox="0 0 54 42" class="toolIcon" aria-hidden="true">
     <defs><linearGradient id="foundPipe" x2=".75" y2="1"><stop stop-color="#ffe4a5"/><stop offset=".45" stop-color="#c38e55"/><stop offset="1" stop-color="#78563d"/></linearGradient></defs>
-    <path d="M14 32V22Q14 12 24 12h8" fill="none" stroke="#241d20" stroke-width="10" stroke-linecap="round"/>
-    <path d="M14 32V22Q14 12 24 12h8" fill="none" stroke="url(#foundPipe)" stroke-width="7" stroke-linecap="round"/>
-    <path d="M13 30v-7q0-9 10-9h7" fill="none" stroke="#fff2b5" stroke-width="1.4" stroke-linecap="round"/>
-    <path d="M9 30h10v5H9Zm22-23h5v10h-5Z" fill="#c28f59" stroke="#fbd591" stroke-width="1"/>
-    <ellipse cx="35.8" cy="12" rx="2.3" ry="4.5" fill="#524032" stroke="#f1bf82"/>
-   </svg><i class="toolTick" aria-hidden="true">✓</i><b>空気の道具</b>
+    <path d="M4 30h45l4 4-3 6H5l-3-5Z" fill="url(#salvageWood)" stroke="#382721" stroke-width="1.5"/>
+    <path d="M4 31h45l3 3H3Z" fill="#b88e57" stroke="#ead49c" stroke-width=".8"/>
+    <ellipse class="salvageImprint" cx="18" cy="32" rx="9" ry="1.8" fill="#624b33"/>
+    <g class="salvageContents" data-object="tube">
+     <path d="M17 30V20Q17 9 27 9h9" fill="none" stroke="#241d20" stroke-width="10" stroke-linecap="round"/>
+     <path d="M17 30V20Q17 9 27 9h9" fill="none" stroke="url(#foundPipe)" stroke-width="7" stroke-linecap="round"/>
+     <path d="M16 29v-8q0-9 10-9h9" fill="none" stroke="#fff2b5" stroke-width="1.5" stroke-linecap="round"/>
+     <path d="M12 29h10v5H12Zm23-25h5v11h-5Z" fill="#c28f59" stroke="#fbd591" stroke-width="1"/>
+     <ellipse cx="40" cy="9" rx="2.6" ry="4.4" fill="#41372d" stroke="#f1bf82" stroke-width="1.15"/>
+    </g>
+   </svg><i class="toolTick" aria-hidden="true">✓</i><b>チューブ</b>
   </button>
   <div class="workshopLamplight" aria-hidden="true"></div>
   <button id="workshopDoor" hidden class="discovery workshopDoor" style="--x:16%;--y:23%" aria-label="工房の入口に入る">

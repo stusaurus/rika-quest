@@ -276,6 +276,12 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.equal(await p.locator('#workshopDoor').isVisible(),false);
   A.equal(await p.locator('#workshop').isVisible(),false);
   A.equal(await p.locator('.workshopLamplight').evaluate(el=>getComputedStyle(el).opacity),'0');
+  for(const obj of ['cork','tape','tube']){
+   const target=p.locator('.salvageContents[data-object='+obj+']');
+   A.equal(await target.evaluate(e=>getComputedStyle(e).visibility),'visible');
+   A.ok((await target.boundingBox()).width>=9);
+  }
+  if((width===390||width===834)&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'repair-trays-before-'+width+'.png'),animations:'disabled'});
   await shot('story-find-either-tool');
   if(width===390){
    const markers=await p.evaluate(()=>['findCup','findPlug','findTube'].map(id=>{
@@ -290,6 +296,8 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   const firstTool=width===1280?'findTube':'findPlug',secondTool=firstTool==='findPlug'?'findTube':'findPlug';
   await click(firstTool);await p.waitForFunction(id=>document.getElementById(id).dataset.found==='true',firstTool);
   A.equal(await p.locator('#world').getAttribute('data-workshop-ready'),'true');
+  A.deepEqual(await p.locator('#'+firstTool+' .salvageContents').evaluateAll(a=>a.map(e=>getComputedStyle(e).visibility)),firstTool==='findTube'?['hidden']:['hidden','hidden']);
+  A.ok(await p.locator('#'+secondTool+' .salvageContents').evaluateAll(a=>a.every(e=>getComputedStyle(e).visibility==='visible')));
   A.equal(await p.locator('#actor').evaluate(el=>el.style.getPropertyValue('--face')),'-1');
   A.doesNotMatch(await p.locator('#speech').textContent(),/左|工房|行って/);
   A.equal(await p.locator('#'+secondTool).getAttribute('data-found'),'false');
@@ -317,6 +325,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await p.touchscreen.tap(opening.x+opening.width/2,opening.y+opening.height/2);
    await p.locator('#bench').waitFor();
    A.equal(await p.locator('[data-part=plug]').isVisible(),true);
+   A.equal(await p.locator('[data-part=tape]').isVisible(),true);
    A.equal(await p.locator('[data-part=tube]').isVisible(),false);
    await p.locator('[data-close=bench]').click();
    await p.locator('#'+secondTool).waitFor();
