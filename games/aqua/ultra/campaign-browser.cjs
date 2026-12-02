@@ -58,7 +58,7 @@ const server=createServer((req,res)=>{
   }
   await p.goto(offline?pathToFileURL(join(__dirname,'index.html')).href:`http://127.0.0.1:${server.address().port}/index.html`);
   // Stage 1: explore, compare at equal depth, and retrieve the paper dry.
-  await ready('findCup');A.equal(await e('nextCistern').isVisible(),false);
+  await ready('findCup');A.equal(await e('nextCistern').isVisible(),false);A.equal(await e('worldWaterGate').isVisible(),false);
   await click('findCup');await stat('findCup','found',true);await click('launch');await vis('tank');
   await drag('tank',[174,145],[343,278]);await stat('tank','wet',true);await click('findTools');
   for(const id of ['findPlug','findTube']){await click(id);await stat(id,'found',true);}
@@ -68,7 +68,15 @@ const server=createServer((req,res)=>{
   const fit=async id=>{await f('[data-close=experiment]').click();await f('[data-part='+id+']').click();await click('socket-port');await click('fromBench');await vis('tank');};
   await fit('plug');await stat('socket-port','fit','open');await drag('tank',[174,145],[343,301]);await stat('tank','matched',true);await stat('tank','wet',true);
   await fit('tape');await stat('socket-port','fit','tape');await drag('tank',[174,145],[343,328]);await drag('tank',[343,328],[659,328]);await stat('tank','wet',false);
-  A.match(await e('task').textContent(),/水門が開いた/);await click('returnTemple');await shot('01');await gate('nextCistern','cistern');
+  A.match(await e('task').textContent(),/水門が開いた/);await click('returnTemple');
+  A.equal(await p.evaluate(()=>document.activeElement?.id),'worldWaterGate');
+  const onArch=await e('worldWaterGate').evaluate(el=>{
+   const a=el.getBoundingClientRect(),w=el.closest('#world').getBoundingClientRect();
+   return a.width>=44&&a.height>=44&&a.left>w.left&&a.right<w.right&&a.top>w.top&&a.bottom<w.bottom&&
+    document.elementFromPoint(a.x+a.width/2,a.y+a.height/2)?.closest('a')===el;
+  });
+  A.ok(onArch,'the restored arch is a touchable exit inside the temple');
+  await shot('01');await tapTouch('worldWaterGate');await p.waitForURL(url('cistern'));
   // Stage 2: connect hose, aim at the submerged vessel and pump.
   await ready('hoseCoupler');A.equal(await e('nextShaft').isVisible(),false);await tapTouch('hoseCoupler');
   await drag('stageScene',[433,285],[600,365]);for(let i=0;i<2;i++){await drag('stageScene',[209,177],[209,81]);await drag('stageScene',[209,81],[209,177]);}
@@ -111,7 +119,7 @@ const server=createServer((req,res)=>{
    await click('reset');await click('aquaReplayWhole');
    await Promise.all([p.waitForNavigation(),click('aquaReplayYes')]);
    await ready('findCup');
-   A.ok((await saved()).every(v=>v===null));A.equal(await e('nextCistern').isVisible(),false);
+   A.ok((await saved()).every(v=>v===null));A.equal(await e('nextCistern').isVisible(),false);A.equal(await e('worldWaterGate').isVisible(),false);
    A.deepEqual(await p.evaluate(()=>[localStorage.getItem('rika-quest.aqua.ultra.audio.v1'),localStorage.getItem('unrelated-replay-guard')]),['off','keep']);
   }
   A.deepEqual(errors,[]);A.deepEqual(missing,[]);

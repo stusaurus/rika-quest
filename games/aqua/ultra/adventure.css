@@ -56,6 +56,21 @@
 #launch.introNext .landingRipples,#launch.introNext .landingPin{filter:drop-shadow(0 0 3px #bcf4d1)}
 #world #launch.waterLanding:focus-visible{outline:2px solid #fff2ae;outline-offset:2px}
 
+/* A completed hall hands the player from its real arch to the next chamber. */
+#worldWaterGate[hidden]{display:none}
+#worldWaterGate{
+ position:absolute;z-index:7;left:63.2%;top:41%;transform:translate(-50%,-50%);
+ display:grid;place-items:center;width:clamp(62px,10%,94px);min-width:44px;min-height:44px;aspect-ratio:1.12;
+ color:#fff0bf;text-decoration:none;text-shadow:0 1px 2px #102a32;white-space:nowrap;
+ filter:drop-shadow(0 1px 4px #23443d9c)
+}
+#worldWaterGate svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+#worldWaterGate span{position:absolute;bottom:0;background:#214640ed;padding:1px 4px;
+ border:1px solid #cba771;border-radius:4px;font-size:clamp(.64rem,1.4vw,.79rem);font-weight:750;pointer-events:none}
+#worldWaterGate:focus-visible{outline:2px solid #fff0b7;outline-offset:2px;border-radius:6px}
+#worldWaterGate:is(:hover,:focus-visible) .worldGateArrow{stroke:#fff9cb}
+@media(max-width:500px){#worldWaterGate{top:48%;width:59px}}
+
 /* The temple points to places to explore, not to a preferred solution. */
 #world .toolDiscovery.searchSpot{
  border-color:#fff0ae;

@@ -73,7 +73,7 @@ function display(){
  $('bellEntry').hidden=!canObserveBell();
  $('bellNext').hidden=!st.won;
  $('sceneWaterGate').hidden=!st.won;
- $('nextCistern').hidden=!st.won;
+ $('nextCistern').hidden=!st.won;$('worldWaterGate').hidden=!st.won;
  $('world').classList.toggle('restored',st.won);$('experiment').classList.toggle('restored',st.won);
  $('findings').replaceChildren(...(st.seen.length?st.seen.map(q=>observations[q]).filter(Boolean):['まだ発見はないよ。']).map(q=>{const n=document.createElement('li');n.textContent=q;return n}));
  const turn=st.turnComparison,turnPanel=$('turnReview');turnPanel.hidden=!turn;
@@ -434,7 +434,7 @@ function showAssist(show){
 $('assistToggle').onclick=()=>showAssist($('labControls').hidden);
 let movedCup=false,returningComparison=false;
 function startTank(fromWorkshop=false){returningComparison=fromWorkshop&&M.workshopRecheck(st)!==null;routeChoiceSeen=false;if(!st.parts.includes('cup'))return;showLabHelp(false);showAssist(false);panel('bench',false);panel('experiment',true);r=M.fresh();movedCup=false;fed=false;clearHoseDrag();lastLabWet=false;lastLabWon=st.won;resetEscapeClue();labPose('idle');lab(false);}
-$('returnTemple').onclick=()=>{panel('experiment',false);panel('bench',false);say('水路に光がもどった！');actorState('delight');$('launch').focus()};
+$('returnTemple').onclick=()=>{panel('experiment',false);panel('bench',false);say('水路に光がもどった！');actorState('delight');$('worldWaterGate').focus({preventScroll:true})};
 function returnToTemple(message){
  panel('experiment',false);panel('bench',false);say(message);display();
 }
