@@ -104,7 +104,9 @@ const server=createServer((req,res)=>{
   for(const source of ['water6','gold6']){await click(source);await click('handle6');await click('cup6');await click('handle6');}
   await click('inspect6');await vis('mixWon');await shot('06');await gate('nextFromMix','restore');
   // Stage 7: safe reservoir routing restores the town visibly and survives reload.
-  await ready('cityRoom');A.equal(await e('cityWon').isVisible(),false);await click('bookCase7');await click('mouth7');await click('branch7');await click('branch7');await click('sluice7');await vis('cityWon');
+  await ready('cityRoom');A.equal(await e('cityWon').isVisible(),false);await click('bookCase7');await click('mouth7');await click('branch7');await click('sluice7');
+  await stat('cityRoom','status','gardenReady');A.equal(await e('cityWon').isVisible(),false);
+  await click('branch7');await click('sluice7');await vis('cityWon');
   await p.waitForFunction(()=>Number(getComputedStyle(document.querySelector('#cityLights7')).opacity)>.9);
   await shot('07');await p.reload();await vis('cityWon');
   A.equal(await e('meter7').textContent(),'5 / 5');

@@ -4,13 +4,14 @@ const evidenceKeys=['noAir','bookWet','garden','spill'];
 let s={...M.INITIAL},last='',evidence=new Set(),flowClock=0,overlook=false;
 try{
  const q=JSON.parse(localStorage.getItem(key));
- if(M.valid(q)){
-  s=q;
+ const restored=M.restore(q);
+ if(restored){
+  s=restored;
   if(Array.isArray(q.cityEvidence))evidence=new Set(q.cityEvidence.filter(x=>evidenceKeys.includes(x)));
  }
 }catch{}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify({...s,cityEvidence:[...evidence]}));}catch{}};
-const text={ready:'まだ水を流していない。',noAir:'水そうの空気口が閉じていて、水は流れなかった。',garden:'水は庭の方へ流れた。水車はまだ回らない。',spill:'つぎ手がつながっていない。水が下にこぼれた。',bookWet:'ふたが開いていたので、古文書がぬれた。',turning:'空気が入り、水が水車に届いた。',empty:'水そうの水を使いきった。',restored:'水車でためた力が、町のあかりをともした！'};
+const text={ready:'まだ水を流していない。',noAir:'水そうの空気口が閉じていて、水は流れなかった。',garden:'水が庭に届いた。水車の方へは流れていない。',gardenReady:'庭に水がたまり、花が開いた。',wheelReady:'水車に必要な水が届いた。',spill:'つぎ手がつながっていない。水が下にこぼれた。',bookWet:'ふたが開いていたので、古文書がぬれた。',turning:'空気が入り、水が水車に届いた。',empty:'水そうの水を使いきった。',restored:'水車でためた力が、町のあかりをともした！'};
 const names={none:'なし',garden:'庭',wheel:'水車'};
 const paths={none:'M454 331H529q18 0 31 27l11 24',garden:'M454 331h70q30 0 58 9q20 1 40 23l13 12h27',wheel:'M454 331h70q30 0 58 9h117'};
 function paintNow(v){
@@ -21,6 +22,7 @@ function paintNow(v){
   phase='running';
   line={wheel:'水が水車へ流れている。',garden:'水が庭へ流れている。',none:'水が途中でこぼれている。'}[v.route];
  }else if(s.flow){phase='blocked';line='出口は開いているが、水は流れていない。';}
+ else if(s.status==='gardenReady'||s.status==='wheelReady'){phase='primed';line=s.status==='gardenReady'?'庭がうるおい、出口が閉じた。次は水車へ。':'水車の分が満ち、出口が閉じた。次は庭へ。';}
  else if(s.vent){phase='primed';line='空気口は開いた。出口はまだ閉じている。';}
  const plate=$('cityNow7'),read=$('cityNowText7');
  if(plate.dataset.flow!==phase)plate.dataset.flow=phase;
@@ -46,7 +48,13 @@ function paint(){
  window.AquaWaterFlow?.(v.route!==null);
  room.dataset.runningWheel=String(v.wheel);room.dataset.lampPhase=String(v.lamps);room.dataset.wheelCharge=String(v.power);
  room.dataset.current=v.route??'stopped';
- room.dataset.branch=s.hose;
+ room.dataset.branch=s.hose;room.dataset.garden=String(s.garden??'legacy');
+ $('gardenWet7').toggleAttribute('hidden',!(s.garden>0));
+ $('gardenDry7').toggleAttribute('hidden',s.garden>=2);
+ $('gardenBloom7').toggleAttribute('hidden',!(s.garden>=2));
+ $('gardenMeter7').textContent=s.garden===null?'記録なし':s.garden+' / 2';
+ $('gardenLegacy7').hidden=s.garden!==null;
+ $('cityWon').querySelector('h2+p').textContent=s.garden===null?'水車でためた力で町にあかりがともり、古文書も守れた。':'空気が入る道をつくり、水を庭と水車に分けた。町にあかりがともり、庭と古文書も守れた！';
  const h=78*s.reservoir/9;$('tank7').setAttribute('y',380-h);$('tank7').setAttribute('height',h);
  for(const id of ['lid7','lidMark7']) $(id).setAttribute('transform',s.seal?'': 'translate(0 -17) rotate(-7 240 299)');
  $('shutter7').setAttribute('transform',s.vent?'rotate(80 432 258.5)':'');
@@ -89,7 +97,7 @@ function syncClock(){
  if(live&&!flowClock)flowClock=setInterval(()=>act('tick'),400);
  else if(!live&&flowClock){clearInterval(flowClock);flowClock=0;}
 }
-function act(cmd,v){const q=M.act(s,cmd,v);if(q===s)return;s=q;if(cmd==='tick'&&evidenceKeys.includes(s.status))evidence.add(s.status);paint();save();syncClock();}
+function act(cmd,v){const q=M.act(s,cmd,v);if(q===s)return;s=q;if(cmd==='tick'&&evidenceKeys.includes(s.status))evidence.add(s.status);if(cmd==='tick'&&s.status==='gardenReady')evidence.add('garden');paint();save();syncClock();}
 function direct(id,fn){const o=$(id);o.onclick=fn;o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}}}
 const actions=[['bookCase7','plug7',()=>act('plug',!s.seal)],['mouth7','vent7',()=>act('vent',!s.vent)],['branch7','hose7',()=>act('hose',M.HOSES[(M.HOSES.indexOf(s.hose)+1)%M.HOSES.length])],['sluice7','gate7',()=>act('flow',!s.flow)]];
 for(const [g,b,f] of actions){direct(g,f);$(b).onclick=f;}

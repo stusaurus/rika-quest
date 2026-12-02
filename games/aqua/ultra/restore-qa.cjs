@@ -1,32 +1,54 @@
 const t=require('node:test');const a=require('node:assert/strict');
-const {INITIAL,act,visual}=require('./restore-model.js');
+const {INITIAL,act,visual,restore}=require('./restore-model.js');
 const setup=(s,vals)=>Object.entries(vals).reduce((m,[k,v])=>act(m,k,v),s);
 const tick=(s,n=10)=>{for(let i=0;i<n;i++)s=act(s,'tick');return s;};
 t('closed vent does not transfer water; reset after a missed conservation run',()=>{
  const p=tick(setup(INITIAL,{flow:true,hose:'wheel'}));a.equal(p.reservoir,9);a.equal(p.status,'noAir');
- const wrong=tick(setup(p,{vent:true,plug:true,hose:'garden'}));a.equal(wrong.reservoir,0);a.equal(wrong.city,false);a.equal(wrong.turbine,0);
+ const wrong=tick(setup(p,{vent:true,plug:true,hose:'garden'}));a.equal(wrong.reservoir,7);a.equal(wrong.garden,2);a.equal(wrong.city,false);a.equal(wrong.turbine,0);
  a.equal(act(wrong,'newWater').reservoir,9);
 });
 t('if book is unprotected a correct flow alone will not restore city',()=>{
  const p=tick(setup(INITIAL,{vent:true,hose:'wheel',flow:true}));a.equal(p.city,false);a.equal(p.libraryDry,false);
  const q=act(p,'newWater');a.equal(q.libraryDry,true);a.equal(q.turbine,0);
 });
-t('correct closure, inlet, wheel route and live flow restore and persist city',()=>{
- const p=tick(setup(INITIAL,{plug:true,vent:true,hose:'wheel',flow:true}),5);
- a.equal(p.turbine,5);a.equal(p.reservoir,4);a.equal(p.flow,false);a.equal(p.city,true);
- a.equal(act(p,'plug',false),p);
+t('two different successful orders, with honest water accounting and only one full clear',()=>{
+ const start=setup(INITIAL,{plug:true,vent:true,hose:'wheel',flow:true});
+ for(const [first,second,n,m,status] of [['wheel','garden',5,2,'wheelReady'],['garden','wheel',2,5,'gardenReady']]){
+  const halfway=tick(setup(start,{hose:first}),n);
+  a.equal(halfway.city,false);a.equal(halfway.status,status);a.equal(halfway.flow,false);
+  a.equal(halfway.reservoir,9-n);
+  const won=tick(setup(halfway,{hose:second,flow:true}),m);
+  a.equal(won.turbine,5);a.equal(won.garden,2);a.equal(won.reservoir,2);a.equal(won.city,true);
+  a.equal(won.flow,false);a.equal(act(won,'vent',false),won);
+  a.deepEqual(visual(won),{route:null,wheel:false,power:5,lamps:3,leak:false});
+  a.deepEqual(restore(JSON.parse(JSON.stringify(won))),won);
+ }
 });
-
-t('wheel and stream stop at the latch while the progressively charged city stays illuminated',()=>{
+t('water wasted on the disconnected path cannot be used at both destinations',()=>{
+ let s=setup(INITIAL,{plug:true,vent:true,hose:'none',flow:true});
+ s=tick(s,3);s=tick(setup(s,{hose:'wheel'}),5);
+ a.equal(s.reservoir,1);a.equal(s.status,'wheelReady');a.equal(s.city,false);
+ s=tick(setup(s,{hose:'garden',flow:true}),2);
+ a.equal(s.status,'empty');a.equal(s.garden,1);a.equal(s.city,false);
+ a.equal(act(s,'newWater').garden,0);a.equal(act(s,'newWater').seal,true);
+});
+t('stored wheel charge stays visible without prematurely restoring or reusing a past charge',()=>{
  const start=setup(INITIAL,{plug:true,vent:true,hose:'wheel',flow:true});
  a.deepEqual(visual(start),{route:'wheel',wheel:true,power:0,lamps:0,leak:false});
  const stage=tick(start,2);a.deepEqual(visual(stage),{route:'wheel',wheel:true,power:2,lamps:1,leak:false});
  a.equal(visual(tick(start,4)).lamps,2);
- const p=tick(start,5);a.deepEqual(visual(p),{route:null,wheel:false,power:5,lamps:3,leak:false});
- a.deepEqual(visual(JSON.parse(JSON.stringify(p))),visual(p));
+ const p=tick(start,5);a.deepEqual(visual(p),{route:null,wheel:false,power:5,lamps:2,leak:false});
  const wet=tick(setup(INITIAL,{vent:true,hose:'wheel',flow:true}),5);
  a.deepEqual(visual(wet),{route:'wheel',wheel:true,power:5,lamps:0,leak:true});
  a.deepEqual(visual(setup(INITIAL,{hose:'wheel',flow:true})),{route:null,wheel:false,power:0,lamps:0,leak:false});
+});
+t('completed historic saves remain complete without inventing a garden observation',()=>{
+ const {garden,...before}=INITIAL;
+ const old={...before,vent:true,seal:true,turbine:5,reservoir:4,city:true,status:'restored'};
+ const migrated=restore(old);
+ a.equal(migrated.city,true);a.equal(migrated.garden,null);a.equal(visual(migrated).lamps,3);
+ a.equal(restore({...old,garden:0}),null);
+ a.equal(restore(before).garden,0);
 });
 
 t('wheel charge is the same with wet and dry paper; the town remains a separate outcome',()=>{

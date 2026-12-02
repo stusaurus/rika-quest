@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>水の文明を復活させろ｜AQUA QUEST ULTRA</title><link rel="stylesheet" href="restore.css"><link rel="stylesheet" href="companion.css"><script src="sound.js" defer></script><script src="replay-dialog.js" defer></script><script src="companion.js" defer></script><script src="restore-model.js" defer></script><script src="restore.js" defer></script><link rel="stylesheet" href="polish.css"></head><body><main>
 <header><a class="brand" href="mix.html" aria-label="第6の神殿へ戻る"><b aria-hidden="true">◇</b><span>AQUA QUEST<small>アクアクエスト　失われた水の文明</small></span></a><div class="sceneTools"><button id="sceneSound" type="button" aria-label="効果音をつける" aria-pressed="false">音：切</button><span class="chapter">最後の神殿</span></div></header>
-<section class="mission"><div><p class="kicker">水の文明を復活させろ</p><h1>町に、もう一度あかりを</h1><p>古文書を守りながら、水車に水を届けよう。</p></div><span class="seal">Ⅶ</span></section>
+<section class="mission"><div><p class="kicker">水の文明を復活させろ</p><h1>町に、もう一度あかりを</h1><p>古文書をぬらさず、庭と水車の両方に水を届けよう。</p></div><span class="seal">Ⅶ</span></section>
 <section class="visual" id="cityRoom" data-lamp-phase="0">
 <svg id="cityScene" width="880" height="440" viewBox="0 0 880 440" role="group" aria-label="古文書の保護ケース、水そう、分かれ道のある水路と水車">
 <defs>
@@ -106,6 +106,17 @@
  </g>
  <rect class="cityTap" x="474" y="255" width="108" height="110" rx="11" fill="transparent" pointer-events="all"/>
 </g>
+<g id="gardenBed7" aria-hidden="true" pointer-events="none">
+ <path d="M619 380h43l-3 13h-36Z" fill="#493426" stroke="#a28153" stroke-width="2.3"/>
+ <path d="M619 379q1-5 7-5h30q6 0 7 5l-4 3h-37Z" fill="#6d5941" stroke="#c19b64" stroke-width="2"/>
+ <path id="gardenWet7" d="M623 378q7-2 15 0t20 0l-1 3h-32Z" fill="#8ed4bb" hidden/>
+ <path id="gardenDry7" d="M628 376v-8l-6-3m16 11-2-12 6-4m6 16 2-9 6-1" fill="none" stroke="#b79a69" stroke-width="2" stroke-linecap="round"/>
+ <g id="gardenBloom7" hidden>
+  <path d="M628 377q0-12 2-16m8 16v-20m10 20q0-9 4-15" fill="none" stroke="#81bc6b" stroke-width="2.7"/>
+  <path d="M628 369q-8-2-9-6 6-1 10 2m10 4q7-6 11-3-2 6-11 6m10 0q4-6 8-4-1 5-8 7" fill="#accc73"/>
+  <circle cx="630" cy="360" r="3.6" fill="#f5c99b"/><circle cx="638" cy="357" r="4" fill="#f9de98"/><circle cx="652" cy="361" r="3.6" fill="#f1ad9a"/>
+ </g>
+</g>
 <g id="wheel7" aria-hidden="true"><circle cx="703" cy="343" r="49" fill="#302f46" stroke="#60482e" stroke-width="11"/><circle cx="703" cy="343" r="44" fill="none" stroke="url(#brass7)" stroke-width="8"/><g fill="#b79053" stroke="#f7d893" stroke-width="3"><path d="M697 302h12v81h-12Z"/><path d="M660 338h86v11h-86Z"/><path d="m674 309 60 60-6 7-61-61Z"/><path d="m731 309 6 6-59 59-8-7Z"/></g><circle cx="703" cy="343" r="12" fill="#f1cc78" stroke="#674d32" stroke-width="3"/><circle cx="703" cy="343" r="5" fill="#567e82"/></g>
 <g pointer-events="none" aria-hidden="true">
  <path d="M335 300h-12l-4 6h-10" stroke="#654e39" stroke-width="9" fill="none" stroke-linecap="round"/>
@@ -138,7 +149,7 @@
  <div class="cityFallback"><button id="plug7" aria-pressed="false">文書のふた</button><button id="vent7" aria-pressed="false">上の空気口</button><button id="hose7">つぎ手：なし</button><button id="gate7" aria-pressed="false">水の出口を開ける</button></div>
  </details>
 </section>
-<section class="discover"><article><h2>水車に届いた水</h2><p id="meter7">0 / 5</p></article><article><h2>はっけんノート</h2><p id="cityLastLabel7" hidden>直前の結果</p><p id="note7" role="status" aria-atomic="true">まだ水を流していない。</p>
- <ul id="cityReadings7" hidden aria-label="これまでに見た結果"><li id="witness-noAir" hidden>空気口が閉じていると、水が流れなかった。</li><li id="witness-bookWet" hidden>古文書のふたが開いていると、古文書がぬれた。</li><li id="witness-garden" hidden>つぎ手が庭を向くと、水車に水が届かなかった。</li><li id="witness-spill" hidden>つぎ手がないと、水が途中でこぼれた。</li></ul></article></section>
-<section class="arrival" id="cityWon" hidden><p class="kicker">AQUA QUEST　さいごのはっけん</p><h2>水の文明が、よみがえった！</h2><p>空気が入る道をつくり、水の流れで水車を回した。ためた力で町にあかりがともり、古文書も守れた！</p><p class="citySummary7">古文書のふたは水を防ぐため。水そうの空気口は水を流し続けるため。ふたと空気口で、役目がちがった。</p><a class="primaryLink" href="index.html">最初の神殿へ</a> <a href="mix.html">調合室にもどる</a></section>
+<section class="discover"><article><h2>水車に届いた水</h2><p id="meter7">0 / 5</p><h2>庭に届いた水</h2><p id="gardenMeter7">0 / 2</p></article><article><h2>はっけんノート</h2><p id="cityLastLabel7" hidden>直前の結果</p><p id="note7" role="status" aria-atomic="true">まだ水を流していない。</p>
+ <ul id="cityReadings7" hidden aria-label="これまでに見た結果"><li id="witness-noAir" hidden>空気口が閉じていると、水が流れなかった。</li><li id="witness-bookWet" hidden>古文書のふたが開いていると、古文書がぬれた。</li><li id="witness-garden" hidden>つぎ手が庭を向くと、庭にだけ水が届いた。</li><li id="witness-spill" hidden>つぎ手がないと、水が途中でこぼれた。</li></ul></article></section>
+<section class="arrival" id="cityWon" hidden><p class="kicker">AQUA QUEST　さいごのはっけん</p><h2>水の文明が、よみがえった！</h2><p>空気が入る道をつくり、水を庭と水車に分けた。町にあかりがともり、庭と古文書も守れた！</p><p id="gardenLegacy7" hidden>以前のクリア記録。庭への給水は、この記録には含まれていない。</p><p class="citySummary7">古文書のふたは水を防ぐため。水そうの空気口は水を流し続けるため。ふたと空気口で、役目がちがった。</p><a class="primaryLink" href="index.html">最初の神殿へ</a> <a href="mix.html">調合室にもどる</a></section>
 </main></body></html>
