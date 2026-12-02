@@ -115,6 +115,11 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   for(const k of ['water6','gold6','gold6']){await tap(k);await tap('handle6');await tap('cup6');await tap('handle6');}
   const threeDropSurface=await e('mixture6').getAttribute('d');A.match(threeDropSurface,/ 303H/);
   A.equal(await e('recipe6').getAttribute('data-water'),'1');A.equal(await e('recipe6').getAttribute('data-gold'),'2');
+  const geometry=await scene.evaluate(svg=>{
+   const r=id=>document.getElementById(id).getBoundingClientRect();
+   return {first:r('doseWaterOne6').left,stem:r('pipetteStem6').right,dial:r('mountedDial6').right,scene:svg.getBoundingClientRect().right};
+  });
+  A.ok(geometry.first>geometry.stem&&geometry.dial<geometry.scene,JSON.stringify(geometry));
   A.equal(await scene.locator('.dose6.filled').count(),2);A.equal(await e('doseExtra6').isVisible(),true);
   await tap('inspect6');A.equal(await e('mixWon').isVisible(),false);A.match(await e('note6').textContent(),/高さは目印と合った.*しずくの数がちがう/);
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-level-matched-wrong-'+width+'.png'),animations:'disabled'});
