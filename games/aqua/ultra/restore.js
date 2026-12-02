@@ -10,7 +10,14 @@ try{
   if(Array.isArray(q.cityEvidence))evidence=new Set(q.cityEvidence.filter(x=>evidenceKeys.includes(x)));
  }
 }catch{}
-let lastGarden=s.garden,bloomThisVisit=false;
+let lastGarden=s.garden,bloomThisVisit=false,branchDrag=null;
+const selectorAngle={garden:44,none:-90,wheel:0};
+function paintBranch(){
+ const p=s.city?null:branchDrag?.preview,visible=p&&p!==s.hose;
+ $('selector7').setAttribute('transform',`rotate(${selectorAngle[p??s.hose]} 593 337)`);
+ $('branch7').dataset.preview=visible?p:'';
+ $('routePreview7').setAttribute('d',visible?paths[p]:'');
+}
 const save=()=>{try{localStorage.setItem(key,JSON.stringify({...s,cityEvidence:[...evidence]}));}catch{}};
 const text={ready:'まだ水を流していない。',noAir:'水そうの空気口が閉じていて、水は流れなかった。',garden:'水が庭に届いた。水車の方へは流れていない。',gardenReady:'庭に水がたまり、花が開いた。',wheelReady:'水車に必要な水が届いた。',spill:'水がこぼれた。受け皿に入るのは二つ分まで。',recovered:'受け皿の水を、水そうに戻した。',bookWet:'ふたが開いていたので、古文書がぬれた。',turning:'空気が入り、水が水車に届いた。',empty:'水そうの水を使いきった。',restored:'水車でためた力が、町のあかりをともした！'};
 const names={none:'なし',garden:'庭',wheel:'水車'};
@@ -93,7 +100,7 @@ function paint(){
  $('bookWet7').toggleAttribute('hidden',s.libraryDry);
  $('closedManuscript7').toggleAttribute('hidden',s.city);
  $('openManuscript7').toggleAttribute('hidden',!s.city);
- $('selector7').setAttribute('transform',s.hose==='garden'?'rotate(44 593 337)':s.hose==='none'?'rotate(-90 593 337)':'rotate(0 593 337)');
+ paintBranch();
  $('lever7').setAttribute('transform',s.flow||s.city?'rotate(55 508 308)':'rotate(0 508 308)');
   $('routeStream7').setAttribute('d',v.route===null?'':paths[v.route]);
  $('routeBed7').setAttribute('d',v.route===null?'':paths[v.route]);
@@ -115,11 +122,11 @@ function paint(){
  if($('catchNote7').textContent!==catchNote)$('catchNote7').textContent=catchNote;
  const mustReset=!s.city&&(!s.libraryDry||(!s.reservoir&&!s.catchWater));
  $('resetWater7').classList.toggle('primary',mustReset);
- const cue=s.city?'町にあかりがともった。町を見渡してみよう。':mustReset?'「水を入れ直す」で、つぎ手やふたの設定を残して再挑戦。':'画面のふた・空気口・つぎ手・レバーに触れて動かす。';
+ const cue=s.city?'町にあかりがともった。町を見渡してみよう。':mustReset?'「水を入れ直す」で、つぎ手やふたの設定を残して再挑戦。':'ふたと空気口はタップ。つぎ手は右で水車、ななめ下で庭。タップでも切りかえられる。';
  if($('cityTapCue').textContent!==cue)$('cityTapCue').textContent=cue;
  $('gate7').textContent=s.city?'水車が回った':s.flow?'水の出口を閉じる':'水の出口を開ける';
  $('hose7').textContent='つぎ手：'+names[s.hose];
- $('branch7').setAttribute('aria-label','分かれ道のつぎ手：'+names[s.hose]);
+ $('branch7').setAttribute('aria-label','分かれ道のつぎ手：'+names[s.hose]+'。右で水車、下で庭、上ではずす。');
  for(const id of ['plug7','vent7','hose7','gate7','resetWater7'])$(id).disabled=s.city;
  for(const id of ['bookCase7','mouth7','branch7','sluice7']){const target=$(id);target.setAttribute('aria-disabled',String(s.city));target.setAttribute('tabindex',s.city?'-1':'0');}
  $('cityLastLabel7').hidden=s.status==='ready';
@@ -139,8 +146,53 @@ function syncClock(){
 }
 function act(cmd,v){const q=M.act(s,cmd,v);if(q===s)return;s=q;if(cmd==='tick'&&evidenceKeys.includes(s.status))evidence.add(s.status);if(cmd==='tick'&&s.status==='gardenReady')evidence.add('garden');paint();save();syncClock();}
 function direct(id,fn){const o=$(id);o.onclick=fn;o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}}}
-const actions=[['bookCase7','plug7',()=>act('plug',!s.seal)],['mouth7','vent7',()=>act('vent',!s.vent)],['branch7','hose7',()=>act('hose',M.HOSES[(M.HOSES.indexOf(s.hose)+1)%M.HOSES.length])],['sluice7','gate7',()=>act('flow',!s.flow)]];
+const actions=[['bookCase7','plug7',()=>act('plug',!s.seal)],['mouth7','vent7',()=>act('vent',!s.vent)],['sluice7','gate7',()=>act('flow',!s.flow)]];
 for(const [g,b,f] of actions){direct(g,f);$(b).onclick=f;}
+const branch=$('branch7'),nextHose=()=>M.HOSES[(M.HOSES.indexOf(s.hose)+1)%M.HOSES.length];
+const selectBranch=to=>{
+ if(!s.city&&s.hose!==to){act('hose',to);window.AquaSound?.('metal');}
+};
+let branchSuppressUntil=0;
+// SVG can inherit the root's page-pan gesture in Chromium. Cancel only
+// the gesture beginning on the junction, leaving the rest of the page scrollable.
+branch.addEventListener('touchstart',e=>{if(!s.city&&e.touches.length===1&&e.cancelable)e.preventDefault();},{passive:false});
+branch.onpointerdown=e=>{
+ if(s.city||branchDrag||!e.isPrimary||e.button!==0)return;
+ branchDrag={id:e.pointerId,x:e.clientX,y:e.clientY,preview:null,moved:false};
+ if(e.pointerType!=='mouse')e.preventDefault();
+ branch.setPointerCapture(e.pointerId);
+};
+function branchMotion(e){
+ if(e.pointerId!==branchDrag?.id)return;
+ const dx=e.clientX-branchDrag.x,dy=e.clientY-branchDrag.y;
+ if(Math.hypot(dx,dy)>=10)branchDrag.moved=true;
+ branchDrag.preview=M.selectorIntent(dx,dy);paintBranch();
+}
+branch.onpointermove=branchMotion;
+branch.onpointerup=e=>{
+ if(e.pointerId!==branchDrag?.id)return;
+ branchMotion(e);
+ const {moved,preview}=branchDrag;branchDrag=null;branchSuppressUntil=performance.now()+700;
+ paintBranch();
+ if(moved){if(preview)selectBranch(preview);}
+ else if(branch.contains(document.elementFromPoint(e.clientX,e.clientY)))selectBranch(nextHose());
+};
+function cancelBranch(e){
+ if(e.pointerId!==branchDrag?.id)return;
+ branchDrag=null;branchSuppressUntil=performance.now()+700;paintBranch();
+}
+branch.onpointercancel=branch.onlostpointercapture=cancelBranch;
+branch.onclick=e=>{
+ if((e.detail||e.pointerType||e.clientX||e.clientY)&&performance.now()<branchSuppressUntil)return;
+ selectBranch(nextHose());
+};
+const branchKeys={ArrowRight:'wheel',ArrowDown:'garden',ArrowUp:'none'};
+branch.onkeydown=e=>{
+ if(e.code==='Space'||e.key==='Enter'||Object.hasOwn(branchKeys,e.key)){
+  e.preventDefault();if(!e.repeat)selectBranch(branchKeys[e.key]??nextHose());
+ }
+};
+$('hose7').onclick=()=>selectBranch(nextHose());
 $('recover7').onclick=()=>{
  const hadFocus=document.activeElement===$('recover7');
  act('recover');

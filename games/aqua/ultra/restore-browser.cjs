@@ -62,6 +62,43 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await clocks(),0);
   const e=id=>p.locator('#'+id),tap=id=>width<1280?e(id).tap():e(id).click();
   const room=e('cityRoom'),won=e('cityWon');
+  const selector=e('branch7'),preview=e('routePreview7');
+  if(width===834||width===390){
+   const r=await selector.locator('.cityTap').boundingBox(),x=r.x+r.width/2,y=r.y+r.height/2;
+   const drag=async(dx,dy,wanted,before)=>{
+    const c=eng==='chromium'?await p.context().newCDPSession(p):null;
+    if(c){
+     await c.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+     await c.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx,y:y+dy}]});
+    }else{
+     await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+dx,y+dy,{steps:6});
+    }
+    A.equal(await room.getAttribute('data-branch'),before);
+    A.equal(await selector.getAttribute('data-preview'),wanted??'');
+    if(wanted){A.match(await preview.getAttribute('d'),/^M454/); A.equal(await e('routeStream7').getAttribute('d'),'');}
+    if(width===834&&wanted==='garden'&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'city-junction-preview.png'),animations:'disabled'});
+    if(c){await c.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await c.detach();}else await p.mouse.up();
+    A.equal(await room.getAttribute('data-branch'),wanted??before);
+    A.equal(await preview.getAttribute('d'),'');
+   };
+   await drag(29,4,'wheel','none');
+   await drag(19,23,'garden','wheel');
+   await drag(-25,2,null,'garden');
+   await drag(0,-25,'none','garden');
+   if(eng==='chromium'){
+    const c=await p.context().newCDPSession(p);
+    await c.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+    await c.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+30,y:y+6}]});
+    A.equal(await selector.getAttribute('data-preview'),'wheel');
+    await c.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]});await c.detach();
+    A.equal(await room.getAttribute('data-branch'),'none');
+    A.equal(await preview.getAttribute('d'),'');
+   }
+   await selector.focus();
+   for(const [key,to] of [['ArrowRight','wheel'],['ArrowDown','garden'],['ArrowUp','none']]){
+    await p.keyboard.press(key);A.equal(await room.getAttribute('data-branch'),to);
+   }
+  }
   const status7=async(phase,reading)=>{A.equal(await e('cityNow7').getAttribute('data-flow'),phase);A.match(await e('cityNowText7').textContent(),reading);}; const state=v=>p.waitForFunction(v=>document.querySelector('#cityRoom').dataset.status===v,v);
   const shot=async n=>{if((width===834||width===390)&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'-'+width+'.png'),animations:'disabled'});}};
   const checkComposition=async()=>{

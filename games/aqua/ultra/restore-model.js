@@ -4,6 +4,15 @@
 const CATCH=2;
 const INITIAL=Object.freeze({seal:false,vent:false,hose:'none',flow:false,reservoir:9,catchWater:0,turbine:0,garden:0,libraryDry:true,city:false,attempted:false,status:'ready'});
 const HOSES=Object.freeze(['none','garden','wheel']);
+// Rotation intent for the physically shown three detents. Drag left is
+// intentionally neutral; the inlet is not another outlet.
+function selectorIntent(dx,dy){
+ if(!Number.isFinite(dx)||!Number.isFinite(dy)||Math.hypot(dx,dy)<10)return null;
+ if(dy<-Math.abs(dx)*.56)return 'none';
+ if(dx>0&&dy<dx*.43)return 'wheel';
+ if(dy>0&&dx>=-dy*.25)return 'garden';
+ return null;
+}
 function act(prior,input,value){
  if(prior.city)return prior;
  const s={...prior};
@@ -43,5 +52,5 @@ function visual(s){
  // The local flywheel gauge reads delivered water even when the paper is wet.
  return {route:running?s.hose:null,wheel:running&&s.hose==='wheel',power:Math.min(5,s.turbine),lamps,leak:running&&!s.seal};
 }
-return {INITIAL,CATCH,HOSES,act,valid,restore,visual};
+return {INITIAL,CATCH,HOSES,selectorIntent,act,valid,restore,visual};
 });

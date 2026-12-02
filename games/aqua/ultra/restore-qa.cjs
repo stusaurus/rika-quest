@@ -78,3 +78,10 @@ t('only actual caught overflow can be routed back, once and with the outlet shut
  const wet=tick(setup(INITIAL,{vent:true,flow:true}),2);
  a.equal(act(act(wet,'flow',false),'recover').libraryDry,false);
 });
+
+t('junction detents map motion but not an unintentional tap or drag toward the inlet',()=>{
+ const {selectorIntent:f}=require('./restore-model.js');
+ a.equal(f(1,2),null);a.equal(f(Infinity,0),null);a.equal(f(-28,0),null);
+ a.equal(f(27,5),'wheel');a.equal(f(25,23),'garden');a.equal(f(0,29),'garden');
+ a.equal(f(0,-20),'none');a.equal(f(16,-26),'none');
+});

@@ -186,3 +186,8 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
  }
 }
 @keyframes gardenUnfurl7{from{transform:scale(.8,.44)}66%{transform:scale(1.03,1.08)}to{transform:none}}
+
+#branch7,#branch7 .cityTap{touch-action:none;cursor:grab}
+#branch7:active,#branch7:active .cityTap{cursor:grabbing}
+#branch7[aria-disabled=true]{cursor:default}
+#branch7[data-preview=wheel] #branchPortWheel7,#branch7[data-preview=garden] #branchPortGarden7{fill:#f8df9c;stroke:#fff1c8}
