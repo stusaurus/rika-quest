@@ -35,8 +35,10 @@ function render(){
  const run=M.drive(s.material,input*M.STROKE,s);
  const scale=run.out,light=s.cargo==='basket';
  stage.dataset.cargo=s.cargo;stage.dataset.medium=s.material;
+ stage.dataset.receiving=s.won?'unloaded':run.gate?'bridged':'waiting';
  stage.dataset.lightLanding=String(!s.won&&light&&run.gate);
- $('liftStone3').toggleAttribute('hidden',light);$('dockBasket3').toggleAttribute('hidden',light);
+ if(!s.won)stage.classList.toggle('shaftUnloadPlay3',false);
+ $('liftStone3').toggleAttribute('hidden',light||s.won);$('unloadedStone3').toggleAttribute('hidden',!s.won);$('dockBasket3').toggleAttribute('hidden',light);
  $('liftBasket3').toggleAttribute('hidden',!light);$('dockStone3').toggleAttribute('hidden',!light);
  const swap=light?'石箱に戻す':'軽いかごに入れ替える';
  $('cargoSwap3').textContent=swap;$('cargoSwap3').disabled=s.won;
@@ -133,6 +135,8 @@ function render(){
  }
  $('readings').hidden=!s.notes.length;
  $('readings').replaceChildren(...s.notes.map(q=>{const l=document.createElement('li');l.textContent=lines[q];return l}));
+ const cue=s.won?'石箱が受け台に着いた。ティラノンのいる扉に触れて次の神殿へ。':'左上のびんで中身を選び、押し棒を下へ。止め金・管の金具・荷台もタップ。';
+ if($('shaftCue').textContent!==cue)$('shaftCue').textContent=cue;
  $('shaftPassed').hidden=!s.won;
  $('liftExit').setAttribute('aria-hidden',String(!s.won));
  $('liftExit').setAttribute('tabindex',s.won?'0':'-1');document.documentElement.dataset.shaftOpen=String(s.won);
@@ -155,7 +159,7 @@ function sample(){
   if(s.cargo==='basket'){
    if(q.gate){window.AquaSound?.('metal');say('軽いかごは上に届いた！ 次は荷台で石箱に戻して運ぼう。');}
    else say(q.out>0?'軽いかごも、今の押し方では上まで届かない。':'かごが動かない。');
-  }else if(q.gate&&M.paired(s.readings)){add('relay');s.won=true;window.AquaSound?.('win');say('かごが上の階に届いた！');}
+  }else if(q.gate&&M.paired(s.readings)){add('relay');s.won=true;stage.classList.toggle('shaftUnloadPlay3',true);window.AquaSound?.('win');say('石箱を上の受け台へ届けた。奥の扉から進める！');}
   else if(q.gate)say('上まで動いた！ 止め金をもう一度かけ、同じ力で空気と水をくらべよう。');
   else say(q.out>0?'かごは動いたけれど、上の階には届かない。':'かごが動かない。押し棒の中をよく見てみよう。');
  }

@@ -147,3 +147,17 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 .chargeBottle3[aria-pressed=true] .chargeRing3,.chargeBottle3:focus-visible .chargeRing3{opacity:1}
 .chargeBottle3[aria-pressed=true] .chargeValve3{fill:#ffe2a4}
 #shaft[data-medium=air] #chargeAirPath3,#shaft[data-medium=water] #chargeWaterPath3{opacity:.83}
+
+
+#shaftBridge3{transform-origin:587px 191px;transform:rotate(-72deg);transition:transform .3s ease-out}
+#shaft:is([data-receiving=bridged],[data-receiving=unloaded]) #shaftBridge3{transform:rotate(0)}
+#unloadedStone3[hidden]{display:none!important}
+#unloadedStone3{transform:translate(618px,187px)}
+#shaft.shaftUnloadPlay3 #unloadedStone3:not([hidden]){animation:shaftUnload3 .82s cubic-bezier(.29,.51,.41,1) both}
+@keyframes shaftUnload3{
+ 0%{transform:translate(476px,167px)}
+ 38%{transform:translate(522px,167px)}
+ 73%{transform:translate(588px,183px)}
+ 100%{transform:translate(618px,187px)}
+}
+@media(prefers-reduced-motion:reduce){#shaftBridge3{transition:none}#shaft.shaftUnloadPlay3 #unloadedStone3:not([hidden]){animation:none}}
