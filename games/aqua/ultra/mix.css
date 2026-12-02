@@ -35,7 +35,10 @@ body{background:radial-gradient(ellipse at 47% 0,#584032,#172430 75%);min-height
 /* Leave the empty scene scrollable on short screens; only the pipette grip owns a drag. */
 #mixroom{display:block;width:100%;height:auto;touch-action:pan-y}
 [hidden]{display:none!important}
-#grip6{cursor:grab;touch-action:none}#bulb6,#wellWater,#wellGold,#mixVessel{cursor:pointer}
+#grip6,#touchGrip6{cursor:grab;touch-action:none}
+#touchGrip6{position:absolute;z-index:3;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#touchGrip6:active{cursor:grabbing}
+#bulb6,#wellWater,#wellGold,#mixVessel{cursor:pointer}
 #mixroom [tabindex]:focus-visible{outline:none;filter:drop-shadow(0 0 4px #fff2b1)}
 #bubbles6{fill:none;stroke:#e1f9ed;stroke-width:2}
 #mixGlow{transition:opacity .7s}

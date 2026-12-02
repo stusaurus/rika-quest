@@ -3,6 +3,12 @@
 const M=window.AquaMix,$=id=>document.getElementById(id),K='rika-quest.aqua.ultra6.v1',scene=$('mixroom');
 const bays={air:{x:310,y:177},water:{x:208,y:292},gold:{x:438,y:292},cup:{x:670,y:201}};
 const TIP_OFFSET=5,shade=k=>k==='gold'?'#ffd887':'#76dce2';
+// Chromium may pan a transformed SVG descendant despite its touch-action.
+// An HTML hit plane tracks the accessible SVG grip without stealing focus.
+const svgGrip=$('grip6'),touchGrip=$('touchGrip6'),box=scene.viewBox.baseVal;
+const g=Object.fromEntries(['x','y','width','height'].map(k=>[k,Number(svgGrip.getAttribute(k))]));
+const pc=(n,total)=>n/total*100+'%';
+touchGrip.style.width=pc(g.width,box.width);touchGrip.style.height=pc(g.height,box.height);
 let s=M.fresh(),p={...bays.air},drag=null,fx=[],stillTimer=0;
 try{const q=JSON.parse(localStorage.getItem(K));if(M.valid(q))s=q;}catch{}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
@@ -13,6 +19,12 @@ function draw(){
  $('pipetteCompare6').hidden=!(s.wrongAir&&s.observed);
  const at=s.won?bays.air:p;
  $('pipette6').setAttribute('transform',`translate(${at.x} ${at.y})`);
+ if(s.won)touchGrip.hidden=true;
+ else{
+  touchGrip.style.left=pc(at.x+g.x-box.x,box.width);
+  touchGrip.style.top=pc(at.y+g.y-box.y,box.height);
+  touchGrip.hidden=false;
+ }
  $('bulb6').firstElementChild.setAttribute('ry',s.pressed?14:23);
  const where=site(),wet=!s.won&&(where==='water'||where==='gold');
  scene.dataset.tip=where;
@@ -142,7 +154,14 @@ $('inspect6').onclick=()=>{const prior=s.won;s=M.check(s);if(s.won&&!prior)windo
 $('rinse6').onclick=()=>{if(!s.won){effectsStop();s=M.rinse(s);msg('調合びんを空けた。');draw();save();}};
 window.AquaReplay.bind($('reset6'),()=>{effectsStop();s=M.fresh();p={...bays.air};window.AquaCompanion?.('idle',true);msg('スポイトのゴムを押したり、はなしたりしてみよう。');draw();save();});
 function point(e){const a=scene.createSVGPoint();a.x=e.clientX;a.y=e.clientY;return a.matrixTransform(scene.getScreenCTM().inverse());}
-scene.addEventListener('pointerdown',e=>{if(s.won||drag||!e.target.closest('#grip6')||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();effectsStop();const q=point(e);drag={id:e.pointerId,dx:q.x-p.x,dy:q.y-p.y,old:p};try{scene.setPointerCapture(e.pointerId)}catch{}});
+function startGrip(e){
+ if(s.won||drag||(e.pointerType==='mouse'&&e.button!==0))return;
+ e.preventDefault();effectsStop();const q=point(e);
+ drag={id:e.pointerId,dx:q.x-p.x,dy:q.y-p.y,old:p};
+ try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}
+}
+svgGrip.addEventListener('pointerdown',startGrip);
+touchGrip.addEventListener('pointerdown',startGrip);
 document.addEventListener('pointermove',e=>{if(e.pointerId===drag?.id){const q=point(e);p={x:Math.max(100,Math.min(800,q.x-drag.dx)),y:Math.max(155,Math.min(324,q.y-drag.dy))};draw();}});
 for(const e of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(e,k=>{if(k.pointerId===drag?.id){if(e==='pointercancel')p=drag.old;drag=null;draw();}});
 $('grip6').onkeydown=e=>{const keys=Object.keys(bays),v=keys.indexOf(site());if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();choose(keys[(v+(e.key==='ArrowLeft'?3:1))%4]);}};

@@ -16,9 +16,15 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   };
   const shot=async n=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'.png'),animations:'disabled'});}};
   A.equal(await scene.getAttribute('data-ready'),'true');A.equal(await e('nextFromMix').isVisible(),false);A.equal(await e('sealExit6').isVisible(),false);A.equal(await scene.locator('.dose6.filled').count(),0);
-  for(const id of ['grip6','bulbHit6']){
+  for(const id of ['grip6','touchGrip6','bulbHit6']){
    const b=await e(id).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({id,width,b}));
   }
+  const aligned=async()=>{
+   const box=await e('touchGrip6').boundingBox(),svg=await e('grip6').boundingBox();
+   A.ok(['x','y','width','height'].every(k=>Math.abs(box[k]-svg[k])<1.5),JSON.stringify({box,svg}));
+   A.equal(await e('touchGrip6').evaluate(el=>{const r=el.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.id;}),'touchGrip6');
+  };
+  await aligned();
   A.equal(await e('handle6').isVisible(),false);await shot('mix-direct-first');
   await tap('bulb6');await tap('bulb6');A.match(await e('note6').textContent(),/空気が入った/);A.equal(await e('liquid6').isVisible(),false);A.equal(await e('pipetteCompare6').isVisible(),false);
   A.equal(await e('airWitness6').isVisible(),true);await shot('mix-air-witness');
@@ -86,8 +92,10 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
     A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
     A.equal(await e('recipe6').textContent(),state);
     A.equal(await scene.evaluate(n=>getComputedStyle(n).touchAction),'pan-y');
-    A.equal(await e('grip6').evaluate(n=>getComputedStyle(n).touchAction),'none');
-    const grip=await e('grip6').boundingBox();A.ok(grip.width>=44&&grip.height>=44);
+    A.equal(await e('touchGrip6').evaluate(n=>getComputedStyle(n).touchAction),'none');
+    await e('touchGrip6').scrollIntoViewIfNeeded();
+    await aligned();
+    const grip=await e('touchGrip6').boundingBox();A.ok(grip.width>=44&&grip.height>=44);
     if(w===844&&d){
      await p.evaluate(()=>scrollTo(0,0));
      const svg=await scene.boundingBox(),x=svg.x+25,y=Math.min(svg.y+svg.height-24,h-22);
