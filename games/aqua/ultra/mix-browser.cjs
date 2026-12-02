@@ -19,8 +19,9 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   for(const id of ['grip6','bulbHit6']){
    const b=await e(id).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({id,width,b}));
   }
+  A.equal(await e('handle6').isVisible(),false);await shot('mix-direct-first');
   await tap('bulb6');await tap('bulb6');A.match(await e('note6').textContent(),/空気が入った/);A.equal(await e('liquid6').isVisible(),false);A.equal(await e('pipetteCompare6').isVisible(),false);
-  await tap('handle6');A.equal(await e('handle6').getAttribute('aria-pressed'),'true');await scene.scrollIntoViewIfNeeded();
+  await tap('bulb6');A.equal(await e('bulb6').getAttribute('aria-pressed'),'true');await scene.scrollIntoViewIfNeeded();
   const [u,v]=await scene.evaluate(s=>[[310,124],[208,239]].map(([x,y])=>{const q=s.createSVGPoint();q.x=x;q.y=y;const c=q.matrixTransform(s.getScreenCTM());return [c.x,c.y]}));
   if(eng==='chromium'){
    await send('touchStart',[{x:u[0],y:u[1]}]);
@@ -32,11 +33,12 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await tap('bulb6');
   await p.waitForFunction(()=>document.getElementById('liquid6').dataset.liquid==='water',null,{timeout:2000}).catch(async ex=>{throw Error('Release after drag: '+await e('note6').textContent()+' / '+await e('handle6').getAttribute('aria-pressed'),{cause:ex})});
   await e('liquid6').waitFor({state:'visible',timeout:2000});A.equal(await p.locator('.companion').getAttribute('data-companion'),'inspect');A.equal(await e('pipetteCompare6').isVisible(),true);await shot('mix-draw');
-  await tap('cup6');A.equal(await scene.getAttribute('data-tip'),'cup');await tap('handle6');A.equal(await e('recipe6').getAttribute('data-water'),'1');
+  await tap('mixVessel');A.equal(await scene.getAttribute('data-tip'),'cup');await tap('bulb6');A.equal(await e('recipe6').getAttribute('data-water'),'1');
   A.equal(await e('drop6').isVisible(),true);A.equal(await e('drop6').getAttribute('fill'),'#76dce2');
   await e('drop6').waitFor({state:'hidden',timeout:2000});
   A.equal(await scene.locator('#doseWaterOne6.filled').count(),1);A.equal(await scene.locator('#doseWaterTwo6.filled').count(),0);await shot('mix-one-dose');
   await tap('inspect6');A.equal(await e('mixWon').isVisible(),false);A.equal(await e('pipetteCompare6').isVisible(),true);
+  await e('mixAssistToggle').focus();await p.keyboard.press('Enter');A.equal(await e('handle6').isVisible(),true);
   for(const k of ['water6','gold6']){await tap(k);await tap('handle6');await tap('cup6');await tap('handle6');}
   A.equal(await e('recipe6').getAttribute('data-water'),'2');A.equal(await e('recipe6').getAttribute('data-gold'),'1');
   await tap('gold6');await tap('handle6');await tap('cup6');await tap('handle6');A.equal(await e('doseExtra6').isVisible(),true);

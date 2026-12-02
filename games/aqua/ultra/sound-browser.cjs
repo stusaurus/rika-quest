@@ -21,7 +21,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await p.goto(pathToFileURL(join(__dirname,'mix.html')).href);
   await e('sceneSound').waitFor();
   A.equal(await e('sceneSound').getAttribute('aria-pressed'),'false');
-  await tap('handle6');await tap('water6');await tap('handle6');A.equal(await count(),0);
+  await tap('mixAssistToggle');await tap('handle6');await tap('water6');await tap('handle6');A.equal(await count(),0);
   await tap('sceneSound');A.equal(await e('sceneSound').getAttribute('aria-pressed'),'true');
   await p.waitForFunction(()=>window.__qaOscillators>=2);
   await tap('cup6');await tap('handle6');

@@ -19,6 +19,9 @@ function draw(){
  $('liquid6').style.display=s.contents?'inline':'none';$('liquid6').dataset.liquid=s.contents??'';$('liquid6').setAttribute('fill',shade(s.contents));
  $('handle6').setAttribute('aria-pressed',String(s.pressed));$('bulb6').setAttribute('aria-pressed',String(s.pressed));
  $('handle6').textContent=s.pressed?'ゴムをはなす':'ゴムを押す';
+ $('bulb6').setAttribute('aria-label',s.pressed?'スポイトのゴムをはなす':'スポイトのゴムを押す');
+ const cue=s.won?'光ったしるしから、さいごの神殿へ。':'スポイトの管をつかんで動かす。丸いゴムはタップ。';
+ if($('mixTouchCue').textContent!==cue)$('mixTouchCue').textContent=cue;
  $('grip6').setAttribute('aria-valuenow',String(Object.keys(bays).indexOf(site())));
  $('grip6').setAttribute('aria-valuetext',({air:'空中',water:'水',gold:'金色の水',cup:'調合びん'})[site()]);
  $('recipe6').textContent='水 '+s.water+' ／ 金色の水 '+s.gold;$('recipe6').dataset.water=String(s.water);$('recipe6').dataset.gold=String(s.gold);

@@ -52,9 +52,12 @@
  <path d="M657 111a8 8 0 1 1 12 7l15 .3m-4 0v5m-5-5v4m9-4v-4" fill="none" stroke="#fff5c7" stroke-width="3" stroke-linecap="round" pointer-events="none"/>
 </a>
 </svg><figure class="mixActor companion" data-companion="idle"><img src="assets/tyranon-idle.webp" alt=""><span class="pose" aria-hidden="true"></span></figure></section>
-<div class="controls">
- <button id="air6">先を上げる</button><button id="water6">水へ</button><button id="gold6">金色の水へ</button><button id="cup6">調合びんへ</button>
- <button id="handle6" class="primary">ゴムを押す</button><button id="inspect6">調合を確認</button><button id="rinse6">びんを空ける</button><button id="reset6">やり直す</button>
+<div class="controls mixControls">
+ <p id="mixTouchCue">スポイトの管をつかんで動かす。丸いゴムはタップ。</p>
+ <button id="inspect6" class="primary">調合を確認</button><button id="rinse6">びんを空ける</button><button id="reset6">やり直す</button>
+ <details id="mixAssist"><summary id="mixAssistToggle">ボタンで操作する</summary>
+ <div class="mixFallback"><button id="air6">先を上げる</button><button id="water6">水へ</button><button id="gold6">金色の水へ</button><button id="cup6">調合びんへ</button><button id="handle6">ゴムを押す</button></div>
+ </details>
 </div>
 <section class="discover"><article><h2>びんの中</h2><p id="recipe6">水 0 ／ 金色の水 0</p></article><article><h2>はっけんノート</h2><p id="note6" aria-live="polite">スポイトのゴムを押したり、はなしたりしてみよう。</p>
  <div id="pipetteCompare6" hidden><b>ゴムをはなした場所で、中身が変わった</b><ul><li>先が液の外：空気が入った。</li><li>先が液の中：液が入った。</li></ul></div></article></section>

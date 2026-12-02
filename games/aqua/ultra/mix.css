@@ -67,3 +67,11 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 
 #pipetteCompare6:not([hidden]){border-top:1px solid #8a6236;margin-top:8px;padding-top:6px;color:#422c1d;font-size:.83rem;line-height:1.5}
 #pipetteCompare6 ul{margin:3px 0 0;padding-left:1.1em}
+
+.mixControls #mixTouchCue{width:100%;margin:0 0 2px;font-size:.86rem;line-height:1.4;color:#fff1c7}
+#mixAssist{flex:1 0 100%;color:#ecddb7}
+#mixAssistToggle{width:max-content;max-width:100%;min-height:44px;cursor:pointer;padding:10px 5px 9px;font-weight:650;touch-action:manipulation}
+#mixAssistToggle:focus-visible{outline:3px solid #ffdf94;outline-offset:2px;border-radius:4px}
+.mixFallback{display:flex;gap:6px;flex-wrap:wrap;padding:3px 0 4px}
+#bulb6:hover ellipse,#bulb6:focus-visible ellipse{stroke:#fff5be;stroke-width:4}
+#grip6{cursor:grab}#grip6:active{cursor:grabbing}

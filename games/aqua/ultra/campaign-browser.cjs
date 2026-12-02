@@ -90,7 +90,7 @@ const server=createServer((req,res)=>{
   await vis('reservoirWon');await shot('05');await gate('nextFromReservoir','mix');
   // Stage 6: direct drag into an immersed position, then release the soft bulb.
   await ready('mixroom');A.equal(await e('nextFromMix').isVisible(),false);
-  await tapTouch('handle6');await drag('mixroom',[310,124],[208,239]);
+  await click('mixAssistToggle');await tapTouch('handle6');await drag('mixroom',[310,124],[208,239]);
   await tapTouch('handle6');await stat('liquid6','liquid','water');
   await click('cup6');await click('handle6');
   for(const source of ['water6','gold6']){await click(source);await click('handle6');await click('cup6');await click('handle6');}
