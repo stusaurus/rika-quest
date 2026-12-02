@@ -100,3 +100,11 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 #forceWitness:not([hidden]){position:absolute;top:-4px;width:3px;height:14px;transform:translateX(-50%);background:#c89755;border:1px solid #281d11;border-radius:2px}
 #forceWitness[data-matched=true]{background:#ffdd8a;box-shadow:0 0 7px #ffd48e}
 #forceWitnessLabel:not([hidden]){margin-top:9px;color:#422c1d;font-weight:650}
+
+.shaftControls #shaftCue{width:100%;margin:0 0 2px;font-size:.86rem;line-height:1.4;color:#fff1c7}
+#shaftAssist{flex:1 0 100%;color:#ecddb7}
+#shaftAssistToggle{width:max-content;max-width:100%;min-height:44px;cursor:pointer;padding:10px 5px 9px;font-weight:650;touch-action:manipulation}
+#shaftAssistToggle:focus-visible,#shaftCoupler:focus-visible{outline:3px solid #ffdf94;outline-offset:2px;border-radius:4px}
+.shaftFallback{display:flex;gap:6px;flex-wrap:wrap}
+#shaftCoupler{cursor:pointer;touch-action:manipulation}
+#shaftCoupler[aria-pressed=false] .shaftCoupleRing{stroke-dasharray:4 3;fill:#392c2d}

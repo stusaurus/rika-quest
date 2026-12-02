@@ -75,8 +75,8 @@ const server=createServer((req,res)=>{
   await stat('vesselState','air',16);await shot('02');await gate('nextShaft','shaft');
   // Stage 3: compare equal effort in trapped air and water, then lift the cage.
   await ready('shaftPlunger');A.equal(await e('nextRelay').isVisible(),false);await drag('shaft',[220,180],[220,262]);await click('release');
-  await click('pin');await click('press');await click('water');await click('pin');await click('press');
-  A.match(await e('readings').textContent(),/同じ力/);await click('pin');await e('shaftPlunger').focus();await p.keyboard.press('End');
+  await tapTouch('shaftPin');await e('shaftPlunger').focus();await p.keyboard.press('End');await click('water');await tapTouch('shaftPin');await e('shaftPlunger').focus();await p.keyboard.press('End');
+  A.match(await e('readings').textContent(),/同じ力/);await tapTouch('shaftPin');await e('shaftPlunger').focus();await p.keyboard.press('End');
   await vis('shaftPassed');await shot('03');await gate('nextRelay','relay');
   // Stage 4: compress the sealed pocket and send both markers.
   await ready('rearKnob');A.equal(await e('nextReservoir').isVisible(),false);

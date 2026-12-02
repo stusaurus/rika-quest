@@ -6,6 +6,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   const p=await b.newPage({viewport:{width,height:width===834?1112:844},hasTouch:true});const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(pathToFileURL(join(__dirname,'shaft.html')).href);
   const click=id=>p.locator('#'+id).click(),input=p.locator('#shaftPlunger'),svg=p.locator('#shaft'),won=p.locator('#shaftPassed');
+  const press=async()=>{await input.focus();await p.keyboard.press('End');};
   const gel=p.locator('#mediumFill'),cage=p.locator('#shaftCage'),notes=p.locator('#readings');
   async function drag(a,bv){
    await svg.scrollIntoViewIfNeeded();
@@ -18,33 +19,34 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   }
   const shot=async n=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'.png'),animations:'disabled'});}};
   A.deepEqual(errors,[]);A.equal(await svg.getAttribute('data-ready'),'true');
-  for(const selector of ['.plungerHit', '.pinHit']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}
+  for(const selector of ['.plungerHit', '.pinHit','.shaftCoupleHit']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}
   A.equal(await notes.isVisible(),false);A.equal(await p.locator('#sameForce').isVisible(),false);A.equal(await p.locator('#nextRelay').isVisible(),false);
-  await shot('shaft-initial');
+  A.equal(await p.locator('#press').isVisible(),false);await shot('shaft-initial');
   await drag([220,180],[220,262]);A.equal(await input.getAttribute('aria-valuenow'),'100',JSON.stringify({eng,width,errors}));A.ok(+await gel.getAttribute('height')<90);A.match(await notes.textContent(),/空気/);
   const c0=await cage.getAttribute('transform');await shot('shaft-air');
   await click('release');
   await p.waitForFunction(()=>+document.getElementById('mediumFill').getAttribute('height')===118);A.match(await p.locator('#observe').textContent(),/もどった/);
-  await click('pin');await click('press');A.equal(await won.isVisible(),false);A.notEqual(await cage.getAttribute('transform'),c0);
+  await p.locator('#shaftPin').tap();await press();A.equal(await won.isVisible(),false);A.notEqual(await cage.getAttribute('transform'),c0);
   await click('water');
   const witness=p.locator('#forceWitness'),label=p.locator('#forceWitnessLabel');
   A.equal(await witness.isVisible(),false,'force witness must not compare while the lift is unlocked');
-  await click('couple');await click('press');A.equal(await cage.getAttribute('transform'),c0);
-  await click('couple');await click('press');A.equal(await won.isVisible(),false);
-  await click('pin');A.equal(await witness.isVisible(),true);
+  await p.locator('#shaftCoupler').tap();await press();A.equal(await cage.getAttribute('transform'),c0);
+  await p.locator('#shaftCoupler').tap();await press();A.equal(await won.isVisible(),false);
+  await p.locator('#shaftPin').tap();A.equal(await witness.isVisible(),true);
   A.match(await label.textContent(),/空気を押した力：100/);
   A.equal(await witness.getAttribute('data-matched'),'false');
   await shot('shaft-opposite-force-witness');
-  await click('press');A.equal(await witness.getAttribute('data-matched'),'true');A.ok(+await gel.getAttribute('height')>115);A.match(await notes.textContent(),/同じ力/);
+  await press();A.equal(await witness.getAttribute('data-matched'),'true');A.ok(+await gel.getAttribute('height')>115);A.match(await notes.textContent(),/同じ力/);
   A.match(await p.locator('#sameDetent').textContent(),/100/);
   A.ok(+await p.locator('#airRemaining').getAttribute('data-ratio')<.4);
   A.ok(+await p.locator('#waterRemaining').getAttribute('data-ratio')>.96);
   await shot('shaft-comparison');
-  await click('pin');await input.focus();await p.keyboard.press('End');A.equal(await won.isVisible(),true);await shot('shaft-landing');
+  await p.locator('#shaftPin').tap();await input.focus();await p.keyboard.press('End');A.equal(await won.isVisible(),true);await shot('shaft-landing');
   if(width===834)await click('liftExit');else await click('nextRelay');await p.waitForFunction(()=>document.querySelector('#relay')?.dataset.ready==='true');
   A.match(p.url(),/relay[.]html$/);await p.locator('.brand').click();await won.waitFor();
   await p.reload();A.equal(await won.isVisible(),true);A.match(await notes.textContent(),/かごまで伝えた/);
   await click('shaftReset');await p.locator('#aquaReplayYes').click();A.equal(await won.isVisible(),false);A.equal(await notes.isVisible(),false);A.equal(await p.locator('#sameForce').isVisible(),false);
+  await p.locator('#shaftAssistToggle').focus();await p.keyboard.press('Enter');A.equal(await p.locator('#press').isVisible(),true);
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);A.deepEqual(errors,[]);
   console.log(eng,width,'shaft offline same force, rebound, disconnected, loaded lift, save and reset');await p.close();
  }}finally{await b.close();}

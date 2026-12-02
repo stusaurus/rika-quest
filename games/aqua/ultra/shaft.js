@@ -23,6 +23,7 @@ function render(){
  $('circuitCore').setAttribute('stroke',s.material==='water'&&s.linked?'#568e95':'#ac8251');
  pin.classList.toggle('off',!s.locked);pin.setAttribute('aria-pressed',String(s.locked));
  $('pin').textContent=s.locked?'止め金をはずす':'止め金をかける';$('pin').setAttribute('aria-pressed',String(s.locked));
+ $('shaftCoupler').setAttribute('aria-pressed',String(s.linked));$('shaftCoupler').setAttribute('aria-label',s.linked?'管をはずす':'管をつなぐ');
  $('couple').textContent=s.linked?'管をはずす':'管をつなぐ';$('couple').setAttribute('aria-pressed',String(s.linked));
  for(const i of ['air','water'])$(i).setAttribute('aria-pressed',String(s.material===i));
  const compare=s.locked&&s.linked;
@@ -78,7 +79,9 @@ for(const k of ['air','water'])$(k).onclick=()=>medium(k);
 function latch(){if(s.won)return;cancelRebound();s.locked=!s.locked;input=0;say(s.locked?'止め金でかごを固定した。':'止め金がはずれた。');save();render();}
 pin.onclick=latch;$('pin').onclick=latch;
 pin.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();latch();}};
-$('couple').onclick=()=>{if(s.won)return;cancelRebound();s.linked=!s.linked;input=0;say(s.linked?'管がつながった。':'管をはずした。');save();render();};
+function toggleTube(){if(s.won)return;cancelRebound();s.linked=!s.linked;input=0;say(s.linked?'管がつながった。':'管をはずした。');save();render();}
+$('couple').onclick=$('shaftCoupler').onclick=toggleTube;
+$('shaftCoupler').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleTube();}};
 $('press').onclick=()=>act(1,true);
 function release(){
  const spring=s.material==='air'&&s.locked&&s.linked&&input>.25&&!s.won;

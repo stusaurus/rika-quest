@@ -563,7 +563,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await sceneGate.tap();
    const destination=await entering;
    A.equal(destination.status(),200,'the local server must serve the actual next stage');
-   await p.locator('#hoseConnect').waitFor();
+   await p.locator('#hoseCoupler').waitFor();
    A.match(p.url(),/cistern[.]html(?:[?]sfx=off)?$/);
    A.equal(await p.locator('#vesselState').getAttribute('data-air'),'0');
    await p.locator('.brand').click();await p.locator('#nextCistern').waitFor();
@@ -577,7 +577,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.equal(await p.locator('#nextCistern').isVisible(),true);
   if(offline){
    await p.locator('#nextCistern').click();
-   await p.locator('#hoseConnect').waitFor();
+   await p.locator('#hoseCoupler').waitFor();
    A.match(p.url(),/cistern[.]html(?:\?sfx=off)?$/);
    A.equal(await p.locator('#vesselState').getAttribute('data-air'),'0');
    await p.locator('.brand').click();await p.locator('#nextCistern').waitFor();

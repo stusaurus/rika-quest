@@ -22,6 +22,11 @@
  </g>
  <path id="circuit" d="M255 357H307Q335 357 335 382V413H471V374" fill="none" stroke="#45342d" stroke-width="14" stroke-linecap="round"/>
  <path id="circuitCore" d="M255 357H307Q335 357 335 382V413H471V374" fill="none" stroke="#a77d51" stroke-width="6" stroke-linecap="round"/>
+ <g id="shaftCoupler" role="button" tabindex="0" aria-label="管をはずす" aria-pressed="true">
+ <circle cx="334" cy="379" r="57" class="shaftCoupleHit" fill="transparent" pointer-events="all"/>
+ <circle cx="334" cy="379" r="17" class="shaftCoupleRing" fill="#584031" stroke="#ebc27e" stroke-width="2" pointer-events="none"/>
+ <path d="M324 379h20m-10-8v16" stroke="#ffe5ad" stroke-width="2.2" pointer-events="none"/>
+ </g>
  <g aria-hidden="true">
   <path d="M444 407v-46h54v46Z" fill="url(#metal)" stroke="#bb9968" stroke-width="3"/>
   <line id="shaftRam" x1="471" y1="367" x2="471" y2="375" stroke="#b59268" stroke-width="20"/>
@@ -56,9 +61,13 @@
   <path d="M695 175h22m-7-7 7 7-7 7" fill="none" stroke="#fff0b1" stroke-width="3" stroke-linecap="round" pointer-events="none"/>
  </a>
  </svg><img class="shaftActor" src="assets/tyranon-idle.webp" alt="ティラノン"><span class="shaftWinPose" aria-hidden="true"></span></section>
- <div class="controls">
+ <div class="controls shaftControls">
+  <p id="shaftCue">押し棒を下へドラッグ。止め金や管の金具はタップ。</p>
   <div class="mediumSet" role="group" aria-label="中につめるもの"><button id="air" type="button" aria-pressed="true">空気</button><button id="water" type="button" aria-pressed="false">水</button></div>
-  <button id="pin" type="button" aria-pressed="true">止め金をはずす</button><button id="couple" type="button" aria-pressed="true">管をはずす</button><button id="press" type="button" class="primary">押してためす</button><button id="release" type="button">手をはなす</button><button id="shaftReset" type="button">やり直す</button>
+  <button id="release" type="button">手をはなす</button><button id="shaftReset" type="button">やり直す</button>
+  <details id="shaftAssist"><summary id="shaftAssistToggle">ボタンで操作する</summary><div class="shaftFallback">
+  <button id="pin" type="button" aria-pressed="true">止め金をはずす</button><button id="couple" type="button" aria-pressed="true">管をはずす</button><button id="press" type="button">押してためす</button>
+  </div></details>
  </div>
  <section class="discover" aria-label="観察メモ">
   <article><h2 id="forceTitle">かけた力</h2><p id="force" aria-live="off">まだ押していない</p><div class="meter forceScale" aria-hidden="true"><i id="forceMeter"></i><b id="forceWitness" hidden></b></div><p id="forceWitnessLabel" hidden></p></article>
