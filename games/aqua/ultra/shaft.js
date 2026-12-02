@@ -157,9 +157,9 @@ function sample(){
   const stroke=Math.round(input*20)/20;
   if(stroke>=.5&&Math.abs(input-stroke)<.0001)s.cargoTrials=[...s.cargoTrials.filter(t=>!(t.material===s.material&&t.cargo===s.cargo&&t.stroke===stroke)),{material:s.material,cargo:s.cargo,stroke}].slice(-12);
   if(s.cargo==='basket'){
-   if(q.gate){window.AquaSound?.('metal');say('軽いかごは上に届いた！ 次は荷台で石箱に戻して運ぼう。');}
+   if(q.gate){window.AquaSound?.('metal');say('軽いかごは上に届いた！ 上の扉を開けるには、受け台まで石箱を届けよう。');}
    else say(q.out>0?'軽いかごも、今の押し方では上まで届かない。':'かごが動かない。');
-  }else if(q.gate&&M.paired(s.readings)){add('relay');s.won=true;stage.classList.toggle('shaftUnloadPlay3',true);window.AquaSound?.('win');say('石箱を上の受け台へ届けた。奥の扉から進める！');}
+  }else if(q.gate&&M.paired(s.readings)){add('relay');s.won=true;stage.classList.toggle('shaftUnloadPlay3',true);window.AquaSound?.('win');say('石箱が上の受け台を押し下げて、奥の扉が開いた！');}
   else if(q.gate)say('上まで動いた！ 止め金をもう一度かけ、同じ力で空気と水をくらべよう。');
   else say(q.out>0?'かごは動いたけれど、上の階には届かない。':'かごが動かない。押し棒の中をよく見てみよう。');
  }
