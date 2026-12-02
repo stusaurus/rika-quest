@@ -15,12 +15,24 @@ function render(){
  const moved=test?test.compressed:input*M.STROKE;
  plunger.setAttribute('transform',`translate(0 ${moved})`);plunger.setAttribute('aria-valuenow',String(Math.round(input*100)));
  const f=$('mediumFill');f.setAttribute('y',242+moved);f.setAttribute('height',Math.max(0,118-moved));f.setAttribute('fill',s.material==='water'?'url(#fluid3)':'transparent');
+ const live=242+moved,space=118-moved;
+ stage.dataset.loaded=String(test!==null&&input>0);
+ // Fiducials are model-space positions. They are not a bubble count or speed-of-pressure animation.
+ $('airSpacing').setAttribute('d',test&&s.material==='air'?[1,2,3,4].map(i=>{
+  const y=live+space*i/5;return `M192 ${y}h13m11 0h25`;
+ }).join(''):'');
+ $('airSpacing').style.opacity=String(.34+input*.38);
+ $('liveLevel').setAttribute('d',test||s.material==='water'?`M181 ${live+1}H257`:'');
+ $('strokeSpan').setAttribute('d',test&&moved>3?`M296 242h5v${moved}h-5M270 ${live}h24`:'');
  const shift=Math.min(180,s.won?180:scale*180/M.LANDING);
  $('shaftCage').setAttribute('transform',`translate(0 ${-shift})`);
  for(const id of ['shaftRam','shaftRamGlint'])$(id).setAttribute('y1',373-shift);
  const chain=s.linked?'M255 357H307Q335 357 335 382V413H471V374':'M255 357h50m22 1q8 8 8 24v31h136v-39';
  for(const i of ['circuit','circuitCore'])$(i).setAttribute('d',chain);
  $('circuitCore').setAttribute('stroke',s.material==='water'&&s.linked?'#568e95':'#ac8251');
+ const forceTrace=$('shaftForceTrace');
+ forceTrace.setAttribute('d',scale>0&&s.linked?chain:'');
+ forceTrace.setAttribute('opacity',String(scale>0?Math.min(.86,.25+scale/90):0));
  pin.classList.toggle('off',!s.locked);pin.setAttribute('aria-pressed',String(s.locked));
  $('pin').textContent=s.locked?'止め金をはずす':'止め金をかける';$('pin').setAttribute('aria-pressed',String(s.locked));
  $('shaftCoupler').setAttribute('aria-pressed',String(s.linked));$('shaftCoupler').setAttribute('aria-label',s.linked?'管をはずす':'管をつなぐ');
