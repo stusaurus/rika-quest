@@ -19,6 +19,10 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   for(const id of ['grip6','touchGrip6','bulbHit6']){
    const b=await e(id).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({id,width,b}));
   }
+  const assayHit=await e('assayHit6').boundingBox();
+  A.ok(assayHit.width>=44&&assayHit.height>=44,JSON.stringify({width,assayHit}));
+  await e('assay6').focus();await p.keyboard.press('Enter');
+  A.equal(await e('assay6').getAttribute('data-reading'),'retry');A.equal(await e('mixWon').isVisible(),false);
   const aligned=async()=>{
    const box=await e('touchGrip6').boundingBox(),svg=await e('grip6').boundingBox();
    A.ok(['x','y','width','height'].every(k=>Math.abs(box[k]-svg[k])<1.5),JSON.stringify({box,svg}));
@@ -121,19 +125,20 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   });
   A.ok(geometry.first>geometry.stem&&geometry.dial<geometry.scene,JSON.stringify(geometry));
   A.equal(await scene.locator('.dose6.filled').count(),2);A.equal(await e('doseExtra6').isVisible(),true);
-  await tap('inspect6');A.equal(await e('mixWon').isVisible(),false);A.match(await e('note6').textContent(),/高さは目印と合った.*しずくの数がちがう/);
+  await tap('assayHit6');A.equal(await e('assay6').getAttribute('data-reading'),'retry');A.equal(await e('mixWon').isVisible(),false);A.match(await e('note6').textContent(),/高さは目印と合った.*しずくの数がちがう/);
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-level-matched-wrong-'+width+'.png'),animations:'disabled'});
   await tap('rinse6');A.equal(await e('mixture6').getAttribute('d'),'');
   for(const k of ['water6','water6','gold6']){await tap(k);await tap('handle6');await tap('cup6');await tap('handle6');}
   A.equal(await e('mixture6').getAttribute('d'),threeDropSurface,'the same total rises to the exact same measured level');
   A.equal(await scene.locator('.dose6.filled').count(),3);A.equal(await e('doseExtra6').isVisible(),false);
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-level-matched-right-'+width+'.png'),animations:'disabled'});
-  await tap('inspect6');A.equal(await e('mixWon').isVisible(),true);A.equal(await p.locator('.companion').getAttribute('data-companion'),'delight');await shot('mix-won');
+  await tap('assayHit6');A.equal(await e('assay6').getAttribute('data-reading'),'open');A.equal(await e('mixWon').isVisible(),true);A.equal(await p.locator('.companion').getAttribute('data-companion'),'delight');await shot('mix-won');
+  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-assay-open-'+width+'.png'),animations:'disabled'});
   const seal=await e('sealExit6').boundingBox();A.ok(seal.width>=44&&seal.height>=44);
   await tap('sealExit6');await p.waitForURL(/restore\.html$/);A.equal(await e('cityRoom').getAttribute('data-ready'),'true');
   await p.locator('a.brand').tap();await p.waitForURL(/mix\.html$/);A.equal(await e('mixWon').isVisible(),true);
-  await p.reload();A.equal(await e('mixWon').isVisible(),true);A.equal(await e('pipetteCompare6').isVisible(),true);A.equal(await e('sealExit6').isVisible(),true);
-  await tap('reset6');await p.locator('#aquaReplayYes').click();A.equal(await e('mixWon').isVisible(),false);A.equal(await e('pipetteCompare6').isVisible(),false);
+  await p.reload();A.equal(await e('assay6').getAttribute('data-reading'),'open');A.equal(await e('mixWon').isVisible(),true);A.equal(await e('pipetteCompare6').isVisible(),true);A.equal(await e('sealExit6').isVisible(),true);
+  await tap('reset6');await p.locator('#aquaReplayYes').click();A.equal(await e('mixWon').isVisible(),false);A.equal(await e('assay6').getAttribute('data-reading'),'idle');A.equal(await e('pipetteCompare6').isVisible(),false);
   // A new round with no air experiment: release in the receiving flask
   // only resets the bulb. It must not turn on the comparison.
   await tap('bulb6');await tap('wellWater');await tap('bulb6');

@@ -55,7 +55,7 @@ function draw(){
  $('handle6').setAttribute('aria-pressed',String(s.pressed));$('bulb6').setAttribute('aria-pressed',String(s.pressed));
  $('handle6').textContent=s.pressed?'ゴムをはなす':'ゴムを押す';
  $('bulb6').setAttribute('aria-label',s.pressed?'スポイトのゴムをはなす':'スポイトのゴムを押す');
- const cue=s.won?'光ったしるしから、さいごの神殿へ。':'スポイトの管をつかんで動かす。丸いゴムはタップ。';
+ const cue=s.won?'光ったしるしから、さいごの神殿へ。':s.water+s.gold?'丸いゴムはタップ。調合は、びんの横の真鍮レバーで確認。':'スポイトの管をつかんで動かす。丸いゴムはタップ。';
  if($('mixTouchCue').textContent!==cue)$('mixTouchCue').textContent=cue;
  $('grip6').setAttribute('aria-valuenow',String(Object.keys(bays).indexOf(where)));
  $('grip6').setAttribute('aria-valuetext',({air:'空中',water:'水',gold:'金色の水',cup:'調合びん'})[where]);
@@ -66,6 +66,7 @@ function draw(){
  $('mixture6').setAttribute('fill',s.gold?'url(#golden6)':'url(#aqua6)');
  for(const [id,on] of [['doseWaterOne6',s.water>=1],['doseWaterTwo6',s.water>=2],['doseGoldOne6',s.gold>=1]])$(id).classList.toggle('filled',on);
  $('doseExtra6').toggleAttribute('hidden',!(s.water>M.recipe.water||s.gold>M.recipe.gold));
+ if(s.event!=='recipe'||s.won)$('assay6').dataset.reading=s.won?'open':'idle';
  $('mixWon').hidden=!s.won;document.documentElement.dataset.mixWon=String(s.won);
  $('sealExit6').toggleAttribute('hidden',!s.won);$('sealExit6').setAttribute('tabindex',s.won?'0':'-1');
 }
@@ -140,13 +141,13 @@ for(const label of Object.keys(bays))$(''+label+'6').onclick=()=>choose(label);
 button('wellWater',()=>choose('water'));button('wellGold',()=>choose('gold'));button('mixVessel',()=>choose('cup'));
 // Commit a touch on the pushbutton itself on pointer-up, without waiting for
 // a compatibility click after a preceding SVG drag. Mouse, key and AT clicks work normally.
-function bindPress(pressControl,svg=false){
+function bindPress(pressControl,svg=false,activate=handle){
  let pressTouch=null,lastTouch=-Infinity;
 pressControl.addEventListener('pointerdown',e=>{
  if(e.pointerType==='touch'&&e.isPrimary)pressTouch={id:e.pointerId,x:e.clientX,y:e.clientY};
  else if(e.isPrimary)lastTouch=-Infinity;
 });
-pressControl.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){lastTouch=-Infinity;if(svg){e.preventDefault();handle();}}});
+pressControl.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){lastTouch=-Infinity;if(svg){e.preventDefault();activate();}}});
 pressControl.addEventListener('pointercancel',e=>{if(pressTouch?.id===e.pointerId)pressTouch=null;});
 pressControl.addEventListener('pointerup',e=>{
  if(pressTouch?.id!==e.pointerId)return;
@@ -154,24 +155,31 @@ pressControl.addEventListener('pointerup',e=>{
  if(Math.hypot(e.clientX-a.x,e.clientY-a.y)>14)return;
  const box=pressControl.getBoundingClientRect();
  if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)return;
- lastTouch=performance.now();handle();
+ lastTouch=performance.now();activate();
 });
 pressControl.onclick=e=>{
  // WebKit may send the follow-up as a plain MouseEvent with no touch metadata.
  if(performance.now()-lastTouch<700&&(e.detail!==0||e.clientX!==0||e.clientY!==0||e.pointerType==='touch'))return;
- handle();
+ activate();
 };
 }
 bindPress($('handle6'));bindPress($('bulb6'),true);
-$('inspect6').onclick=()=>{
+function assay(){
+ if(s.won)return;
+ const lever=$('assay6'),arm=$('assayArm6');
+ if(!reduced.matches){arm.getAnimations().forEach(a=>a.cancel());
+  arm.animate([{transform:'translateY(0)'},{transform:'translateY(8px)',offset:.32},{transform:'translateY(0)'}],{duration:270});}
+
  const prior=s.won;s=M.check(s);
  if(s.won&&!prior)window.AquaSound?.('win');
+ lever.dataset.reading=s.won?'open':'retry';
  const total=s.water+s.gold;
  msg(s.won?'しるしが光った。ちょうどの量だ！':
   total===M.recipe.water+M.recipe.gold?'液の高さは目印と合った。でも、２種類のしずくの数がちがう。':
   s.water>M.recipe.water||s.gold>M.recipe.gold?'多く入れすぎた。びんを空けて試そう。':'まだ必要なしずくがそろっていない。');
  draw();save();
-};
+}
+bindPress($('assay6'),true,assay);$('inspect6').onclick=assay;
 $('rinse6').onclick=()=>{if(!s.won){effectsStop();s=M.rinse(s);msg('調合びんを空けた。');draw();save();}};
 window.AquaReplay.bind($('reset6'),()=>{effectsStop();s=M.fresh();p={...bays.air};window.AquaCompanion?.('idle',true);msg('スポイトのゴムを押したり、はなしたりしてみよう。');draw();save();});
 function point(e){const a=scene.createSVGPoint();a.x=e.clientX;a.y=e.clientY;return a.matrixTransform(scene.getScreenCTM().inverse());}

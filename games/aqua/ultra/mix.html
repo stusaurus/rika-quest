@@ -54,6 +54,26 @@
 <path d="M628 194h83v10h-83Z" fill="url(#metal6)" stroke="#e8c38d" stroke-width="1.6"/>
 <ellipse cx="670" cy="196" rx="41" ry="8" fill="url(#metal6)" stroke="#f6d597" stroke-width="1.8"/><ellipse cx="670" cy="196" rx="33" ry="5.2" fill="#342e2c" stroke="#c0a778" stroke-width="1.55"/>
 <path d="M647 213h13m-13 15h8m-8 15h13" stroke="#f7dfaf" stroke-opacity=".48" stroke-width="1.5"/><path d="M643 208v47l-26 40" fill="none" stroke="#fbf1c0" stroke-opacity=".65" stroke-width="3"/><text x="670" y="359" text-anchor="middle" fill="#fde2b5" font-size="21">調合びん</text></g>
+<!-- The flask cradle sends its reading to a spring lever, not to a menu. -->
+<g id="assay6" role="button" tabindex="0" aria-label="真鍮のレバーで調合を確認する" data-reading="idle">
+ <rect id="assayHit6" x="772" y="217" width="106" height="116" rx="14" fill="transparent" pointer-events="all"/>
+ <g aria-hidden="true" pointer-events="none">
+  <path d="M748 344h38q14 0 14-14v-19" fill="none" stroke="#432d25" stroke-width="11" stroke-linecap="round"/>
+  <path d="M748 342h38q12 0 12-12v-19" fill="none" stroke="url(#metal6)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M793 226h49l12 12v83l-10 10h-51l-10-10v-83Z" fill="url(#tabletStone6)" stroke="#6c4b37" stroke-width="5"/>
+  <path d="M794 233h47l6 7v77l-6 7h-47l-4-7v-77Z" fill="none" stroke="#d9aa71" stroke-width="1.8"/>
+  <path d="M804 264h28v49h-28Z" fill="#281f20" stroke="#c59662" stroke-width="2"/>
+  <circle id="assayLamp6" cx="818" cy="247" r="8.4" fill="#4a4037" stroke="#e4bc81" stroke-width="2.3"/>
+  <path d="M813 245q2-3 5-3" fill="none" stroke="#fff0c2" stroke-opacity=".62" stroke-width="1.35" stroke-linecap="round"/>
+  <g id="assayArm6">
+   <path d="M819 302v-27" fill="none" stroke="#3d2922" stroke-width="11" stroke-linecap="round"/>
+   <path d="M819 302v-27" fill="none" stroke="url(#metal6)" stroke-width="5.1" stroke-linecap="round"/>
+   <path d="M798 265h41l3 6-3 8h-41l-4-7Z" fill="url(#metal6)" stroke="#63422e" stroke-width="2.4"/>
+   <path d="M800 267h36m-33 3v5m7-5v5m8-5v5m8-5v5m7-5v5" fill="none" stroke="#f2d19a" stroke-opacity=".78" stroke-width="1.4"/>
+   <circle cx="819" cy="303" r="6.1" fill="url(#metal6)" stroke="#573d30" stroke-width="1.8"/>
+  </g>
+ </g>
+</g>
 <g id="wellContact6" aria-hidden="true" pointer-events="none" hidden>
  <path d="M-18 0Q0 10 18 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
  <path d="M-11 8Q0 13 11 8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity=".68" stroke-linecap="round"/>
@@ -111,7 +131,7 @@
 </svg><div id="touchGrip6" aria-hidden="true" hidden></div><figure class="mixActor companion" data-companion="idle"><img src="assets/tyranon-idle.webp" alt=""><span class="pose" aria-hidden="true"></span></figure></section>
 <div class="controls mixControls">
  <p id="mixTouchCue">スポイトの管をつかんで動かす。丸いゴムはタップ。</p>
- <button id="inspect6" class="primary">調合を確認</button><button id="rinse6">びんを空ける</button><button id="reset6">やり直す</button>
+ <button id="inspect6">調合を確認</button><button id="rinse6">びんを空ける</button><button id="reset6">やり直す</button>
  <details id="mixAssist"><summary id="mixAssistToggle">ボタンで操作する</summary>
  <div class="mixFallback"><button id="air6">先を上げる</button><button id="water6">水へ</button><button id="gold6">金色の水へ</button><button id="cup6">調合びんへ</button><button id="handle6">ゴムを押す</button></div>
  </details>

@@ -97,3 +97,8 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 /* Aligned to the actual source liquid surface, not to the bottle rim. */
 #wellContact6{color:#d4fcf4}
 #wellContact6[data-liquid=gold]{color:#fff0b8}
+
+#assay6{cursor:pointer;touch-action:manipulation}
+#assay6:hover #assayHit6,#assay6:focus-visible #assayHit6{stroke:#fee8b6;stroke-width:2;stroke-dasharray:7 5}
+#assay6[data-reading=retry] #assayLamp6{fill:#eaa86c;filter:drop-shadow(0 0 5px #f2a56e)}
+#assay6[data-reading=open] #assayLamp6{fill:#c1f5b7;filter:drop-shadow(0 0 6px #c5ffb7)}
