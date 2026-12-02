@@ -424,8 +424,13 @@ function showLabHelp(show){
  if(elt.textContent!==line)elt.textContent=line;
 }
 $('labHint').onclick=()=>showLabHelp($('labHelp').hidden);
+function showAssist(show){
+ $('labControls').hidden=!show;
+ $('assistToggle').setAttribute('aria-expanded',String(show));
+}
+$('assistToggle').onclick=()=>showAssist($('labControls').hidden);
 let movedCup=false;
-function startTank(){routeChoiceSeen=false;if(!st.parts.includes('cup'))return;showLabHelp(false);$('labControls').open=false;panel('bench',false);panel('experiment',true);r=M.fresh();movedCup=false;fed=false;clearHoseDrag();lastLabWet=false;lastLabWon=st.won;resetEscapeClue();labPose('idle');lab(false);}
+function startTank(){routeChoiceSeen=false;if(!st.parts.includes('cup'))return;showLabHelp(false);showAssist(false);panel('bench',false);panel('experiment',true);r=M.fresh();movedCup=false;fed=false;clearHoseDrag();lastLabWet=false;lastLabWon=st.won;resetEscapeClue();labPose('idle');lab(false);}
 $('returnTemple').onclick=()=>{panel('experiment',false);panel('bench',false);say('水路に光がもどった！');actorState('delight');$('launch').focus()};
 function returnToTemple(message){
  panel('experiment',false);panel('bench',false);say(message);display();
@@ -689,9 +694,13 @@ function lab(record=true,settle=false,observed=undefined){
   leak.dataset.witness=parked?'settled-port':'escape-point';
  }else{delete leak.dataset.medium;delete leak.dataset.witness;}
  $('findTools').hidden=!searchNow||!!drag;
- svg.closest('.labScene').classList.toggle('needsTools',searchNow&&!drag);
+
  $('leaveWater').hidden=st.won||haveTools()||(searchNow&&!drag);
  $('retry').hidden=st.won||!r.wet||!!drag||!!tide;
+ const choices=$('failureChoices');
+ choices.hidden=$('retry').hidden&&$('findTools').hidden;
+ choices.dataset.single=String($('retry').hidden||$('findTools').hidden);
+ $('failureChoiceTitle').textContent=$('retry').hidden?'神殿で道具をさがせるよ。':$('findTools').hidden?'古文書を新しくして、もう一度。':'入れ直して試す？ それとも、道具をさがす？';
  $('tideTrial').hidden=!routeChoiceSeen||!canTryTide()||!!drag;
  if(drag||tide)$('turnRead').hidden=true;
  else if(!record)display();

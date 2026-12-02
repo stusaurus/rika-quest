@@ -103,7 +103,7 @@ main.closeup #experiment,main.closeup #bench{padding:0;background:none;border:0;
 #findTools:hover .wayArrow,#findTools:focus-visible .wayArrow{stroke:#fff9db;stroke-width:3}
 #findTools:focus-visible{outline:2px solid #ffffd3;outline-offset:0}
 @keyframes wayfinding-light{0%,100%{opacity:.53}45%{opacity:1}}
-@media(max-width:500px){.needsTools .waterRoutes{top:auto;bottom:7px;left:5px}}
+
 #bench .benchScene{height:clamp(334px,47vh,472px);margin:0;background-position:center}
 #bench .benchCup{height:calc(100% - 96px);margin-top:23px}
 #bench .benchTray{
@@ -170,18 +170,21 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 }
 
 /* Drag and rotate on the apparatus itself; keep alternate controls accessible on request. */
-.retryRoute{top:7px;right:7px}
-.retryRoute svg{flex:none;color:#eed094}
-#experiment .labAssist{margin:6px 0 0;color:#c2d2c4;font-size:.75rem}
-.labAssist summary{
- display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:3px 7px;
- cursor:pointer;color:#dde6d5;border-radius:7px;list-style:none
-}
-.labAssist summary::-webkit-details-marker{display:none}
-.labAssist summary::before{content:'+';color:#ebcf98;font-size:1rem}
-.labAssist[open] summary::before{content:'−'}
-.labAssist summary:focus-visible{outline:2px solid #f4ddb4;outline-offset:2px}
-.labAssist .experimentBar{padding:0 4px 4px}
+#experiment #assistToggle{min-height:44px;color:#f8e4b1;border-color:#b19a68;white-space:nowrap}
+#assistToggle::before{content:'+ ';color:#ffd592}
+#assistToggle[aria-expanded=true]::before{content:'− '}
+#experiment .labAssist{margin:0 0 6px;color:#e8dcc2;border:1px solid #a88a56;border-radius:8px;background:#143539;padding:4px}
+.labAssist .experimentBar{padding:2px;display:flex;flex-wrap:wrap;gap:5px}
+.labAssist .experimentBar button{min-height:44px}
+#experiment .failureChoices{margin:6px 0 2px;padding:6px 9px 8px;border:1px solid #bb995e;border-radius:9px;background:linear-gradient(#2f453d,#1b3133)}
+#failureChoiceTitle{margin:0 0 3px;color:#f9e9c4;font-size:clamp(.85rem,2vw,1rem);font-weight:700}
+.failureActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:center}
+.failureChoices[data-single=true] .failureActions{grid-template-columns:minmax(0,1fr)}
+#experiment #retry{min-height:52px;justify-content:center;text-align:center;font-size:clamp(.86rem,2vw,1rem)}
+#retry svg{flex:none;color:#eed094}
+#experiment #findTools{height:56px;width:100%;max-width:235px;min-width:0;justify-items:center;padding:0 5px 0 22px}
+#findTools .lanternPlaque{overflow:visible}
+@media(max-width:430px){#experiment .failureChoices{padding-inline:5px}.failureActions{gap:3px}#experiment #retry{padding-inline:4px}}
 @media(max-width:400px){.sceneRoutes .scenePlaque{padding-inline:5px}}
 
 #hoseConnector{cursor:grab;touch-action:none;outline:none}

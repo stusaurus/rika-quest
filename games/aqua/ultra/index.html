@@ -179,9 +179,13 @@
   <div class="sceneRoutes benchRoutes"><button id="fromBench" class="scenePlaque"><span aria-hidden="true">≋</span> 水辺へ</button></div>
  </div>
  </section>
- <section class="panel" id="experiment" hidden><div class="expHead"><h2>古文書の水辺</h2><div class="expActions"><button id="labHint" class="quietAction" aria-expanded="false" aria-controls="labHelp">観察のヒント</button></div></div>
+ <section class="panel" id="experiment" hidden><div class="expHead"><h2>古文書の水辺</h2><div class="expActions"><button id="assistToggle" type="button" aria-expanded="false" aria-controls="labControls">操作の補助</button><button id="labHint" class="quietAction" aria-expanded="false" aria-controls="labHelp">観察のヒント</button></div></div>
  <span id="labCoachText" class="sceneSrOnly" role="status">コップを指でつかんで、水まで動かそう。</span>
  <p id="labHelp" class="labHelp" role="status" hidden></p>
+ <div class="labAssist" id="labControls" role="group" aria-label="コップの操作ボタン" hidden>
+  <div class="bar experimentBar" id="airFeed" hidden><button id="feedConnect">空気の管をつなぐ</button><button id="feedStroke">空気を送る</button></div>
+  <div class="bar experimentBar"><button id="tiltL">左にかたむける</button><button id="tiltR">右にかたむける</button><button id="upright">まっすぐ</button><button id="lift">水から出す</button><button id="restartAssist">古文書を入れ直す</button></div>
+ </div>
  <div class="labScene"><svg id="tank" viewBox="0 0 760 435" role="group" aria-label="コップをドラッグして水にしずめる実験">
   <defs><linearGradient id="ocean" x2="0" y2="1"><stop stop-color="#2ad2d2" stop-opacity=".36"/><stop offset="1" stop-color="#124367" stop-opacity=".55"/></linearGradient><linearGradient id="glass" x1="0" x2="1" y2="1"><stop stop-color="#bffaea" stop-opacity=".44"/><stop offset=".5" stop-color="#87d9e8" stop-opacity=".04"/><stop offset="1" stop-color="#a0e9ff" stop-opacity=".32"/></linearGradient><linearGradient id="frameGold" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#f0d9a2"/><stop offset=".18" stop-color="#785432"/><stop offset=".47" stop-color="#bb9465"/><stop offset="1" stop-color="#382d2d"/></linearGradient><clipPath id="tankClip"><rect x="-135" y="222" width="895" height="213"/></clipPath></defs>
 
@@ -425,12 +429,19 @@
    <path d="M12 66l3-3h42l3 3-3 11H15Z" fill="#2e473e" stroke="#d8ad6a" stroke-width="1.2"/>
   </svg><span class="bellEntryLabel" aria-hidden="true">ガラスベル</span>
  </button>
- <div class="sceneRoutes retryRoute"><button id="retry" class="scenePlaque" type="button" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 4h11v13H8a3 3 0 0 1 0-6h9M8 17a2 2 0 1 1 0 4h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> 古文書を入れ直す</button></div>
+
  <div class="tideTrial" id="tideTrial" hidden role="group" aria-label="コップの動かし方を試す">
   <button id="trialTurn" type="button"><svg aria-hidden="true" viewBox="0 0 26 26"><path d="M8 7a8 8 0 1 1-1 12m1-12V3M8 7h4M12 12l5 2-2 6-5-2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>向きを変える</span></button>
   <button id="trialDepth" type="button"><svg aria-hidden="true" viewBox="0 0 26 26"><path d="M5 8h16M13 10v10m-5-5 5 5 5-5M5 23h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>深さを変える</span></button>
  </div>
- <div class="sceneRoutes waterRoutes"><button id="leaveWater" class="scenePlaque" hidden><span aria-hidden="true">◂</span> 神殿へ戻る</button><button id="findTools" class="scenePlaque routeLit" aria-label="神殿で道具をさがす" hidden>
+ <div class="sceneRoutes waterRoutes"><button id="leaveWater" class="scenePlaque" hidden><span aria-hidden="true">◂</span> 神殿へ戻る</button><button id="backWorkshop" class="scenePlaque" data-close="experiment" hidden><span aria-hidden="true">◂</span> 工房へ戻る</button></div>
+ </div>
+ <p id="observation" role="status">コップをつかんで水へ。</p>
+ <section id="failureChoices" class="failureChoices" aria-label="つぎにすること" hidden>
+  <p id="failureChoiceTitle">つぎはどっち？</p>
+  <div class="failureActions">
+   <button id="retry" class="scenePlaque" type="button" hidden><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 4h11v13H8a3 3 0 0 1 0-6h9M8 17a2 2 0 1 1 0 4h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg> 古文書を入れ直す</button>
+   <button id="findTools" class="scenePlaque routeLit" aria-label="神殿で道具をさがす" hidden>
   <svg class="lanternPlaque" viewBox="0 0 152 55" aria-hidden="true">
    <defs>
     <linearGradient id="wayBronze" x2="0" y2="1"><stop stop-color="#f1c583"/><stop offset=".21" stop-color="#ac743d"/><stop offset=".58" stop-color="#69402c"/><stop offset="1" stop-color="#e0ba7b"/></linearGradient>
@@ -447,17 +458,14 @@
    <path class="wayArrow" d="M27 22l-8 7 8 7m-7-7h11" fill="none" stroke="#ffefbf" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
    <circle cx="10" cy="28" r="1.4" fill="#eace96"/><circle cx="139" cy="28" r="1.4" fill="#eace96"/>
   </svg><span>道具をさがす</span>
- </button><button id="backWorkshop" class="scenePlaque" data-close="experiment" hidden><span aria-hidden="true">◂</span> 工房へ戻る</button></div>
- </div>
+ </button>
+  </div>
+ </section>
  <button type="button" id="turnRead" hidden>今の観察をくらべる</button>
  <p class="pumpClue" id="feedRead" role="status" hidden></p>
  <div id="runeReward" hidden><span>水門が開いた！</span><a class="questExit" href="cistern.html">地下の水路へ →</a><button id="returnTemple">神殿を見る</button></div>
- <p id="observation" role="status">コップをつかんで水へ。</p>
- <details class="labAssist" id="labControls">
-  <summary id="assistToggle">操作の補助</summary>
-  <div class="bar experimentBar" id="airFeed" hidden><button id="feedConnect">空気の管をつなぐ</button><button id="feedStroke">空気を送る</button></div>
-  <div class="bar experimentBar"><button id="tiltL">左にかたむける</button><button id="tiltR">右にかたむける</button><button id="upright">まっすぐ</button><button id="lift">水から出す</button><button id="restartAssist">古文書を入れ直す</button></div>
- </details>
+
+
  <section id="bellTrial" class="bellTrial" aria-labelledby="bellTitle" hidden>
   <div class="bellHead"><h3 id="bellTitle">水門わきのガラスベル</h3><nav aria-label="水門の行き先">
    <button id="bellClose" type="button">〈 古文書の水辺</button><a id="bellNext" href="cistern.html" hidden>地下の水路へ →</a>

@@ -161,7 +161,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await drag([174,145],[343,278]);
    A.equal(await tank.getAttribute('data-wet'),'true');
    A.equal(await p.locator('#firstDrag7').isVisible(),false);
-   const route=p.locator('.labScene #findTools');
+   const route=p.locator('#failureChoices #findTools');
    await route.waitFor();
    A.equal(await p.locator('#bellEntry').isVisible(),true,'the first wet attempt reveals the bell before collecting tools');
    A.equal(await p.locator('#handleVisual').isVisible(),false);
@@ -185,6 +185,9 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await route.getAttribute('aria-label'),'神殿で道具をさがす');
    const plaque=await route.boundingBox();
    A.ok(plaque.height>=52&&plaque.width>=140);
+   const pickPage=p.locator('#failureChoices');
+   A.match(await pickPage.locator('p').textContent(),/入れ直して試す.*道具をさがす/);
+   A.equal(await pickPage.locator('#retry').isVisible(),true);
    A.ok(await route.locator('span').evaluate(e=>parseFloat(getComputedStyle(e).fontSize)>=14));
    A.ok(await route.evaluate(el=>{
     const r=el.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===el;
@@ -231,7 +234,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   await shot('story-first-failure');
   if(width===390&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'failure-wayfinding-390.png'),animations:'disabled'});
   if(width===390){
-   const replacement=p.locator('.labScene #retry');await replacement.waitFor();
+   const replacement=p.locator('#failureChoices #retry');await replacement.waitFor();
    const b=await replacement.boundingBox();A.ok(b.width>=44&&b.height>=44);
    const oldNotes=Number(await p.locator('#count').textContent());A.ok(oldNotes>=1);
    await click('retry');
@@ -463,8 +466,16 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.ok(Number(await dial.getAttribute('aria-valuenow'))>=60);
   await dial.focus();await p.keyboard.press('Home');
   A.equal(await dial.getAttribute('aria-valuenow'),'0');
-  await p.locator('#assistToggle').focus();await p.keyboard.press('Enter');
+  const assist=p.locator('#assistToggle');
+  A.equal(await assist.getAttribute('aria-expanded'),'false');
+  if(width===390)await assist.tap();
+  else if(width===1280)await assist.click();
+  else {await assist.focus();await p.keyboard.press('Enter');}
+  A.equal(await assist.getAttribute('aria-expanded'),'true');
   A.equal(await p.locator('#tiltL').isVisible(),true);
+  A.ok(await p.locator('#labControls').evaluate(el=>el.getBoundingClientRect().bottom<=document.querySelector('.labScene').getBoundingClientRect().top));
+  await p.locator('#tiltL').click();A.equal(await dial.getAttribute('aria-valuenow'),'-72');
+  if(process.env.ULTRA_SHOTS&&!offline)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'operation-controls-'+width+'.png'),animations:'disabled'});
   await click('restartAssist');await click('assistToggle');
   A.equal(await p.locator('#tiltL').isVisible(),false);
   await drag([174,145],[343,301]);
