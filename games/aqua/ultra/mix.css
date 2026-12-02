@@ -32,7 +32,8 @@ button.primary{background:#efd092;border-color:#ffe0a7;color:#1e352f;min-width:1
 body{background:radial-gradient(ellipse at 40% 0,#25494e,#061b25 78%)}
 body{background:radial-gradient(ellipse at 47% 0,#584032,#172430 75%);min-height:100dvh}
 .visual{position:relative;isolation:isolate;background:#493a2d url("assets/mix.webp") center/cover}
-#mixroom{display:block;width:100%;height:auto;touch-action:none}
+/* Leave the empty scene scrollable on short screens; only the pipette grip owns a drag. */
+#mixroom{display:block;width:100%;height:auto;touch-action:pan-y}
 [hidden]{display:none!important}
 #grip6{cursor:grab;touch-action:none}#bulb6,#wellWater,#wellGold,#mixVessel{cursor:pointer}
 #mixroom [tabindex]:focus-visible{outline:none;filter:drop-shadow(0 0 4px #fff2b1)}

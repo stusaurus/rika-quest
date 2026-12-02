@@ -80,6 +80,28 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    await e('ripple6').waitFor({state:'visible'});
    A.equal(await e('recipe6').getAttribute('data-water'),'1');
    await e('ripple6').waitFor({state:'hidden'});
+   const state=await e('recipe6').textContent();
+   for(const [w,h] of [[844,390],[1112,834]]){
+    await p.setViewportSize({width:w,height:h});
+    A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+    A.equal(await e('recipe6').textContent(),state);
+    A.equal(await scene.evaluate(n=>getComputedStyle(n).touchAction),'pan-y');
+    A.equal(await e('grip6').evaluate(n=>getComputedStyle(n).touchAction),'none');
+    const grip=await e('grip6').boundingBox();A.ok(grip.width>=44&&grip.height>=44);
+    if(w===844&&d){
+     await p.evaluate(()=>scrollTo(0,0));
+     const svg=await scene.boundingBox(),x=svg.x+25,y=Math.min(svg.y+svg.height-24,h-22);
+     const oldY=await p.evaluate(()=>scrollY);
+     A.ok(y-110>svg.y);
+     await send('touchStart',[{x,y}]);
+     for(let i=1;i<=8;i++)await send('touchMove',[{x,y:y-i*13}]);
+     await send('touchEnd',[]);
+     await p.waitForFunction(old=>scrollY>old+30,oldY,{timeout:2000});
+     A.equal(await e('recipe6').textContent(),state);
+    }
+   }
+   await p.setViewportSize({width:390,height:844});
+   A.equal(await e('recipe6').textContent(),state);
   }
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);A.deepEqual(errors,[]);await p.close();
   console.log(eng,width,'mix offline actual pipette drag, immersed draw, counted dispense, check/reload/reset');
