@@ -20,7 +20,21 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'city-compact-wet-'+w+'.png'),animations:'disabled'});
   await tap('bookCase7');await tap('resetWater7');A.equal(await e('bookWet7').isVisible(),false);
   A.equal(await e('bookCase7').getAttribute('aria-pressed'),'true');
+  await p.evaluate(()=>{
+   const room=document.querySelector('#cityRoom'),stages=[];
+   const read=()=>{const g=room.dataset.garden,hidden=id=>document.getElementById(id).hasAttribute('hidden');
+    const a=[g,hidden('gardenDry7'),hidden('gardenSprout7'),hidden('gardenBloom7')];
+    if(String(stages.at(-1))!==String(a))stages.push(a);
+   };read();
+   new MutationObserver(read).observe(room,{attributeFilter:['data-garden']});
+   window.gardenStageWitness=stages;
+  });
   await tap('sluice7');await state('gardenReady');
+  A.deepEqual(await p.evaluate(()=>window.gardenStageWitness),[
+   ['0',false,true,true],['1',true,false,true],['2',true,true,false]
+  ]);
+  A.equal(await e('gardenBed7').getAttribute('data-bloom-animated'),'true');
+  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'city-garden-bloom-'+w+'.png'),animations:'disabled'});
   A.equal(await e('gardenMeter7').textContent(),'2 / 2'); A.equal(await p.evaluate(()=>scrollY),0);
   await tap('branch7');await tap('sluice7');await e('cityView7').waitFor();
   await tap('cityView7');await tap('lookBank7');
@@ -112,6 +126,8 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(flowMotion.running,width!==390,JSON.stringify(flowMotion));
   await shot('city-shielded-book');
   await state('gardenReady');A.equal(await e('gardenBloom7').isVisible(),true);A.equal(await e('gardenMeter7').textContent(),'2 / 2');
+  A.equal(await e('gardenSprout7').isVisible(),false);
+  A.equal(await e('gardenBloom7').evaluate(n=>getComputedStyle(n).animationName),width===390?'none':'gardenUnfurl7');
   A.equal(await e('meter7').textContent(),'0 / 5');A.equal(await room.getAttribute('data-water'),'7');A.equal(await clocks(),0);
   A.equal(await won.isVisible(),false);
   for(const id of ['noAir','bookWet','garden'])A.equal(await e('witness-'+id).isVisible(),true);
@@ -168,6 +184,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await machine.getAttribute('aria-hidden'),'false');A.equal(await room.getAttribute('data-look-stop'),'');A.equal(await cityLook.isVisible(),false);A.equal(await lookNote.isVisible(),false);A.equal(await p.locator('.cityControls').isVisible(),true);
   await p.waitForFunction(()=>Number(getComputedStyle(document.querySelector('#cityMachine7')).opacity)===1);
   await p.reload();A.equal(await clocks(),0);A.equal(await won.isVisible(),true);A.equal(await room.getAttribute('data-overlook'),'false');A.equal(await e('witness-garden').isVisible(),true);A.equal(await room.getAttribute('data-lamp-phase'),'3');A.equal(await e('routeStream7').getAttribute('d'),'');
+  A.equal(await e('gardenBed7').getAttribute('data-bloom-animated'),'false');
   A.equal(await e('openManuscript7').isVisible(),true);
   await tap('reset7');await p.locator('#aquaReplayYes').click();A.equal(await e('openManuscript7').isVisible(),false);A.equal(await e('closedManuscript7').isVisible(),true);A.equal(await won.isVisible(),false);A.equal(await viewButton.isVisible(),false);A.equal(await e('cityReadings7').isVisible(),false);await status7('idle',/出口は閉じている/);A.equal(await e('cityLastLabel7').isVisible(),false);A.equal(await room.getAttribute('data-water'),'9');A.equal(await room.getAttribute('data-lamp-phase'),'0');A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await e('cityAssistToggle').focus();await p.keyboard.press('Enter');A.equal(await e('plug7').isVisible(),true);

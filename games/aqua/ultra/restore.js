@@ -10,6 +10,7 @@ try{
   if(Array.isArray(q.cityEvidence))evidence=new Set(q.cityEvidence.filter(x=>evidenceKeys.includes(x)));
  }
 }catch{}
+let lastGarden=s.garden,bloomThisVisit=false;
 const save=()=>{try{localStorage.setItem(key,JSON.stringify({...s,cityEvidence:[...evidence]}));}catch{}};
 const text={ready:'まだ水を流していない。',noAir:'水そうの空気口が閉じていて、水は流れなかった。',garden:'水が庭に届いた。水車の方へは流れていない。',gardenReady:'庭に水がたまり、花が開いた。',wheelReady:'水車に必要な水が届いた。',spill:'水がこぼれた。受け皿に入るのは二つ分まで。',recovered:'受け皿の水を、水そうに戻した。',bookWet:'ふたが開いていたので、古文書がぬれた。',turning:'空気が入り、水が水車に届いた。',empty:'水そうの水を使いきった。',restored:'水車でためた力が、町のあかりをともした！'};
 const names={none:'なし',garden:'庭',wheel:'水車'};
@@ -73,8 +74,14 @@ function paint(){
  room.dataset.current=v.route??'stopped';
  room.dataset.branch=s.hose;room.dataset.catchWater=String(s.catchWater);room.dataset.garden=String(s.garden??'legacy');
  $('gardenWet7').toggleAttribute('hidden',!(s.garden>0));
- $('gardenDry7').toggleAttribute('hidden',s.garden>=2);
- $('gardenBloom7').toggleAttribute('hidden',!(s.garden>=2));
+ const gardenStage=s.garden===null?'legacy':s.garden>=2?'bloom':s.garden===1?'sprout':'dry';
+ if(gardenStage!=='bloom')bloomThisVisit=false;
+ else if(Number.isInteger(lastGarden)&&lastGarden<2)bloomThisVisit=true;
+ lastGarden=s.garden;
+ $('gardenBed7').dataset.bloomAnimated=String(bloomThisVisit);
+ $('gardenDry7').toggleAttribute('hidden',gardenStage==='sprout'||gardenStage==='bloom');
+ $('gardenSprout7').toggleAttribute('hidden',gardenStage!=='sprout');
+ $('gardenBloom7').toggleAttribute('hidden',gardenStage!=='bloom');
  $('gardenMeter7').textContent=s.garden===null?'記録なし':s.garden+' / 2';
  $('gardenLegacy7').hidden=s.garden!==null;
  $('cityWon').querySelector('h2+p').textContent=s.garden===null?'水車でためた力で町にあかりがともり、古文書も守れた。':'空気が入る道をつくり、水を庭と水車に分けた。町にあかりがともり、庭と古文書も守れた！';

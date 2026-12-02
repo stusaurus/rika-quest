@@ -177,3 +177,12 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
  .cityControls #catchControls7:not([hidden]){flex-wrap:wrap;padding:4px 6px;gap:4px}
  main>.discover,main>.arrival{grid-column:1/-1;min-width:0;margin-block:4px 0}
 }
+
+/* Water reaches the planter first, then its flowers open. Loaded gardens rest. */
+@media(prefers-reduced-motion:no-preference){
+ #gardenBed7[data-bloom-animated=true] #gardenBloom7:not([hidden]){
+  transform-origin:639px 378px;
+  animation:gardenUnfurl7 .58s cubic-bezier(.26,.78,.41,1) both;
+ }
+}
+@keyframes gardenUnfurl7{from{transform:scale(.8,.44)}66%{transform:scale(1.03,1.08)}to{transform:none}}
