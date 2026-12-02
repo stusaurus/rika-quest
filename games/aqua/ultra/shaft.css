@@ -95,3 +95,8 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 #liftExit[aria-hidden=true]{visibility:hidden;pointer-events:none;}
 #liftExit{cursor:pointer;outline:none;}
 #liftExit:hover rect,#liftExit:focus-visible rect{stroke:#fff0ac;stroke-width:2;stroke-dasharray:6 4;}
+
+.forceScale{position:relative;overflow:visible;margin-right:3px}
+#forceWitness:not([hidden]){position:absolute;top:-4px;width:3px;height:14px;transform:translateX(-50%);background:#c89755;border:1px solid #281d11;border-radius:2px}
+#forceWitness[data-matched=true]{background:#ffdd8a;box-shadow:0 0 7px #ffd48e}
+#forceWitnessLabel:not([hidden]){margin-top:9px;color:#ffdc9b}

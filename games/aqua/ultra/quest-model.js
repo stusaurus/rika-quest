@@ -267,8 +267,8 @@ const AquaUltra=(()=>{
  // lowering stay stable. The normal collision and liquid model owns the result.
  function dragLean(dx,dy,elapsed,previous=0){
   const dt=Math.max(8,Math.min(45,elapsed||16));
-  const lateral=Math.max(0,Math.abs(dx)-Math.abs(dy)*.75-13);
-  const target=elapsed<=65&&lateral>0?Math.sign(dx)*Math.min(78,lateral*26/dt):0;
+  const lateral=Math.max(0,Math.abs(dx)-Math.abs(dy)*.75-35);
+  const target=elapsed<=65&&lateral>0?Math.sign(dx)*Math.min(78,lateral*54/dt):0;
   return Math.abs(target)>.8?target:Math.abs(previous)<2?0:previous*.42;
  }
  return {dragLean,TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,paperContact,canConnectFeed,pump,fits,traverse,trial,turnComparison,validTurnViews,validTurnMouth,repairComparison,bellTrial,comparisonDepth,gaugeDepth,canDeliver,tiltDelta};

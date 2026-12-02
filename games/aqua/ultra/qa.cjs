@@ -286,6 +286,7 @@ test('the brass gauge only seats a nearby upright cup in the observation bay',()
 test('a brisk sideways cup drag can vent underwater without making careful lowering unstable',()=>{
  A.equal(M.dragLean(2,30,16),0);
  A.equal(M.dragLean(10,0,16),0);
+ A.equal(M.dragLean(292/9,0,8),0);
  A.equal(M.dragLean(52,0,100),0);
  A.ok(M.dragLean(-56,0,16)<-60);
  const r=M.sim({...M.fresh(),x:300,y:301},'plug');

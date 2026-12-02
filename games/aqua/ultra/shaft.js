@@ -29,6 +29,14 @@ function render(){
  $('forceTitle').textContent=compare?'かけた力':'押し棒を動かした量';
  plunger.setAttribute('aria-label',compare?'押し棒にかける力':'押し棒を動かす量');
  $('force').textContent=input===0?'まだ押していない':input<.45?(compare?'弱い':'少し'):input<.8?'中くらい':compare?'強い':'大きい';$('forceMeter').style.width=input*100+'%';
+ const witness=compare?M.oppositeForce(s.readings,s.material):null;
+ $('forceWitness').hidden=$('forceWitnessLabel').hidden=witness===null;
+ if(witness!==null){
+  const marker=$('forceWitness'),label=$('forceWitnessLabel');
+  marker.style.left=(witness*100)+'%';
+  marker.dataset.matched=String(Math.abs(input-witness)<.025);
+  label.textContent=(s.material==='air'?'水':'空気')+'を押した力：'+Math.round(witness*100);
+ }
  const pair=M.comparison(s.readings);
  $('sameForce').hidden=!pair;
  if(pair){

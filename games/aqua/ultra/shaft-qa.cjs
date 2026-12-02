@@ -35,3 +35,9 @@ test('the shipped controller can apply pointer input through the exported model'
  nodes.water.onclick();nodes.press.onclick();A.ok(+nodes.mediumFill.attr.height>115);
  nodes.pin.onclick();nodes.press.onclick();A.equal(nodes.shaftPassed.hidden,false);
 });
+test('the force witness remembers the latest eligible reading for the other fluid only',()=>{
+ const items=[{medium:'air',force:.9},{medium:'water',force:1},{medium:'air',force:.721},{medium:'air',force:.31}];
+ A.equal(M.oppositeForce(items,'water'),.7);
+ A.equal(M.oppositeForce(items,'air'),1);
+ A.equal(M.oppositeForce(items.slice(0,1),'air'),null);
+});

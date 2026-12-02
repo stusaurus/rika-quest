@@ -35,6 +35,14 @@
   const force=same[0][0];
   return {force,air:atForce('air',force),water:atForce('water',force)};
  }
+ function oppositeForce(readings,active){
+  if(!['air','water'].includes(active)||!Array.isArray(readings))return null;
+  for(let i=readings.length-1;i>=0;i--){
+   const r=readings[i];
+   if(r?.medium===(active==='air'?'water':'air')&&Number.isFinite(r.force)&&detent(r.force)>=.5)return detent(r.force);
+  }
+  return null;
+ }
  const paired=readings=>!!comparison(readings);
- return {STROKE,LANDING,LOAD,atForce,drive,detent,comparison,paired,clamp};
+ return {STROKE,LANDING,LOAD,atForce,drive,detent,comparison,paired,oppositeForce,clamp};
 });
