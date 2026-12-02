@@ -7,7 +7,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await p.goto(pathToFileURL(join(__dirname,'relay.html')).href);
   const click=id=>p.locator('#'+id).click(),loc=id=>p.locator('#'+id),scene=loc('relay');
   A.equal(await scene.getAttribute('data-ready'),'true');
-  for(const selector of ['.rearHit']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}A.equal(await loc('nextReservoir').isVisible(),false);
+  for(const selector of ['.rearHit','.valveHit']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}A.equal(await loc('nextReservoir').isVisible(),false);
   const note=loc('relayNote'),front=loc('frontMarker'),knob=loc('rearKnob');
   A.equal(await loc('bridgeExit').isVisible(),false);
   async function drag(rear){
@@ -20,13 +20,14 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps:18});await p.mouse.up();}
   }
   const shot=async n=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'.png'),animations:'disabled'});}};
-  const advance=async n=>{for(let i=0;i<n;i++)await click('forceUp');};
+  const advance=async n=>{await knob.focus();for(let i=0;i<n;i++)await p.keyboard.press('ArrowRight');};
   const releaseAndSettle=async()=>{await click('relayFire');await p.waitForFunction(()=>!document.getElementById('relayFire').disabled);};
   let init=await loc('sealedSpace').getAttribute('d');
-  await loc('gateValve').focus();await p.keyboard.press('Enter');
+  A.equal(await loc('relaySeal').isVisible(),false);await shot('relay-direct-first');
+  await loc('gateValve').tap();
   A.equal(await loc('relaySeal').getAttribute('aria-pressed'),'false');await drag(.52);await releaseAndSettle();A.match(await note.textContent(),/空気が出て/);
   const compare=loc('relayCompare');A.equal(await compare.isVisible(),false);
-  await click('relaySeal');await click('relayFront');A.equal(await front.isVisible(),false);await advance(8);await releaseAndSettle();A.match(await note.textContent(),/前の玉がなく/);
+  await loc('gateValve').tap();await click('relayFront');A.equal(await front.isVisible(),false);await advance(8);await releaseAndSettle();A.match(await note.textContent(),/前の玉がなく/);
   await click('relayFront');await drag(.52);A.ok(+await knob.getAttribute('aria-valuenow')>=46);A.notEqual(await loc('sealedSpace').getAttribute('d'),init);A.equal(await loc('pocketTag').isVisible(),true);await shot('relay-compression');
   await releaseAndSettle();A.equal(await compare.isVisible(),true);await shot('relay-vent-comparison');A.match(await loc('nearSeal').getAttribute('class'),/lit/);A.equal(await loc('relayWon').isVisible(),false);
   A.match(await loc('nearCable').getAttribute('class'),/live/);A.doesNotMatch(await loc('farCable').getAttribute('class'),/live/);
@@ -40,6 +41,8 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.match(p.url(),/reservoir[.]html$/);await p.locator('.brand').click();await loc('relayWon').waitFor();
   await p.reload();A.equal(await loc('relayWon').isVisible(),true);A.equal(await compare.isVisible(),true);
   await click('relayReset');await p.locator('#aquaReplayYes').click();A.equal(await loc('relayWon').isVisible(),false);A.equal(await compare.isVisible(),false);A.equal(await loc('sealedSpace').getAttribute('d'),init);
+  await loc('relayAssistToggle').focus();await p.keyboard.press('Enter');A.equal(await loc('forceUp').isVisible(),true);
+  await click('forceUp');A.equal(await knob.getAttribute('aria-valuenow'),'10');
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);A.deepEqual(errors,[]);
   console.log(eng,width,'relay offline sealed pocket, missing marker and leak, physical slide, both goals, reload reset');await p.close();
  }}finally{await b.close();}

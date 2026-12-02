@@ -76,3 +76,9 @@ html[data-relay-won=true] #bridgeLanterns{opacity:1;}
 #relayCompare:not([hidden]){border-top:1px solid #8a6236;margin-top:8px;padding-top:7px;color:#422c1d;font-size:.83rem;line-height:1.5}
 #relayCompare div{display:flex;flex-wrap:wrap;gap:5px 12px}
 #relayCompare span{display:block}
+
+.relayControls #relayTouchCue{width:100%;margin:0 0 2px;font-size:.86rem;line-height:1.4;color:#fff1c7}
+#relayAssist{flex:1 0 100%;color:#ecddb7}
+#relayAssistToggle{width:max-content;max-width:100%;min-height:44px;cursor:pointer;padding:10px 5px 9px;font-weight:650;touch-action:manipulation}
+#relayAssistToggle:focus-visible{outline:3px solid #ffdf94;outline-offset:2px;border-radius:4px}
+.relayFallback{display:flex;gap:6px;flex-wrap:wrap;padding:3px 0 4px}

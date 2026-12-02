@@ -28,7 +28,7 @@
 <g id="frontMarker" aria-hidden="true"><circle r="17" fill="#ba795b" stroke="#fce5b4" stroke-width="3"/><circle r="7" fill="#dca971"/><path d="m-3 0 4-4 4 4-4 4Z" fill="#853f34"/></g>
 <text id="pocketTag" x="310" y="268" text-anchor="middle" fill="#f3eed3" font-size="14" hidden aria-hidden="true">空気の場所</text>
 <g id="gateValve" transform="translate(320 169)" role="button" tabindex="0" aria-label="空気の口を開ける" aria-pressed="true">
- <circle class="valveHit" cy="-32" r="50" fill="transparent" pointer-events="all"/>
+ <circle class="valveHit" cy="-32" r="58" fill="transparent" pointer-events="all"/>
  <g pointer-events="none"><path d="M0 0v-20" stroke="#bd9b54" stroke-width="6"/><circle cy="-23" r="16" fill="#473a31" stroke="#edc689" stroke-width="2"/>
  <circle cy="-23" r="12" fill="url(#brass4)" stroke="#7b5439" stroke-width="2"/><path id="valveSlot" d="M-7-23H7" stroke="#4c3528" stroke-width="3" stroke-linecap="round"/></g>
 </g>
@@ -59,10 +59,13 @@
  <path d="M747 345h24m-7-7 7 7-7 7" fill="none" stroke="#fff0b1" stroke-width="3" stroke-linecap="round" pointer-events="none"/>
 </a>
 </svg><img class="relayActor" src="assets/tyranon-idle.webp" alt="ティラノン"><span class="relayJoy" aria-hidden="true"></span></section>
-<div class="controls">
+<div class="controls relayControls">
+<p id="relayTouchCue">後ろの玉を右へドラッグ。空気の口は画面でタップ。</p>
 <div class="mediumSet" aria-label="連らくの行き先" role="group"><button id="first" aria-pressed="true">近い印</button><button id="second" aria-pressed="false">遠い印</button></div>
-<button id="relayFront" aria-pressed="true">前の玉をはずす</button><button id="relaySeal" aria-pressed="true">空気の口を開ける</button>
-<button id="forceDown" aria-label="後ろの玉を少し引く">−</button><button id="forceUp" aria-label="後ろの玉を少し押す">＋</button><button id="relayFire" class="primary">力をはなす</button><button id="relayReset">やり直す</button>
+<button id="relayFront" aria-pressed="true">前の玉をはずす</button>
+<button id="relayFire" class="primary">力をはなす</button><button id="relayReset">やり直す</button>
+<details id="relayAssist"><summary id="relayAssistToggle">ボタンで操作する</summary><div class="relayFallback"><button id="relaySeal" aria-pressed="true">空気の口を開ける</button>
+<button id="forceDown" aria-label="後ろの玉を少し引く">−</button><button id="forceUp" aria-label="後ろの玉を少し押す">＋</button></div></details>
 </div>
 <section class="discover"><article><h2>後ろの玉にかけた力</h2><div class="meter" aria-hidden="true"><i id="relayMeter"></i></div><p id="relayLevel">まだ押していない</p></article><article><h2>はっけんノート</h2><p id="relayNote" aria-live="polite">後ろの玉を押して、間の空気を見よう。</p>
  <div id="relayCompare" hidden><b>ほぼ同じ強さで押した記録</b><div><span>口を開けた：玉は動かない</span><span>口を閉じた：玉が動いた</span></div></div></article></section>
