@@ -1,6 +1,23 @@
 (()=>{
 'use strict';
 const M=window.AquaMix,$=id=>document.getElementById(id),K='rika-quest.aqua.ultra6.v1',scene=$('mixroom');
+// An equal height by itself is intentionally ambiguous. Color is a separate observation.
+const tint=(water,gold)=>{
+ const mix=(a,b)=>a.map((v,i)=>Math.round(v+(b[i]-v)*gold/(water+gold||1))).join(',');
+ return ['rgb('+mix([115,220,225],[255,225,151])+')','rgb('+mix([43,130,154],[146,98,37])+')'];
+};
+function samples(){
+ const sample=M.counterexample(s.assaySample),prior=$('assayPrior6'),after=$('assayAfter6');
+ $('assayWitness6').hidden=!sample;
+ if(!sample)return;
+ after.hidden=!s.won;
+ function show(which,q){
+  which.querySelector('.sampleLiquid6').style.background='linear-gradient('+tint(q.water,q.gold).join(',')+')';
+  which.querySelector('.sampleDose6').textContent='水 '+q.water+' ／ 金色の水 '+q.gold;
+ }
+ show(prior,sample);if(s.won)show(after,s);
+ $('assayFinding6').textContent=s.won?'液の高さは同じ。しずくの内訳を変えたら、カギが光った。':'液は目印まで来た。でも、カギは光らない。';
+}
 const bays={air:{x:310,y:177},water:{x:208,y:292},gold:{x:438,y:292},cup:{x:670,y:201}};
 const TIP_OFFSET=5,shade=k=>k==='gold'?'#ffd887':'#76dce2';
 // Chromium may pan a transformed SVG descendant despite its touch-action.
@@ -28,7 +45,7 @@ function resizeGrip(){
 let s=M.fresh(),p={...bays.air},drag=null,fx=[],stillTimer=0;
 try{
  const q=JSON.parse(localStorage.getItem(K));
- if(M.valid(q)){const {tipPose,...model}=q;s={dose:1,carried:M.load(model),...model};p=M.savedPose(tipPose)??p;}
+ if(M.valid(q)){const {tipPose,...model}=q;s={dose:1,carried:M.load(model),...model,assaySample:M.counterexample(model.assaySample)};p=M.savedPose(tipPose)??p;}
 }catch{}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify({...s,tipPose:drag?.old??p}))}catch{}};
 const msg=v=>$('note6').textContent=v;
@@ -74,7 +91,9 @@ function draw(){
  if(s.won)window.AquaCompanion?.('delight',true);
  const y=surface();
  $('mixture6').setAttribute('d',s.water+s.gold>0?`M${585+(333-y)*.77} ${y}H${753-(333-y)*.77}l${(333-y)*.77} ${333-y}H585Z`:'');
- $('mixture6').setAttribute('fill',s.gold?'url(#golden6)':'url(#aqua6)');
+ const colors=tint(s.water,s.gold);
+ $('flaskSurface6').setAttribute('stop-color',colors[0]);$('flaskBottom6').setAttribute('stop-color',colors[1]);
+ samples();
  for(const [id,on] of [['doseWaterOne6',s.water>=1],['doseWaterTwo6',s.water>=2],['doseGoldOne6',s.gold>=1]])$(id).classList.toggle('filled',on);
  $('doseExtra6').toggleAttribute('hidden',!(s.water>M.recipe.water||s.gold>M.recipe.gold));
  if(s.event!=='recipe'||s.won)$('assay6').dataset.reading=s.won?'open':'idle';

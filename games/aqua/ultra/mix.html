@@ -10,6 +10,7 @@
 <linearGradient id="golden6" x2="0" y2="1"><stop stop-color="#ffe197"/><stop offset="1" stop-color="#926225"/></linearGradient>
 <linearGradient id="tabletStone6" x2="1" y2="1"><stop stop-color="#8d6850"/><stop offset=".43" stop-color="#503a35"/><stop offset="1" stop-color="#2d3239"/></linearGradient>
 <radialGradient id="sealAura6"><stop stop-color="#fff2bc" stop-opacity=".87"/><stop offset="1" stop-color="#f2be75" stop-opacity="0"/></radialGradient>
+<linearGradient id="flaskTint6" x2="0" y2="1"><stop id="flaskSurface6"/><stop id="flaskBottom6" offset="1"/></linearGradient>
 <path id="dropSymbol6" d="M0-10Q9 .5 6 6Q0 13-6 6Q-9 .5 0-10Z"/>
 </defs>
 <g aria-hidden="true" pointer-events="none">
@@ -58,7 +59,7 @@
 <ellipse cx="208" cy="207" rx="47" ry="8.3" fill="url(#metal6)" stroke="#f1cb96" stroke-width="1.8"/><ellipse cx="208" cy="207" rx="39" ry="5.5" fill="#203640" stroke="#9eb6ae" stroke-width="1.55"/><text x="207" y="359" text-anchor="middle" fill="#fde2b5" font-size="21">水</text></g>
 <g id="wellGold" role="button" tabindex="0" aria-label="金色の水のびんにスポイトを入れる"><path d="M393 209h89v35q13 10 13 26v65H380v-65q0-16 13-26Z" fill="url(#glass6)" stroke="#dedfbb" stroke-width="4"/><path d="M384 275h108v55H384Z" fill="url(#golden6)" opacity=".90"/><path d="M393 214h89m-83 9v32" stroke="#f4dfaa" stroke-width="4"/><path d="M390 275h93" class="meniscus6" stroke="#fae3a5"/><path d="M389 206h96v8h-96Z" fill="url(#metal6)" stroke="#e2ba86"/>
 <ellipse cx="438" cy="207" rx="47" ry="8.3" fill="url(#metal6)" stroke="#f1cb96" stroke-width="1.8"/><ellipse cx="438" cy="207" rx="39" ry="5.5" fill="#3a352d" stroke="#d8bd83" stroke-width="1.55"/><text x="437" y="359" text-anchor="middle" fill="#fde2b5" font-size="21">金色の水</text></g>
-<g id="mixVessel" role="button" tabindex="0" aria-label="調合びんにスポイトを持っていく"><ellipse id="mixGlow" cx="670" cy="284" rx="128" ry="118" fill="url(#amber6)" opacity="0"/><path d="M632 201h75v55l55 70q9 12-9 12H586q-18 0-9-12l55-70Z" fill="url(#glass6)" stroke="#eed4a2" stroke-width="4"/><path id="mixture6" d="" fill="#8acdad"/>
+<g id="mixVessel" role="button" tabindex="0" aria-label="調合びんにスポイトを持っていく"><ellipse id="mixGlow" cx="670" cy="284" rx="128" ry="118" fill="url(#amber6)" opacity="0"/><path d="M632 201h75v55l55 70q9 12-9 12H586q-18 0-9-12l55-70Z" fill="url(#glass6)" stroke="#eed4a2" stroke-width="4"/><path id="mixture6" d="" fill="url(#flaskTint6)"/>
 <!-- Three drops reach this etched line even if they are the wrong liquids. -->
 <g id="flaskLevelMark6" aria-hidden="true" pointer-events="none">
  <path d="M716 303h25" stroke="#534531" stroke-width="3.9" stroke-linecap="round"/>
@@ -153,5 +154,12 @@
 </div>
 <section class="discover"><article><h2>びんの中</h2><p id="recipe6">水 0 ／ 金色の水 0</p><p id="carriedDose6" aria-live="off"></p></article><article><h2>はっけんノート</h2><p id="note6" aria-live="polite">スポイトのゴムを押したり、はなしたりしてみよう。</p>
  <div id="pipetteCompare6" hidden><b>ゴムをはなした場所で、中身が変わった</b><ul><li>先が液の外：空気が入った。</li><li>先が液の中：液が入った。</li></ul></div></article></section>
+<section id="assayWitness6" hidden aria-labelledby="assayWitnessTitle6">
+ <h2 id="assayWitnessTitle6">調合台に残った液の見本</h2>
+ <div class="assaySamples6">
+  <figure id="assayPrior6"><div class="sampleGlass6" aria-hidden="true"><i class="sampleLiquid6"></i><i class="sampleEtch6"></i></div><figcaption><b>高さだけ合ったとき</b><span class="sampleDose6"></span></figcaption></figure>
+  <figure id="assayAfter6" hidden><div class="sampleGlass6" aria-hidden="true"><i class="sampleLiquid6"></i><i class="sampleEtch6"></i></div><figcaption><b>カギが光ったとき</b><span class="sampleDose6"></span></figcaption></figure>
+ </div><p id="assayFinding6"></p>
+</section>
 <section class="arrival" id="mixWon" hidden><h2>光のしるしが現れた！</h2><p>先を液の中に入れたままゴムをはなして、ねらった量を集められた。</p><a href="restore.html" class="primaryLink" id="nextFromMix">さいごの神殿へ進む</a> <a href="reservoir.html">深い貯水殿にもどる</a></section>
 </main></body></html>

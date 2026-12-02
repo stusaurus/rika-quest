@@ -117,6 +117,8 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await tap('rinse6');A.equal(await scene.locator('.dose6.filled').count(),0);A.equal(await e('doseExtra6').isVisible(),false);
   A.equal(await e('flaskLevelMark6').isVisible(),true);
   for(const k of ['water6','gold6','gold6']){await tap(k);await tap('handle6');await tap('cup6');await tap('handle6');}
+  A.equal(await e('assayWitness6').isVisible(),false);
+  const wrongColor=await e('flaskSurface6').getAttribute('stop-color');
   const threeDropSurface=await e('mixture6').getAttribute('d');A.match(threeDropSurface,/ 303H/);
   A.equal(await e('recipe6').getAttribute('data-water'),'1');A.equal(await e('recipe6').getAttribute('data-gold'),'2');
   const geometry=await scene.evaluate(svg=>{
@@ -127,18 +129,29 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await scene.locator('.dose6.filled').count(),2);A.equal(await e('doseExtra6').isVisible(),true);
   await tap('assayHit6');A.equal(await e('assay6').getAttribute('data-reading'),'retry');A.equal(await e('mixWon').isVisible(),false);A.match(await e('note6').textContent(),/高さは目印と合った.*しずくの数がちがう/);
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-level-matched-wrong-'+width+'.png'),animations:'disabled'});
+  A.equal(await e('assayWitness6').isVisible(),true);A.equal(await e('assayAfter6').isVisible(),false);
+  A.match(await e('assayPrior6').textContent(),/水 1 ／ 金色の水 2/);
   await tap('rinse6');A.equal(await e('mixture6').getAttribute('d'),'');
+  await p.reload();await p.waitForFunction(()=>document.getElementById('mixroom').dataset.ready==='true');
+  A.equal(await e('assayWitness6').isVisible(),true);
+  await e('mixAssistToggle').press('Enter');A.equal(await e('handle6').isVisible(),true);
   for(const k of ['water6','water6','gold6']){await tap(k);await tap('handle6');await tap('cup6');await tap('handle6');}
   A.equal(await e('mixture6').getAttribute('d'),threeDropSurface,'the same total rises to the exact same measured level');
+  A.notEqual(await e('flaskSurface6').getAttribute('stop-color'),wrongColor);
   A.equal(await scene.locator('.dose6.filled').count(),3);A.equal(await e('doseExtra6').isVisible(),false);
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-level-matched-right-'+width+'.png'),animations:'disabled'});
   await tap('assayHit6');A.equal(await e('assay6').getAttribute('data-reading'),'open');A.equal(await e('mixWon').isVisible(),true);A.equal(await p.locator('.companion').getAttribute('data-companion'),'delight');await shot('mix-won');
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-assay-open-'+width+'.png'),animations:'disabled'});
+  A.match(await e('assayAfter6').textContent(),/水 2 ／ 金色の水 1/);
+  const samples=await e('assayWitness6').evaluate(n=>[...n.querySelectorAll('.sampleLiquid6')].map(el=>({h:el.offsetHeight,paint:getComputedStyle(el).backgroundImage})));
+  A.equal(samples[0].h,samples[1].h);A.notEqual(samples[0].paint,samples[1].paint);
+  if(process.env.ULTRA_SHOTS)await e('assayWitness6').screenshot({path:join(process.env.ULTRA_SHOTS,'mix-equal-height-samples-'+width+'.png'),animations:'disabled'});
   const seal=await e('sealExit6').boundingBox();A.ok(seal.width>=44&&seal.height>=44);
   await tap('sealExit6');await p.waitForURL(/restore\.html$/);A.equal(await e('cityRoom').getAttribute('data-ready'),'true');
   await p.locator('a.brand').tap();await p.waitForURL(/mix\.html$/);A.equal(await e('mixWon').isVisible(),true);
-  await p.reload();A.equal(await e('assay6').getAttribute('data-reading'),'open');A.equal(await e('mixWon').isVisible(),true);A.equal(await e('pipetteCompare6').isVisible(),true);A.equal(await e('sealExit6').isVisible(),true);
+  await p.reload();A.equal(await e('assay6').getAttribute('data-reading'),'open');A.equal(await e('mixWon').isVisible(),true);A.equal(await e('pipetteCompare6').isVisible(),true);A.equal(await e('sealExit6').isVisible(),true);A.equal(await e('assayAfter6').isVisible(),true);
   await tap('reset6');await p.locator('#aquaReplayYes').click();A.equal(await e('mixWon').isVisible(),false);A.equal(await e('assay6').getAttribute('data-reading'),'idle');A.equal(await e('pipetteCompare6').isVisible(),false);
+  A.equal(await e('assayWitness6').isVisible(),false);
   // A new round with no air experiment: release in the receiving flask
   // only resets the bulb. It must not turn on the comparison.
   await tap('bulb6');await tap('wellWater');await tap('bulb6');
@@ -219,6 +232,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await tap('mixVessel');await tap('bulb6');
   A.equal(await e('recipe6').getAttribute('data-gold'),'1');A.equal(await e('dropExtra6').isVisible(),false);
   await tap('assay6');A.equal(await e('mixWon').isVisible(),true);
+  A.equal(await e('assayWitness6').isVisible(),false,'a correct first attempt does not invent a mistake');
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-dose2-alternate-clear-'+width+'.png'),animations:'disabled'});
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);A.deepEqual(errors,[]);await p.close();
   console.log(eng,width,'mix offline actual pipette drag, immersed draw, counted dispense, check/reload/reset');

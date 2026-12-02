@@ -56,3 +56,19 @@ test('calibration never adds liquid to a filled pipette or mid-squeeze; spill an
  const legacy={...M.fresh(),contents:'gold',drawn:1};delete legacy.dose;delete legacy.carried;
  A.ok(M.valid(legacy));A.equal(M.load(legacy),1);A.equal(M.push(legacy,'cup').gold,1);
 });
+
+test('only a checked equal-height mistake leaves a sample; rinsing preserves it without altering the next batch',()=>{
+ const add=(s,k)=>M.release(M.push(M.release(M.push(s,'air'),k),'cup'),'cup');
+ const batch=(s,order)=>[...order].reduce((q,c)=>add(q,c==='w'?'water':'gold'),s);
+ const wrong=batch(M.fresh(),'wgg');
+ A.equal(wrong.assaySample,null);
+ const checked=M.check(wrong);
+ A.equal(checked.won,false);A.deepEqual(checked.assaySample,{water:1,gold:2});
+ const empty=M.rinse(checked);A.deepEqual(empty.assaySample,checked.assaySample);A.equal(empty.water+empty.gold,0);
+ A.equal(M.check(empty).won,false);
+ const correct=M.check(batch(empty,'gww'));A.ok(correct.won);A.ok(M.valid(correct));
+ A.deepEqual(correct.assaySample,checked.assaySample);
+ A.equal(M.check(batch(M.fresh(),'wwg')).assaySample,null);
+ A.equal(M.check(batch(M.fresh(),'wwgg')).assaySample,null);
+ for(const sample of [null,{water:2,gold:1},{water:'1',gold:2},{water:-1,gold:4}])A.equal(M.counterexample(sample),null);
+});
