@@ -25,9 +25,15 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    A.equal(await e('touchGrip6').evaluate(el=>{const r=el.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.id;}),'touchGrip6');
   };
   await aligned();
-  const shape=e('bulbShape6'),stem=e('pipetteStem6');
-  const base=await shape.boundingBox(),tube=await stem.boundingBox();
-  A.ok(base.width>1.6*tube.width&&base.height>1.5*tube.width,JSON.stringify({base,tube}));
+  const shape=e('bulbShape6');
+  const base=await shape.boundingBox();
+  // Compare intrinsic SVG shapes. CSS device bounds include painted stroke
+  // which makes a tall, intentionally narrow stem look wider to some engines.
+  const forms=await p.evaluate(()=>{
+   const measure=id=>{const box=document.getElementById(id).getBBox();return [box.width,box.height];};
+   return {grip:measure('bulbShape6'),tube:measure('pipetteStem6')};
+  });
+  A.ok(forms.grip[0]>1.8*forms.tube[0]&&forms.grip[1]>1.55*forms.tube[0],JSON.stringify(forms));
   A.equal(await e('liquid6').isVisible(),false);
   A.equal(await e('handle6').isVisible(),false);await shot('mix-direct-first');
   await tap('bulb6');
@@ -71,7 +77,13 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await tap('bulb6');
   await p.waitForFunction(()=>document.getElementById('liquid6').dataset.liquid==='water',null,{timeout:2000}).catch(async ex=>{throw Error('Release after drag: '+await e('note6').textContent()+' / '+await e('handle6').getAttribute('aria-pressed'),{cause:ex})});
   await e('liquid6').waitFor({state:'visible',timeout:2000});
-  await p.waitForFunction(size=>document.querySelector('#bulbShape6').getBoundingClientRect().height>size*.92,base.height);
+  A.equal(await e('bulb6').getAttribute('aria-pressed'),'false');
+  await p.waitForFunction(()=>getComputedStyle(document.getElementById('bulbShape6')).transform==='none',null,{timeout:2000});
+  const returned=await shape.evaluate(n=>{
+   const y=n.getScreenCTM().d;
+   return n.getBoundingClientRect().height/y;
+  });
+  A.ok(returned>=forms.grip[1]*.95,JSON.stringify({returned,forms}));
   A.equal(await e('liquid6').getAttribute('fill'),'#76dce2');
   A.equal(await p.locator('.companion').getAttribute('data-companion'),'inspect');A.equal(await e('pipetteCompare6').isVisible(),true);await shot('mix-draw');
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-same-well-dipped-'+width+'.png'),animations:'disabled'});
