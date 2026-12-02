@@ -21,7 +21,15 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  const airIs=n=>p.waitForFunction(v=>document.querySelector('#vesselState').dataset.air===String(v),n);
  await airIs(0);A.equal(await pump.isVisible(),false);A.equal(await depth.isVisible(),false);
   for(const selector of ['.pumpHit', '.hoseHit','.couplerTarget']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}
- await stroke();A.match(await p.locator('#clue').textContent(),/ポンプの口/);A.equal(await wake.isVisible(),false);
+ const disk=p.locator('#pistonDisk2'),wood=p.locator('#pumpWood2');
+ A.equal(await wood.isVisible(),true);A.equal(await disk.getAttribute('transform'),'translate(0 310)');
+ const firstRod=await p.locator('#shaft').getAttribute('d');
+ await drag([209,177],[209,81]);
+ A.match(await disk.getAttribute('transform'),/^translate\(0 24[3-5](?:\.[0-9]+)?\)$/);
+ A.notEqual(await p.locator('#shaftShadow2').getAttribute('d'),firstRod);
+ if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-pump-raised.png'),animations:'disabled'});}
+ await drag([209,81],[209,177]);A.equal(await disk.getAttribute('transform'),'translate(0 310)');
+ A.match(await p.locator('#clue').textContent(),/ポンプの口/);A.equal(await wake.isVisible(),false);
  const coupler=p.locator('#hoseCoupler'),entry=p.locator('#gateExit');
  A.equal(await entry.isVisible(),false);
  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-direct-first.png'),animations:'disabled'});}

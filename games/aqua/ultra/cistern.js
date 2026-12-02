@@ -66,7 +66,11 @@ function surfaceHit(x){
 }
 function film(){
  $('piston').setAttribute('transform',`translate(0 ${177-handle.travel*96})`);
- $('shaft').setAttribute('d',`M209 ${181-handle.travel*96} V202`);
+ const rod=`M209 ${181-handle.travel*96} V202`;
+ for(const id of ['shaft','shaftShadow2'])$(id).setAttribute('d',rod);
+ const disk=Number((310-handle.travel*67).toFixed(2));
+ $('pistonRodInside2').setAttribute('d',`M209 230V${disk}`);
+ $('pistonDisk2').setAttribute('transform',`translate(0 ${disk})`);
  $('pumpPress').textContent=handle.primed?'ポンプを押す':'ポンプをひく';
  nozzle.setAttribute('transform',`translate(${tip.x} ${tip.y})`);
  paintTouch();
