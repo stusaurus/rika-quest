@@ -60,15 +60,24 @@
  filter:drop-shadow(0 2px 2px #3b2718);font-size:clamp(.68rem,1.4vw,.83rem)
 }
 #world .workshopDoor .workshopSign{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
-#world .workshopDoor b{position:absolute;top:70%;background:#273c38;color:#ffe6ad;border:1px solid #b88349;border-radius:3px;padding:0 5px;line-height:1.25;pointer-events:none}
+#world .workshopDoor b{position:absolute;top:72%;left:42%;transform:translateX(-50%);background:#273c38;color:#ffe6ad;border:1px solid #b88349;border-radius:3px;padding:0 5px;line-height:1.25;pointer-events:none}
 #world .workshopDoor:focus-visible{outline:2px solid #f9e0a6;outline-offset:1px}
+/* The sign is hung from the shop arch; only its small lantern swings.
+   Light pools on the workbench and the threshold, never on a solution choice. */
+.workshopLantern{transform-origin:63px 13px;transform-box:view-box}
+.workshopLanternGlass{filter:drop-shadow(0 0 3px #ffcf76)}
 .workshopLamplight{
  position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
- background:radial-gradient(ellipse at 16% 29%,#ffdb814a 0,transparent 13%),radial-gradient(ellipse at 16% 59%,#ffbf5a44 0,transparent 16%);
- transition:opacity .48s ease-out
+ background:
+  radial-gradient(ellipse at 18% 30%,#ffdc7d38 0%,#ffa25f21 10%,transparent 22%),
+  radial-gradient(ellipse at 15% 63%,#ffcc794d 0%,#efa35426 12%,transparent 25%);
+ transition:opacity .5s ease-out
 }
 #world[data-workshop-ready=true] .workshopLamplight{opacity:1}
-@media(max-width:500px){#world .workshopDoor{top:13%}.workshopLamplight{background:radial-gradient(ellipse at 16% 23%,#ffdb8155 0,transparent 16%),radial-gradient(ellipse at 16% 59%,#ffbf5a44 0,transparent 16%)}}
+@media(max-width:500px){
+ #world .workshopDoor{top:13%}
+ .workshopLamplight{background:radial-gradient(ellipse at 18% 23%,#ffdd843a 0%,transparent 20%),radial-gradient(ellipse at 14% 60%,#ffbf684a 0%,#ffb76429 11%,transparent 25%)}
+}
 @media(prefers-reduced-motion:reduce){.workshopLamplight{transition:none}}
 
 @keyframes temple-sign{

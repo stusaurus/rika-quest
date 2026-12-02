@@ -150,7 +150,10 @@ function discover(at,parts){
   display();
   if(firstTools){
    $('actor').style.setProperty('--face','-1');
-   if(!reduced.matches)$('workshopDoor').animate([{opacity:.25,transform:'translate(-50%,-50%) rotate(-7deg)'},{opacity:1,transform:'translate(-50%,-50%) rotate(4deg)',offset:.48},{opacity:1,transform:'translate(-50%,-50%) rotate(0deg)'}],{duration:640,easing:'ease-out'});
+   if(!reduced.matches)$('workshopDoor').querySelector('.workshopLantern').animate([
+    {transform:'rotate(0deg)'},{transform:'rotate(-12deg)',offset:.23},
+    {transform:'rotate(7deg)',offset:.49},{transform:'rotate(-3deg)',offset:.73},{transform:'rotate(0deg)'}
+   ],{duration:720,easing:'ease-out'});
   }
   save();
  });

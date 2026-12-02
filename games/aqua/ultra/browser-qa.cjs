@@ -266,6 +266,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   }
   A.equal(await p.locator('#workshopDoor').isVisible(),false);
   A.equal(await p.locator('#workshop').isVisible(),false);
+  A.equal(await p.locator('.workshopLamplight').evaluate(el=>getComputedStyle(el).opacity),'0');
   await shot('story-find-either-tool');
   if(width===390){
    const markers=await p.evaluate(()=>['findCup','findPlug','findTube'].map(id=>{
@@ -286,6 +287,16 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.ok(await p.locator('#'+secondTool).evaluate(el=>el.classList.contains('optionalSpot')));
   A.equal(await p.locator('#'+firstTool).evaluate(el=>el.classList.contains('optionalSpot')),false);
   A.equal(await p.locator('#workshopDoor').isVisible(),true);
+  await p.waitForFunction(()=>getComputedStyle(document.querySelector('.workshopLamplight')).opacity==='1');
+  const workshopFixture=await p.locator('#workshopDoor').evaluate(el=>{
+   const r=el.getBoundingClientRect(),l=el.querySelector('.workshopLanternGlass'),b=el.querySelector('.workshopBracket');
+   const light=document.querySelector('.workshopLamplight');
+   return {fixture:l.getBBox().height>=12&&b.getBBox().width>32,
+    target:document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.closest('button')===el,
+    appearance:getComputedStyle(light).backgroundImage.includes('radial-gradient'),
+    passThrough:getComputedStyle(light).pointerEvents==='none'};
+  });
+  A.deepEqual(workshopFixture,{fixture:true,target:true,appearance:true,passThrough:true});
   if(width===390){
    const opening=await p.locator('#workshopDoor').boundingBox();
    const cup=await p.locator('#findCup').boundingBox();
