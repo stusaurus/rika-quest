@@ -79,3 +79,12 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 #cityAssistToggle{width:max-content;max-width:100%;min-height:44px;cursor:pointer;padding:10px 5px 9px;font-weight:650;touch-action:manipulation}
 #cityAssistToggle:focus-visible{outline:3px solid #ffdf94;outline-offset:2px;border-radius:4px}
 .cityFallback{display:flex;gap:6px;flex-wrap:wrap;padding:3px 0 4px}
+
+/* All four world controls and the water wheel fit before scrolling in landscape. */
+@media (orientation:landscape) and (max-height:520px){
+ main{padding-top:8px;padding-bottom:12px}
+ header{margin-bottom:6px}
+ .mission{padding-block:6px}
+ #cityScene{max-height:clamp(182px,55vh,280px)}
+ .cityActor{max-width:21vh}
+}

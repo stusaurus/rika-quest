@@ -70,6 +70,48 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await e('cityAssistToggle').focus();await p.keyboard.press('Enter');A.equal(await e('plug7').isVisible(),true);
   await tap('plug7');A.equal(await e('bookCase7').getAttribute('aria-pressed'),'true');
   await e('cityAssistToggle').focus();await p.keyboard.press('Enter');A.equal(await e('plug7').isVisible(),false);
+  if(width===390){
+   // Use a new campaign state but keep the same page and input device across rotations.
+   await tap('bookCase7');A.equal(await e('bookCase7').getAttribute('aria-pressed'),'false');
+   const view=async(w,h)=>{
+    await p.setViewportSize({width:w,height:h});await p.evaluate(()=>scrollTo(0,0));
+    await p.waitForFunction(w=>innerWidth===w,w);
+    const placement=await e('cityScene').evaluate((svg,ids)=>{
+     const bounds=svg.getBoundingClientRect(),r=({x,y,width,height})=>({x,y,width,height});
+     return {scene:r(bounds),checks:ids.map(id=>{
+      const target=svg.querySelector('#'+id+' .cityTap').getBoundingClientRect(),x=target.x+target.width/2,y=target.y+target.height/2;
+      return {id,...r(target),hit:document.elementFromPoint(x,y)?.closest('[role=button]')?.id};
+     })};
+    },knobs);
+    A.ok(placement.scene.y>=0&&placement.scene.y+placement.scene.height<=h+1,JSON.stringify({w,h,placement}));
+    for(const row of placement.checks)A.ok(row.width>=44&&row.height>=44&&row.hit===row.id&&row.y>=0&&row.y+row.height<=h+1,JSON.stringify({w,h,row}));
+    return placement.scene;
+   };
+   const take=async(w,label)=>{if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'city-landscape-'+w+'-'+label+'.png'),animations:'disabled'});};
+   const box=await view(844,390);await take(844,'first');
+   if(eng==='chromium'){
+    const cdp=await p.context().newCDPSession(p);
+    const touch=(type,touchPoints)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints});
+    const x=box.x+24,y=Math.min(box.y+box.height-14,390-15);
+    await touch('touchStart',[{x,y}]);for(let i=1;i<=9;i++)await touch('touchMove',[{x,y:y-13*i}]);
+    await touch('touchEnd',[]);await p.waitForFunction(()=>scrollY>25,null,{timeout:2500});
+    await cdp.detach();await view(844,390);
+   }
+   await tap('bookCase7');await tap('mouth7');await tap('branch7');
+   A.equal(await e('bookCase7').getAttribute('aria-pressed'),'true');
+   A.equal(await e('mouth7').getAttribute('aria-pressed'),'true');
+   A.match(await e('branch7').getAttribute('aria-label'),/庭/);
+   await view(1112,834);await take(1112,'prepared');
+   A.equal(await e('bookCase7').getAttribute('aria-pressed'),'true');
+   A.equal(await e('mouth7').getAttribute('aria-pressed'),'true');
+   A.match(await e('branch7').getAttribute('aria-label'),/庭/);
+   await tap('branch7');A.match(await e('branch7').getAttribute('aria-label'),/水車/);
+   await view(844,390);await tap('sluice7');await state('turning');
+   await won.waitFor();A.equal(await clocks(),0);await take(844,'lit');
+   await p.setViewportSize({width:390,height:844});await p.reload();
+   A.equal(await room.getAttribute('data-city'),'true');
+   A.equal(await e('meter7').textContent(),'5 / 5');
+  }
   A.deepEqual(errors,[]);await p.close();console.log(eng,width,'city exact offline, no vent, wet relic, wrong branch, restoration animation, reload/reset');
  }}finally{await b.close();}
 })().catch(e=>{console.error(e);process.exit(1)});
