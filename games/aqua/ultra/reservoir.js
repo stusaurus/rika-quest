@@ -4,6 +4,15 @@ const M=window.AquaReservoir,$=id=>document.getElementById(id),SAVE='rika-quest.
 let s=M.fresh(),vent='sealed',open=false,aligned=false,job=0,sideFlow=false,noted=new Set();
 try{const a=JSON.parse(localStorage.getItem(SAVE));if(a&&M.valid(a.s)&&Object.hasOwn(M.vents,a.vent)&&typeof a.aligned==='boolean'){s={...M.fresh(),...a.s};vent=a.vent;aligned=a.aligned;noted=new Set(a.notes??[]);}}catch{}
 function save(){try{localStorage.setItem(SAVE,JSON.stringify({s,vent,aligned,notes:[...noted]}));}catch{}}
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let ripple,spray;
+function impact(before){
+ if(s.channel<=before.channel||reduceMotion.matches)return;
+ const steady=s.channel-before.channel>1;
+ ripple?.cancel();spray?.cancel();
+ ripple=$('basinRipple5').animate([{opacity:steady ? .86 : .54,transform:'scale(.16)'},{opacity:0,transform:'scale(1)'}],{duration:steady?350:265,easing:'ease-out'});
+ spray=$('basinSpray5').animate([{opacity:0,transform:'translateY(3px) scale(.58)'},{opacity:steady ? .77 : .42,offset:.22},{opacity:0,transform:'translateY(-7px) scale(1)'}],{duration:360,easing:'ease-out'});
+}
 const msg=t=>$('note5').textContent=t;
 const recoveredFlow=()=>s.expired&&s.upperObserved&&vent==='high'&&aligned;
 const expiredNote=()=>recoveredFlow()
@@ -22,6 +31,8 @@ function draw(){
  const y=343-8.45*s.water;
  $('tankWater5').setAttribute('d',s.water?`M142 ${y}q40 -6 75 0t75 0 75 0 73 0V347H142Z`:'');
  const z=405-s.channel*2.1;
+ $('sluiceFloat5').style.setProperty('--float-5',Math.min(402,z).toFixed(1)+'px');
+ $('basinImpactPoint5').setAttribute('transform',`translate(675 ${z.toFixed(1)})`);
  $('poolWater5').setAttribute('d',s.channel?`M641 ${z}q18 -2 40 0t40 0 40 0 56 0V411H641Z`:'');
  $('basinMeter5').style.width=s.channel/M.MAX*100+'%';
  $('basin5').textContent=s.channel===0?'まだ流れていない':s.channel<M.ENOUGH?'水がたまってきた':'水がとどいた';
@@ -74,11 +85,11 @@ function step(){
  if(s.phase==='bubble'&&before.phase!=='bubble')window.AquaSound?.('glug');
  if((s.phase==='stream'||s.phase==='spill')&&!running()&&!s.won)window.AquaSound?.('drop');
  if(s.upperObserved&&!before.upperObserved){window.AquaCompanion?.('inspect');observe('upper','上の口から空気が入り、下の出口の流れが続いた。');}
- if(s.won&&!before.won){window.AquaSound?.('win');window.AquaCompanion?.('delight',true);msg('時間内に右の目印まで水がとどいた！');}
+ if(s.won&&!before.won){window.AquaSound?.('sluice');window.AquaCompanion?.('delight',true);msg('時間内に右の目印まで水がとどいた！');}
  if(s.expired&&!before.expired)msg(expiredNote());
  if(s.won||s.expired){open=false;clearInterval(job);job=0;}
  if(!s.water){if(!s.won&&!s.expired)msg('水そうが空になった。水を入れ直して、ちがうやり方を試そう。');open=false;clearInterval(job);job=0;}
- draw();save();
+ draw();impact(before);save();
 }
 function sync(){
  const need=!!s.water&&!s.won&&!s.expired&&(open||(vent==='low'&&s.water>M.vents.low));
@@ -87,15 +98,15 @@ function sync(){
  if(!open&&!sideFlow)s={...s,phase:'idle'};
  draw();save();
 }
-function choose(v){if(s.won||s.expired)return;vent=v;sideFlow=false;s={...s,phase:'idle'};msg(v==='sealed'?'栓を閉じた。':v==='low'?'下の栓を外した。':'上の栓を外した。');sync();}
-function route(){if(s.won||s.expired)return;aligned=!aligned;msg(aligned?'水路をつないだ。':'水路をはずした。');sync();}
-function toggle(){if(s.won||s.expired||!s.water)return;open=!open;s={...s,phase:'idle'};msg(open?'出口を開けた。右の目印まで水を届けよう。':'出口を閉じた。残り時間はそのままだよ。');sync();}
+function choose(v){if(s.won||s.expired)return;vent=v;window.AquaSound?.('item');sideFlow=false;s={...s,phase:'idle'};msg(v==='sealed'?'栓を閉じた。':v==='low'?'下の栓を外した。':'上の栓を外した。');sync();}
+function route(){if(s.won||s.expired)return;aligned=!aligned;window.AquaSound?.('metal');msg(aligned?'水路をつないだ。':'水路をはずした。');sync();}
+function toggle(){if(s.won||s.expired||!s.water)return;open=!open;s={...s,phase:'idle'};window.AquaSound?.('contact');msg(open?'出口を開けた。右の目印まで水を届けよう。':'出口を閉じた。残り時間はそのままだよ。');sync();}
 for(const v of ['sealed','low','high'])$(v).onclick=()=>choose(v);
 $('outlet').onclick=toggle;$('waterRoute').onclick=route;
 function button(id,fn){const e=$(id);e.onclick=fn;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();fn();}}}
 button('ventHigh5',()=>choose(vent==='high'?'sealed':'high'));button('ventLow5',()=>choose(vent==='low'?'sealed':'low'));button('valve5',toggle);button('chute5',route);
 function refill(all){
- if(job)clearInterval(job);job=0;open=false;sideFlow=false;window.AquaCompanion?.('idle',true);
+ if(job)clearInterval(job);job=0;open=false;sideFlow=false;ripple?.cancel();spray?.cancel();window.AquaCompanion?.('idle',true);
  s={...M.fresh(),priorSlow:!all&&s.priorSlow};
  if(all){aligned=false;vent='sealed';noted.clear();}
  else {if(vent==='low')vent='sealed';noted.delete('upper');}
