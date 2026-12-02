@@ -602,3 +602,27 @@ main:not(.closeup) .mission #task{color:#d8ebdd;line-height:1.42}
  main:not(.closeup)>#world+.bar{grid-area:3/2/4/3;align-content:start;padding:7px}
  main:not(.closeup)>#notebook{grid-area:4/1/5/3}
 }
+
+/* Keep the two real recovery choices beside the experiment in short
+   landscape. They stay in the normal reading order on portrait/tablet. */
+@media (orientation:landscape) and (max-height:540px) and (min-width:665px){
+ main.closeup:has(>#experiment:not([hidden])){
+  padding:7px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));
+ }
+ main.closeup:has(>#experiment:not([hidden]))>header{margin-bottom:7px}
+ main.closeup>#experiment:not([hidden]){
+  display:grid;grid-template-columns:minmax(0,min(64vw,calc((100svh - 118px)*1.7471))) minmax(0,1fr);
+  column-gap:10px;grid-template-rows:repeat(6,auto);align-items:start;
+ }
+ #experiment>.expHead{grid-area:1/2/2/3;align-items:start;flex-wrap:wrap}
+ #experiment>.labScene{grid-area:1/1/7/2}
+ #experiment>#observation{grid-area:2/2/3/3;margin-top:4px}
+ #experiment>#failureChoices{grid-area:3/2/4/3}
+ #experiment>#turnRead{grid-area:4/2/5/3}
+ #experiment>#feedRead{grid-area:5/2/6/3}
+ #experiment>#runeReward{grid-area:6/2/7/3}
+ #experiment>#labHelp{grid-area:7/1/8/3}
+ #experiment>#labControls{grid-area:8/1/9/3}
+ #experiment>#bellTrial{grid-area:9/1/10/3}
+ #experiment #retry{padding-inline:4px}
+}
