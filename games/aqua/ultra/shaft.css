@@ -125,3 +125,17 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 
 /* Brass sleeve slides off its physical socket, not a separate mode icon. */
 @media(prefers-reduced-motion:no-preference){#shaftCouplerSleeve{transition:transform .16s cubic-bezier(.28,.72,.34,1)}}
+
+#liftCargo [hidden],#cargoDock3 [hidden],.cargoCompare3[hidden]{display:none!important}
+#cargoDock3{cursor:pointer;outline:none;touch-action:manipulation}
+#cargoDock3:focus-visible .cargoHit3,#cargoDock3:hover .cargoHit3{stroke:#fbd99a;stroke-width:2;stroke-dasharray:4 4}
+#cargoDock3[aria-disabled=true]{cursor:default;pointer-events:none}
+#cargoArrival3{opacity:0;transition:opacity .18s}
+#shaft[data-light-landing=true] #cargoArrival3{opacity:1}
+.cargoCompare3{border:1px solid #9a7a52;border-radius:9px;margin:10px 0;padding:10px 12px;background:#211d27;color:#fcdfb4}
+.cargoCompare3 p{margin:0 0 8px}.cargoCompare3 strong{font-size:.89rem}.cargoCompare3 p span{font-size:.78rem;color:#dfcfae}
+.cargoCompare3 div{display:grid;grid-template-columns:70px minmax(30px,1fr) 80px;gap:8px;align-items:center;margin:5px 0;font-size:.82rem}
+.cargoCompare3 i{position:relative;height:9px;border-radius:6px;background:#695b55;border:1px solid #8b7966}
+.cargoCompare3 b{position:absolute;inset:0 auto 0 0;border-radius:6px;background:#d7b980}
+.cargoCompare3 output{font-size:.75rem;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){#cargoArrival3{transition:none}}

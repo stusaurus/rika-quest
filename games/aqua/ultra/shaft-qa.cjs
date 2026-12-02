@@ -21,7 +21,7 @@ test('the shipped controller can apply pointer input through the exported model'
  const fs=require('node:fs'),vm=require('node:vm'),p=require('node:path');
  const read=f=>fs.readFileSync(p.join(__dirname,f),'utf8'),events=new Map();
  const nodes=Object.fromEntries(Array.from(read('shaft.html').matchAll(/\bid="([\w-]+)"/g),m=>[m[1],node(m[1])]));
- function node(id){return {id,style:{setProperty(){}},dataset:{},attr:{},classList:{toggle(){}},setAttribute(k,v){this.attr[k]=v},replaceChildren(){},addEventListener(n,f){events.set(id+':'+n,f);}}}
+ function node(id){return {id,style:{setProperty(){}},dataset:{},attr:{},classList:{toggle(){}},setAttribute(k,v){this.attr[k]=v},toggleAttribute(k,v){this.attr[k]=v},replaceChildren(){},addEventListener(n,f){events.set(id+':'+n,f);}}}
  const document={...node('doc'),getElementById:id=>nodes[id],documentElement:node('html'),createElement:node};
  vm.runInNewContext(read('shaft.js'),{window:{AquaShaft:M,AquaReplay:{bind(b,fn){b.onclick=fn;}}},document,localStorage:{getItem(){},setItem(){}}});
  A.equal(nodes.shaft.dataset.ready,'true');
@@ -40,4 +40,16 @@ test('the force witness remembers the latest eligible reading for the other flui
  A.equal(M.oppositeForce(items,'water'),.7);
  A.equal(M.oppositeForce(items,'air'),1);
  A.equal(M.oppositeForce(items.slice(0,1),'air'),null);
+});
+test('same push and circuit: air reaches the landing with light cargo but not stone',()=>{
+ const a=M.drive('air',M.STROKE,{cargo:'basket'}),b=M.drive('air',M.STROKE,{cargo:'stone'});
+ A.equal(a.gate,true);A.equal(b.gate,false);A.ok(a.out-b.out>15);
+ A.equal(M.drive('water',M.STROKE,{cargo:'stone'}).gate,true);
+ A.equal(M.drive('air',M.STROKE,{cargo:'basket',linked:false}).out,0);
+ A.equal(M.drive('air',M.STROKE,{cargo:'basket',locked:true}).out,0);
+ A.deepEqual(M.drive('air',M.STROKE,{}),b);
+ const x={material:'air',cargo:'stone',stroke:1};
+ A.equal(M.cargoPair([x,{...x,cargo:'basket',stroke:.8}]),null);
+ A.equal(M.cargoPair([x,{...x,cargo:'basket',material:'water'}]),null);
+ A.deepEqual(M.cargoPair([x,{...x,cargo:'basket'}]),{material:'air',stroke:1,stone:b,basket:a});
 });

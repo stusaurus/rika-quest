@@ -5,6 +5,7 @@
  // Teaching model: equal-area pistons, fixed counterweight load, simplified
  // pressure/displacement response. Water's tiny response is mostly seal flex.
  const STROKE=56,LANDING=45,LOAD=.62;
+ const PAYLOAD=Object.freeze({stone:LOAD,basket:.20});
  const MEDIUM=Object.freeze({air:38,water:1.65});
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
  function medium(key){if(!Object.hasOwn(MEDIUM,key))throw new RangeError('unknown chamber fluid');return MEDIUM[key];}
@@ -13,11 +14,11 @@
   const F=clamp(force,0,1),lost=F*medium(mode);
   return {force:F,compressed:lost,remaining:STROKE-lost};
  }
- function drive(mode,requested,{linked=true,locked=false}={}){
+ function drive(mode,requested,{linked=true,locked=false,cargo="stone"}={}){
   const k=medium(mode);if(!Number.isFinite(requested))throw new RangeError('non-finite input');
   const travel=clamp(requested,0,STROKE);
   if(!linked)return {travel,out:0,compressed:0,force:0,gate:false};
-  const compressed=locked?Math.min(travel,k):Math.min(travel,k*LOAD);
+  const compressed=locked?Math.min(travel,k):Math.min(travel,k*(PAYLOAD[cargo]??LOAD));
   const out=locked?0:travel-compressed;
   return {travel:compressed+out,out,compressed,force:compressed/k,gate:!locked&&out>=LANDING};
  }
@@ -44,5 +45,15 @@
   return null;
  }
  const paired=readings=>!!comparison(readings);
- return {STROKE,LANDING,LOAD,atForce,drive,detent,comparison,paired,oppositeForce,clamp};
+ function cargoPair(s){
+  if(!Array.isArray(s))return null;
+  for(let i=s.length-1;i>=0;i--){
+   const a=s[i];
+   if(!a||!['air','water'].includes(a.material)||!Object.hasOwn(PAYLOAD,a.cargo)||!Number.isFinite(a.stroke)||a.stroke<.5||a.stroke>1)continue;
+   const b=s.slice(0,i).reverse().find(r=>r?.material===a.material&&Object.hasOwn(PAYLOAD,r.cargo)&&r.cargo!==a.cargo&&r.stroke===a.stroke);
+   if(b)return {material:a.material,stroke:a.stroke,stone:drive(a.material,a.stroke*STROKE,{cargo:'stone'}),basket:drive(a.material,a.stroke*STROKE,{cargo:'basket'})};
+  }
+  return null;
+ }
+ return {STROKE,LANDING,LOAD,PAYLOAD,cargoPair,atForce,drive,detent,comparison,paired,oppositeForce,clamp};
 });

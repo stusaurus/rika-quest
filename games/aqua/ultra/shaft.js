@@ -22,16 +22,26 @@ function sizeGrip(){
  }
  positionGrip(s.locked&&s.linked?M.atForce(s.material,input).compressed:input*M.STROKE);
 }
-const clean=()=>({material:'air',locked:true,linked:true,notes:[],readings:[],won:false});
+const clean=()=>({material:'air',locked:true,linked:true,notes:[],readings:[],cargo:'stone',cargoTrials:[],won:false});
 let s=clean(),input=0,drag=null,reboundFrame=0;
 const cancelRebound=()=>{if(reboundFrame){window.cancelAnimationFrame(reboundFrame);reboundFrame=0;}};
-try{const v=JSON.parse(localStorage.getItem(K));if(v&&['air','water'].includes(v.material)&&Array.isArray(v.readings)&&Array.isArray(v.notes))s=v;}catch{}
+try{const v=JSON.parse(localStorage.getItem(K));if(v&&['air','water'].includes(v.material)&&Array.isArray(v.readings)&&Array.isArray(v.notes))s={...v,cargo:!v.won&&v.cargo==='basket'?'basket':'stone',
+ cargoTrials:Array.isArray(v.cargoTrials)?v.cargoTrials.filter(q=>q&&['air','water'].includes(q.material)&&['stone','basket'].includes(q.cargo)&&Number.isFinite(q.stroke)&&q.stroke>=.5&&q.stroke<=1).slice(-12):[]};}catch{}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
 const add=key=>{if(!s.notes.includes(key))s.notes.push(key)};
 const say=t=>$('observe').textContent=t;
 const lines={air:'空気は、押すと体積が小さくなった。',water:'同じように力をかけても、水の体積はほとんど変わらない。',pair:'同じ力でくらべると、空気と水のちぢみ方はちがった。',relay:'ほとんどちぢまない水は、押した力をかごまで伝えた。'};
 function render(){
- const scale=s.locked||!s.linked?0:M.drive(s.material,input*M.STROKE,s).out;
+ const run=M.drive(s.material,input*M.STROKE,s);
+ const scale=run.out,light=s.cargo==='basket';
+ stage.dataset.cargo=s.cargo;
+ stage.dataset.lightLanding=String(!s.won&&light&&run.gate);
+ $('liftStone3').toggleAttribute('hidden',light);$('dockBasket3').toggleAttribute('hidden',light);
+ $('liftBasket3').toggleAttribute('hidden',!light);$('dockStone3').toggleAttribute('hidden',!light);
+ const swap=light?'石箱に戻す':'軽いかごに入れ替える';
+ $('cargoSwap3').textContent=swap;$('cargoSwap3').disabled=s.won;
+ $('cargoDock3').setAttribute('aria-label','荷台で'+swap);
+ $('cargoDock3').setAttribute('aria-disabled',String(s.won));$('cargoDock3').setAttribute('tabindex',s.won?'-1':'0');
  const test=s.locked&&s.linked?M.atForce(s.material,input):null;
  const moved=test?test.compressed:input*M.STROKE;
  positionGrip(moved);
@@ -88,6 +98,16 @@ function render(){
    $(k+'Remaining').dataset.ratio=String(remaining);
   }
  }
+ const loadPair=M.cargoPair(s.cargoTrials);
+ $('cargoCompare3').hidden=!loadPair;
+ if(loadPair){
+  $('cargoCompareLabel3').textContent=(loadPair.material==='air'?'空気':'水')+'・押し棒の目盛り '+Math.round(100*loadPair.stroke);
+  for(const k of ['stone','basket']){
+   $(k+'Height3').style.width=100*Math.min(1,loadPair[k].out/M.LANDING)+'%';
+   $(k+'Height3').dataset.travel=String(loadPair[k].out);
+   $(k+'Result3').textContent=loadPair[k].gate?'上に届く':'途中まで';
+  }
+ }
  $('readings').hidden=!s.notes.length;
  $('readings').replaceChildren(...s.notes.map(q=>{const l=document.createElement('li');l.textContent=lines[q];return l}));
  $('shaftPassed').hidden=!s.won;
@@ -107,13 +127,26 @@ function sample(){
   else say('同じ強さで、もう一方も押してくらべよう。');
  }else{
   const q=M.drive(s.material,input*M.STROKE,s);
-  if(q.gate&&M.paired(s.readings)){add('relay');s.won=true;window.AquaSound?.('win');say('かごが上の階に届いた！');}
+  const stroke=Math.round(input*20)/20;
+  if(stroke>=.5&&Math.abs(input-stroke)<.0001)s.cargoTrials=[...s.cargoTrials.filter(t=>!(t.material===s.material&&t.cargo===s.cargo&&t.stroke===stroke)),{material:s.material,cargo:s.cargo,stroke}].slice(-12);
+  if(s.cargo==='basket'){
+   if(q.gate){window.AquaSound?.('metal');say('軽いかごは上に届いた！ 次は荷台で石箱に戻して運ぼう。');}
+   else say(q.out>0?'軽いかごも、今の押し方では上まで届かない。':'かごが動かない。');
+  }else if(q.gate&&M.paired(s.readings)){add('relay');s.won=true;window.AquaSound?.('win');say('かごが上の階に届いた！');}
   else if(q.gate)say('上まで動いた！ 止め金をもう一度かけ、同じ力で空気と水をくらべよう。');
   else say(q.out>0?'かごは動いたけれど、上の階には届かない。':'かごが動かない。押し棒の中をよく見てみよう。');
  }
  save();
 }
 function act(v,ended){cancelRebound();input=ended&&s.locked&&s.linked?M.detent(v):M.clamp(v,0,1);if(ended)sample();render();}
+function swapCargo(){
+ if(s.won||drag)return;
+ cancelRebound();input=0;s.cargo=s.cargo==='stone'?'basket':'stone';
+ window.AquaSound?.('contact');say(s.cargo==='basket'?'軽いかごに入れ替えた。石箱のときと同じだけ、押し棒を動かすとどうなる？':'石箱に戻した。上の階まで届けよう。');
+ save();render();
+}
+$('cargoSwap3').onclick=$('cargoDock3').onclick=swapCargo;
+$('cargoDock3').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();swapCargo();}};
 function medium(key){if(s.won)return;cancelRebound();s.material=key;input=0;say((key==='air'?'空気':'水')+'を入れた。');save();render();}
 for(const k of ['air','water'])$(k).onclick=()=>medium(k);
 function latch(){if(s.won)return;cancelRebound();s.locked=!s.locked;input=0;say(s.locked?'止め金でかごを固定した。':'止め金がはずれた。');save();render();}
