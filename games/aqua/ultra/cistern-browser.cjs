@@ -177,21 +177,29 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  const lose=p.locator('#bellTapLeft2'),win=p.locator('#bellTapRight2');
  const source=p.locator('#bellSource2');
  async function rim(target,{reverse=false,cancel=false,holdShot=false}={}){
+  await target.locator('rect').scrollIntoViewIfNeeded();
   const rect=await target.locator('rect').boundingBox(),x=rect.x+rect.width/2,y=rect.y+rect.height/2;
+  const hits=await p.evaluate(([x,y])=>{
+   const t=document.elementFromPoint(x,y),inside=t?.closest('.bellTap2');
+   window.bellPointerWitness=[];
+   for(const type of ['pointerdown','pointermove','pointercancel','pointerup'])document.getElementById('bellTank2').addEventListener(type,e=>window.bellPointerWitness.push([type,e.pointerType,e.isPrimary,e.target.closest('.bellTap2')?.id]),{once:true});
+   return inside?.id;
+  },[x,y]);
+  A.equal(hits,await target.getAttribute('id'),JSON.stringify({engine,width,x,y,hits}));
   const amount=(await p.locator('#bellTank2').boundingBox()).width/420*48*(reverse?1:-1);
   if(engine==='chromium'){
    const c=await p.context().newCDPSession(p);
    await c.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
    for(let i=1;i<=6;i++)await c.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y+amount*i/6}]});
    if(holdShot&&process.env.ULTRA_SHOTS)await alcove.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-air-bell-hold-'+width+'.png'),animations:'disabled'});
-   A.equal(await source.getAttribute('data-preview'),'true');
+   A.equal(await source.getAttribute('data-preview'),'true',JSON.stringify({engine,width,reverse,cancel,events:await p.evaluate(()=>window.bellPointerWitness)}));
    if(!reverse)A.notEqual(await source.getAttribute('transform'),'rotate(0 170 219)');
    await c.send('Input.dispatchTouchEvent',{type:cancel?'touchCancel':'touchEnd',touchPoints:[]});
    await c.detach();
   }else{
    await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x,y+amount,{steps:6});
    if(holdShot&&process.env.ULTRA_SHOTS)await alcove.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-air-bell-hold-'+width+'.png'),animations:'disabled'});
-   A.equal(await source.getAttribute('data-preview'),'true');
+   A.equal(await source.getAttribute('data-preview'),'true',JSON.stringify({engine,width,reverse,cancel,events:await p.evaluate(()=>window.bellPointerWitness)}));
    await p.mouse.up();
   }
   A.equal(await source.getAttribute('data-preview'),null);

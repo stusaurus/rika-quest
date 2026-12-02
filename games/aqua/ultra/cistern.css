@@ -109,7 +109,7 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 .bellAlcove2 summary small{font-size:.67rem;letter-spacing:.10em;color:#d7ddbd;border:1px solid #8eac91;padding:3px 9px;border-radius:20px;white-space:nowrap}
 .bellAlcove2 summary:focus-visible{outline:3px solid #ffdf94;outline-offset:-4px}
 .bellScene2{max-width:640px;margin:auto;padding:12px 12px 14px;}
-#bellTank2{display:block;width:100%;max-height:390px;background:radial-gradient(ellipse at 50% 15%,#294a44,#10242a 71%);border-radius:8px}
+#bellTank2{display:block;width:100%;max-height:390px;touch-action:none;background:radial-gradient(ellipse at 50% 15%,#294a44,#10242a 71%);border-radius:8px}
 .bellControls2{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:10px auto 0}
 .bellControls2 button{font-size:.85rem;padding-inline:10px}
 .bellControls2 button:disabled{cursor:default;opacity:.5}
@@ -122,7 +122,7 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 .bellTap2{cursor:grab;outline:none;touch-action:none}
 .bellTap2:active{cursor:grabbing}
 #bellSource2[data-preview=true]{transition:none}
-.bellTap2 rect{fill:transparent;stroke:transparent;stroke-width:2.5}
+.bellTap2 rect{touch-action:none;fill:transparent;stroke:transparent;stroke-width:2.5}
 .bellTap2 path{stroke:#f3dc9c;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .bellTap2:hover rect,.bellTap2:focus-visible rect{stroke:#ffdf94;stroke-dasharray:4 4}
 .bellTap2[aria-hidden=true]{display:none}
