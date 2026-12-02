@@ -114,15 +114,29 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   if(process.env.ULTRA_SHOTS&&width!==1280)await e('cityScene').screenshot({path:join(process.env.ULTRA_SHOTS,'city-manuscript-unfurled-'+width+'.png'),animations:'disabled'});
   const viewButton=e('cityView7'),machine=e('cityMachine7'),viewBox=await viewButton.boundingBox();
   A.ok(viewBox.width>=44&&viewBox.height>=44);
+  const cityLook=e('cityTour7'),lookNote=e('cityTourNote7');
+  A.equal(await cityLook.isVisible(),false);
   await tap('cityView7');A.equal(await room.getAttribute('data-overlook'),'true');
   A.equal(await machine.getAttribute('aria-hidden'),'true');A.match(await viewButton.textContent(),/水車にもどる/);
+  A.equal(await cityLook.isVisible(),true);A.equal(await lookNote.isVisible(),true);A.equal(await p.locator('.cityControls').isVisible(),false);
+  A.match(await e('cityTourTitle7').textContent(),/見晴らし台/);
+  for (const [id,name,key] of [['lookBank7','川べり','bank'],['lookTerrace7','石段','terrace'],['lookCrown7','丘の塔','crown']]){
+   const h=await e(id).locator('rect').boundingBox();A.ok(h.width>=44&&h.height>=44,JSON.stringify({id,width,h}));
+   if(key==='crown'){await e(id).focus();await p.keyboard.press('Enter');}else await tap(id);
+   A.equal(await room.getAttribute('data-look-stop'),key);
+   A.equal(await e(id).getAttribute('aria-pressed'),'true');
+   A.equal(await cityLook.locator('g[aria-pressed=true]').count(),1);
+   A.equal(await e('cityTourTitle7').textContent(),name);
+   await p.waitForFunction(k=>Number(getComputedStyle(document.querySelector('#districtRoute7 path[data-stop='+k+']')).opacity)>.8,key);
+   A.equal(await e('meter7').textContent(),'5 / 5');A.equal(await clocks(),0);
+  }
   await p.waitForFunction(()=>Number(getComputedStyle(document.querySelector('#cityMachine7')).opacity)===0);
   for(const cls of ['reflectionBank7','reflectionTerrace7','reflectionCrown7'])
    A.ok(await room.locator('.'+cls).evaluate(el=>+getComputedStyle(el).opacity>.8));
   A.equal(await room.getAttribute('data-lamp-phase'),'3');A.equal(await e('meter7').textContent(),'5 / 5');A.equal(await clocks(),0);
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'city-overlook-'+width+'.png'),animations:'disabled'});
   await viewButton.focus();await p.keyboard.press('Enter');A.equal(await room.getAttribute('data-overlook'),'false');
-  A.equal(await machine.getAttribute('aria-hidden'),'false');
+  A.equal(await machine.getAttribute('aria-hidden'),'false');A.equal(await room.getAttribute('data-look-stop'),'');A.equal(await cityLook.isVisible(),false);A.equal(await lookNote.isVisible(),false);A.equal(await p.locator('.cityControls').isVisible(),true);
   await p.waitForFunction(()=>Number(getComputedStyle(document.querySelector('#cityMachine7')).opacity)===1);
   await p.reload();A.equal(await clocks(),0);A.equal(await won.isVisible(),true);A.equal(await room.getAttribute('data-overlook'),'false');A.equal(await e('witness-garden').isVisible(),true);A.equal(await room.getAttribute('data-lamp-phase'),'3');A.equal(await e('routeStream7').getAttribute('d'),'');
   A.equal(await e('openManuscript7').isVisible(),true);

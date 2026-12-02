@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const M=window.AquaRestore,$=x=>document.getElementById(x),room=$('cityRoom'),key='rika-quest.aqua.ultra7.v1';
 const evidenceKeys=['noAir','bookWet','garden','spill'];
-let s={...M.INITIAL},last='',evidence=new Set(),flowClock=0,overlook=false;
+let s={...M.INITIAL},last='',evidence=new Set(),flowClock=0,overlook=false,lookStop='';
 try{
  const q=JSON.parse(localStorage.getItem(key));
  const restored=M.restore(q);
@@ -28,18 +28,41 @@ function paintNow(v){
  if(plate.dataset.flow!==phase)plate.dataset.flow=phase;
  if(read.textContent!==line)read.textContent=line;
 }
+const districts={
+ bank:['川べり','水車が回り始めて、最初に水辺の家に灯りがともった。'],
+ terrace:['石段','水車に水を送り続けると、灯りが石段の上の家まで広がった。'],
+ crown:['丘の塔','町がよみがえり、古文書の地図に描かれていた塔まで明るくなった。']
+};
+const spots={bank:$('lookBank7'),terrace:$('lookTerrace7'),crown:$('lookCrown7')};
 function paintOverlook(){
  if(!s.city)overlook=false;
+ if(!overlook)lookStop='';
  room.dataset.overlook=String(overlook);
+ room.dataset.lookStop=lookStop;
  const panel=$('cityView7');
  panel.hidden=!s.city;
  panel.querySelector('b').textContent=overlook?'水車にもどる':'町を見渡す';
  $('cityMachine7').setAttribute('aria-hidden',String(overlook));
+ $('cityTour7').toggleAttribute('hidden',!overlook);
+ $('cityTourNote7').hidden=!overlook;
+ $('cityNow7').hidden=overlook;
+ for(const [id,spot] of Object.entries(spots)){
+  spot.setAttribute('tabindex',overlook?'0':'-1');
+  spot.setAttribute('aria-pressed',String(id===lookStop));
+ }
+ const [name,line]=districts[lookStop]??['夜の見晴らし台','光っている目印に触れて、町を見てみよう。'];
+ if($('cityTourTitle7').textContent!==name)$('cityTourTitle7').textContent=name;
+ if($('cityTourText7').textContent!==line)$('cityTourText7').textContent=line;
 }
 $('cityView7').onclick=()=>{
  if(!s.city)return;
  overlook=!overlook;paintOverlook();
 };
+for(const [id,spot] of Object.entries(spots)){
+ const visit=()=>{if(s.city&&overlook){lookStop=id;paintOverlook();}};
+ spot.onclick=visit;
+ spot.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();visit();}};
+}
 function paint(){
  paintOverlook();
  room.dataset.ready='true';room.dataset.city=String(s.city);room.dataset.water=String(s.reservoir);room.dataset.status=s.status;

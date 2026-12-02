@@ -137,3 +137,20 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 @keyframes inkReveal7{from{opacity:0;stroke-dashoffset:21}to{opacity:.95;stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){#openManuscript7:not([hidden]) #manuscriptInk7{animation:none}}
 #manuscriptFinal7{line-height:1.5;color:#fbe2aa}
+
+
+#cityTour7[hidden],#cityTourNote7[hidden],#cityNow7[hidden]{display:none!important}
+.cityLookStop7{cursor:pointer;touch-action:manipulation}
+.cityLookStop7 circle{fill:#343231ce;stroke:#ffe6a9;stroke-width:2.25;pointer-events:none}
+.cityLookStop7 .cross7{stroke:#fff0ba;stroke-width:2.2;pointer-events:none}
+.cityLookStop7[aria-pressed=true] circle,.cityLookStop7:focus-visible circle{fill:#9b6339;stroke:#fff2bb;stroke-width:4}
+#districtRoute7 path{opacity:0;stroke:#ffdb89;stroke-dasharray:3 3}
+#cityRoom[data-look-stop=bank] [data-stop=bank]:is(path),
+#cityRoom[data-look-stop=terrace] [data-stop=terrace]:is(path),
+#cityRoom[data-look-stop=crown] [data-stop=crown]:is(path){opacity:.82;animation:cityMemoryTrace7 .68s ease-out both}
+@keyframes cityMemoryTrace7{from{opacity:0;stroke-dashoffset:35}to{opacity:.82;stroke-dashoffset:0}}
+#cityTourNote7{margin:9px 0;padding:10px 13px;background:linear-gradient(120deg,#3a322c,#17383c);color:#fff1c6;border:1px solid #a98860;border-radius:8px}
+#cityTourNote7 p{margin:.15em 0 0;font-size:.88rem;color:#d9eee5}
+@media(prefers-reduced-motion:reduce){#cityRoom #districtRoute7 path{animation:none}}
+#cityRoom[data-overlook=true] ~ .cityControls,
+#cityRoom[data-overlook=true] ~ .discover{display:none}
