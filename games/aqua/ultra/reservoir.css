@@ -110,3 +110,12 @@ html[data-reservoir-linked=true] #chuteTrack5{transform:none}
 .targetLine5{stroke:#d3fff2;stroke-width:3.3;stroke-dasharray:9 6}
 .targetMarker5{fill:#d3fff2;stroke:#254649;stroke-width:1.5}
 #windowStatus5{width:100%;margin:0;font-weight:700;color:#f7ddb0;font-size:.86rem}
+
+/* Keep the countdown, the outlet and the receiving mark in one view. */
+@media (orientation:landscape) and (max-height:520px){
+ main{padding-top:8px;padding-bottom:12px}
+ header{margin-bottom:6px}
+ .mission{padding-block:6px}
+ #reservoir{max-height:clamp(184px,55vh,280px)}
+ .reservoirActor{max-width:21vh}
+}

@@ -60,6 +60,28 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await tap('high');await tap('outlet');A.equal(await e('valve5').getAttribute('aria-pressed'),'true');
   await e('reservoirWon').waitFor();
   A.ok(+await e('basin5').getAttribute('data-channel')>=20);
+  if(width===390){
+   // Check first landscape frame: clockwise cue, outlet and actual fill line together.
+   await tap('reservoirReset');await p.locator('#aquaReplayYes').click();
+   await p.setViewportSize({width:844,height:390});await p.evaluate(()=>scrollTo(0,0));
+   const oneView=await e('reservoir').evaluate(svg=>{
+    const all=['reservoir','windowDial5','valve5','ventHigh5','chute5','ventLow5'];
+    return all.map(id=>{
+     const el=document.getElementById(id),a=(el.querySelector('.largeTap')||el).getBoundingClientRect();
+     return {id,x:a.x,y:a.y,right:a.right,bottom:a.bottom,w:a.width,h:a.height};
+    }).concat([...svg.querySelectorAll('.targetLine5,.targetMarker5')].map(a=>{const b=a.getBoundingClientRect();return {id:a.getAttribute('class'),x:b.x,y:b.y,right:b.right,bottom:b.bottom};}));
+   });
+   for(const a of oneView)A.ok(a.x>=0&&a.y>=0&&a.right<=845&&a.bottom<=391,JSON.stringify(a));
+   for(const a of oneView.filter(a=>['valve5','ventHigh5','chute5','ventLow5'].includes(a.id)))A.ok(a.w>=44&&a.h>=44,JSON.stringify(a));
+   const wide=async k=>{if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'reservoir-landscape-'+k+'.png'),animations:'disabled'});};
+   await wide('first');
+   await tap('chute5');await tap('valve5');
+   await test(()=>document.querySelector('#reservoir').dataset.expired==='true');
+   A.ok(+await e('basin5').getAttribute('data-channel')<20);
+   A.equal(await e('gateExit5').isVisible(),false);await p.evaluate(()=>scrollTo(0,0));await wide('sealed');
+   await tap('refill');await tap('ventHigh5');await tap('valve5');
+   await e('reservoirWon').waitFor();A.equal(await e('gateExit5').isVisible(),true);await p.evaluate(()=>scrollTo(0,0));await wide('open');
+  }
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);A.deepEqual(errors,[]);await p.close();
   console.log(eng,width,'reservoir offline pointer valve/sockets, side leakage, intermittent alternate and steady separate air/water, win/reset');
  }}finally{await b.close();}
