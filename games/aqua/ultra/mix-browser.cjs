@@ -21,6 +21,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   }
   A.equal(await e('handle6').isVisible(),false);await shot('mix-direct-first');
   await tap('bulb6');await tap('bulb6');A.match(await e('note6').textContent(),/空気が入った/);A.equal(await e('liquid6').isVisible(),false);A.equal(await e('pipetteCompare6').isVisible(),false);
+  A.equal(await e('airWitness6').isVisible(),true);await shot('mix-air-witness');
   await tap('bulb6');A.equal(await e('bulb6').getAttribute('aria-pressed'),'true');await scene.scrollIntoViewIfNeeded();
   const [u,v]=await scene.evaluate(s=>[[310,124],[208,239]].map(([x,y])=>{const q=s.createSVGPoint();q.x=x;q.y=y;const c=q.matrixTransform(s.getScreenCTM());return [c.x,c.y]}));
   if(eng==='chromium'){
@@ -36,6 +37,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await tap('mixVessel');A.equal(await scene.getAttribute('data-tip'),'cup');await tap('bulb6');A.equal(await e('recipe6').getAttribute('data-water'),'1');
   A.equal(await e('drop6').isVisible(),true);A.equal(await e('drop6').getAttribute('fill'),'#76dce2');
   await e('drop6').waitFor({state:'hidden',timeout:2000});
+  A.equal(await e('airWitness6').isVisible(),false);
   A.equal(await scene.locator('#doseWaterOne6.filled').count(),1);A.equal(await scene.locator('#doseWaterTwo6.filled').count(),0);await shot('mix-one-dose');
   await tap('inspect6');A.equal(await e('mixWon').isVisible(),false);A.equal(await e('pipetteCompare6').isVisible(),true);
   await e('mixAssistToggle').focus();await p.keyboard.press('Enter');A.equal(await e('handle6').isVisible(),true);
@@ -51,6 +53,17 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await p.locator('a.brand').tap();await p.waitForURL(/mix\.html$/);A.equal(await e('mixWon').isVisible(),true);
   await p.reload();A.equal(await e('mixWon').isVisible(),true);A.equal(await e('pipetteCompare6').isVisible(),true);A.equal(await e('sealExit6').isVisible(),true);
   await tap('reset6');await p.locator('#aquaReplayYes').click();A.equal(await e('mixWon').isVisible(),false);A.equal(await e('pipetteCompare6').isVisible(),false);
+  if(width===390){
+   await p.emulateMedia({reducedMotion:'reduce'});
+   await tap('wellWater');await tap('bulb6');await e('bubbles6').waitFor({state:'visible'});
+   A.equal(await e('bubbles6').evaluate(o=>o.getAnimations().length),0);
+   await tap('bulb6');await e('liquid6').waitFor({state:'visible'});
+   await tap('mixVessel');await tap('bulb6');
+   A.equal(await e('drop6').evaluate(o=>o.getAnimations().length),0);
+   await e('ripple6').waitFor({state:'visible'});
+   A.equal(await e('recipe6').getAttribute('data-water'),'1');
+   await e('ripple6').waitFor({state:'hidden'});
+  }
   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);A.deepEqual(errors,[]);await p.close();
   console.log(eng,width,'mix offline actual pipette drag, immersed draw, counted dispense, check/reload/reset');
  }}finally{await b.close();}

@@ -3,7 +3,7 @@
 const M=window.AquaMix,$=id=>document.getElementById(id),K='rika-quest.aqua.ultra6.v1',scene=$('mixroom');
 const bays={air:{x:310,y:177},water:{x:208,y:292},gold:{x:438,y:292},cup:{x:670,y:201}};
 const TIP_OFFSET=5,shade=k=>k==='gold'?'#ffd887':'#76dce2';
-let s=M.fresh(),p={...bays.air},drag=null,fx=[];
+let s=M.fresh(),p={...bays.air},drag=null,fx=[],stillTimer=0;
 try{const q=JSON.parse(localStorage.getItem(K));if(M.valid(q))s=q;}catch{}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
 const msg=v=>$('note6').textContent=v;
@@ -36,8 +36,10 @@ function draw(){
 }
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 function effectsStop(){
+ if(stillTimer)clearTimeout(stillTimer);stillTimer=0;
  for(const a of fx)a.cancel();fx=[];
- for(const id of ['drop6','bubbles6','ripple6'])$(id).toggleAttribute('hidden',true);
+ $('ripple6').classList.remove('static6');
+ for(const id of ['drop6','bubbles6','ripple6','airWitness6'])$(id).toggleAttribute('hidden',true);
 }
 function play(id,k,duration,wait=0){
  const e=$(id);e.toggleAttribute('hidden',false);
@@ -45,7 +47,33 @@ function play(id,k,duration,wait=0){
  fx.push(a);a.onfinish=()=>{if(fx.includes(a)&&id!=='liquid6')e.toggleAttribute('hidden',true);};
 }
 function feedback(event,from){
- effectsStop();if(reduced.matches)return;
+ effectsStop();
+ const x=p.x,y=p.y-TIP_OFFSET;
+ // Atmosphere remains distinguishable from liquid without requiring motion or audio.
+ if(event==='air'){
+  $('airWitness6').setAttribute('transform',`translate(${x} ${y})`);
+  $('airWitness6').toggleAttribute('hidden',false);
+  stillTimer=setTimeout(effectsStop,540);
+  return;
+ }
+ if(reduced.matches){
+  if(event==='bubbles'){
+   $('bubbles6').setAttribute('transform',`translate(${x} ${y})`);
+   $('bubbles6').toggleAttribute('hidden',false);
+  }else if(event==='drop'||event==='lost'){
+   $('drop6').setAttribute('fill',shade(from));
+   $('drop6').setAttribute('transform',`translate(${x} ${event==='drop'?Math.max(y+4,surface()):Math.min(429,y+48)})`);
+   $('drop6').toggleAttribute('hidden',false);
+   if(event==='drop'){
+    $('ripple6').setAttribute('cx',x);$('ripple6').setAttribute('cy',surface());
+    $('ripple6').classList.add('static6');$('ripple6').toggleAttribute('hidden',false);
+   }
+  }
+  stillTimer=setTimeout(effectsStop,540);
+  return;
+ }
+ // Clear attributes used by a previous reduced-motion witness before re-enabling animation.
+ for(const id of ['drop6','bubbles6'])$(id).removeAttribute('transform');
  if(event==='bubbles'){
   const x=p.x,y=p.y-TIP_OFFSET;
   play('bubbles6',[{transform:`translate(${x}px,${y+2}px)`,opacity:.8},{transform:`translate(${x}px,${y-21}px)`,opacity:0}],420);
@@ -71,7 +99,7 @@ function handle(){
  if(['draw','drop'].includes(s.event))window.AquaSound?.('drop');
  if(s.event==='draw')window.AquaCompanion?.('inspect');else if(['lost','air'].includes(s.event))window.AquaCompanion?.('surprise');draw();feedback(s.event,from);save();
 }
-function choose(label){if(s.won)return;p={...bays[label]};draw()}
+function choose(label){if(s.won)return;effectsStop();p={...bays[label]};draw()}
 function button(id,fn){const e=$(id);e.onclick=fn;e.onkeydown=k=>{if(k.key===' '||k.key==='Enter'){k.preventDefault();fn();}}}
 for(const label of Object.keys(bays))$(''+label+'6').onclick=()=>choose(label);
 button('wellWater',()=>choose('water'));button('wellGold',()=>choose('gold'));button('mixVessel',()=>choose('cup'));
@@ -104,7 +132,7 @@ $('inspect6').onclick=()=>{const prior=s.won;s=M.check(s);if(s.won&&!prior)windo
 $('rinse6').onclick=()=>{if(!s.won){effectsStop();s=M.rinse(s);msg('調合びんを空けた。');draw();save();}};
 window.AquaReplay.bind($('reset6'),()=>{effectsStop();s=M.fresh();p={...bays.air};window.AquaCompanion?.('idle',true);msg('スポイトのゴムを押したり、はなしたりしてみよう。');draw();save();});
 function point(e){const a=scene.createSVGPoint();a.x=e.clientX;a.y=e.clientY;return a.matrixTransform(scene.getScreenCTM().inverse());}
-scene.addEventListener('pointerdown',e=>{if(s.won||drag||!e.target.closest('#grip6')||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();const q=point(e);drag={id:e.pointerId,dx:q.x-p.x,dy:q.y-p.y,old:p};try{scene.setPointerCapture(e.pointerId)}catch{}});
+scene.addEventListener('pointerdown',e=>{if(s.won||drag||!e.target.closest('#grip6')||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();effectsStop();const q=point(e);drag={id:e.pointerId,dx:q.x-p.x,dy:q.y-p.y,old:p};try{scene.setPointerCapture(e.pointerId)}catch{}});
 document.addEventListener('pointermove',e=>{if(e.pointerId===drag?.id){const q=point(e);p={x:Math.max(100,Math.min(800,q.x-drag.dx)),y:Math.max(155,Math.min(324,q.y-drag.dy))};draw();}});
 for(const e of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(e,k=>{if(k.pointerId===drag?.id){if(e==='pointercancel')p=drag.old;drag=null;draw();}});
 $('grip6').onkeydown=e=>{const keys=Object.keys(bays),v=keys.indexOf(site());if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();choose(keys[(v+(e.key==='ArrowLeft'?3:1))%4]);}};

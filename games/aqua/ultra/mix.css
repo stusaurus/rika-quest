@@ -75,3 +75,6 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 .mixFallback{display:flex;gap:6px;flex-wrap:wrap;padding:3px 0 4px}
 #bulb6:hover ellipse,#bulb6:focus-visible ellipse{stroke:#fff5be;stroke-width:4}
 #grip6{cursor:grab}#grip6:active{cursor:grabbing}
+
+#airWitness6[hidden]{display:none!important}
+#ripple6.static6:not([hidden]){opacity:.86}
