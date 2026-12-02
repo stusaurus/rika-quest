@@ -1,6 +1,27 @@
 (() => {
 'use strict';
 const M=window.AquaShaft,$=id=>document.getElementById(id),stage=$('shaft'),plunger=$('shaftPlunger'),pin=$('shaftPin'),K='rika-quest.aqua.ultra3.v1';
+// Keep the scrollable art and the moving HTML drag plane separate. Cache layout,
+ // then use only the input/model state to position the plane during dragging.
+const touchGrip=$('shaftTouchGrip'),frame=stage.parentElement,box=stage.viewBox?.baseVal;
+let projection=null;
+function positionGrip(moved){
+ touchGrip.hidden=!projection||s.won;
+ if(!touchGrip.hidden){
+  touchGrip.style.left=projection.x+221*projection.k+'px';
+  touchGrip.style.top=projection.y+(178+moved)*projection.k+'px';
+ }
+}
+function sizeGrip(){
+ if(!box||!frame)return;
+ const a=stage.getBoundingClientRect(),b=frame.getBoundingClientRect();
+ const k=Math.min(a.width/box.width,a.height/box.height);
+ projection=k>0?{k,x:a.left-b.left-frame.clientLeft+(a.width-box.width*k)/2,y:a.top-b.top-frame.clientTop+(a.height-box.height*k)/2}:null;
+ if(projection){
+  touchGrip.style.width=112*k+'px';touchGrip.style.height=114*k+'px';
+ }
+ positionGrip(s.locked&&s.linked?M.atForce(s.material,input).compressed:input*M.STROKE);
+}
 const clean=()=>({material:'air',locked:true,linked:true,notes:[],readings:[],won:false});
 let s=clean(),input=0,drag=null,reboundFrame=0;
 const cancelRebound=()=>{if(reboundFrame){window.cancelAnimationFrame(reboundFrame);reboundFrame=0;}};
@@ -13,6 +34,7 @@ function render(){
  const scale=s.locked||!s.linked?0:M.drive(s.material,input*M.STROKE,s).out;
  const test=s.locked&&s.linked?M.atForce(s.material,input):null;
  const moved=test?test.compressed:input*M.STROKE;
+ positionGrip(moved);
  plunger.setAttribute('transform',`translate(0 ${moved})`);plunger.setAttribute('aria-valuenow',String(Math.round(input*100)));
  const f=$('mediumFill');f.setAttribute('y',242+moved);f.setAttribute('height',Math.max(0,118-moved));f.setAttribute('fill',s.material==='water'?'url(#fluid3)':'transparent');
  const live=242+moved,space=118-moved;
@@ -111,18 +133,18 @@ function release(){
  reboundFrame=window.requestAnimationFrame(frame);
 }
 $('release').onclick=release;
-function point(e){const p=stage.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(stage.getScreenCTM().inverse());}
-stage.addEventListener('pointerdown',e=>{
- if(drag||(e.pointerType==='mouse'&&e.button!==0))return;
- const q=point(e),localY=q.y-(s.locked&&s.linked?M.atForce(s.material,input).compressed:input*M.STROKE);
- if(!e.target.closest('#shaftPlunger')&&(q.x<158||q.x>280||localY<137||localY>224))return;
- e.preventDefault();cancelRebound();drag={id:e.pointerId,y:q.y,v:input};
- try{stage.setPointerCapture(e.pointerId);}catch{}
-});
-document.addEventListener('pointermove',e=>{if(e.pointerId===drag?.id)act(drag.v+(point(e).y-drag.y)/68,false);});
+function startGrip(e){
+ if(s.won||drag||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
+ const k=projection?.k||Math.abs(stage.getScreenCTM()?.d)||1;
+ e.preventDefault();cancelRebound();drag={id:e.pointerId,y:e.clientY,v:input,k};
+ try{e.currentTarget.setPointerCapture(e.pointerId);}catch{}
+}
+plunger.addEventListener('pointerdown',startGrip);
+touchGrip.addEventListener('pointerdown',startGrip);
+document.addEventListener('pointermove',e=>{if(e.pointerId===drag?.id)act(drag.v+(e.clientY-drag.y)/(68*drag.k),false);});
 for(const name of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(name,e=>{
  if(e.pointerId!==drag?.id)return;const q=drag;drag=null;if(name==='pointerup')act(input,true);
- else if(name==='pointercancel')act(q.v,false);
+ else act(q.v,false);
 });
 plunger.onkeydown=e=>{
  if(e.key==='Home'){e.preventDefault();release();return;}
@@ -130,6 +152,8 @@ plunger.onkeydown=e=>{
  if(n!==undefined){e.preventDefault();act(n,true);}
 };
 window.AquaReplay.bind($('shaftReset'),()=>{cancelRebound();s=clean();input=0;say('中身をえらび、押し棒を下へ動かそう。');save();render();});
-render();
+render();sizeGrip();
+if(window.ResizeObserver)new ResizeObserver(sizeGrip).observe(stage);
+else window.addEventListener?.('resize',sizeGrip);
 stage.dataset.ready='true';
 })();

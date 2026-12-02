@@ -27,8 +27,8 @@ test('the shipped controller can apply pointer input through the exported model'
  A.equal(nodes.shaft.dataset.ready,'true');
  nodes.shaft.createSVGPoint=()=>({matrixTransform(){return this;}});
  nodes.shaft.getScreenCTM=()=>({inverse(){}});
- const ev=y=>({target:{closest:()=>true},button:0,pointerType:'mouse',pointerId:1,clientX:220,clientY:y,preventDefault(){}});
- events.get('shaft:pointerdown')(ev(177));events.get('doc:pointermove')(ev(260));events.get('doc:pointerup')(ev(260));
+ const ev=y=>({target:{closest:()=>true},button:0,pointerType:'mouse',isPrimary:true,pointerId:1,clientX:220,clientY:y,preventDefault(){}});
+ events.get('shaftPlunger:pointerdown')(ev(177));events.get('doc:pointermove')(ev(260));events.get('doc:pointerup')(ev(260));
  A.equal(nodes.shaftPlunger.attr['aria-valuenow'],'100');
  A.ok(+nodes.mediumFill.attr.height<90);
  nodes.release.onclick();A.equal(nodes.mediumFill.attr.height,118);

@@ -55,8 +55,9 @@ html[data-open=true] .farGlow{animation:gate-glow 1.3s ease-out both}
 @media(prefers-reduced-motion:reduce){html[data-open=true] .cisternJoy,html[data-open=true] .farGlow{animation:none}}
 body{background:radial-gradient(ellipse at 45% 0,#323047,#141d29 72%);min-height:100dvh}
 .visual{background:#30242f url("assets/shaft.webp") center center/cover}
-#shaft{display:block;width:100%;height:auto;position:relative;z-index:1;touch-action:none}
-#shaftPlunger,#shaftPin{cursor:grab;touch-action:none;outline:none}
+#shaft{display:block;width:100%;height:auto;position:relative;z-index:1;touch-action:pan-y}
+#shaftPlunger{cursor:grab;touch-action:none;outline:none}
+#shaftPin{cursor:pointer;touch-action:manipulation;outline:none}
 #shaftPlunger:focus-visible rect:last-child,#shaftPin:focus-visible circle:last-child{stroke:#fff0b5;stroke-width:3}
 #shaftGate{transition:transform .75s ease-out;transform-box:fill-box}
 html[data-shaft-open=true] #shaftGate{transform:translateY(-125px)}
@@ -108,3 +109,15 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 .shaftFallback{display:flex;gap:6px;flex-wrap:wrap}
 #shaftCoupler{cursor:pointer;touch-action:manipulation}
 #shaftCoupler[aria-pressed=false] .shaftCoupleRing{stroke-dasharray:4 3;fill:#392c2d}
+
+/* Controls stay in the first short landscape view. Empty art remains scrollable. */
+@media (orientation:landscape) and (max-height:520px){
+ main{padding-top:8px;padding-bottom:12px}
+ header{margin-bottom:6px}
+ .mission{padding-block:6px}
+ #shaft{max-height:clamp(182px,54vh,276px)}
+ .shaftActor,.shaftWinPose{max-width:21vh}
+}
+#shaftTouchGrip{position:absolute;z-index:3;min-width:44px;min-height:44px;transform:translate(-50%,-50%);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#shaftTouchGrip[hidden]{display:none}
+#shaftTouchGrip:active{cursor:grabbing}

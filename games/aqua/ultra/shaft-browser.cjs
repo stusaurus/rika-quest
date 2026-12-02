@@ -5,16 +5,18 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  try{for(const width of [834,390]){
   const p=await b.newPage({viewport:{width,height:width===834?1112:844},hasTouch:true});const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(pathToFileURL(join(__dirname,'shaft.html')).href);
+  const touch=eng==='chromium'?await p.context().newCDPSession(p):null;
+  const send=(type,touchPoints)=>touch.send('Input.dispatchTouchEvent',{type,touchPoints});
   const click=id=>p.locator('#'+id).click(),input=p.locator('#shaftPlunger'),svg=p.locator('#shaft'),won=p.locator('#shaftPassed');
   const press=async()=>{await input.focus();await p.keyboard.press('End');};
   const gel=p.locator('#mediumFill'),cage=p.locator('#shaftCage'),notes=p.locator('#readings');
-  async function drag(a,bv){
+  async function drag(a,bv,cancel=false){
    await svg.scrollIntoViewIfNeeded();
    const [u,v]=await svg.evaluate((s,ps)=>ps.map(([x,y])=>{const o=s.createSVGPoint();o.x=x;o.y=y;const w=o.matrixTransform(s.getScreenCTM());return [w.x,w.y]}),[a,bv]);
-   if(eng==='chromium'){
-    const d=await p.context().newCDPSession(p);await d.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:u[0],y:u[1]}]});
-    for(let j=1;j<=18;j++)await d.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:u[0]+(v[0]-u[0])*j/18,y:u[1]+(v[1]-u[1])*j/18}]});
-    await d.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await d.detach();
+   if(touch){
+    await send('touchStart',[{x:u[0],y:u[1]}]);
+    for(let j=1;j<=18;j++)await send('touchMove',[{x:u[0]+(v[0]-u[0])*j/18,y:u[1]+(v[1]-u[1])*j/18}]);
+    await send(cancel?'touchCancel':'touchEnd',[]);
    }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps:18});await p.mouse.up();}
   }
   const shot=async n=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'.png'),animations:'disabled'});}};
@@ -22,6 +24,13 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   for(const selector of ['.plungerHit', '.pinHit','.shaftCoupleHit']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}
   A.equal(await notes.isVisible(),false);A.equal(await p.locator('#sameForce').isVisible(),false);A.equal(await p.locator('#nextRelay').isVisible(),false);
   A.equal(await p.locator('#press').isVisible(),false);await shot('shaft-initial');
+  const hold=p.locator('#shaftTouchGrip');
+  const aligned=async()=>{
+   const actual=await hold.boundingBox(),target=await input.locator('.plungerHit').boundingBox();
+   A.ok(actual.width>=44&&actual.height>=44);
+   A.ok(Math.abs(actual.x+actual.width/2-target.x-target.width/2)<2&&Math.abs(actual.y+actual.height/2-target.y-target.height/2)<2,JSON.stringify({actual,target}));
+  };
+  await aligned();
   await drag([220,180],[220,262]);A.equal(await input.getAttribute('aria-valuenow'),'100',JSON.stringify({eng,width,errors}));A.ok(+await gel.getAttribute('height')<90);A.match(await notes.textContent(),/空気/);
   const c0=await cage.getAttribute('transform'),spacing=p.locator('#airSpacing'),span=p.locator('#strokeSpan'),trace=p.locator('#shaftForceTrace');
   A.match(await spacing.getAttribute('d'),/^M192 /);
@@ -47,6 +56,31 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await spacing.getAttribute('d'),'');
   A.equal(await span.getAttribute('d'),'','locked water does not appear to lose visible volume');
   A.match(await p.locator('#liveLevel').getAttribute('d'),/^M181 /);
+  if(width===390){
+   const saved=await notes.textContent();
+   await p.emulateMedia({reducedMotion:'reduce'});
+   for(const [w,h] of [[844,390],[1112,834]]){
+    await p.setViewportSize({width:w,height:h});await p.evaluate(()=>scrollTo(0,0));
+    await p.waitForFunction(()=>Math.abs(document.querySelector('#shaftTouchGrip').getBoundingClientRect().width-Math.max(44,112*Math.min(document.querySelector('#shaft').getBoundingClientRect().width/880,document.querySelector('#shaft').getBoundingClientRect().height/455)))<2);
+    await aligned();A.equal(await notes.textContent(),saved);
+    A.equal(await svg.evaluate(e=>getComputedStyle(e).touchAction),'pan-y');
+    A.equal(await hold.evaluate(e=>getComputedStyle(e).touchAction),'none');
+    const box=await svg.boundingBox();
+    A.ok(box.y>=0&&box.y+box.height<=h+1,JSON.stringify({w,h,box}));
+    if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'shaft-landscape-'+w+'.png'),animations:'disabled'});
+    if(touch){
+     const x=box.x+25,y=Math.min(box.y+box.height-19,h-20);
+     if(w===844){
+      await send('touchStart',[{x,y}]);for(let i=1;i<=8;i++)await send('touchMove',[{x,y:y-12*i}]);await send('touchEnd',[]);
+      await p.waitForFunction(()=>scrollY>28,null,{timeout:2000});await p.evaluate(()=>scrollTo(0,0));
+     }
+     await click('release');await drag([220,180],[220,233],true);A.equal(await input.getAttribute('aria-valuenow'),'0');
+     A.equal(await notes.textContent(),saved);
+    }else await click('release');
+    await drag([220,180],[220,262]);A.equal(await input.getAttribute('aria-valuenow'),'100');
+   }
+   await p.setViewportSize({width:390,height:844});A.equal(await notes.textContent(),saved);
+  }
   await shot('shaft-water-fixed');
   await shot('shaft-comparison');
   await p.locator('#shaftPin').tap();await input.focus();await p.keyboard.press('End');A.equal(await won.isVisible(),true);A.match(await trace.getAttribute('d'),/^M255 /);await shot('shaft-landing');
