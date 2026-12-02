@@ -23,7 +23,7 @@ function resizeTouch(){
  projection=k>0?{k,x:a.left-b.left-frame.clientLeft+(a.width-view.width*k)/2,y:a.top-b.top-frame.clientTop+(a.height-view.height*k)/2}:null;
  paintTouch();
 }
-const BELL_KEY=KEY+'.bell1',bellRoom=$('bellAlcove2');
+const BELL_KEY=KEY+'.bell1',bellRoom=$('bellAlcove2'),bellEntry=$('bellEntry2');
 let bell=M.bellInitial(),bellRAF=0,bellLast=0,sawMiss=false;
 try{
  const saved=JSON.parse(localStorage.getItem(BELL_KEY));
@@ -36,7 +36,8 @@ try{
 function bellSave(){try{localStorage.setItem(BELL_KEY,JSON.stringify({rung:bell.caught===M.BELL_AIR,miss:sawMiss}));}catch{}}
 function paintBell(){
  const rung=bell.caught===M.BELL_AIR;
- bellRoom.dataset.rung=String(rung);
+ bellRoom.dataset.rung=bellEntry.dataset.rung=String(rung);
+ bellEntry.setAttribute('aria-label',rung?'鳴らした古い鐘をもう一度見る':'水門の脇の古い鐘を調べる');
  bellRoom.dataset.caught=String(bell.caught);
  bellRoom.dataset.lost=String(bell.lost);
  $('bellLight2').toggleAttribute('hidden',!rung);
@@ -75,6 +76,22 @@ function frameBell(time){
   bellSave();
  }
 }
+function showBellRoom(){
+ if(!state.won)return;
+ bellRoom.open=true;
+ bellEntry.setAttribute('aria-expanded','true');
+ $('bellAlcoveTitle2').focus({preventScroll:true});
+ bellRoom.scrollIntoView({block:'start',behavior:'instant'});
+}
+bellRoom.addEventListener('toggle',()=>bellEntry.setAttribute('aria-expanded',String(bellRoom.open)));
+bellEntry.onclick=showBellRoom;
+bellEntry.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showBellRoom();}};
+$('bellReturn2').onclick=()=>{
+ bellRoom.open=false;
+ bellEntry.setAttribute('aria-expanded','false');
+ bellEntry.focus({preventScroll:true});
+ stage.scrollIntoView({block:'start',behavior:'instant'});
+};
 function chooseBell(direction){
  if(!state.won)return;
  const tilted=M.bellTilt(bell,direction);
@@ -204,6 +221,8 @@ function film(){
  document.documentElement.dataset.open=String(state.won);
  $('gateExit').setAttribute('tabindex',state.won?'0':'-1');
  $('gateExit').setAttribute('aria-hidden',String(!state.won));
+ bellEntry.setAttribute('tabindex',state.won?'0':'-1');
+ bellEntry.setAttribute('aria-hidden',String(!state.won));
  $('gateLeaf').style.transform=state.won?'translateY(-195px)':'';
  const lift=M.rise(state.air), tipRoof=220-lift;
  const rope=`M599 ${tipRoof} L610 187 H790 Q807 187 807 203 V${231+26*lift/M.MAX_RISE}`;

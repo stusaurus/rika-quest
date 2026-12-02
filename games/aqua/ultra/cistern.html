@@ -157,6 +157,21 @@
  </g>
  <rect class="cupVentHit2" x="575" y="148" width="125" height="116" rx="44" fill="transparent"/>
 </g>
+<g id="bellEntry2" role="button" tabindex="-1" aria-hidden="true" aria-controls="bellAlcove2" aria-expanded="false" aria-label="水門の脇の古い鐘を調べる">
+ <rect id="bellEntryHit2" x="688" y="36" width="118" height="118" rx="17" fill="transparent" pointer-events="all"/>
+ <g aria-hidden="true" pointer-events="none">
+  <path d="M701 116V71q0-27 46-39 46 12 46 39v45Z" fill="#1a2e2e" stroke="#8f8764" stroke-width="4"/>
+  <path d="M711 111V74q0-23 36-33 36 10 36 33v37Z" fill="#121d25" stroke="#3a4b43" stroke-width="2.2"/>
+  <path d="M702 116h90l-4 12h-81Z" fill="url(#stone2)" stroke="#a89a72" stroke-width="2.2"/>
+  <circle class="bellSealGlow2" cx="747" cy="80" r="49" fill="url(#beacon)"/>
+  <path d="M722 61h50m-25-3v13m0 25v9" fill="none" stroke="#c8a478" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M729 94q6-5 7-14 2-9 11-9t11 9q1 9 7 14l-3 4h-30Z" fill="url(#pbronze)" stroke="#e5c184" stroke-width="2.4"/>
+  <path d="M736 90q2-11 6-13m-9 17q14 4 28 0" fill="none" stroke="#fff1b9" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="747" cy="103" r="3.8" fill="#c89357" stroke="#e5b577" stroke-width="1.6"/>
+  <rect x="727" y="126" width="40" height="24" rx="5" fill="#372f29" stroke="#bb935e" stroke-width="1.8"/>
+  <text x="747" y="143" font-size="16" text-anchor="middle" fill="#f4d99d">鐘</text>
+ </g>
+</g>
 <a id="gateExit" href="shaft.html" tabindex="-1" aria-label="開いた水門から上の階へ" aria-hidden="true">
  <rect x="820" y="190" width="116" height="194" rx="26" fill="transparent"/>
  <path d="M868 338h22m-7-7 7 7-7 7" fill="none" stroke="#e7ffe2" stroke-width="3" stroke-linecap="round" pointer-events="none"/>
@@ -190,7 +205,7 @@
 </section>
 <section class="arrival" id="passed" hidden><h2>水門が開いた！</h2><p>空気が水を押し出し、浮き上がったコップがつないだ縄を引いた。水門の奥に明かりが見える。</p><a href="shaft.html" id="nextShaft">上の階へ →</a> <a href="index.html">第1の神殿へ戻る</a></section>
 <details id="bellAlcove2" class="bellAlcove2" hidden>
- <summary><span>水門の脇に、古い鐘の仕掛けがある</span><small>寄り道</small></summary>
+ <summary id="bellAlcoveTitle2"><span>水門の脇の古い鐘</span><small>寄り道</small></summary>
  <div class="bellScene2">
   <svg id="bellTank2" viewBox="0 0 420 322" role="group" aria-label="左のガラスに空気がとじこめられている。右の小さな浮きが鐘につながっている。">
    <defs>
@@ -232,6 +247,7 @@
    <g id="bellTapRight2" class="bellTap2" role="button" tabindex="0" aria-label="ガラスの右のふちを上げる"><rect x="219" y="211" width="82" height="73" rx="16"/><path d="M283 257v-24m-5 7 5-7 5 7" fill="none"/></g>
   </svg>
   <div class="bellControls2" aria-label="ガラスを傾ける方向"><button id="bellLeft2" type="button">左のふちを上げる</button><button id="bellRight2" type="button">右のふちを上げる</button><button id="bellRetry2" type="button" hidden>空気の入ったガラスに戻す</button></div>
+  <div class="bellReturnLine2"><button id="bellReturn2" type="button">水門にもどる ↑</button></div>
   <p id="bellMessage2" aria-live="polite">ポンプを使わずに、ガラスにたまった空気で鐘を鳴らせるかな？</p>
  </div>
 </details>
