@@ -90,3 +90,10 @@ html[data-reservoir-linked=true] #chuteTrack5{transform:none}
 #reservoirAssistToggle{width:max-content;max-width:100%;min-height:44px;cursor:pointer;padding:10px 5px 9px;font-weight:650;touch-action:manipulation}
 #reservoirAssistToggle:focus-visible{outline:3px solid #ffdf94;outline-offset:2px;border-radius:4px}
 .reservoirFallback{display:flex;gap:6px;flex-wrap:wrap}
+
+#upperIntake5[hidden],#outletIntake5[hidden]{display:none!important}
+.airLane5,.airHead5{fill:none;stroke:#fff0ac;stroke-linecap:round;stroke-linejoin:round}
+.airLane5{stroke-width:3.1;stroke-dasharray:4 5;animation:airTravel5 .7s linear infinite}
+.airHead5{stroke-width:3.5}
+@keyframes airTravel5{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.airLane5{animation:none}}

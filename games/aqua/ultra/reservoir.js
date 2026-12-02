@@ -21,6 +21,10 @@ function draw(){
  $('reservoir').dataset.water=String(s.water);
  $('reservoir').dataset.spill=String(s.spill);
  $('bubbles5').hidden=s.phase!=='bubble';$('bubbles5').toggleAttribute('hidden',s.phase!=='bubble');
+ const atOutlet=s.water>0&&open&&s.phase==='bubble',atTop=vent==='high'&&running();
+ $('outletIntake5').toggleAttribute('hidden',!atOutlet);
+ $('upperIntake5').toggleAttribute('hidden',!atTop);
+ $('reservoir').dataset.airSource=atOutlet?'outlet':atTop?'upper':vent==='low'&&running()?'lower':'none';
  $('inlet5').toggleAttribute('hidden',!s.water||!open||vent!=='high'||s.phase==='idle');
  $('lowInlet5').toggleAttribute('hidden',!s.water||!open||vent!=='low'||s.water>=M.vents.low||!['stream','spill'].includes(s.phase));
  let f='';
