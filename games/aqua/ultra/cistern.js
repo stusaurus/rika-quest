@@ -111,7 +111,7 @@ function recordTrial(){
 }
 function paintDepth(){
  const g=$('hoseDepthWitness2'),prior=observed.at(-1);
- const show=!!prior&&tip.linked&&!state.won&&$('hoseComparison').hidden;
+ const show=!!prior&&tip.linked&&!state.won&&$('hoseComparison').dataset.kind!=='matched';
  g.toggleAttribute('hidden',!show);
  if(show){
   g.setAttribute('transform',`translate(0 ${prior.y-9})`);
@@ -119,24 +119,22 @@ function paintDepth(){
  }
 }
 function showComparison(){
- const matched=(a,b)=>a.caught!==b.caught&&Math.abs(a.y-b.y)<=9;
- const found=observed.some((a,i)=>observed.slice(i+1).some(b=>matched(a,b)));
- $('hoseComparison').hidden=!found;paintDepth();
- const usable=o=>Number.isFinite(o.x)&&o.x>=349&&o.x<=808&&o.y>=160&&o.y<=374&&
-  Number.isInteger(o.before)&&o.before>=0&&o.before<=M.RISE_START&&
-  Number.isInteger(o.after)&&o.after>=o.before&&o.after<=M.CAP&&o.caught===(o.after>o.before);
- let pair=null;
- for(let i=observed.length-1;i>=0&&!pair;i--)for(let j=i-1;j>=0&&!pair;j--){
-  const a=observed[i],b=observed[j];
-  if(matched(a,b)&&usable(a)&&usable(b)&&a.before===b.before&&Math.abs(a.x-b.x)>=18)pair=a.caught?[b,a]:[a,b];
- }
- const cards=$('hoseCards2');cards.hidden=!pair;
+ const {kind,pair}=M.compareTrials(observed),summary=$('hoseComparison');
+ summary.hidden=kind==='none';summary.dataset.kind=kind;
+ summary.textContent=kind==='matched'
+  ?'同じ水面から、ほぼ同じ深さでホースの場所だけを変えた。あわが入ったときだけ、コップの中の水面が下がった。'
+  :'あわが入ったときと入らなかったときがある。同じ水面から、同じ深さで、ホースの場所だけを変えてみよう。';
+ paintDepth();
+ const cards=$('hoseCards2');cards.hidden=$('hoseLineLegend2').hidden=!pair;
  if(!pair)return;
  cards.querySelectorAll('figure').forEach((f,i)=>{
   const o=pair[i],x=o.x+13,y=o.y-9,surface=224+113*o.after/M.CAP;
   f.dataset.x=String(x);f.dataset.y=String(y);f.dataset.after=String(o.after);
   f.querySelector('.hoseSketchTip2').setAttribute('transform',`translate(${x} ${y})`);
   f.querySelector('.hoseSketchFill2').setAttribute('d',`M544 ${surface}H655V337H544Z`);
+  const start=224+113*o.before/M.CAP;
+  f.querySelector('.hoseSketchStart2').setAttribute('d',`M544 ${start}H655`);
+  f.querySelector('.hoseSketchCurrent2').setAttribute('d',`M544 ${surface}H655`);
  });
 }
 const surface=$('surfaceWake2');

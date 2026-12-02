@@ -43,6 +43,22 @@
   }
   return {...s,air,water:CAP-air,vented,bubbles,won:s.won||air>=LIFT};
  }
+ // Each record is one settled stroke. Only claim a controlled comparison for
+ // opposite outcomes from the same initial water line and almost equal depth.
+ const positioned=o=>Number.isFinite(o?.x)&&o.x>=349&&o.x<=808&&Number.isFinite(o.y)&&o.y>=160&&o.y<=374&&
+  Number.isInteger(o.before)&&o.before>=0&&o.before<=RISE_START&&
+  Number.isInteger(o.after)&&o.after>=o.before&&o.after<=CAP&&o.caught===(o.after>o.before);
+ function compareTrials(observed){
+  let unpaired=false;
+  for(let i=observed.length-1;i>=0;i--)for(let j=i-1;j>=0;j--){
+   const a=observed[i],b=observed[j];
+   if(typeof a?.caught!=='boolean'||typeof b?.caught!=='boolean'||a.caught===b.caught)continue;
+   unpaired=true;
+   if(positioned(a)&&positioned(b)&&Math.abs(a.y-b.y)<=9&&a.before===b.before&&Math.abs(a.x-b.x)>=18)
+    return {kind:'matched',pair:a.caught?[b,a]:[a,b]};
+  }
+  return {kind:unpaired?'unpaired':'none',pair:null};
+ }
  const validLedger=s=>s.air>=0&&s.water>=0&&s.air+s.water===CAP&&s.issued===s.air+s.vented+s.bubbles.reduce((a,b)=>a+b.units,0);
  // A closed side chamber with one pocket of captured air. Tilting a submerged
  // inverted glass toward either notch brings that rim to the air-water boundary.
@@ -70,5 +86,5 @@
   return {...s,caught,lost,bubbles};
  }
  const bellValid=s=>s.air+s.caught+s.lost+s.bubbles.reduce((n,b)=>n+b.units,0)===BELL_AIR;
- return {TOP,BUBBLE_SPEED,MOUTH_Y,MOUTH_LEFT,MOUTH_RIGHT,CAP,STROKE,LIFT,RISE_START,MAX_RISE,rise,initial,HANDLE,clamp,handle,pump,bleed,tick,validLedger,BELL_AIR,bellInitial,bellTilt,bellTick,bellValid};
+ return {TOP,BUBBLE_SPEED,MOUTH_Y,MOUTH_LEFT,MOUTH_RIGHT,CAP,STROKE,LIFT,RISE_START,MAX_RISE,rise,initial,compareTrials,HANDLE,clamp,handle,pump,bleed,tick,validLedger,BELL_AIR,bellInitial,bellTilt,bellTick,bellValid};
 });

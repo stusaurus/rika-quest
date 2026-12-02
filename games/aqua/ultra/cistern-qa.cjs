@@ -81,3 +81,12 @@ test('a partial catch, release, and matched missed stroke start from the same wa
   A.equal(miss.water,M.CAP);A.equal(miss.vented,16);A.equal(miss.won,false);
  }
 });
+
+test('only one settled stroke at a comparable depth and same starting water line supports a matched conclusion',()=>{
+ const miss={x:706,y:365,before:0,after:0,caught:false},catch0={x:597,y:363,before:0,after:8,caught:true};
+ const ok=M.compareTrials([catch0,miss]);A.equal(ok.kind,'matched');A.deepEqual(ok.pair,[miss,catch0]);
+ for(const changed of [{...catch0,before:2},{...catch0,y:344},{...catch0,x:705},{y:363,caught:true},{...catch0,after:0}]){
+  const bad=M.compareTrials([miss,changed]);A.deepEqual(bad,{kind:'unpaired',pair:null});
+ }
+ A.deepEqual(M.compareTrials([undefined,null,catch0]),{kind:'none',pair:null});
+});
