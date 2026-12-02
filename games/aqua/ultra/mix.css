@@ -164,3 +164,7 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 #assayGlassMemory6[hidden],#memoryBridge6[hidden]{display:none!important}
 .memoryCaption6{fill:#fff0bf;font:700 13px system-ui,sans-serif}
 #assayGlassMemory6[data-match=true] #memoryLevel6{filter:drop-shadow(0 0 3px #ffe0a0)}
+
+#assayDials6[hidden]{display:none!important}
+.assayDial6[data-reading=match] .assayPointer6{stroke:#b9ffdd;filter:drop-shadow(0 0 2px #a3ffe0)}
+.assayDial6[data-reading=empty] .assayPointer6{opacity:.28}

@@ -31,7 +31,11 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   }
   const assayHit=await e('assayHit6').boundingBox();
   A.ok(assayHit.width>=44&&assayHit.height>=44,JSON.stringify({width,assayHit}));
+  const dials=e('assayDials6');
+  const readings=async()=>[await e('amountDial6').getAttribute('data-reading'),await e('ratioDial6').getAttribute('data-reading')];
+  A.equal(await dials.isVisible(),false);
   await e('assay6').focus();await p.keyboard.press('Enter');
+  A.equal(await dials.isVisible(),true);A.deepEqual(await readings(),['low','empty']);
   A.equal(await e('assay6').getAttribute('data-reading'),'retry');A.equal(await e('mixWon').isVisible(),false);
   const aligned=async()=>{
    const box=await e('touchGrip6').boundingBox(),svg=await e('grip6').boundingBox();
@@ -126,7 +130,14 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await e('recipe6').getAttribute('data-water'),'2');A.equal(await e('recipe6').getAttribute('data-gold'),'1');
   await tap('gold6');await tap('handle6');await tap('cup6');await tap('handle6');A.equal(await e('doseExtra6').isVisible(),true);
   await tap('inspect6');A.equal(await e('sealExit6').isVisible(),false);await shot('mix-extra-dose');
-  await tap('rinse6');A.equal(await scene.locator('.dose6.filled').count(),0);A.equal(await e('doseExtra6').isVisible(),false);
+  for(const k of ['water6','water6']){await tap(k);await tap('handle6');await tap('cup6');await tap('handle6');}
+  A.equal(await e('recipe6').getAttribute('data-water'),'4');A.equal(await e('recipe6').getAttribute('data-gold'),'2');
+  A.equal(await dials.isVisible(),false);await tap('assayHit6');
+  A.deepEqual(await readings(),['high','match']);
+  A.match(await e('note6').textContent(),/割合.*量が多すぎ/);
+  A.equal(await e('mixWon').isVisible(),false);A.equal(await e('assayGlassMemory6').isVisible(),false);
+  await shot('mix-correct-ratio-too-much');
+  await tap('rinse6');A.equal(await dials.isVisible(),false);A.equal(await scene.locator('.dose6.filled').count(),0);A.equal(await e('doseExtra6').isVisible(),false);
   A.equal(await e('flaskLevelMark6').isVisible(),true);
   for(const k of ['water6','gold6','gold6']){await tap(k);await tap('handle6');await tap('cup6');await tap('handle6');}
   A.equal(await e('assayWitness6').isVisible(),false);A.equal(await e('assayGlassMemory6').isVisible(),false);
@@ -140,6 +151,8 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.ok(geometry.first>geometry.stem&&geometry.dial<geometry.scene,JSON.stringify(geometry));
   A.equal(await scene.locator('.dose6.filled').count(),2);A.equal(await e('doseExtra6').isVisible(),true);
   await tap('assayHit6');A.equal(await e('assay6').getAttribute('data-reading'),'retry');A.equal(await e('mixWon').isVisible(),false);A.equal(await vault.getAttribute('data-door'),'closed');A.equal(await opacity(circuit),0);A.equal(await gap(),closedGap);A.match(await e('note6').textContent(),/高さは目印と合った.*しずくの数がちがう/);
+  A.deepEqual(await readings(),['match','goldHeavy']);
+  A.match(await dials.getAttribute('aria-label'),/目印と同じ.*金色の水の割合が多い/);
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-level-matched-wrong-'+width+'.png'),animations:'disabled'});
   A.equal(await e('assayWitness6').isVisible(),true);A.equal(await e('assayAfter6').isVisible(),false);
   A.match(await e('assayPrior6').textContent(),/水 1 ／ 金色の水 2/);
@@ -167,6 +180,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-level-matched-right-'+width+'.png'),animations:'disabled'});
   await tap('assayHit6');A.equal(await e('assay6').getAttribute('data-reading'),'open');A.equal(await e('mixWon').isVisible(),true);A.equal(await vault.getAttribute('data-door'),'open');
   await p.waitForFunction(()=>getComputedStyle(document.getElementById('vaultStairs6')).opacity==='1');A.equal(await opacity(circuit),1);A.ok(await gap()>closedGap+15);A.equal(await e('pipette6').getAttribute('transform'),'translate(314 324)');A.equal(await p.locator('.companion').getAttribute('data-companion'),'delight');await shot('mix-won');
+  A.deepEqual(await readings(),['match','match']);A.equal(await dials.isVisible(),true);
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-assay-open-'+width+'.png'),animations:'disabled'});
   A.match(await e('assayAfter6').textContent(),/水 2 ／ 金色の水 1/);
   const samples=await e('assayWitness6').evaluate(n=>[...n.querySelectorAll('.sampleLiquid6')].map(el=>({h:el.offsetHeight,paint:getComputedStyle(el).backgroundImage})));

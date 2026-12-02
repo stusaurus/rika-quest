@@ -53,7 +53,14 @@
   return {...s,pressed:false,contents:liquid,carried:amount,drawn:s.drawn+amount,wrongAir:s.wrongAir||loc==='air',
    observed:s.observed||!!liquid,event:liquid?'draw':loc==='cup'?'resetAir':'air'};
  }
+ // Two independently visible measurements: height/total and the recorded
+ // proportions of the actual drops. A correct proportion can still overfill.
+ function assayReading(s){
+  const total=s.water+s.gold, relative=s.water*recipe.gold-s.gold*recipe.water;
+  return {amount:total===targetTotal?'match':total<targetTotal?'low':'high',
+   ratio:total===0?'empty':relative===0?'match':relative<0?'goldHeavy':'waterHeavy'};
+ }
  function check(s){return {...s,won:s.won||(s.observed&&s.water===recipe.water&&s.gold===recipe.gold),assaySample:s.observed?counterexample(s)??counterexample(s.assaySample):null,event:'recipe'};}
  function rinse(s){return {...s,water:0,gold:0,escaped:s.escaped+s.water+s.gold,won:false,event:'rinse'};}
- return {recipe,APERTURES,locateTip,position,savedPose,fresh,push,release,check,rinse,valid,load,doseMode,counterexample};
+ return {recipe,APERTURES,locateTip,position,savedPose,fresh,push,release,check,rinse,valid,load,doseMode,counterexample,assayReading};
 });

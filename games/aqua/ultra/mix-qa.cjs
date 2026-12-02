@@ -72,3 +72,13 @@ test('only a checked equal-height mistake leaves a sample; rinsing preserves it 
  A.equal(M.check(batch(M.fresh(),'wwgg')).assaySample,null);
  for(const sample of [null,{water:2,gold:1},{water:'1',gold:2},{water:-1,gold:4}])A.equal(M.counterexample(sample),null);
 });
+
+test('the assay separately recognizes amount and mixture without widening the success rule',()=>{
+ const read=(water,gold)=>M.assayReading({water,gold});
+ A.deepEqual(read(0,0),{amount:'low',ratio:'empty'});
+ A.deepEqual(read(1,2),{amount:'match',ratio:'goldHeavy'});
+ A.deepEqual(read(4,2),{amount:'high',ratio:'match'});
+ A.deepEqual(read(2,1),{amount:'match',ratio:'match'});
+ A.deepEqual(read(3,0),{amount:'match',ratio:'waterHeavy'});
+ A.equal(M.check({...M.fresh(),water:4,gold:2,observed:true}).won,false);
+});
