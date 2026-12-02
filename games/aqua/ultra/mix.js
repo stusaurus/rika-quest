@@ -14,16 +14,26 @@ function draw(){
  const at=s.won?bays.air:p;
  $('pipette6').setAttribute('transform',`translate(${at.x} ${at.y})`);
  $('bulb6').firstElementChild.setAttribute('ry',s.pressed?14:23);
- scene.dataset.tip=site();
- $('tipSpark6').toggleAttribute('hidden',!['water','gold'].includes(site()));
+ const where=site(),wet=!s.won&&(where==='water'||where==='gold');
+ scene.dataset.tip=where;
+ $('tipSpark6').toggleAttribute('hidden',!wet);
+ const contact=$('wellContact6');
+ contact.toggleAttribute('hidden',!wet);
+ if(wet){
+  const a=M.APERTURES[where];
+  // Fit the surface trace inside the glass even near the edge of the usable aperture.
+  const span=Math.min(1,(a.half+15-Math.abs(p.x-a.x))/18);
+  contact.setAttribute('transform',`translate(${p.x} ${a.surface}) scale(${span} 1)`);
+  contact.dataset.liquid=where;
+ }
  $('liquid6').style.display=s.contents?'inline':'none';$('liquid6').dataset.liquid=s.contents??'';$('liquid6').setAttribute('fill',shade(s.contents));
  $('handle6').setAttribute('aria-pressed',String(s.pressed));$('bulb6').setAttribute('aria-pressed',String(s.pressed));
  $('handle6').textContent=s.pressed?'ゴムをはなす':'ゴムを押す';
  $('bulb6').setAttribute('aria-label',s.pressed?'スポイトのゴムをはなす':'スポイトのゴムを押す');
  const cue=s.won?'光ったしるしから、さいごの神殿へ。':'スポイトの管をつかんで動かす。丸いゴムはタップ。';
  if($('mixTouchCue').textContent!==cue)$('mixTouchCue').textContent=cue;
- $('grip6').setAttribute('aria-valuenow',String(Object.keys(bays).indexOf(site())));
- $('grip6').setAttribute('aria-valuetext',({air:'空中',water:'水',gold:'金色の水',cup:'調合びん'})[site()]);
+ $('grip6').setAttribute('aria-valuenow',String(Object.keys(bays).indexOf(where)));
+ $('grip6').setAttribute('aria-valuetext',({air:'空中',water:'水',gold:'金色の水',cup:'調合びん'})[where]);
  $('recipe6').textContent='水 '+s.water+' ／ 金色の水 '+s.gold;$('recipe6').dataset.water=String(s.water);$('recipe6').dataset.gold=String(s.gold);
  if(s.won)window.AquaCompanion?.('delight',true);
  const y=surface();

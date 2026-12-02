@@ -22,19 +22,36 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await e('handle6').isVisible(),false);await shot('mix-direct-first');
   await tap('bulb6');await tap('bulb6');A.match(await e('note6').textContent(),/空気が入った/);A.equal(await e('liquid6').isVisible(),false);A.equal(await e('pipetteCompare6').isVisible(),false);
   A.equal(await e('airWitness6').isVisible(),true);await shot('mix-air-witness');
-  await tap('bulb6');A.equal(await e('bulb6').getAttribute('aria-pressed'),'true');await scene.scrollIntoViewIfNeeded();
-  const [u,v]=await scene.evaluate(s=>[[310,124],[208,239]].map(([x,y])=>{const q=s.createSVGPoint();q.x=x;q.y=y;const c=q.matrixTransform(s.getScreenCTM());return [c.x,c.y]}));
-  if(eng==='chromium'){
-   await send('touchStart',[{x:u[0],y:u[1]}]);
-   for(let i=1;i<=16;i++)await send('touchMove',[{x:u[0]+(v[0]-u[0])*i/16,y:u[1]+(v[1]-u[1])*i/16}]);
-   await send('touchEnd',[]);
-  }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps:16});await p.mouse.up();}
+  async function dragTip(a,b){
+   await scene.scrollIntoViewIfNeeded();
+   const [u,v]=await scene.evaluate((s,coords)=>coords.map(([x,y])=>{const q=s.createSVGPoint();q.x=x;q.y=y;const c=q.matrixTransform(s.getScreenCTM());return [c.x,c.y]}),[a,b]);
+   if(d){
+    await send('touchStart',[{x:u[0],y:u[1]}]);
+    for(let i=1;i<=16;i++)await send('touchMove',[{x:u[0]+(v[0]-u[0])*i/16,y:u[1]+(v[1]-u[1])*i/16}]);
+    await send('touchEnd',[]);
+   }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps:16});await p.mouse.up();}
+  }
+  const contact=e('wellContact6');A.equal(await contact.isVisible(),false);
+  await tap('bulb6');A.equal(await e('bulb6').getAttribute('aria-pressed'),'true');
+  // The tip is inside the same vessel's neck but stays just above the physical surface.
+  await dragTip([310,124],[208,211]);
+  A.equal(await scene.getAttribute('data-tip'),'air');A.equal(await contact.isVisible(),false);
+  A.equal(await e('bulb6').getAttribute('aria-pressed'),'true');
+  await tap('bulb6');A.match(await e('note6').textContent(),/空気が入った/);A.equal(await e('liquid6').isVisible(),false);
+  A.equal(await contact.isVisible(),false);A.equal(await e('airWitness6').isVisible(),true);
+  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-same-well-above-'+width+'.png'),animations:'disabled'});
+  await tap('bulb6');
+  // Same x, same source, same bulb release; only tip depth changes.
+  await dragTip([208,211],[208,241]);
   A.equal(await e('grip6').getAttribute('aria-valuetext'),'水');A.equal(await scene.getAttribute('data-tip'),'water');A.equal(await e('tipSpark6').isVisible(),true);
+  A.equal(await contact.isVisible(),true);A.equal(await contact.getAttribute('data-liquid'),'water');
+  const contactAt=(await contact.getAttribute('transform')).match(/^translate\(([0-9.]+) 275\)/);A.ok(contactAt&&Math.abs(Number(contactAt[1])-208)<3);
   A.equal(await e('handle6').getAttribute('aria-pressed'),'true','drag must never release the bulb');
   await tap('bulb6');
   await p.waitForFunction(()=>document.getElementById('liquid6').dataset.liquid==='water',null,{timeout:2000}).catch(async ex=>{throw Error('Release after drag: '+await e('note6').textContent()+' / '+await e('handle6').getAttribute('aria-pressed'),{cause:ex})});
   await e('liquid6').waitFor({state:'visible',timeout:2000});A.equal(await p.locator('.companion').getAttribute('data-companion'),'inspect');A.equal(await e('pipetteCompare6').isVisible(),true);await shot('mix-draw');
-  await tap('mixVessel');A.equal(await scene.getAttribute('data-tip'),'cup');await tap('bulb6');A.equal(await e('recipe6').getAttribute('data-water'),'1');
+  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-same-well-dipped-'+width+'.png'),animations:'disabled'});
+  await tap('mixVessel');A.equal(await scene.getAttribute('data-tip'),'cup');A.equal(await contact.isVisible(),false);await tap('bulb6');A.equal(await e('recipe6').getAttribute('data-water'),'1');
   A.equal(await e('drop6').isVisible(),true);A.equal(await e('drop6').getAttribute('fill'),'#76dce2');
   await e('drop6').waitFor({state:'hidden',timeout:2000});
   A.equal(await e('airWitness6').isVisible(),false);
@@ -55,7 +72,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await tap('reset6');await p.locator('#aquaReplayYes').click();A.equal(await e('mixWon').isVisible(),false);A.equal(await e('pipetteCompare6').isVisible(),false);
   if(width===390){
    await p.emulateMedia({reducedMotion:'reduce'});
-   await tap('wellWater');await tap('bulb6');await e('bubbles6').waitFor({state:'visible'});
+   await tap('wellWater');A.equal(await contact.isVisible(),true);A.equal(await contact.evaluate(o=>o.getAnimations().length),0);await tap('bulb6');await e('bubbles6').waitFor({state:'visible'});
    A.equal(await e('bubbles6').evaluate(o=>o.getAnimations().length),0);
    await tap('bulb6');await e('liquid6').waitFor({state:'visible'});
    await tap('mixVessel');await tap('bulb6');

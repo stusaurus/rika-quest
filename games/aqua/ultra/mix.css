@@ -78,3 +78,7 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 
 #airWitness6[hidden]{display:none!important}
 #ripple6.static6:not([hidden]){opacity:.86}
+
+/* Aligned to the actual source liquid surface, not to the bottle rim. */
+#wellContact6{color:#d4fcf4}
+#wellContact6[data-liquid=gold]{color:#fff0b8}
