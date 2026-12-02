@@ -143,7 +143,7 @@ function walking(t){
  if(Math.abs(dx)<=step+.03||reduced.matches){st.actor=target;frame=0;actorState('idle');const done=callback,arrival=stage.dataset.journey;callback=null;delete stage.dataset.journey;if(arrival)stage.dataset.arrival=arrival;display();save();done?.();return;}
  st.actor+=Math.sign(dx)*step;actorState('walk');$('actor').style.setProperty('--at',st.actor+'%');frame=requestAnimationFrame(walking);
 }
-function discover(at,parts){
+function discover(at,parts,after=null){
  walk(at,()=>{
   const newParts=parts.filter(p=>!st.parts.includes(p)),firstTools=!haveTools()&&newParts.some(p=>p!=='cup');
   for(const p of parts)st=M.take(st,p);
@@ -162,14 +162,53 @@ function discover(at,parts){
     {transform:'rotate(7deg)',offset:.49},{transform:'rotate(-3deg)',offset:.73},{transform:'rotate(0deg)'}
    ],{duration:720,easing:'ease-out'});
   }
-  save();
+  save();after?.();
  });
 }
 function spot(id,n){
  const world=$('world').getBoundingClientRect(),p=$(id).getBoundingClientRect();
  return world.width&&p.width?(p.left+p.width/2-world.left)/world.width*100:n;
 }
-$('findCup').onclick=()=>discover(spot('findCup',16),['cup']);$('findPlug').onclick=()=>discover(spot('findPlug',28),['plug','tape']);$('findTube').onclick=()=>discover(spot('findTube',42),['tube']);
+const shelfCup=$('findCup'),carryGhost=$('cupCarryGhost');
+let carryGesture=null,carryClickAt=-Infinity;
+function clearCarry(){
+ carryGesture=null;carryGhost.toggleAttribute('hidden',true);
+ delete $('world').dataset.carrying;
+}
+const shelfOptionsActive=()=>!st.won&&$('experiment').hidden&&$('bench').hidden&&!stage.dataset.journey;
+shelfCup.addEventListener('touchstart',e=>{if(shelfOptionsActive()&&e.touches.length===1&&e.cancelable)e.preventDefault();},{passive:false});
+shelfCup.onpointerdown=e=>{
+ if(!shelfOptionsActive()||carryGesture||!e.isPrimary||e.button!==0)return;
+ carryGesture={id:e.pointerId,x:e.clientX,y:e.clientY,moved:false,over:false};
+ shelfCup.setPointerCapture(e.pointerId);
+};
+function shelfCarryMotion(e){
+ const g=carryGesture;if(g?.id!==e.pointerId)return;
+ if(!g.moved&&Math.hypot(g.x-e.clientX,g.y-e.clientY)<14)return;
+ g.moved=true;
+ const b=$('launch').getBoundingClientRect(),a=$('world').getBoundingClientRect();
+ g.over=e.clientX>=b.left-9&&e.clientX<=b.right+9&&e.clientY>=b.top-9&&e.clientY<=b.bottom+9;
+ carryGhost.style.left=(e.clientX-a.left)+'px';carryGhost.style.top=(e.clientY-a.top)+'px';
+ carryGhost.toggleAttribute('hidden',false);$('world').dataset.carrying=g.over?'land':'cup';
+}
+shelfCup.onpointermove=shelfCarryMotion;
+shelfCup.onpointerup=e=>{
+ const g=carryGesture;if(g?.id!==e.pointerId)return;
+ shelfCarryMotion(e);clearCarry();carryClickAt=performance.now();
+ if(!shelfOptionsActive())return;
+ if(g.moved){
+  if(g.over)discover(spot('findCup',16),['cup'],()=>goWater());
+ }else{
+  const b=shelfCup.getBoundingClientRect();
+  if(e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom)discover(spot('findCup',16),['cup']);
+ }
+};
+function cancelCarry(e){if(e.pointerId===carryGesture?.id){clearCarry();carryClickAt=performance.now();}}
+shelfCup.onpointercancel=shelfCup.onlostpointercapture=cancelCarry;
+shelfCup.onclick=e=>{
+ if((e.detail||e.pointerType||e.clientX||e.clientY)&&performance.now()-carryClickAt<650)return;
+ discover(spot('findCup',16),['cup']);
+};$('findPlug').onclick=()=>discover(spot('findPlug',28),['plug','tape']);$('findTube').onclick=()=>discover(spot('findTube',42),['tube']);
 $('walkSurface').onclick=e=>{const box=$('world').getBoundingClientRect();walk((e.clientX-box.left)/box.width*100);say('')};
 $('left').onclick=()=>walk(st.actor-12);$('right').onclick=()=>walk(st.actor+12);
 document.addEventListener('keydown',e=>{
@@ -495,7 +534,7 @@ const goWorkshop=()=>{if(haveTools())travel('workshop','workshopDoor',16,openBen
 const goWater=(fromWorkshop=false)=>{if(st.parts.includes('cup'))travel('water','launch',73,()=>startTank(fromWorkshop));};
 $('workshopDoor').onclick=goWorkshop;$('workshop').onclick=goWorkshop;$('fromBench').onclick=()=>goWater(true);$('launch').onclick=()=>goWater();
 $('hint').onclick=()=>say(!st.parts.length?'台の上のコップをタップしてみよう。':!canSearch()?'そのまま水辺で試しても、神殿のものを調べてもいいよ。':!haveTools()?'神殿の台や水辺のそばを見てみよう。':$('experiment').hidden?'見つけた部品は工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
-window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;stopTide(false);clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();returningComparison=false;$('findCup').querySelector('.cupInspectRim').setAttribute('hidden','');routeChoiceSeen=false;resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);notebookMode('');display();try{localStorage.removeItem(K)}catch{}});
+window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;clearCarry();stopTide(false);clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();returningComparison=false;$('findCup').querySelector('.cupInspectRim').setAttribute('hidden','');routeChoiceSeen=false;resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);notebookMode('');display();try{localStorage.removeItem(K)}catch{}});
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
 let escapeTimer=0,lastPuff=-999,firstVent=null,paperStain=null;
 function resetEscapeClue(){

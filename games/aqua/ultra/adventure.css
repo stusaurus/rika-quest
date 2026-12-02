@@ -632,3 +632,10 @@ main:not(.closeup) .mission #task{color:#d8ebdd;line-height:1.42}
 #paperStain[hidden]{display:none!important}
 #paper[data-previous-contact=true] .paperSurface{fill:url(#scrollDry)}
 #paper[data-previous-contact=true] .paperSoak{opacity:.12}
+
+#findCup{touch-action:none;cursor:grab}
+#findCup:active{cursor:grabbing}
+#cupCarryGhost{position:absolute;width:clamp(46px,8vw,80px);height:auto;transform:translate(-50%,-66%) rotate(-6deg);z-index:24;pointer-events:none;filter:drop-shadow(0 4px 7px #123c40)}
+#world[data-carrying] #launch:disabled{opacity:.87}
+#world[data-carrying=land] #launch .landingArt{filter:drop-shadow(0 0 8px #c9fff1)}
+#world[data-carrying] #findCup .firstVessel>:not(defs):not(.cupPedestal){opacity:0}
