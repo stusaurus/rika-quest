@@ -36,8 +36,11 @@ body{background:radial-gradient(ellipse at 47% 0,#584032,#172430 75%);min-height
 #mixroom{display:block;width:100%;height:auto;touch-action:pan-y}
 /* Keep the three bottles and the whole bulb in view on short landscape screens. */
 @media (orientation:landscape) and (max-height:520px){
- #mixroom{max-height:62vh}
- .mixActor{max-width:22vh}
+ main{padding-top:8px;padding-bottom:12px}
+ header{margin-bottom:6px}
+ .mission{padding-block:6px}
+ #mixroom{max-height:clamp(182px,54vh,276px)}
+ .mixActor{max-width:21vh}
 }
 [hidden]{display:none!important}
 #grip6,#touchGrip6{cursor:grab;touch-action:none}

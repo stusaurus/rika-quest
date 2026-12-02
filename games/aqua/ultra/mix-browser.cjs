@@ -95,8 +95,9 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
     A.equal(await e('touchGrip6').evaluate(n=>getComputedStyle(n).touchAction),'none');
     if(w===844){
      await p.evaluate(()=>scrollTo(0,0));
-     const layout=await scene.evaluate(o=>({bottom:o.getBoundingClientRect().bottom,view:innerHeight}));
-     A.ok(layout.bottom<=layout.view+1,JSON.stringify(layout));
+     if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-short-before-scroll.png'),animations:'disabled'});
+     const layout=await scene.evaluate(o=>{const r=o.getBoundingClientRect();return {top:r.top,bottom:r.bottom,height:r.height,view:innerHeight};});
+     A.ok(layout.top>=0&&layout.bottom<=layout.view+1,JSON.stringify(layout));
      for(const id of ['wellWater','wellGold','mixVessel']){
       const r=await e(id).boundingBox();
       A.ok(r.y>=0&&r.y+r.height<=h+1,JSON.stringify({id,r,view:h}));
