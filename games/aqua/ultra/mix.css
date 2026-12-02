@@ -64,3 +64,6 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 #sealExit6:not([hidden]) ellipse{animation:sealLight6 .65s ease-out both}
 @keyframes sealLight6{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.dose6{transition:none}#sealExit6:not([hidden]) ellipse{animation:none}}
+
+#pipetteCompare6:not([hidden]){border-top:1px solid #8a6236;margin-top:8px;padding-top:6px;color:#422c1d;font-size:.83rem;line-height:1.5}
+#pipetteCompare6 ul{margin:3px 0 0;padding-left:1.1em}

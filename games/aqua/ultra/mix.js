@@ -10,6 +10,7 @@ const msg=v=>$('note6').textContent=v;
 const site=()=>M.locateTip(p.x,p.y-TIP_OFFSET);
 const surface=()=>333-Math.min(56,(s.water+s.gold)*10);
 function draw(){
+ $('pipetteCompare6').hidden=!(s.wrongAir&&s.observed);
  const at=s.won?bays.air:p;
  $('pipette6').setAttribute('transform',`translate(${at.x} ${at.y})`);
  $('bulb6').firstElementChild.setAttribute('ry',s.pressed?14:23);
