@@ -16,9 +16,10 @@ function samples(){
   which.querySelector('.sampleDose6').textContent='水 '+q.water+' ／ 金色の水 '+q.gold;
  }
  show(prior,sample);if(s.won)show(after,s);
- $('assayFinding6').textContent=s.won?'液の高さは同じ。しずくの内訳を変えたら、カギが光った。':'液は目印まで来た。でも、カギは光らない。';
+ $('assayFinding6').textContent=s.won?'液の高さは同じ。しずくの内訳を変えたら、石の扉が開いた。':'液は目印まで来た。でも、石の扉は開かない。';
 }
 const bays={air:{x:310,y:177},water:{x:208,y:292},gold:{x:438,y:292},cup:{x:670,y:201}};
+const rest={x:314,y:324};
 const TIP_OFFSET=5,shade=k=>k==='gold'?'#ffd887':'#76dce2';
 // Chromium may pan a transformed SVG descendant despite its touch-action.
 // An HTML hit plane tracks the accessible SVG grip without stealing focus.
@@ -40,7 +41,7 @@ function resizeGrip(){
  if(touchProjection){
   touchGrip.style.width=g.width*k+'px';touchGrip.style.height=g.height*k+'px';
  }
- placeGrip(s.won?bays.air:p);
+ placeGrip(s.won?rest:p);
 }
 let s=M.fresh(),p={...bays.air},drag=null,fx=[],stillTimer=0;
 try{
@@ -53,7 +54,7 @@ const site=()=>M.locateTip(p.x,p.y-TIP_OFFSET);
 const surface=()=>333-Math.min(56,(s.water+s.gold)*10);
 function draw(){
  $('pipetteCompare6').hidden=!(s.wrongAir&&s.observed);
- const at=s.won?bays.air:p;
+ const at=s.won?rest:p;
  $('pipette6').setAttribute('transform',`translate(${at.x} ${at.y})`);
  placeGrip(at);
  const where=site(),wet=!s.won&&(where==='water'||where==='gold');
@@ -83,7 +84,7 @@ function draw(){
  $('handle6').setAttribute('aria-pressed',String(s.pressed));$('bulb6').setAttribute('aria-pressed',String(s.pressed));
  $('handle6').textContent=s.pressed?'ゴムをはなす':'ゴムを押す';
  $('bulb6').setAttribute('aria-label',s.pressed?'スポイトのゴムをはなす':'スポイトのゴムを押す');
- const cue=s.won?'光ったしるしから、さいごの神殿へ。':s.water+s.gold?'丸いゴムはタップ。調合は、びんの横の真鍮レバーで確認。':'管をつかんで動かす。丸いゴムはタップ。壁のつまみで量を変えられる。';
+ const cue=s.won?'開いた石の扉から、さいごの神殿へ。':s.water+s.gold?'丸いゴムはタップ。調合は、びんの横の真鍮レバーで確認。':'管をつかんで動かす。丸いゴムはタップ。壁のつまみで量を変えられる。';
  if($('mixTouchCue').textContent!==cue)$('mixTouchCue').textContent=cue;
  $('grip6').setAttribute('aria-valuenow',String(Object.keys(bays).indexOf(where)));
  $('grip6').setAttribute('aria-valuetext',({air:'空中',water:'水',gold:'金色の水',cup:'調合びん'})[where]);
@@ -98,6 +99,9 @@ function draw(){
  $('doseExtra6').toggleAttribute('hidden',!(s.water>M.recipe.water||s.gold>M.recipe.gold));
  if(s.event!=='recipe'||s.won)$('assay6').dataset.reading=s.won?'open':'idle';
  $('mixWon').hidden=!s.won;document.documentElement.dataset.mixWon=String(s.won);
+ const vault=$('vaultMechanism6');
+ vault.dataset.door=s.won?'open':'closed';
+ if(!s.won)vault.classList.remove('unlock6');
  $('sealExit6').toggleAttribute('hidden',!s.won);$('sealExit6').setAttribute('tabindex',s.won?'0':'-1');
 }
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
@@ -212,10 +216,13 @@ function assay(){
   arm.animate([{transform:'translateY(0)'},{transform:'translateY(8px)',offset:.32},{transform:'translateY(0)'}],{duration:270});}
 
  const prior=s.won;s=M.check(s);
- if(s.won&&!prior)window.AquaSound?.('win');
+ if(s.won&&!prior){
+  $('vaultMechanism6').classList.toggle('unlock6',!reduced.matches);
+  window.AquaSound?.('win');
+ }
  lever.dataset.reading=s.won?'open':'retry';
  const total=s.water+s.gold;
- msg(s.won?'しるしが光った。ちょうどの量だ！':
+ msg(s.won?'調合台から光が走り、石の扉が開いた！':
   total===M.recipe.water+M.recipe.gold?'液の高さは目印と合った。でも、２種類のしずくの数がちがう。':
   s.water>M.recipe.water||s.gold>M.recipe.gold?'多く入れすぎた。びんを空けて試そう。':'まだ必要なしずくがそろっていない。');
  draw();save();
