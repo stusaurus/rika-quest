@@ -627,3 +627,8 @@ main:not(.closeup) .mission #task{color:#d8ebdd;line-height:1.42}
  #experiment #retry{padding-inline:4px;font-size:.88rem}
  #experiment #failureChoiceTitle{font-size:.9rem}
 }
+
+/* After the water leaves, keep its strongest actual mark on the parchment. */
+#paperStain[hidden]{display:none!important}
+#paper[data-previous-contact=true] .paperSurface{fill:url(#scrollDry)}
+#paper[data-previous-contact=true] .paperSoak{opacity:.12}

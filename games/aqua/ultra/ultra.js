@@ -497,7 +497,7 @@ $('workshopDoor').onclick=goWorkshop;$('workshop').onclick=goWorkshop;$('fromBen
 $('hint').onclick=()=>say(!st.parts.length?'台の上のコップをタップしてみよう。':!canSearch()?'そのまま水辺で試しても、神殿のものを調べてもいいよ。':!haveTools()?'神殿の台や水辺のそばを見てみよう。':$('experiment').hidden?'見つけた部品は工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
 window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;stopTide(false);clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();returningComparison=false;$('findCup').querySelector('.cupInspectRim').setAttribute('hidden','');routeChoiceSeen=false;resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);notebookMode('');display();try{localStorage.removeItem(K)}catch{}});
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
-let escapeTimer=0,lastPuff=-999,firstVent=null;
+let escapeTimer=0,lastPuff=-999,firstVent=null,paperStain=null;
 function resetEscapeClue(){
  turnBaseline=null;turnJustObserved=false;pairJustObserved=false;
  firstVent=null;clearTimeout(escapeTimer);$('escapeFocus').setAttribute('hidden','');
@@ -608,6 +608,19 @@ function lab(record=true,settle=false,observed=undefined){
  else ln.setAttribute('hidden','');
  $('paper').dataset.wet=String(r.wet);$('paper').firstElementChild.setAttribute('fill',r.wet?'url(#scrollWet)':'url(#scrollDry)');
  const touch=M.paperContact(r);
+ if(!r.wet)paperStain=null;
+ else if(touch){
+  const area=M.area(touch.wet);
+  if(!paperStain||area>paperStain.area+.01)paperStain={...touch,area};
+ }
+ const stain=$('paperStain'),showStain=r.wet&&!touch&&!!paperStain;
+ stain.toggleAttribute('hidden',!showStain);
+ $('paper').dataset.previousContact=String(showStain);
+ if(showStain){
+  const toPoints=p=>p.map(x=>x.map(n=>n.toFixed(2)).join(',')).join(' ');
+  $('paperStainFill').setAttribute('points',toPoints(paperStain.wet));
+  $('paperStainEdge').setAttribute('points',toPoints(paperStain.edge));
+ }
  $('paperContact').toggleAttribute('hidden',!touch);
  if(touch){
   $('paperWaterTint').setAttribute('points',touch.wet.map(p=>p.map(x=>x.toFixed(2)).join(',')).join(' '));
@@ -745,7 +758,7 @@ function lab(record=true,settle=false,observed=undefined){
  svg.dataset.dockReady=String(!!drag&&!st.won&&M.canDeliver(r));
  svg.dataset.dockSeat=String(st.won&&M.canDeliver(r));
  $('dockLight').setAttribute('fill',st.won?'#e8f7b2':'#cfa95b');
- $('observation').textContent=st.won?'古文書が台に届いた。水門が開いた！':r.wet?(turnJustObserved?'同じコップなのに、向きだけで結果が変わった。気づいたことをノートに記録したよ。':ventAround?'古文書がぬれた。空気が出た場所はどこだった？':'古文書がぬれた。何がコップの中に入った？'):oldWater!==null?'前は金色の線の高さまで水が入っていた。今はどうかな？':shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':recheck?'前のしるしまで、もう一度。結果は変わるかな？':'コップをつかんで水へ。';
+ $('observation').textContent=st.won?'古文書が台に届いた。水門が開いた！':r.wet?(turnJustObserved?'同じコップなのに、向きだけで結果が変わった。気づいたことをノートに記録したよ。':showStain?'水から上げても、古文書にぬれたしみが残った。':ventAround?'古文書がぬれた。空気が出た場所はどこだった？':'古文書がぬれた。何がコップの中に入った？'):oldWater!==null?'前は金色の線の高さまで水が入っていた。今はどうかな？':shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':recheck?'前のしるしまで、もう一度。結果は変わるかな？':'コップをつかんで水へ。';
 }
 function move(x,y,a=r.a,preview=false){
  if(tide&&!preview)return;
@@ -773,7 +786,7 @@ function stopTide(restore){
  if(!tide)return;
  const old=tide;tide=null;cancelAnimationFrame(tideFrame);tideFrame=0;
  delete svg.dataset.trialMotion;svg.removeAttribute('aria-busy');
- if(restore){r=old.initial;turnBaseline=old.baseline;movedCup=old.moved;}
+ if(restore){r=old.initial;turnBaseline=old.baseline;movedCup=old.moved;paperStain=old.paperStain;}
 }
 function tryTide(kind,focusAfter=true){
  if(!routeChoiceSeen||!canTryTide()||drag||hoseDrag)return;
@@ -783,7 +796,7 @@ function tryTide(kind,focusAfter=true){
   if(focusAfter)cup.focus({preventScroll:true});
   return;
  }
- const initial=r,active={initial,baseline:turnBaseline,moved:movedCup};tide=active;
+ const initial=r,active={initial,baseline:turnBaseline,moved:movedCup,paperStain};tide=active;
  svg.dataset.trialMotion=kind;svg.setAttribute('aria-busy','true');
  if(focusAfter)cup.focus({preventScroll:true});
  const start=performance.now(),slope=t=>t*t*(3-2*t);
@@ -848,7 +861,7 @@ for(const [id,kind] of [['trialTurn','turn'],['trialDepth','depth']]){
   tryTide(kind); // preserve keyboard, screen reader, click and mouse.
  });
 }
-const currentGesture=()=>({start:r,priorMove:movedCup,seen:new Set(),wet:false,clue:svg.dataset.escapeMedium,turnBaseline,turnJustObserved,pairJustObserved,previousVent:firstVent,firstVent:null});
+const currentGesture=()=>({start:r,priorMove:movedCup,seen:new Set(),wet:false,clue:svg.dataset.escapeMedium,turnBaseline,turnJustObserved,pairJustObserved,previousVent:firstVent,priorStain:paperStain,firstVent:null});
 cup.onpointerdown=e=>{if(e.button!==0||drag||hoseDrag||tide)return;e.preventDefault();const p=px(e);drag={id:e.pointerId,dx:p.x-r.x,dy:p.y-r.y,last:p,sampleTime:e.timeStamp,lean:0,...currentGesture()};cup.setPointerCapture(e.pointerId);lab(false)};
 function sampleCup(e,release=false){
  const p=px(e);
@@ -887,7 +900,7 @@ for(const control of [cup,tilt])for(const name of ['pointerup','pointercancel','
   r=a.start;movedCup=a.priorMove;resetEscapeClue();
   turnBaseline=a.turnBaseline;turnJustObserved=a.turnJustObserved;pairJustObserved=a.pairJustObserved;firstVent=a.previousVent;
   if(a.clue)svg.dataset.escapeMedium=a.clue;
-  lastLabWet=r.wet;labPose('idle');lab(false);return;
+  paperStain=a.priorStain;lastLabWet=r.wet;labPose('idle');lab(false);return;
  }
  // Only a completed drag can add experiments to a student's notebook.
  for(const k of a.seen)st=M.add(st,k);
