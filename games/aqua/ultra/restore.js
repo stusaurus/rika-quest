@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const M=window.AquaRestore,$=x=>document.getElementById(x),room=$('cityRoom'),key='rika-quest.aqua.ultra7.v1';
 const evidenceKeys=['noAir','bookWet','garden','spill'];
-let s={...M.INITIAL},last='',evidence=new Set(),flowClock=0;
+let s={...M.INITIAL},last='',evidence=new Set(),flowClock=0,overlook=false;
 try{
  const q=JSON.parse(localStorage.getItem(key));
  if(M.valid(q)){
@@ -26,7 +26,20 @@ function paintNow(v){
  if(plate.dataset.flow!==phase)plate.dataset.flow=phase;
  if(read.textContent!==line)read.textContent=line;
 }
+function paintOverlook(){
+ if(!s.city)overlook=false;
+ room.dataset.overlook=String(overlook);
+ const panel=$('cityView7');
+ panel.hidden=!s.city;
+ panel.querySelector('b').textContent=overlook?'水車にもどる':'町を見渡す';
+ $('cityMachine7').setAttribute('aria-hidden',String(overlook));
+}
+$('cityView7').onclick=()=>{
+ if(!s.city)return;
+ overlook=!overlook;paintOverlook();
+};
 function paint(){
+ paintOverlook();
  room.dataset.ready='true';room.dataset.city=String(s.city);room.dataset.water=String(s.reservoir);room.dataset.status=s.status;
  const v=M.visual(s);
  paintNow(v);
@@ -54,7 +67,7 @@ function paint(){
   $(group).setAttribute('aria-pressed',String(state));$(button).setAttribute('aria-pressed',String(state));}
  const mustReset=!s.city&&(!s.libraryDry||!s.reservoir);
  $('resetWater7').classList.toggle('primary',mustReset);
- const cue=s.city?'町にあかりがともった。水車と古文書を見てみよう。':mustReset?'「水を入れ直す」で、つぎ手やふたの設定を残して再挑戦。':'画面のふた・空気口・つぎ手・レバーに触れて動かす。';
+ const cue=s.city?'町にあかりがともった。町を見渡してみよう。':mustReset?'「水を入れ直す」で、つぎ手やふたの設定を残して再挑戦。':'画面のふた・空気口・つぎ手・レバーに触れて動かす。';
  if($('cityTapCue').textContent!==cue)$('cityTapCue').textContent=cue;
  $('gate7').textContent=s.city?'水車が回った':s.flow?'水の出口を閉じる':'水の出口を開ける';
  $('hose7').textContent='つぎ手：'+names[s.hose];

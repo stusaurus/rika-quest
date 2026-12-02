@@ -106,3 +106,21 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 @media(prefers-reduced-motion:no-preference){
  #selector7,#lever7{transition:transform .17s cubic-bezier(.24,.75,.37,1)}
 }
+
+/* The reflections use exactly the same district phases as the windows above. */
+.districtReflection7{opacity:0;transition:opacity .7s ease}
+#cityRoom:is([data-lamp-phase="1"],[data-lamp-phase="2"],[data-lamp-phase="3"]) .reflectionBank7,
+#cityRoom:is([data-lamp-phase="2"],[data-lamp-phase="3"]) .reflectionTerrace7,
+#cityRoom[data-lamp-phase="3"] .reflectionCrown7{opacity:.9}
+#cityMachine7{opacity:1;transition:opacity .33s ease}
+#cityRoom[data-overlook=true] #cityMachine7{opacity:0;pointer-events:none}
+#cityRoom[data-overlook=true] #cityMachine7 *{pointer-events:none!important}
+#cityView7{position:absolute;z-index:4;left:12px;top:12px;display:flex;align-items:center;gap:7px;
+  padding:5px 11px;min-height:44px;color:#fff0b6;background:linear-gradient(#594437ee,#282e31f5);border:1px solid #d7af72;
+  border-radius:7px;box-shadow:0 2px 8px #101d28a6;cursor:pointer;touch-action:manipulation;font-size:.83rem}
+#cityView7 span{display:inline-block;width:15px;height:12px;border:2px solid #e3c080;border-radius:50% 45%;position:relative}
+#cityView7 span::after{content:"";position:absolute;width:5px;height:5px;left:3px;top:1.5px;background:#f6d996;border-radius:50%}
+#cityView7[hidden]{display:none!important}
+#cityView7:focus-visible{outline:3px solid #fff1b2;outline-offset:2px}
+@media(max-width:420px){#cityView7{top:8px;left:8px;padding-inline:8px}}
+@media(prefers-reduced-motion:reduce){#cityMachine7,.districtReflection7{transition:none}}

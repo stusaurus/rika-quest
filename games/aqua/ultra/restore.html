@@ -9,6 +9,9 @@
 <linearGradient id="water7" x2=".1" y2="1"><stop stop-color="#a9e7e1" stop-opacity=".9"/><stop offset="1" stop-color="#16688e" stop-opacity=".9"/></linearGradient>
 <linearGradient id="glass7" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d3fff3" stop-opacity=".63"/><stop offset=".06" stop-color="#effff7" stop-opacity=".76"/><stop offset=".16" stop-color="#71bdce" stop-opacity=".28"/><stop offset=".35" stop-color="#e7ffff" stop-opacity=".06"/><stop offset=".72" stop-color="#e7ffff" stop-opacity=".04"/><stop offset=".88" stop-color="#79b7c8" stop-opacity=".23"/><stop offset=".96" stop-color="#e5fff7" stop-opacity=".63"/><stop offset="1" stop-color="#9dd8df" stop-opacity=".40"/></linearGradient>
 <radialGradient id="lamp7"><stop stop-color="#fff2af" stop-opacity="1"/><stop offset=".22" stop-color="#ffdb83"/><stop offset="1" stop-color="#ffba41" stop-opacity="0"/></radialGradient>
+<linearGradient id="restoredWaterGlow7" x2="0" y2="1">
+ <stop stop-color="#ffdc83" stop-opacity=".81"/><stop offset=".47" stop-color="#ffbb58" stop-opacity=".35"/><stop offset="1" stop-color="#f1ad68" stop-opacity="0"/>
+</linearGradient>
 </defs>
 <g id="cityLights7" aria-hidden="true" pointer-events="none">
  <g class="lamps7 lampNear7">
@@ -28,6 +31,18 @@
  <path d="M629 233h37m-30 4h19m34 8h20m-24-7h41m-470-9h26m-16 5h19m280 10h27m-20 5h17" opacity=".63" stroke-width="1.7"/>
  <path d="M552 223h23m-8 6h24m167-4h28m-20 6h17m-530 3h19" opacity=".38" stroke-width="1.2"/>
 </g>
+<g id="districtReflections7" fill="url(#restoredWaterGlow7)" aria-hidden="true" pointer-events="none">
+ <g class="districtReflection7 reflectionBank7">
+  <path d="M237 222h31l-7 5h11l-9 5h-33l9-3-3-4Z M633 229h47l-10 6h17l-12 5h-39l4-5-10-2Z M695 231h34l-7 4h13l-15 8h-42Z"/>
+ </g>
+ <g class="districtReflection7 reflectionTerrace7">
+  <path d="M463 213h25l-6 3h10l-6 5h-22l5-4Z M533 219h28l-5 3 12 3-13 6h-26l10-5Z M739 225h29l-5 3h14l-9 6h-29l2-4Z"/>
+ </g>
+ <g class="districtReflection7 reflectionCrown7">
+  <path d="M540 234h59l-10 4 15 2-18 7h-57l11-4-10-4Z M632 244h56l-7 3h14l-14 5h-56l10-5Z M709 236h49l-7 4h11l-16 7h-45l10-4Z"/>
+ </g>
+</g>
+<g id="cityMachine7">
 <g stroke="#49382c" stroke-width="4" fill="url(#brass7)" aria-hidden="true"><path d="M173 389h617l27 16H150Z"/><path d="M166 402h648v17H166z"/><ellipse cx="707" cy="380" rx="93" ry="12" fill="#25323a" opacity=".6"/></g>
 <g id="bookCase7" role="button" tabindex="0" aria-label="古文書のケースのふた"><rect x="183" y="302" width="116" height="83" rx="13" fill="url(#glass7)" stroke="#e5d9ae" stroke-width="4"/><path d="M209 338q15-12 32-4 23-8 34 4v28q-17-6-34 1-19-7-32-1Z" fill="#eed49c" stroke="#9e7749" stroke-width="3"/><path d="M241 337v29m-24-20 16 3m-16 6 16 3m15-9 17-3m-17 12 17-4" stroke="#a99367" fill="none"/><path id="bookWet7" d="M187 343q35-8 67 0t41 0v38H187Z" fill="url(#water7)" opacity=".54" hidden/><rect id="lid7" x="177" y="292" width="128" height="15" rx="7" fill="url(#brass7)" stroke="#eed494"/><path id="lidMark7" stroke="#fff1c5" fill="none" d="M191 297h99"/><rect class="cityTap" x="171" y="267" width="143" height="122" rx="12" fill="transparent" pointer-events="all"/></g>
 <g aria-hidden="true"><rect x="333" y="285" width="121" height="102" rx="12" fill="#233d4b" stroke="#e0bf7f" stroke-width="5"/><rect id="tank7" x="340" y="300" width="107" height="80" rx="6" fill="url(#water7)"/><path d="M343 294v75m99-52v57m-97-14h10m-10-18h10m-10-18h10m-10-18h10" fill="none" stroke="#f8e8be" stroke-opacity=".75" stroke-width="3"/></g>
@@ -113,7 +128,8 @@
  <circle cx="646" cy="402" r="2.4" fill="#d6ad67"/><circle cx="757" cy="417" r="2.4" fill="#d6ad67"/>
  <g id="chargeBars7"><rect x="654" y="403" width="14" height="12" rx="2"/><rect x="674" y="403" width="14" height="12" rx="2"/><rect x="694" y="403" width="14" height="12" rx="2"/><rect x="714" y="403" width="14" height="12" rx="2"/><rect x="734" y="403" width="14" height="12" rx="2"/></g>
 </g>
-</svg><figure class="cityActor companion" data-companion="idle"><img src="assets/tyranon-idle.webp" alt=""><span class="pose" aria-hidden="true"></span></figure></section>
+</g>
+</svg><figure class="cityActor companion" data-companion="idle"><img src="assets/tyranon-idle.webp" alt=""><span class="pose" aria-hidden="true"></span></figure><button type="button" id="cityView7" aria-controls="cityMachine7" hidden><span aria-hidden="true"></span><b>町を見渡す</b></button></section>
 <div class="cityNow7" id="cityNow7" data-flow="idle" role="status" aria-atomic="true"><span>いまの水路</span><strong id="cityNowText7">水の出口は閉じている。</strong></div>
 <section class="controls cityControls" aria-label="装置">
  <p id="cityTapCue">画面のふた・空気口・つぎ手・レバーに触れて動かす。</p>
