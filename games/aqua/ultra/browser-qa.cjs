@@ -293,8 +293,19 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
     for(const b of markers.slice(i+1))A.ok(a.r<=b.l||b.r<=a.l||a.b<=b.t||b.b<=a.t,JSON.stringify(markers));
    }
   }
+  const bag=p.locator('#actorToolSatchel');A.equal(await bag.isVisible(),false);
   const firstTool=width===1280?'findTube':'findPlug',secondTool=firstTool==='findPlug'?'findTube':'findPlug';
   await click(firstTool);await p.waitForFunction(id=>document.getElementById(id).dataset.found==='true',firstTool);
+  A.equal(await bag.isVisible(),true);
+  A.equal(await bag.getAttribute('data-kind'),firstTool==='findTube'?'tube':'repair');
+  A.equal(await p.locator('#carryToolsRepair').isVisible(),firstTool==='findPlug');
+  A.equal(await p.locator('#carryToolsTube').isVisible(),firstTool==='findTube');
+  A.equal(await bag.evaluate(el=>getComputedStyle(el).pointerEvents),'none');
+  A.ok((await bag.boundingBox()).width>=18);
+  if((width===390||width===834)&&process.env.ULTRA_SHOTS){
+   mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});
+   await p.screenshot({path:join(process.env.ULTRA_SHOTS,'tool-satchel-first-'+width+'.png'),animations:'disabled'});
+  }
   A.equal(await p.locator('#world').getAttribute('data-workshop-ready'),'true');
   A.deepEqual(await p.locator('#'+firstTool+' .salvageContents').evaluateAll(a=>a.map(e=>getComputedStyle(e).visibility)),firstTool==='findTube'?['hidden']:['hidden','hidden']);
   A.ok(await p.locator('#'+secondTool+' .salvageContents').evaluateAll(a=>a.every(e=>getComputedStyle(e).visibility==='visible')));
@@ -331,6 +342,12 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    await p.locator('#'+secondTool).waitFor();
   }
   await click(secondTool);await p.waitForFunction(id=>document.getElementById(id).dataset.found==='true',secondTool);
+  A.equal(await bag.getAttribute('data-kind'),'all');
+  A.equal(await p.locator('#carryToolsRepair').isVisible(),true);
+  A.equal(await p.locator('#carryToolsTube').isVisible(),true);
+  if((width===390||width===834)&&process.env.ULTRA_SHOTS){
+   await p.screenshot({path:join(process.env.ULTRA_SHOTS,'tool-satchel-both-'+width+'.png'),animations:'disabled'});
+  }
   for(const id of ['findCup','findPlug','findTube'])A.equal(await p.locator('#'+id+' .toolTick').isVisible(),true);
   if(width===834&&!offline&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'temple.png'),animations:'disabled'});}
   await p.waitForFunction(()=>document.querySelector('#actor').dataset.state==='delight');

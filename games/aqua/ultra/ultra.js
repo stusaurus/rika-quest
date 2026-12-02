@@ -55,6 +55,13 @@ function display(){
    $(id).classList.toggle('optionalSpot',undiscovered&&haveTools());
   }
  }
+ const carry=$('actorToolSatchel'),repair=st.parts.includes('plug')||st.parts.includes('tape'),tube=st.parts.includes('tube');
+ carry.toggleAttribute('hidden',(!repair&&!tube)||st.won);
+ $('carryToolsRepair').toggleAttribute('hidden',!repair);
+ $('carryToolsTube').toggleAttribute('hidden',!tube);
+ carry.dataset.kind=tube?'tube':repair?'repair':'empty';
+ if(repair&&tube)carry.dataset.kind='all';
+ $('actor').setAttribute('aria-label',st.won||(!repair&&!tube)?'ティラノン':repair&&tube?'修理セットとチューブを持つティラノン':tube?'チューブを持つティラノン':'修理セットを持つティラノン');
  const hasCup=st.parts.includes('cup');
  for(const id of ['findPlug','findTube'])$(id).hidden=!canSearch();
  $('scout').hidden=!hasCup||canSearch();
