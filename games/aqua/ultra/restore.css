@@ -154,3 +154,26 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 @media(prefers-reduced-motion:reduce){#cityRoom #districtRoute7 path{animation:none}}
 #cityRoom[data-overlook=true] ~ .cityControls,
 #cityRoom[data-overlook=true] ~ .discover{display:none}
+
+/* Keep the active water route, immediate feedback and refill side by side. */
+@media (orientation:landscape) and (max-height:470px) and (min-width:700px){
+ main{display:grid;grid-template-columns:clamp(169px,24vw,222px) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:5px 9px;align-items:start;padding:7px 10px 12px}
+ main>header{grid-area:1/1/2/-1;min-width:0;margin:0}
+ main>.mission{grid-area:2/1;padding:7px 8px;gap:3px;border-radius:8px;min-width:0}
+ main>.mission .seal{display:none}
+ main>.mission h1{font-size:1.01rem;line-height:1.2;text-wrap:balance}
+ main>.mission p{font-size:.75rem;line-height:1.36}
+ main>#cityRoom{grid-area:2/2/5/3;min-width:0;margin:0;border:1px solid #7d8570;border-radius:9px}
+ main>#cityRoom #cityScene{max-height:calc(100dvh - 75px)}
+ main>#cityNow7,main>#cityTourNote7{grid-area:3/1;min-width:0;margin:0;padding:6px 7px;border-radius:8px}
+ #cityNow7{display:block;font-size:.74rem;line-height:1.35}
+ #cityNow7>span,#cityNow7>strong{display:block;white-space:normal;padding:0;border:0}
+ #cityTourNote7 p{font-size:.76rem;line-height:1.4}
+ main>.cityControls{grid-area:4/1;min-width:0;margin:0;padding:6px;gap:5px;border-radius:8px}
+ .cityControls #cityTapCue{margin:0;font-size:.74rem;line-height:1.35}
+ .cityControls button{min-height:44px;padding:4px 5px;font-size:.73rem}
+ .cityControls>button{flex:1 1 auto;margin:0}
+ .cityControls #cityAssistToggle{width:100%;padding:7px 0;font-size:.73rem}
+ .cityControls #catchControls7:not([hidden]){flex-wrap:wrap;padding:4px 6px;gap:4px}
+ main>.discover,main>.arrival{grid-column:1/-1;min-width:0;margin-block:4px 0}
+}

@@ -161,3 +161,22 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
  100%{transform:translate(618px,187px)}
 }
 @media(prefers-reduced-motion:reduce){#shaftBridge3{transition:none}#shaft.shaftUnloadPlay3 #unloadedStone3:not([hidden]){animation:none}}
+
+/* The lift and its controls can be read together on a short landscape screen. */
+@media (orientation:landscape) and (max-height:470px) and (min-width:700px){
+ main{display:grid;grid-template-columns:clamp(166px,23vw,214px) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:6px 9px;align-items:start;padding:7px 10px 12px}
+ main>header{grid-area:1/1/2/-1;min-width:0;margin:0}
+ main>.mission{grid-area:2/1;min-width:0;margin:0;padding:8px 9px;gap:3px;border-radius:8px}
+ main>.mission .seal{display:none}
+ main>.mission h1{font-size:1.05rem;line-height:1.2;text-wrap:balance}
+ main>.mission p{font-size:.76rem;line-height:1.4}
+ main>.visual{grid-area:2/2/4/3;min-width:0;margin:0;border:1px solid #99795d;border-radius:9px}
+ main>.visual #shaft{max-height:calc(100dvh - 75px)}
+ main>.shaftControls{grid-area:3/1;min-width:0;margin:0;padding:7px;gap:5px;border-radius:8px}
+ .shaftControls #shaftCue{margin:0;font-size:.75rem;line-height:1.35}
+ .shaftControls>.mediumSet{flex:1 0 100%;gap:5px}
+ .shaftControls button{min-height:44px;padding:4px 6px;font-size:.75rem}
+ .shaftControls>.mediumSet button,.shaftControls>button{flex:1 1 0;min-width:0;margin:0}
+ .shaftControls #shaftAssistToggle{width:100%;padding:7px 0;font-size:.75rem}
+ main>.discover,main>.shaftCompare,main>.cargoCompare3,main>.arrival{grid-column:1/-1;min-width:0;margin-block:4px 0}
+}

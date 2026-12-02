@@ -2,7 +2,36 @@ const A=require('node:assert/strict'),{join}=require('node:path'),{pathToFileURL
 const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
 (async()=>{
  const eng=process.env.ENGINE||'chromium',b=await pw[eng].launch();
- try{for(const width of [1280,834,390]){
+ try{
+ for(const [w,h] of [[812,375],[844,390]]){
+  const p=await b.newPage({viewport:{width:w,height:h},hasTouch:true});
+  const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  await p.goto(pathToFileURL(join(__dirname,'restore.html')).href);
+  const e=id=>p.locator('#'+id);
+  for(const q of ['#cityTapCue','#cityNow7','#resetWater7','#bookCase7 .cityTap','#mouth7 .cityTap','#branch7 .cityTap','#sluice7 .cityTap']){
+   const r=await p.locator(q).boundingBox();
+   A.ok(r&&r.x>=0&&r.y>=0&&r.x+r.width<=w&&r.y+r.height<=h,JSON.stringify({eng,w,h,q,r}));
+   if(q.includes('cityTap')&&q!=='#cityTapCue')A.ok(r.width>=44&&r.height>=44,JSON.stringify({q,r}));
+  }
+  const tap=id=>e(id).tap(),state=v=>p.waitForFunction(v=>document.querySelector('#cityRoom').dataset.status===v,v);
+  await tap('branch7');await tap('sluice7');await state('noAir');
+  A.equal(await e('cityNow7').getAttribute('data-flow'),'blocked');
+  await tap('mouth7');await state('bookWet');A.equal(await e('bookWet7').isVisible(),true);
+  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'city-compact-wet-'+w+'.png'),animations:'disabled'});
+  await tap('bookCase7');await tap('resetWater7');A.equal(await e('bookWet7').isVisible(),false);
+  A.equal(await e('bookCase7').getAttribute('aria-pressed'),'true');
+  await tap('sluice7');await state('gardenReady');
+  A.equal(await e('gardenMeter7').textContent(),'2 / 2'); A.equal(await p.evaluate(()=>scrollY),0);
+  await tap('branch7');await tap('sluice7');await e('cityView7').waitFor();
+  await tap('cityView7');await tap('lookBank7');
+  A.equal(await e('cityTourTitle7').textContent(),'川べり');
+  A.equal(await p.locator('.cityControls').isVisible(),false);A.equal(await e('cityNow7').isVisible(),false);
+  const note=await e('cityTourNote7').boundingBox();A.ok(note.y>=0&&note.y+note.height<=h,JSON.stringify({eng,w,h,note}));
+  await tap('cityView7');A.equal(await e('cityTourNote7').isVisible(),false);
+  A.equal(await p.evaluate(()=>scrollY),0);A.deepEqual(errors,[]);
+  await p.close();
+ }
+ for(const width of [1280,834,390]){
   const p=await b.newPage({viewport:{width,height:width>=834?1000:844},hasTouch:width<1280,reducedMotion:width===390?'reduce':'no-preference'});const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.addInitScript(()=>{
    const start=window.setInterval.bind(window),stop=window.clearInterval.bind(window),timers=new Set();

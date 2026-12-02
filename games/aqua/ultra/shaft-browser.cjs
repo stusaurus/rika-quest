@@ -10,8 +10,8 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   const click=id=>p.locator('#'+id).click(),input=p.locator('#shaftPlunger'),svg=p.locator('#shaft'),won=p.locator('#shaftPassed');
   const press=async()=>{await input.focus();await p.keyboard.press('End');};
   const gel=p.locator('#mediumFill'),cage=p.locator('#shaftCage'),notes=p.locator('#readings');
-  async function drag(a,bv,cancel=false){
-   await svg.scrollIntoViewIfNeeded();
+  async function drag(a,bv,cancel=false,scroll=true){
+   if(scroll)await svg.scrollIntoViewIfNeeded();
    const [u,v]=await svg.evaluate((s,ps)=>ps.map(([x,y])=>{const o=s.createSVGPoint();o.x=x;o.y=y;const w=o.matrixTransform(s.getScreenCTM());return [w.x,w.y]}),[a,bv]);
    if(touch){
     await send('touchStart',[{x:u[0],y:u[1]}]);
@@ -51,6 +51,28 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await p.reload();A.equal(await waterBottle.getAttribute('aria-pressed'),'true');
   await airBottle.focus();await p.keyboard.press('Enter');A.equal(await svg.getAttribute('data-medium'),'air');A.equal(await gel.getAttribute('fill'),'transparent');
   A.equal(await notes.isVisible(),false,'selecting a source is not an observation');
+  if(width===390){
+   for(const [w,h] of [[812,375],[844,390]]){
+    await p.setViewportSize({width:w,height:h});await p.reload();await p.evaluate(()=>scrollTo(0,0));
+    for(const q of ['#shaftCue','#shaftReset','#shaftTouchGrip','#chargeWater3 .chargeHit3','#shaftPin .pinHit','#cargoDock3 .cargoHit3']){
+     const r=await p.locator(q).boundingBox();
+     A.ok(r&&r.x>=0&&r.y>=0&&r.x+r.width<=w&&r.y+r.height<=h,JSON.stringify({eng,w,h,q,r}));
+     if(q!=='#shaftCue')A.ok(r.width>=44&&r.height>=44,JSON.stringify({q,r}));
+    }
+    await waterBottle.tap();A.equal(await svg.getAttribute('data-medium'),'water');
+    await drag([220,180],[220,262],false,false);A.equal(await input.getAttribute('aria-valuenow'),'100');
+    A.ok(+await gel.getAttribute('height')>115);
+    A.ok(await p.evaluate(()=>scrollY)<=8,"all lift actions work without a scroll gesture");
+    if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'shaft-compact-'+w+'.png'),animations:'disabled'});
+    await click('shaftReset');
+    const confirm=p.locator('#aquaReplayYes');
+    await confirm.click();
+    A.equal(await input.getAttribute('aria-valuenow'),'0');
+    A.ok(await p.evaluate(()=>scrollY)<=8,"the reset stays in the first view");
+   }
+   await p.setViewportSize({width:390,height:844});await p.reload();
+   await airBottle.tap();
+  }
   const hold=p.locator('#shaftTouchGrip');
   const aligned=async()=>{
    const actual=await hold.boundingBox(),target=await input.locator('.plungerHit').boundingBox();
