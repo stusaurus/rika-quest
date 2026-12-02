@@ -3,7 +3,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
 (async()=>{
  const eng=process.env.ENGINE||'chromium',b=await pw[eng].launch();
  try{for(const width of [1280,834,390]){
-  const p=await b.newPage({viewport:{width,height:width>=834?1000:844},hasTouch:width<1280});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+  const p=await b.newPage({viewport:{width,height:width>=834?1000:844},hasTouch:width<1280,reducedMotion:width===390?'reduce':'no-preference'});const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.addInitScript(()=>{
    const start=window.setInterval.bind(window),stop=window.clearInterval.bind(window),timers=new Set();
    window.__cityClocks=()=>timers.size;
@@ -45,10 +45,16 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await e('bookWet7').isVisible(),true,'closing the lid cannot dry a previously soaked book');
   await tap('resetWater7');A.equal(await clocks(),0);A.equal(await audible(),false);A.equal(await e('lidDeflect7').isVisible(),false);
   A.equal(await e('bookCase7').getAttribute('aria-pressed'),'true');
-  if(width===390)await p.emulateMedia({reducedMotion:'reduce'});
   await tap('sluice7');await state('garden');A.equal(await e('meter7').textContent(),'0 / 5');
   A.equal(await e('caseSpray7').isVisible(),true);A.equal(await e('lidDeflect7').isVisible(),true);A.equal(await e('leak7').isVisible(),false);A.equal(await e('bookWet7').isVisible(),false);
-  if(width===390)A.equal(await e('caseSpray7').locator('.caseMotion7').evaluate(e=>e.getAnimations().length),0);
+  const flowMotion=await e('caseSpray7').locator('.caseMotion7').evaluate(path=>{
+   const name=getComputedStyle(path).animationName;
+   return {reduced:matchMedia('(prefers-reduced-motion:reduce)').matches,name,
+    running:path.getAnimations().some(a=>a.animationName==='stream7'&&a.playState==='running')};
+  });
+  A.equal(flowMotion.reduced,width===390,JSON.stringify(flowMotion));
+  A.equal(flowMotion.name,width===390?'none':'stream7',JSON.stringify(flowMotion));
+  A.equal(flowMotion.running,width!==390,JSON.stringify(flowMotion));
   await shot('city-shielded-book');
   for(const id of ['noAir','bookWet','garden'])A.equal(await e('witness-'+id).isVisible(),true);
   A.equal(await e('witness-spill').isVisible(),false);
