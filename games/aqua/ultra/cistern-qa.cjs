@@ -62,3 +62,22 @@ test('opening the glass vent releases only previously caught air, replacing it w
  const won=settle(M.pump(again,{linked:true,x:600,y:370}));A.equal(won.won,true);
  A.equal(M.bleed(won),won);
 });
+
+test('a partial catch, release, and matched missed stroke start from the same water line',()=>{
+ const tip={linked:true,x:549,y:360};
+ for(const dt of [.016,.09,.12]){
+  let a=M.pump(M.initial(),tip);
+  for(let i=0;i<180&&a.bubbles.length;i++)a=M.tick(a,dt);
+  A.ok(a.air>0&&a.air<8);const caught=a.air;
+  let released=0;
+  while(a.air){
+   const b=M.bleed(a);A.ok(M.validLedger(b));
+   released+=b.bubbles.at(-1).units;a=b;
+  }
+  A.equal(released,caught);
+  while(a.bubbles.length){a=M.tick(a,dt);A.ok(M.validLedger(a));}
+  A.equal(a.water,M.CAP);A.equal(a.vented,8);
+  const miss=settle(M.pump(a,{...tip,x:690}));
+  A.equal(miss.water,M.CAP);A.equal(miss.vented,16);A.equal(miss.won,false);
+ }
+});
