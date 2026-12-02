@@ -63,7 +63,6 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.deepEqual(await glass(),{mode:'water',steady:'false',closed:false,air:false,water:true,pointer:'none'});
   await test(()=>document.querySelector('#reservoir').dataset.phase==='bubble');
   A.deepEqual(await glass(),{mode:'air',steady:'false',closed:false,air:true,water:false,pointer:'none'});
-  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'reservoir-nozzle-air-'+width+'.png'),animations:'disabled'});
   A.equal(await e('basin5').getAttribute('data-channel'),'1');A.equal(await e('bubbles5').isVisible(),true);A.equal(await e('inlet5').isVisible(),false);A.match(await e('note5').textContent(),/とぎれた/);A.equal(await e('flowCompare5').isVisible(),false);
   A.equal(await e('outletIntake5').isVisible(),true);
   A.equal(await e('upperIntake5').isVisible(),false);
@@ -81,7 +80,6 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await e('outletIntake5').isVisible(),false);
   A.equal(await e('upperIntake5').isVisible(),true);
   A.deepEqual(await glass(),{mode:'water',steady:'true',closed:false,air:false,water:true,pointer:'none'});
-  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'reservoir-nozzle-steady-'+width+'.png'),animations:'disabled'});
   const witness=await p.evaluate(()=>({
    channel:+document.getElementById('basin5').dataset.channel,
    y:parseFloat(document.getElementById('sluiceFloat5').style.getPropertyValue('--float-5'))
