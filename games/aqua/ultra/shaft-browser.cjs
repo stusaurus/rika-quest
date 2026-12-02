@@ -23,7 +23,14 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.deepEqual(errors,[]);A.equal(await svg.getAttribute('data-ready'),'true');
   for(const selector of ['.plungerHit', '.pinHit','.shaftCoupleHit']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}
   A.equal(await notes.isVisible(),false);A.equal(await p.locator('#sameForce').isVisible(),false);A.equal(await p.locator('#nextRelay').isVisible(),false);
-  A.equal(await p.locator('#press').isVisible(),false);await shot('shaft-initial');
+  A.equal(await p.locator('#press').isVisible(),false);
+  A.equal(await p.locator('#shaftPalmGrip').isVisible(),true);
+  A.equal(await p.locator('#shaftGuideRollers circle').count(),8);
+  const rollerGeometry=()=>p.locator('#shaftGuideRollers circle').first().evaluate(n=>{
+   const svg=n.ownerSVGElement;const pt=svg.createSVGPoint();pt.x=n.cx.baseVal.value;pt.y=n.cy.baseVal.value;
+   return {local:pt.y,world:pt.matrixTransform(n.getCTM()).y};
+  });
+  const lowest=await rollerGeometry();await shot('shaft-initial');
   const hold=p.locator('#shaftTouchGrip');
   const aligned=async()=>{
    const actual=await hold.boundingBox(),target=await input.locator('.plungerHit').boundingBox();
@@ -99,7 +106,10 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await p.waitForFunction(()=>document.querySelector('#shaftPin').getAttribute('aria-pressed')==='false',null,{timeout:2400});
   await input.focus();await p.keyboard.press('End');
   A.equal(await won.isVisible(),true,JSON.stringify({eng,width,observe:await p.locator('#observe').textContent(),value:await input.getAttribute('aria-valuenow'),locked:await clampPin.getAttribute('aria-pressed'),coupled:await p.locator('#shaftCoupler').getAttribute('aria-pressed')}));
-  A.match(await trace.getAttribute('d'),/^M255 /);await shot('shaft-landing');
+  A.match(await trace.getAttribute('d'),/^M255 /);
+  const landed=await rollerGeometry();
+  A.equal(landed.local,lowest.local);A.ok(landed.world<lowest.world-40,JSON.stringify({lowest,landed}));
+  await shot('shaft-landing');
   if(width===834)await click('liftExit');else await click('nextRelay');await p.waitForFunction(()=>document.querySelector('#relay')?.dataset.ready==='true');
   A.match(p.url(),/relay[.]html$/);await p.locator('.brand').click();await won.waitFor();
   await p.reload();A.equal(await won.isVisible(),true);A.match(await notes.textContent(),/かごまで伝えた/);

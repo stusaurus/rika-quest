@@ -8,10 +8,17 @@
   <linearGradient id="glass3" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d3fff3" stop-opacity=".63"/><stop offset=".06" stop-color="#effff7" stop-opacity=".76"/><stop offset=".16" stop-color="#71bdce" stop-opacity=".28"/><stop offset=".35" stop-color="#e7ffff" stop-opacity=".06"/><stop offset=".72" stop-color="#e7ffff" stop-opacity=".04"/><stop offset=".88" stop-color="#79b7c8" stop-opacity=".23"/><stop offset=".96" stop-color="#e5fff7" stop-opacity=".63"/><stop offset="1" stop-color="#9dd8df" stop-opacity=".40"/></linearGradient>
   <linearGradient id="fluid3" x2="0" y2="1"><stop stop-color="#80e0dd" stop-opacity=".61"/><stop offset="1" stop-color="#237c97" stop-opacity=".83"/></linearGradient>
   <linearGradient id="backLight3" x2="1" y2="1"><stop stop-color="#e8bd79" stop-opacity=".82"/><stop offset="1" stop-color="#48394a" stop-opacity=".38"/></linearGradient>
+  <linearGradient id="liftOak3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a77759"/><stop offset=".45" stop-color="#7b4e39"/><stop offset="1" stop-color="#4e3031"/></linearGradient>
+  <linearGradient id="guideIron3"><stop stop-color="#3d3038"/><stop offset=".52" stop-color="#948072"/><stop offset="1" stop-color="#53474c"/></linearGradient>
   <clipPath id="liftGateClip"><path d="M672 193V86Q707 45 742 86V193Z"/></clipPath>
  </defs>
  <ellipse cx="469" cy="408" rx="120" ry="13" fill="#1c1720" opacity=".55" pointer-events="none"/>
- <g fill="none" stroke="#c29248" stroke-opacity=".7"><path d="M371 55v350M585 55v350" stroke-width="5"/><path d="M380 61v342m196-342v342" stroke-width="2"/></g>
+ <g id="shaftGuideRails" aria-hidden="true" pointer-events="none">
+  <path d="M373 60v343m208-343v343" fill="none" stroke="#2a2434" stroke-width="17"/>
+  <path d="M373 60v343m208-343v343" fill="none" stroke="url(#guideIron3)" stroke-width="11"/>
+  <path d="M375 61v342m204-342v342" fill="none" stroke="#e0b989" stroke-width="2.3" stroke-opacity=".75"/>
+  <path d="M365 103h16m192 0h16m-224 86h16m192 0h16m-224 85h16m192 0h16m-224 84h16m192 0h16" stroke="#d7ac84" stroke-width="2.2" stroke-opacity=".54"/>
+ </g>
  <path d="M379 377h193v27H379zM580 188h190v12H580z" fill="url(#metal)" stroke="#8f765d" stroke-width="2"/>
  <g pointer-events="none"><path d="M380 399h191m14-206h183m-167 8 4 13m150-13-4 13" stroke="#3a3035" stroke-width="3"/><path d="M389 385h174m34-197h155" stroke="#dfba7d" stroke-opacity=".52" stroke-width="2"/><path d="M365 60h22m-22 82h22m-22 81h22m-22 81h22m186-244h22m-22 82h22m-22 81h22m-22 81h22" stroke="#7c6348" stroke-width="4" stroke-linecap="round"/></g>
  <path d="M667 194V82Q707 38 747 82V194Z" fill="#1c3036" stroke="#a58859" stroke-width="5"/>
@@ -34,14 +41,26 @@
   <line id="shaftRamGlint" x1="467" y1="367" x2="467" y2="375" stroke="#dec48a" stroke-width="2" opacity=".77"/>
  </g>
  <g id="shaftCage">
-  <path d="M390 302H562L570 373H384Z" fill="#352a35" fill-opacity=".85" stroke="#d3a779" stroke-width="4"/>
-  <path d="M402 307v60m23-60v60m23-60v60m71-60v60m23-60v60" stroke="#86674c" stroke-width="4"/>
-  <path d="M386 369h181v11H386z" fill="url(#metal)" stroke="#dfba84" stroke-width="2"/>
-  <path d="M392 372h168m-159 2v3m18-3v3m113-3v3m18-3v3" stroke="#faf1b1" stroke-opacity=".7" stroke-width="1.3" pointer-events="none"/>
-  <path d="m475 307 12 17-12 18-12-18Z" fill="#b5925b" stroke="#332837" stroke-width="2"/>
+  <g id="shaftGuideRollers" aria-hidden="true" pointer-events="none">
+   <path d="M376 322h25v12h-25Zm0 32h25v12h-25Zm175-32h29v12h-29Zm0 32h29v12h-29Z" fill="#4a3b42" stroke="#c8ac83" stroke-width="1.7"/>
+   <g fill="url(#guideIron3)" stroke="#dac18f" stroke-width="2.5"><circle cx="375" cy="328" r="7"/><circle cx="375" cy="360" r="7"/><circle cx="578" cy="328" r="7"/><circle cx="578" cy="360" r="7"/></g>
+   <g fill="#efd49a"><circle cx="375" cy="328" r="2"/><circle cx="375" cy="360" r="2"/><circle cx="578" cy="328" r="2"/><circle cx="578" cy="360" r="2"/></g>
+  </g>
+  <path d="M390 303H562L570 372H384Z" fill="#302737" fill-opacity=".64" stroke="#b58d63" stroke-width="2.2"/>
+  <path d="M389 344H563l4 23H386Z" fill="url(#liftOak3)" stroke="#c39868" stroke-width="2"/>
+  <path d="M395 349h162m-162 8h165m-168 7h169" stroke="#c18b68" stroke-width="1.35" stroke-opacity=".52"/>
+  <path d="M402 306v59m24-59v59m24-59v59m50-59v59m24-59v59m24-59v59" stroke="url(#metal)" stroke-width="4"/>
+  <path d="M389 302h174v9H389Z" fill="url(#liftOak3)" stroke="#d4b082" stroke-width="2"/>
+  <path d="M388 366h180v14H388Z" fill="url(#liftOak3)" stroke="#d2ab7a" stroke-width="2.2"/>
+  <path d="M389 377h179m-174-8h168" stroke="#d4aa78" stroke-width="1.7" stroke-opacity=".85"/>
+  <path d="M403 368v9m20-9v9m20-9v9m18-9v9m20-9v9m20-9v9m20-9v9m20-9v9m20-9v9" stroke="#694938" stroke-width="1.35"/>
+  <path d="m476 340 13 12-13 12-13-12Z" fill="url(#metal)" stroke="#57404a" stroke-width="2"/>
  </g>
  <g id="shaftPin" role="button" tabindex="0" aria-label="かごの止め金" aria-pressed="true">
-  <path d="M566 344h45v13h-45z" fill="url(#metal)" stroke="#e8b973" stroke-width="2"/><circle cx="611" cy="350.5" r="10" stroke="#b88759" fill="#4b3240" stroke-width="3"/>
+  <path d="M563 339h15v21h-15z" fill="url(#guideIron3)" stroke="#c79f74" stroke-width="2.4"/>
+  <path d="M569 346h29q6 0 8 4-2 5-8 5h-29z" fill="url(#metal)" stroke="#e8b973" stroke-width="2"/>
+  <circle cx="610" cy="350.5" r="9" stroke="#e0bc85" fill="none" stroke-width="4"/>
+  <circle cx="610" cy="350.5" r="9.5" stroke="#966a52" fill="none" stroke-width="1.3"/>
   <circle cx="607" cy="350" r="54" class="pinHit" fill="transparent" pointer-events="all"/>
  </g>
  <g id="cylinder">
@@ -58,7 +77,12 @@
  <g id="shaftPlunger" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="押し棒にかける力">
   <path d="M221 183v51" stroke="url(#metal)" stroke-width="15"/>
   <rect x="175" y="227" width="89" height="13" rx="3" fill="url(#metal)" stroke="#ecc08f" stroke-width="2"/>
-  <rect x="177" y="171" width="85" height="19" rx="7" fill="url(#metal)" stroke="#efc48b" stroke-width="2"/>
+  <g id="shaftPalmGrip" aria-hidden="true" pointer-events="none">
+   <path d="M173 174q2-9 13-9h68q11 0 14 9l-7 14-22-2-7 7h-22l-8-7-21 2Z" fill="url(#liftOak3)" stroke="#efc48b" stroke-width="2.2" stroke-linejoin="round"/>
+   <path d="M181 173q8-4 19-3m44 1q11-2 17 4m-79 4q6-1 16-1m46 2q7-3 15 0" fill="none" stroke="#dba487" stroke-width="1.4" opacity=".8" stroke-linecap="round"/>
+   <path d="M209 170h24v15q-12 6-24 0Z" fill="url(#metal)" stroke="#63453b" stroke-width="1.4"/>
+   <circle cx="221" cy="174" r="2.7" fill="#f2cc90"/>
+  </g>
   <rect x="165" y="121" width="112" height="114" rx="11" class="plungerHit" fill="transparent" pointer-events="all"/>
  </g>
  <a id="liftExit" href="relay.html" aria-hidden="true" tabindex="-1" aria-label="エレベーターの上の扉から空の連らく橋へ">
