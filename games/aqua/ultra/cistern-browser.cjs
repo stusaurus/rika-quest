@@ -49,12 +49,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   for(const [w,h] of [[844,390],[1112,834]]){
    await p.setViewportSize({width:w,height:h});await stage.scrollIntoViewIfNeeded();await aligned();
    await airIs(0);
-   A.equal(await weight.getAttribute('transform'),'translate(0 26)');
- A.equal(await roller.getAttribute('transform'),'rotate(143.5 796 198)');
- A.match(await rope.getAttribute('d'),/Q807 187 807 203 V257$/);
- A.ok(await weightInScene()>weightAtRest+7);
- if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-weight-open-'+width+'.png'),animations:'disabled'});
- A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    A.equal(await stage.evaluate(e=>getComputedStyle(e).touchAction),'pan-y');
    if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-landscape-'+w+'.png'),animations:'disabled'});
    await drag([433,285],[454,285]);await drag([454,285],[433,285]);
@@ -107,6 +102,11 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  A.equal(await wake.isVisible(),false);A.equal(await depth.isVisible(),false);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'0');A.equal(await p.locator('#passed').isVisible(),false);
  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-half.png'),animations:'disabled'});}
  await stroke();await airIs(16);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'35');A.equal(await p.locator('#floatPulley').getAttribute('transform'),'rotate(143.5 610 198)');A.equal(await p.locator('#passed').isVisible(),true);A.match(await p.locator('#clue').textContent(),/縄/);
+ A.equal(await weight.getAttribute('transform'),'translate(0 26)');
+ A.equal(await roller.getAttribute('transform'),'rotate(143.5 796 198)');
+ A.match(await rope.getAttribute('d'),/Q807 187 807 203 V257$/);
+ A.ok(await weightInScene()>weightAtRest+7);
+ if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-weight-open-'+width+'.png'),animations:'disabled'});
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-open.png'),animations:'disabled'});
  await entry.waitFor();
