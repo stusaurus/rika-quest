@@ -10,7 +10,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   const shot=async name=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,name+'.png'),animations:'disabled'});}};
   A.equal(await e('reservoir').getAttribute('data-ready'),'true');A.equal(await e('thresholdBench5').isVisible(),false);A.equal(await e('benchStation5').isVisible(),false);
   const bars=()=>e('outletPattern5').locator('i').evaluateAll(a=>a.map(x=>x.dataset.drop));
-  A.equal(await e('outletRecord5').isVisible(),false);
+  A.equal(await e('outletRecord5').isVisible(),false);A.equal(await e('sameRun5').isVisible(),false);
   A.equal(await e('outletLens5').isVisible(),false);
   const lens=e('outletLens5');
   const glass=()=>lens.evaluate(q=>({
@@ -186,6 +186,16 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await tap('high');await tap('outlet');A.equal(await e('valve5').getAttribute('aria-pressed'),'true');
   await e('reservoirWon').waitFor();
   A.ok(+await e('basin5').getAttribute('data-channel')>=20);
+  await e('sameRun5').waitFor();
+  const physical=()=>e('closedPattern5').locator('i').evaluateAll(a=>a.map(x=>x.dataset.drop));
+  const timedClosed=['1','0','0','0','0','1','0','0','0','0','1','0'];
+  const timedHigh=['3','3','3','3','3','3','3','pending','pending','pending','pending','pending'];
+  A.deepEqual(await physical(),timedClosed);A.deepEqual(await bars(),timedHigh);
+  A.match(await e('outletRecordCaption5').textContent(),/栓だけを変えた/);
+  if(process.env.ULTRA_SHOTS)await e('outletRecord5').screenshot({path:join(process.env.ULTRA_SHOTS,'reservoir-actual-two-runs-'+width+'.png'),animations:'disabled'});
+  await p.reload();A.equal(await e('sameRun5').isVisible(),true);
+  A.deepEqual(await physical(),timedClosed);A.deepEqual(await bars(),timedHigh);
+
   if(width===834){
    // Actual touch: discover the air route late; the vessel does not clear
    // until a new attempt with the same preparation from the beginning.
@@ -215,6 +225,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    await tap('valve5');await e('reservoirWon').waitFor();
    A.equal(await e('gateExit5').isVisible(),true);
    A.deepEqual(await bars(),['3','3','3','3','3','3','3','pending','pending','pending','pending','pending']);
+   A.equal(await e('sameRun5').isVisible(),false,'a run that changed the stopper midstream is not a matched control');
    await shot('reservoir-prepared-from-start');
   }
   if(width===390){

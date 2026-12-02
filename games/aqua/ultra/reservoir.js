@@ -1,7 +1,8 @@
 (()=>{
 'use strict';
 const M=window.AquaReservoir,$=id=>document.getElementById(id),SAVE='rika-quest.aqua.ultra5.v1';
-let s=M.fresh(),vent='sealed',open=false,aligned=false,job=0,sideFlow=false,noted=new Set(),outletBeats=[];
+let s=M.fresh(),vent='sealed',open=false,aligned=false,job=0,sideFlow=false,noted=new Set(),outletBeats=[],sealedRecord=null,comparisonKind=null;
+const checkedClosed=xs=>Array.isArray(xs)&&xs.length===M.WINDOW&&xs.every((v,i)=>v===(i%5===0?1:0));
 try{
  const a=JSON.parse(localStorage.getItem(SAVE));
  if(a&&M.valid(a.s)&&Object.hasOwn(M.vents,a.vent)&&typeof a.aligned==='boolean'){
@@ -10,9 +11,11 @@ try{
   outletBeats=Array.isArray(trace)&&trace.length===M.WINDOW-s.remaining&&
    trace.every(x=>Number.isInteger(x)&&x>=0&&x<=3)&&trace.reduce((a,b)=>a+b,0)===s.channel
    ?trace:s.remaining===M.WINDOW&&s.channel===0?[]:null; // Old saves have no evidence for elapsed beats.
+  sealedRecord=checkedClosed(a.sealedRecord)?a.sealedRecord:null;
+  comparisonKind=s.won&&a.completedHigh===true&&outletBeats?.every(v=>v===3)?'high':null;
  }
 }catch{}
-function save(){try{localStorage.setItem(SAVE,JSON.stringify({s,vent,aligned,notes:[...noted],outletBeats}));}catch{}}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify({s,vent,aligned,notes:[...noted],outletBeats,sealedRecord,completedHigh:s.won&&comparisonKind==='high'}));}catch{}}
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let ripple,spray,supplyPulse;
 const spillEffects=new Map();
@@ -79,16 +82,25 @@ const expiredNote=()=>recoveredFlow()
  ?'上の口から空気が入って、水の流れは続いた。でも右の目印まであと少し。水を入れ直して、同じつなぎ方で最初から試そう。'
  :'時間切れで出口が閉じた。右の目印に届かなかった。水を入れ直して試そう。';
 const running=()=>!!s.water&&open&&(s.phase==='stream'||s.phase==='spill')&&M.vents[vent]!==null&&M.vents[vent]>s.water;
-const pattern=$('outletPattern5');
-const bars=Array.from({length:M.WINDOW},()=>{
- const n=document.createElement('i');n.setAttribute('aria-hidden','true');pattern.append(n);return n;
-});
+function newBars(id){
+ const pattern=$(id);
+ return Array.from({length:M.WINDOW},()=>{
+  const n=document.createElement('i');n.setAttribute('aria-hidden','true');pattern.append(n);return n;
+ });
+}
+const pattern=$('outletPattern5'),bars=newBars('outletPattern5'),closedBars=newBars('closedPattern5');
 function drawOutletRecord(){
  const show=Boolean(outletBeats?.length&&(s.expired||s.won));
- $('outletRecord5').hidden=!show;
+ const pair=show&&s.won&&comparisonKind==='high'&&checkedClosed(sealedRecord);
+ $('outletRecord5').hidden=!show;$('sameRun5').hidden=!pair;
+ $('outletRecordCaption5').textContent=pair?'同じ水の量と水路で、上の栓だけを変えた':'出口を開けていた間の流れ';
  if(!show)return;
  bars.forEach((n,i)=>{n.dataset.drop=String(outletBeats[i]??'pending');});
  pattern.setAttribute('aria-label','右へ届いた水の記録。最初から順に '+outletBeats.join('、')+'。');
+ if(pair){
+  closedBars.forEach((n,i)=>{n.dataset.drop=String(sealedRecord[i]);});
+  $('closedPattern5').setAttribute('aria-label','栓を閉じたときに右へ届いた水。最初から順に '+sealedRecord.join('、')+'。');
+ }
 }
 function draw(){
  bench.hidden=!s.won;
@@ -177,7 +189,13 @@ function step(){
  if(document.hidden)return;
  if(!s.water){open=false;clearInterval(job);job=0;draw();return;}
  const before=s;sideFlow=vent==='low'&&s.water>M.vents.low;s=M.tick(s,{vent,open,aligned});
- if(outletBeats&&s.remaining===before.remaining-1)outletBeats.push(s.channel-before.channel);
+ if(outletBeats&&s.remaining===before.remaining-1){
+  if(before.remaining===M.WINDOW){
+   comparisonKind=before.water===M.MAX&&!before.cycle&&aligned&&['sealed','high'].includes(vent)?vent:null;
+  }
+  outletBeats.push(s.channel-before.channel);
+  if(s.expired&&comparisonKind==='sealed'&&checkedClosed(outletBeats))sealedRecord=outletBeats.slice();
+ }
  const observe=(id,line)=>{if(!noted.has(id)){noted.add(id);msg(line);}};
  if(sideFlow){if(!noted.has('low'))window.AquaCompanion?.('surprise');observe('low','下の口が水につかっていると、そこから下の受け皿へ水がもれた。右の水そうには届かない。');}
  if(s.phase==='spill')observe('spill','水は流れたけれど、水路を外れて床にたまった。');
@@ -197,8 +215,8 @@ function sync(){
  if(!open&&!sideFlow)s={...s,phase:'idle'};
  draw();save();
 }
-function choose(v){if(s.won||s.expired)return;vent=v;window.AquaSound?.('item');sideFlow=false;s={...s,phase:'idle'};msg(v==='sealed'?'栓を閉じた。':v==='low'?'下の栓を外した。':'上の栓を外した。');sync();}
-function route(){if(s.won||s.expired)return;aligned=!aligned;window.AquaSound?.('metal');msg(aligned?'水路をつないだ。':'水路をはずした。');sync();}
+function choose(v){if(s.won||s.expired)return;if(v!==vent&&s.remaining<M.WINDOW)comparisonKind=null;vent=v;window.AquaSound?.('item');sideFlow=false;s={...s,phase:'idle'};msg(v==='sealed'?'栓を閉じた。':v==='low'?'下の栓を外した。':'上の栓を外した。');sync();}
+function route(){if(s.won||s.expired)return;if(s.remaining<M.WINDOW)comparisonKind=null;aligned=!aligned;window.AquaSound?.('metal');msg(aligned?'水路をつないだ。':'水路をはずした。');sync();}
 function toggle(){if(s.won||s.expired||!s.water)return;open=!open;s={...s,phase:'idle'};window.AquaSound?.('contact');msg(open?'出口を開けた。右の目印まで水を届けよう。':'出口を閉じた。残り時間はそのままだよ。');sync();}
 for(const v of ['sealed','low','high'])$(v).onclick=()=>choose(v);
 $('outlet').onclick=toggle;$('waterRoute').onclick=route;
@@ -249,7 +267,7 @@ function refill(all){
  resetBench();bench.open=false;
  supplyPulse?.cancel();for(const id of spillEffects.keys())clearSpill(id);
  if(job)clearInterval(job);job=0;open=false;sideFlow=false;ripple?.cancel();spray?.cancel();window.AquaCompanion?.('idle',true);
- s={...M.fresh(),priorSlow:!all&&s.priorSlow};outletBeats=[];
+ s={...M.fresh(),priorSlow:!all&&s.priorSlow};outletBeats=[];comparisonKind=null;if(all)sealedRecord=null;
  if(all){aligned=false;vent='sealed';noted.clear();}
  else {if(vent==='low')vent='sealed';noted.delete('upper');}
  msg(all?'まず出口を開けて、流れ方を見よう。':'貯水そうを満たした。');draw();save();
