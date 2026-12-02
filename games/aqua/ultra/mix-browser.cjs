@@ -53,10 +53,21 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps:16});await p.mouse.up();}
   }
   const contact=e('wellContact6');A.equal(await contact.isVisible(),false);
+  const rims=e('frontMouths6');
+  const readNeck=()=>p.evaluate(()=>{
+   const overlay=document.getElementById('frontMouths6'),stem=document.getElementById('pipetteStem6');
+   const a=document.getElementById('waterLip6').getBoundingClientRect(),b=stem.getBoundingClientRect();
+   const g=a.left+a.width/2;
+   return {inFront:Boolean(stem.compareDocumentPosition(overlay)&Node.DOCUMENT_POSITION_FOLLOWING),
+    crossing:g>b.left&&g<b.right&&a.top>b.top&&a.bottom<b.bottom,events:getComputedStyle(overlay).pointerEvents};
+  });
+  A.equal(await rims.isVisible(),true);A.equal(await rims.locator(':scope > g').count(),3);
+  A.deepEqual(await readNeck(),{inFront:true,crossing:false,events:'none'});
   await tap('bulb6');A.equal(await e('bulb6').getAttribute('aria-pressed'),'true');
   // The tip is inside the same vessel's neck but stays just above the physical surface.
   await dragTip([310,124],[208,211]);
   A.equal(await scene.getAttribute('data-tip'),'air');A.equal(await contact.isVisible(),false);
+  A.deepEqual(await readNeck(),{inFront:true,crossing:true,events:'none'});
   A.equal(await e('bulb6').getAttribute('aria-pressed'),'true');
   await tap('bulb6');A.match(await e('note6').textContent(),/空気が入った/);A.equal(await e('liquid6').isVisible(),false);
   A.equal(await contact.isVisible(),false);A.equal(await e('airWitness6').isVisible(),true);
@@ -66,6 +77,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await dragTip([208,211],[208,241]);
   A.equal(await e('grip6').getAttribute('aria-valuetext'),'水');A.equal(await scene.getAttribute('data-tip'),'water');A.equal(await e('tipSpark6').isVisible(),true);
   A.equal(await contact.isVisible(),true);A.equal(await contact.getAttribute('data-liquid'),'water');
+  A.deepEqual(await readNeck(),{inFront:true,crossing:true,events:'none'});
   const contactAt=(await contact.getAttribute('transform')).match(/^translate\(([0-9.]+) 275\)/);A.ok(contactAt&&Math.abs(Number(contactAt[1])-208)<3);
   A.equal(await e('handle6').getAttribute('aria-pressed'),'true','drag must never release the bulb');
   const dippedPose=await e('pipette6').getAttribute('transform');
