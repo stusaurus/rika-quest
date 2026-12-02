@@ -2,6 +2,27 @@
 'use strict';
 const M=window.AquaCistern,$=x=>document.getElementById(x),NS='http://www.w3.org/2000/svg',KEY='rika-quest.aqua.ultra2.v1';
 const stage=$('stageScene'),nozzle=$('hoseTip'),piston=$('pumpHandle');
+const pumpPad=$('pumpTouch2'),hosePad=$('hoseTouch2'),frame=stage.parentElement,view=stage.viewBox.baseVal;
+const n=(e,k)=>Number(e.getAttribute(k)),ph=piston.querySelector('.pumpHit'),hr=n(nozzle.querySelector('.hoseHit'),'r');
+const pb={x:n(ph,'x'),y:n(ph,'y'),w:n(ph,'width'),h:n(ph,'height')};
+let projection=null;
+function placeTouch(e,x,y,w,h){
+ const p=projection,style=e.style;
+ style.left=p.x+(x-view.x)*p.k+'px';style.top=p.y+(y-view.y)*p.k+'px';style.width=w*p.k+'px';style.height=h*p.k+'px';
+}
+function paintTouch(){
+ const show=!!projection&&!state.won;
+ pumpPad.hidden=hosePad.hidden=!show;
+ if(!show)return;
+ placeTouch(pumpPad,pb.x,177-handle.travel*96+pb.y,pb.w,pb.h);
+ placeTouch(hosePad,tip.x-hr,tip.y-hr,hr*2,hr*2);
+}
+function resizeTouch(){
+ const a=stage.getBoundingClientRect(),b=frame.getBoundingClientRect();
+ const k=Math.min(a.width/view.width,a.height/view.height);
+ projection=k>0?{k,x:a.left-b.left-frame.clientLeft+(a.width-view.width*k)/2,y:a.top-b.top-frame.clientTop+(a.height-view.height*k)/2}:null;
+ paintTouch();
+}
 let state=M.initial(), handle={...M.HANDLE}, tip={x:433,y:285,linked:false},raf=0,last=0,drag=null,trial=null,observed=[],wakeTimer=0;
 try{
  const v=JSON.parse(localStorage.getItem(KEY));
@@ -48,6 +69,7 @@ function film(){
  $('shaft').setAttribute('d',`M209 ${181-handle.travel*96} V202`);
  $('pumpPress').textContent=handle.primed?'ポンプを押す':'ポンプをひく';
  nozzle.setAttribute('transform',`translate(${tip.x} ${tip.y})`);
+ paintTouch();
  paintDepth();
  const a=tip.linked?322:354,s=`M${a},310 C${a+70},335 ${tip.x-54},${tip.y+54} ${tip.x},${tip.y}`;
  for(const nm of ['hoseBack','hosePath'])$(nm).setAttribute('d',s);
@@ -108,16 +130,16 @@ function pump(v,end){
 }
 function move(x,y){tip={...tip,x:M.clamp(x,349,808),y:M.clamp(y,160,374)};film();}
 function point(e){const p=stage.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(stage.getScreenCTM().inverse());}
-for(const el of [piston,nozzle]){
- el.onpointerdown=e=>{if(drag||e.button!==0)return;e.preventDefault();const p=point(e);
+for(const [el,isPump] of [[piston,true],[nozzle,false],[pumpPad,true],[hosePad,false]]){
+ el.onpointerdown=e=>{if(drag||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();const p=point(e);
   drag={id:e.pointerId,x:p.x,y:p.y,tip,handle};el.setPointerCapture(e.pointerId);};
  el.onpointermove=e=>{if(e.pointerId!==drag?.id)return;const p=point(e);
-  if(el===piston)pump(drag.handle.travel+(drag.y-p.y)/96,false);
+  if(isPump)pump(drag.handle.travel+(drag.y-p.y)/96,false);
   else move(drag.tip.x+p.x-drag.x,drag.tip.y+p.y-drag.y);};
  for(const name of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(name,e=>{
   if(e.pointerId!==drag?.id)return;const a=drag;drag=null;
   if(name==='pointercancel'){tip=a.tip;handle=a.handle;film();}
-  else if(name==='pointerup'){if(el===piston)pump(handle.travel,true);save();}
+  else if(name==='pointerup'){if(isPump)pump(handle.travel,true);save();}
  });
 }
 function toggleHose(){tip={...tip,linked:!tip.linked};msg(tip.linked?'ホースをつないだ。':'ホースをはずした。');film();save();}
@@ -132,5 +154,7 @@ nozzle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();step(e.key
 for(const b of document.querySelectorAll('[data-move]'))b.onclick=()=>step(b.dataset.move);
 window.AquaReplay.bind($('stageReset'),()=>{if(raf)cancelAnimationFrame(raf);
  clearSurface();raf=0;trial=null;observed=[];showComparison();state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();});
-film();showComparison();
+film();showComparison();resizeTouch();
+if(window.ResizeObserver)new ResizeObserver(resizeTouch).observe(stage);
+else window.addEventListener('resize',resizeTouch);
 })();

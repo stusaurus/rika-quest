@@ -96,6 +96,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
     await e('touchGrip6').scrollIntoViewIfNeeded();
     await aligned();
     const grip=await e('touchGrip6').boundingBox();A.ok(grip.width>=44&&grip.height>=44);
+    if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-landscape-'+w+'.png'),animations:'disabled'});
     if(w===844&&d){
      await p.evaluate(()=>scrollTo(0,0));
      const svg=await scene.boundingBox(),x=svg.x+25,y=Math.min(svg.y+svg.height-24,h-22);

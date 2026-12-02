@@ -9,7 +9,7 @@ header{display:flex;justify-content:space-between;align-items:center;margin-bott
 .mission{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border:1px solid var(--frame);border-radius:12px 12px 0 0;background:#153039}
 h1,.mission p,.discover h2,.arrival h2,.discover p,.arrival p{margin:0}.mission p.kicker{color:#edce92;font-size:.73rem;letter-spacing:.1em}h1{font-size:1.35rem;color:#ffdf9c;margin:2px 0 3px}.mission p{font-size:.86rem}.seal{width:34px;height:34px;border-radius:50%;border:1px solid #9a865a;background:#2b524f;display:grid;place-items:center;color:#efd496;font-weight:800;flex-shrink:0}
 .visual{border-inline:1px solid var(--frame);background:#213640;position:relative;overflow:hidden}
-#stageScene{width:100%;height:auto;max-height:62vh;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+#stageScene{width:100%;height:auto;max-height:62vh;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #pumpHandle,#hoseTip{cursor:grab;touch-action:none;outline:none}
 #pumpHandle:active,#hoseTip:active{cursor:grabbing}
 .focusRing{opacity:0;pointer-events:none}
@@ -88,3 +88,9 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 #hoseDepthWitness2[hidden]{display:none!important}
 #hoseDepthWitness2 text{paint-order:stroke;stroke:#245160;stroke-width:3.5px;stroke-linejoin:round}
 #hoseDepthWitness2[data-matched=true] .depthStroke2{stroke:#cbfff2;stroke-opacity:.95}
+
+.cisternDrag2{position:absolute;z-index:3;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.cisternDrag2[hidden]{display:none}
+.cisternDrag2:active{cursor:grabbing}
+#pumpTouch2{border-radius:8%}
+#hoseTouch2{border-radius:50%}

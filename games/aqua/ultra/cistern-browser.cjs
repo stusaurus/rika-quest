@@ -7,6 +7,16 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  await p.goto(pathToFileURL(join(__dirname,'cistern.html')).href);
  const air=p.locator('#vesselState'),pump=p.locator('#pumpPress'),h=p.locator('#hoseConnect');
  const stage=p.locator('#stageScene'),wake=p.locator('#surfaceWake2'),depth=p.locator('#hoseDepthWitness2');
+ const touchPairs=[['#pumpTouch2','.pumpHit'],['#hoseTouch2','.hoseHit']];
+ async function aligned(){
+  for(const [hit,art] of touchPairs){
+   const loc=p.locator(hit),a=await loc.boundingBox(),b=await p.locator(art).boundingBox();
+   A.ok(a&&b&&['x','y','width','height'].every(k=>Math.abs(a[k]-b[k])<1.5),JSON.stringify({hit,a,b}));
+   A.ok(a.width>=44&&a.height>=44,JSON.stringify({hit,a}));
+   A.equal(await loc.evaluate(e=>{const r=e.getBoundingClientRect();return document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.id;}),hit.slice(1));
+  }
+ }
+ await aligned();
  const stroke=async()=>{await drag([209,177],[209,81]);await drag([209,81],[209,177]);};
  const airIs=n=>p.waitForFunction(v=>document.querySelector('#vesselState').dataset.air===String(v),n);
  await airIs(0);A.equal(await pump.isVisible(),false);A.equal(await depth.isVisible(),false);
@@ -19,6 +29,18 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  A.equal(await h.getAttribute('aria-pressed'),'true');
  await stroke();await p.waitForFunction(()=>!document.querySelector('#effects2').childElementCount);await airIs(0);
  A.equal(await p.locator('#nextShaft').isVisible(),false);
+ if(width===390){
+  for(const [w,h] of [[844,390],[1112,834]]){
+   await p.setViewportSize({width:w,height:h});await stage.scrollIntoViewIfNeeded();await aligned();
+   await airIs(0);
+   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+   A.equal(await stage.evaluate(e=>getComputedStyle(e).touchAction),'pan-y');
+   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-landscape-'+w+'.png'),animations:'disabled'});
+   await drag([433,285],[454,285]);await drag([454,285],[433,285]);
+   A.match(await p.locator('#hoseTip').getAttribute('transform'),/^translate\(43[1-5](?:\.[0-9]+)? 28[3-7](?:\.[0-9]+)?\)$/);
+  }
+  await p.setViewportSize({width,height});
+ }
  async function drag(a,b,steps=16){
   await stage.scrollIntoViewIfNeeded();
   const [u,v]=await stage.evaluate((s,pts)=>pts.map(([x,y])=>{const q=s.createSVGPoint();q.x=x;q.y=y;const w=q.matrixTransform(s.getScreenCTM());return [w.x,w.y]}),[a,b]);
