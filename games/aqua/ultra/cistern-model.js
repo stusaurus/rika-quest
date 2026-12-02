@@ -63,7 +63,11 @@
  // A closed side chamber with one pocket of captured air. Tilting a submerged
  // inverted glass toward either notch brings that rim to the air-water boundary.
  const BELL_AIR=8,BELL_LINE=186,BELL_SURFACE=100,BELL_SPEED=91;
- const bellInitial=()=>({air:BELL_AIR,caught:0,lost:0,bubbles:[],side:0});
+ const bellInitial=(dock=1)=>({air:BELL_AIR,caught:0,lost:0,bubbles:[],side:0,dock:dock===-1?-1:1});
+ function bellDock(s,side){
+  if(![-1,1].includes(side)||!s.air||s.bubbles.length||s.dock===side)return s;
+  return {...s,dock:side};
+ }
  function bellTilt(s,side){
   if(![-1,1].includes(side)||!s.air||s.bubbles.length)return s;
   return {...s,side,air:0,bubbles:Array.from({length:4},(_,i)=>({
@@ -73,12 +77,12 @@
  function bellTick(s,seconds){
   if(!Number.isFinite(seconds)||seconds<=0||!s.bubbles.length)return s;
   const t=Math.min(seconds,.12),bubbles=[];
-  let caught=s.caught,lost=s.lost;
+  let caught=s.caught,lost=s.lost;const offset=s.dock===-1?-188:0;
   for (const b of s.bubbles){
    const x=b.x+b.dx*t,y=b.y-BELL_SPEED*t;
    if(b.y>=BELL_LINE&&y<BELL_LINE){
     const cross=b.x+(x-b.x)*(b.y-BELL_LINE)/(b.y-y);
-    if(cross>=231&&cross<=323){caught+=b.units;continue;}
+    if(cross>=231+offset&&cross<=323+offset){caught+=b.units;continue;}
    }
    if(y<=BELL_SURFACE){lost+=b.units;continue;}
    bubbles.push({...b,x,y});
@@ -86,5 +90,5 @@
   return {...s,caught,lost,bubbles};
  }
  const bellValid=s=>s.air+s.caught+s.lost+s.bubbles.reduce((n,b)=>n+b.units,0)===BELL_AIR;
- return {TOP,BUBBLE_SPEED,MOUTH_Y,MOUTH_LEFT,MOUTH_RIGHT,CAP,STROKE,LIFT,RISE_START,MAX_RISE,rise,initial,compareTrials,HANDLE,clamp,handle,pump,bleed,tick,validLedger,BELL_AIR,bellInitial,bellTilt,bellTick,bellValid};
+ return {TOP,BUBBLE_SPEED,MOUTH_Y,MOUTH_LEFT,MOUTH_RIGHT,CAP,STROKE,LIFT,RISE_START,MAX_RISE,rise,initial,compareTrials,HANDLE,clamp,handle,pump,bleed,tick,validLedger,BELL_AIR,bellInitial,bellDock,bellTilt,bellTick,bellValid};
 });

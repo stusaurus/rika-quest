@@ -27,13 +27,13 @@ const BELL_KEY=KEY+'.bell1',bellRoom=$('bellAlcove2'),bellEntry=$('bellEntry2');
 let bell=M.bellInitial(),bellRAF=0,bellLast=0,sawMiss=false;
 try{
  const saved=JSON.parse(localStorage.getItem(BELL_KEY));
- sawMiss=saved?.miss===true;
+ sawMiss=saved?.miss===true;bell=M.bellInitial(saved?.dock);
  if(saved?.rung===true){
-  bell=M.bellTilt(bell,1);
+  bell=M.bellTilt(bell,bell.dock);
   while(bell.bubbles.length)bell=M.bellTick(bell,.12);
  }
 }catch{}
-function bellSave(){try{localStorage.setItem(BELL_KEY,JSON.stringify({rung:bell.caught===M.BELL_AIR,miss:sawMiss}));}catch{}}
+function bellSave(){try{localStorage.setItem(BELL_KEY,JSON.stringify({rung:bell.caught===M.BELL_AIR,miss:sawMiss,dock:bell.dock}));}catch{}}
 function paintBell(){
  const rung=bell.caught===M.BELL_AIR;
  bellRoom.dataset.rung=bellEntry.dataset.rung=String(rung);
@@ -44,11 +44,17 @@ function paintBell(){
  $('bellSource2').setAttribute('transform',`rotate(${bell.side*-24} 170 219)`);
  $('bellSourceAir2').toggleAttribute('hidden',!bell.air);
  const raise=bell.caught===M.BELL_AIR?22:0,water=149+bell.caught/M.BELL_AIR*63;
- $('bellFloat2').setAttribute('transform',`translate(0 ${-32-raise})`);
+ const x=bell.dock===-1?-188:0;
+ bellRoom.dataset.dock=bell.dock===-1?'left':'right';
+ for(const [id,side] of [['bellDockLeft2',-1],['bellDockRight2',1]]){
+  const g=$(id);g.setAttribute('aria-pressed',String(bell.dock===side));
+  g.setAttribute('aria-disabled',String(!bell.air));g.setAttribute('tabindex',bell.air?'0':'-1');
+ }
+ $('bellFloat2').setAttribute('transform',`translate(${x} ${-32-raise})`);
  $('bellAir2').setAttribute('d',`M231 149H323V${water}H231Z`);
  $('bellAirLine2').setAttribute('d',`M232 ${water}h90`);
  $('bellAirLine2').setAttribute('opacity',bell.caught>0?'1':'0');
- $('bellLink2').setAttribute('d',`M277 88V${110-raise}`);
+ $('bellLink2').setAttribute('d',`M277 88H${277+x}V${110-raise}`);
  $('bellBubbles2').replaceChildren(...bell.bubbles.map((b,i)=>{
   const c=document.createElementNS(NS,'circle');
   for(const [k,v] of Object.entries({cx:b.x,cy:b.y,r:3+i*.65,fill:'#dffff02b',stroke:'#c5fff1','stroke-width':'1.7'}))c.setAttribute(k,v);
@@ -66,13 +72,13 @@ function frameBell(time){
  bell=M.bellTick(bell,Math.max(0,(time-bellLast)/1000));bellLast=time;
  if(bell.caught===M.BELL_AIR&&before.caught!==bell.caught){
   window.AquaSound?.('bell');
-  noteBell(sawMiss?'今度のあわは右の浮きに入った。浮きが持ち上がって、鐘が鳴った！':'あわが右の浮きに入った。浮きが持ち上がって、鐘が鳴った！');
+  noteBell(sawMiss?'今度のあわは浮きに入った。浮きが持ち上がって、鐘が鳴った！':'あわが浮きに入った。浮きが持ち上がって、鐘が鳴った！');
  }
  paintBell();
  if(bell.bubbles.length)bellRAF=requestAnimationFrame(frameBell);
  else{
   bellRAF=0;
-  if(bell.lost){sawMiss=true;window.AquaSound?.('drop');noteBell('あわは水面に出た。右の浮きの中の水は、まだそのままだ。');}
+  if(bell.lost){sawMiss=true;window.AquaSound?.('drop');noteBell('あわは水面に出た。浮きの中の水は、まだそのままだ。');}
   bellSave();
  }
 }
@@ -104,11 +110,21 @@ for(const [id,direction] of [['bellTapLeft2',-1],['bellTapRight2',1],['bellLeft2
  $(id).onclick=()=>chooseBell(direction);
  if(id.startsWith('bellTap'))$(id).onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();chooseBell(direction);}};
 }
+function shiftFloat(side){
+ if(!state.won||!bellRoom.open)return;
+ const q=M.bellDock(bell,side);if(q===bell)return;
+ bell=q;bellSave();paintBell();window.AquaSound?.('metal');
+ noteBell((side===-1?'左':'右')+'の金具へ浮きを移した。どっちのふちを上げる？');
+}
+for(const [id,side] of [['bellDockLeft2',-1],['bellDockRight2',1]]){
+ const e=$(id);e.onclick=()=>shiftFloat(side);
+ e.onkeydown=k=>{if(['Enter',' '].includes(k.key)){k.preventDefault();shiftFloat(side);}};
+}
 $('bellRetry2').onclick=()=>{
- bell=M.bellInitial();noteBell('空気が入ったガラスに戻した。次はどっちからあわが出るかな？');paintBell();
+ bell=M.bellInitial(bell.dock);noteBell('空気が入ったガラスに戻した。次はどっちからあわが出るかな？');paintBell();
  $('bellLeft2').focus();
 };
-if(bell.caught===M.BELL_AIR)noteBell('右の浮きに集まった空気で、鐘が鳴った。');
+if(bell.caught===M.BELL_AIR)noteBell('浮きに集まった空気で、鐘が鳴った。');
 paintBell();
 let state=M.initial(), handle={...M.HANDLE}, tip={x:433,y:285,linked:false},raf=0,last=0,drag=null,trial=null,observed=[],wakeTimer=0,bleedAt=0;
 try{

@@ -207,7 +207,7 @@
 <details id="bellAlcove2" class="bellAlcove2" hidden>
  <summary id="bellAlcoveTitle2"><span>水門の脇の古い鐘</span><small>寄り道</small></summary>
  <div class="bellScene2">
-  <svg id="bellTank2" viewBox="0 0 420 322" role="group" aria-label="左のガラスに空気がとじこめられている。右の小さな浮きが鐘につながっている。">
+  <svg id="bellTank2" viewBox="0 0 420 322" role="group" aria-label="下のガラスに空気がとじこめられている。鐘につながった小さな浮きは、左右の金具に移せる。">
    <defs>
     <linearGradient id="bellWater2" x2="0" y2="1"><stop stop-color="#316764"/><stop offset=".18" stop-color="#275c6a"/><stop offset="1" stop-color="#113545"/></linearGradient>
     <linearGradient id="bellMetal2"><stop stop-color="#936643"/><stop offset=".52" stop-color="#f4d595"/><stop offset="1" stop-color="#5a4536"/></linearGradient>
@@ -227,6 +227,8 @@
     <path d="M249 73q8-7 9-22 3-15 19-15t19 15q1 15 9 22l-2 5h-52Z" fill="url(#bellMetal2)" stroke="#ffe3a4" stroke-width="2.5"/>
     <path d="M251 72q26 6 52 0m-34-27q-6 4-6 16" fill="none" stroke="#fff0b8" stroke-opacity=".74" stroke-width="2.5" stroke-linecap="round"/>
    </g>
+   <path d="M69 88H296" stroke="#493d2f" stroke-width="6" stroke-linecap="round"/>
+   <path d="M69 88H296" stroke="url(#bellMetal2)" stroke-width="3" stroke-linecap="round"/>
    <path d="M277 88v22" id="bellLink2" stroke="#e6c089" stroke-width="2.5" stroke-dasharray="5 3"/>
    <g id="bellFloat2" transform="translate(0 -32)">
     <path d="M231 218v-48q0-21 22-21h48q22 0 22 21v48Z" fill="url(#bellGlass2)"/>
@@ -243,12 +245,18 @@
    </g>
    <circle cx="170" cy="219" r="8" stroke="#e2b779" stroke-width="2" fill="url(#bellMetal2)"/><circle cx="170" cy="219" r="2.4" fill="#5d4835"/>
    <g id="bellBubbles2" aria-hidden="true"></g>
+   <g id="bellDockLeft2" class="bellDock2" role="button" tabindex="0" aria-label="浮きを左の金具へ移す" aria-pressed="false">
+    <rect x="49" y="94" width="82" height="62" rx="9"/><circle cx="89" cy="105" r="7"/><path d="M83 105h12m-8-3-4 3 4 3" fill="none"/>
+   </g>
+   <g id="bellDockRight2" class="bellDock2" role="button" tabindex="0" aria-label="浮きを右の金具へ移す" aria-pressed="true">
+    <rect x="237" y="94" width="82" height="62" rx="9"/><circle cx="277" cy="105" r="7"/><path d="M271 105h12m-4-3 4 3-4 3" fill="none"/>
+   </g>
    <g id="bellTapLeft2" class="bellTap2" role="button" tabindex="0" aria-label="ガラスの左のふちを上げる"><rect x="42" y="211" width="82" height="73" rx="16"/><path d="M62 257v-24m-5 7 5-7 5 7" fill="none"/></g>
    <g id="bellTapRight2" class="bellTap2" role="button" tabindex="0" aria-label="ガラスの右のふちを上げる"><rect x="219" y="211" width="82" height="73" rx="16"/><path d="M283 257v-24m-5 7 5-7 5 7" fill="none"/></g>
   </svg>
   <div class="bellControls2" aria-label="ガラスを傾ける方向"><button id="bellLeft2" type="button">左のふちを上げる</button><button id="bellRight2" type="button">右のふちを上げる</button><button id="bellRetry2" type="button" hidden>空気の入ったガラスに戻す</button></div>
   <div class="bellReturnLine2"><button id="bellReturn2" type="button">水門にもどる ↑</button></div>
-  <p id="bellMessage2" aria-live="polite">ポンプを使わずに、ガラスにたまった空気で鐘を鳴らせるかな？</p>
+  <p id="bellMessage2" aria-live="polite">鐘につないだ浮きは、左右の金具で動かせるよ。ガラスの空気を届けて、鐘を鳴らせるかな？</p>
  </div>
 </details>
 </main></body></html>

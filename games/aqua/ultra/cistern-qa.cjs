@@ -90,3 +90,14 @@ test('only one settled stroke at a comparable depth and same starting water line
  }
  A.deepEqual(M.compareTrials([undefined,null,catch0]),{kind:'none',pair:null});
 });
+
+test('moving the collector creates two real routes without sideways bubble guidance',()=>{
+ for(const dock of [-1,1])for(const tilt of [-1,1]){
+  let a=M.bellDock(M.bellInitial(),dock);A.equal(a.dock,dock);
+  a=M.bellTilt(a,tilt);
+  A.equal(M.bellDock(a,-dock),a,'do not move an apparatus while measuring');
+  while(a.bubbles.length){a=M.bellTick(a,.05);A.ok(M.bellValid(a));}
+  A.equal(a.caught,dock===tilt?8:0);
+  A.equal(a.lost,dock===tilt?0:8);
+ }
+});

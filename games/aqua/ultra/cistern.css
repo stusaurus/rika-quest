@@ -171,3 +171,11 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 #bellEntry2[data-rung=true] .bellSealGlow2{opacity:.86}
 .bellReturnLine2{display:flex;justify-content:center;margin-top:10px}
 .bellReturnLine2 button{font-size:.83rem}
+
+.bellDock2{cursor:pointer;touch-action:manipulation;outline:none}
+.bellDock2 rect{fill:transparent;stroke:transparent;stroke-width:2}
+.bellDock2 circle{fill:#5a4936;stroke:#e7c488;stroke-width:2.2}
+.bellDock2 path{stroke:#ffe9bd;stroke-width:1.1;stroke-linecap:round;pointer-events:none}
+.bellDock2[aria-pressed=true] circle{fill:#ad8755;stroke:#fff4ca}
+.bellDock2:is(:focus-visible,:hover) rect{stroke:#ffeab0;stroke-dasharray:4 3}
+.bellDock2[aria-disabled=true]{pointer-events:none;cursor:default}

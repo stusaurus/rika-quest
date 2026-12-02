@@ -180,10 +180,20 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  if(process.env.ULTRA_SHOTS)await alcove.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-air-bell-missed-'+width+'.png'),animations:'disabled'});
  await p.locator('#bellRetry2').tap();
  A.equal(await alcove.getAttribute('data-lost'),'0');
- if(width===834)await win.tap();else{await win.focus();await win.press('Enter');}
+ const dock=p.locator('#bellDockLeft2');
+ if(width===834){await win.tap();}
+ else{
+  const b=await dock.boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify(b));
+  await dock.tap();
+  A.equal(await alcove.getAttribute('data-dock'),'left');A.equal(await dock.getAttribute('aria-pressed'),'true');
+  A.match(await p.locator('#bellMessage2').textContent(),/左の金具/);
+  await lose.focus();await lose.press('Enter');
+ }
+
  await bubbleAlive();
  await p.waitForFunction(()=>document.getElementById('bellAlcove2').dataset.rung==='true');
- A.equal(await p.locator('#bellFloat2').getAttribute('transform'),'translate(0 -54)');
+ A.equal(await p.locator('#bellFloat2').getAttribute('transform'),width===834?'translate(0 -54)':'translate(-188 -54)');
+ A.equal(await dock.getAttribute('aria-disabled'),'true');
  A.equal(await p.locator('#bellLight2').isVisible(),true);
  A.equal(await alcove.getAttribute('data-caught'),'8');A.equal(await alcove.getAttribute('data-lost'),'0');
  A.match(await p.locator('#bellMessage2').textContent(),/今度のあわ/);
@@ -195,7 +205,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  if(width===834)await entry.click();else await p.locator('#nextShaft').click();await p.waitForFunction(()=>document.querySelector('#shaft')?.dataset.ready==='true');
  A.match(p.url(),/shaft[.]html$/);await p.locator('.brand').click();await airIs(16);
- await p.reload();await airIs(16);A.equal(await bellEntry.getAttribute('data-rung'),'true');A.equal(await alcove.getAttribute('data-rung'),'true');A.equal(await comparison.isVisible(),true);A.equal(await h.getAttribute('aria-pressed'),'true');
+ await p.reload();await airIs(16);A.equal(await alcove.getAttribute('data-dock'),width===834?'right':'left');A.equal(await bellEntry.getAttribute('data-rung'),'true');A.equal(await alcove.getAttribute('data-rung'),'true');A.equal(await comparison.isVisible(),true);A.equal(await h.getAttribute('aria-pressed'),'true');
  A.deepEqual(await rows(),actual);
  await p.evaluate(()=>{
   const key='rika-quest.aqua.ultra2.v1',d=JSON.parse(localStorage.getItem(key));
@@ -208,6 +218,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  await p.locator('#stageReset').click();await p.locator('#aquaReplayYes').click();await airIs(0);A.equal(await bellEntry.isVisible(),false);A.equal(await alcove.isVisible(),false);A.equal(await alcove.getAttribute('data-rung'),'false');A.equal(await comparison.isVisible(),false);A.equal(await cards.isVisible(),false);A.equal(await h.getAttribute('aria-pressed'),'false');
  const toggle=p.locator('#cisternAssistToggle');await toggle.focus();await p.keyboard.press('Enter');
  A.equal(await weight.getAttribute('transform'),'translate(0 0)');
+ A.equal(await alcove.getAttribute('data-dock'),'right');
  A.equal(await h.isVisible(),true);await h.click();A.equal(await coupler.getAttribute('aria-pressed'),'true');
  A.deepEqual(errors,[]);console.log(engine,width,'cistern offline hose/piston drag, detached and missed, caught bubbles, gate, save/reset');await p.close();
  }}finally{await b.close();}
