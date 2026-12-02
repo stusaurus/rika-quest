@@ -70,8 +70,9 @@
 <path id="hoseBack" d="" fill="none" stroke="#533e2c" stroke-width="12"/>
 <path id="hosePath" d="" fill="none" stroke="#c49765" stroke-width="6"/>
 <g id="hoseCoupler" role="button" tabindex="0" aria-label="ポンプにホースをつなぐ" aria-pressed="false">
- <rect class="couplerTarget" x="-58" y="-58" width="116" height="116" rx="14" fill="transparent"/>
+ <rect class="couplerTarget" x="-58" y="-58" width="116" height="116" rx="14" fill="transparent" pointer-events="all"/>
  <g aria-hidden="true" pointer-events="none">
+  <circle class="couplerRing" r="20" fill="#4b3b2a" fill-opacity=".72" stroke="#e6bd77" stroke-width="2" stroke-dasharray="4 4"/>
   <path d="M-20-4h39v9h-39Z" fill="url(#pbronze)" stroke="#6e5338" stroke-width="1.6"/>
   <path d="M-17-7h12v15h-12z" fill="#c9a677" stroke="#6f5033" stroke-width="1.6"/><path d="M-13-5v11m3-11v11m4-11v11" stroke="#ae7443" stroke-width="1.2"/>
   <circle cx="9" cy="0" r="3" fill="#9fe2c4" opacity=".85" stroke="#694e31"/>
@@ -90,15 +91,18 @@
  <path d="M868 338h22m-7-7 7 7-7 7" fill="none" stroke="#e7ffe2" stroke-width="3" stroke-linecap="round" pointer-events="none"/>
 </a>
 </svg><img class="cisternTyranon" id="stage2Tyranon" src="assets/tyranon-idle.webp" alt="ティラノン"><span class="cisternJoy" aria-hidden="true"></span></section>
-<div class="controls">
+<div class="controls cisternControls">
+ <p id="cisternTouchCue">ホースの金具はタップ。ホースの先とポンプの取っ手はドラッグ。</p>
+ <button type="button" id="stageReset">やり直す</button>
+ <details id="cisternAssist"><summary id="cisternAssistToggle">ボタンで操作する</summary><div class="cisternFallback">
  <button id="hoseConnect" aria-pressed="false" class="primary">ホースをつなぐ</button>
  <div class="movePad" aria-label="ホースを動かす"><button data-move="left" aria-label="ホースを左へ">←</button><button data-move="up" aria-label="ホースを上へ">↑</button><button data-move="down" aria-label="ホースを下へ">↓</button><button data-move="right" aria-label="ホースを右へ">→</button></div>
- <button id="pumpPress" class="primary">ポンプをひく</button><button type="button" id="stageReset">やり直す</button>
+ <button id="pumpPress" class="primary">ポンプをひく</button>
+ </div></details>
 </div>
 <section class="discover" aria-label="観察メモ">
  <article><h2>コップの中</h2><p id="vesselState" data-air="0">水でいっぱい</p><div class="meter" aria-hidden="true"><i id="airMeter"></i></div></article>
  <article><h2>発見ノート</h2><p id="clue" aria-live="polite">ポンプとホースを調べよう。</p><p id="hoseComparison" hidden>ほぼ同じ深さで、ホースの先の場所を変えた。あわがコップの中に入ったときだけ、中の水面が下がった。</p></article>
 </section>
 <section class="arrival" id="passed" hidden><h2>水門が開いた！</h2><p>空気が水を押し出し、浮き上がったコップがつないだ縄を引いた。水門の奥に明かりが見える。</p><a href="shaft.html" id="nextShaft">上の階へ →</a> <a href="index.html">第1の神殿へ戻る</a></section>
-<p class="tip">ホースと取っ手はドラッグできます。</p>
 </main></body></html>

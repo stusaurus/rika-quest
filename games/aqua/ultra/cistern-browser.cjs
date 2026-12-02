@@ -6,14 +6,15 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  const p=await b.newPage({viewport:{width,height},hasTouch:true});const errors=[];p.on('pageerror',x=>errors.push(x.message));
  await p.goto(pathToFileURL(join(__dirname,'cistern.html')).href);
  const air=p.locator('#vesselState'),pump=p.locator('#pumpPress'),h=p.locator('#hoseConnect');
- const stroke=async()=>{await pump.click();await pump.click();};
+ const stroke=async()=>{await drag([209,177],[209,81]);await drag([209,81],[209,177]);};
  const airIs=n=>p.waitForFunction(v=>document.querySelector('#vesselState').dataset.air===String(v),n);
- await airIs(0);
-  for(const selector of ['.pumpHit', '.hoseHit']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}
+ await airIs(0);A.equal(await pump.isVisible(),false);
+  for(const selector of ['.pumpHit', '.hoseHit','.couplerTarget']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}
  await stroke();A.match(await p.locator('#clue').textContent(),/ポンプの口/);
  const coupler=p.locator('#hoseCoupler'),entry=p.locator('#gateExit');
  A.equal(await entry.isVisible(),false);
- await coupler.focus();await p.keyboard.press('Enter');
+ if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-direct-first.png'),animations:'disabled'});}
+ await coupler.tap();
  A.equal(await h.getAttribute('aria-pressed'),'true');
  await stroke();await p.waitForFunction(()=>!document.querySelector('#effects2').childElementCount);await airIs(0);
  A.equal(await p.locator('#nextShaft').isVisible(),false);
@@ -45,6 +46,8 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  A.match(p.url(),/shaft[.]html$/);await p.locator('.brand').click();await airIs(16);
  await p.reload();await airIs(16);A.equal(await comparison.isVisible(),true);A.equal(await h.getAttribute('aria-pressed'),'true');
  await p.locator('#stageReset').click();await p.locator('#aquaReplayYes').click();await airIs(0);A.equal(await comparison.isVisible(),false);A.equal(await h.getAttribute('aria-pressed'),'false');
+ const toggle=p.locator('#cisternAssistToggle');await toggle.focus();await p.keyboard.press('Enter');
+ A.equal(await h.isVisible(),true);await h.click();A.equal(await coupler.getAttribute('aria-pressed'),'true');
  A.deepEqual(errors,[]);console.log(engine,width,'cistern offline hose/piston drag, detached and missed, caught bubbles, gate, save/reset');await p.close();
  }}finally{await b.close();}
 })().catch(e=>{console.error(e);process.exit(1)});

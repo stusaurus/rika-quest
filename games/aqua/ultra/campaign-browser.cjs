@@ -70,8 +70,8 @@ const server=createServer((req,res)=>{
   await fit('tape');await stat('socket-port','fit','tape');await drag('tank',[174,145],[343,328]);await drag('tank',[343,328],[659,328]);await stat('tank','wet',false);
   A.match(await e('task').textContent(),/水門が開いた/);await click('returnTemple');await shot('01');await gate('nextCistern','cistern');
   // Stage 2: connect hose, aim at the submerged vessel and pump.
-  await ready('hoseConnect');A.equal(await e('nextShaft').isVisible(),false);await click('hoseConnect');
-  await drag('stageScene',[433,285],[600,365]);for(let i=0;i<4;i++)await click('pumpPress');
+  await ready('hoseCoupler');A.equal(await e('nextShaft').isVisible(),false);await tapTouch('hoseCoupler');
+  await drag('stageScene',[433,285],[600,365]);for(let i=0;i<2;i++){await drag('stageScene',[209,177],[209,81]);await drag('stageScene',[209,81],[209,177]);}
   await stat('vesselState','air',16);await shot('02');await gate('nextShaft','shaft');
   // Stage 3: compare equal effort in trapped air and water, then lift the cage.
   await ready('shaftPlunger');A.equal(await e('nextRelay').isVisible(),false);await drag('shaft',[220,180],[220,262]);await click('release');
