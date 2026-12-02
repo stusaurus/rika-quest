@@ -28,10 +28,14 @@ function splash(id){
  spillEffects.set(id,{animation,timer});
 }
 function impact(before){
- if(s.sideLeak>before.sideLeak)splash('spillSideImpact5');
- if(s.missedChute>before.missedChute)splash('spillChuteImpact5');
- if(s.channel<=before.channel||reduceMotion.matches)return;
+ if(s.sideLeak>before.sideLeak){splash('spillSideImpact5');window.AquaSound?.('spillTray5');}
+ if(s.missedChute>before.missedChute){splash('spillChuteImpact5');window.AquaSound?.('spillStone5');}
+ if(s.channel<=before.channel)return;
  const steady=s.channel-before.channel>1;
+ // Where water actually lands determines the sound, not which plug was
+ // selected. The steady main stream already sounds through its own loop.
+ if(!steady)window.AquaSound?.('basin5');
+ if(reduceMotion.matches)return;
  ripple?.cancel();spray?.cancel();
  ripple=$('basinRipple5').animate([{opacity:steady ? .86 : .54,transform:'scale(.16)'},{opacity:0,transform:'scale(1)'}],{duration:steady?350:265,easing:'ease-out'});
  spray=$('basinSpray5').animate([{opacity:0,transform:'translateY(3px) scale(.58)'},{opacity:steady ? .77 : .42,offset:.22},{opacity:0,transform:'translateY(-7px) scale(1)'}],{duration:360,easing:'ease-out'});
@@ -165,7 +169,6 @@ function step(){
  if(s.phase==='spill')observe('spill','水は流れたけれど、水路を外れて床にたまった。');
  if(s.priorSlow&&!before.priorSlow)observe('slow','同じ口から水が出たり、空気が入ったりして、流れがとぎれた。');
  if(s.phase==='bubble'&&before.phase!=='bubble')window.AquaSound?.('glug');
- if((s.phase==='stream'||s.phase==='spill')&&!running()&&!s.won)window.AquaSound?.('drop');
  if(s.upperObserved&&!before.upperObserved){window.AquaCompanion?.('inspect');observe('upper','上の口から空気が入り、下の出口の流れが続いた。');}
  if(s.won&&!before.won){window.AquaSound?.('sluice');window.AquaCompanion?.('delight',true);msg('時間内に右の目印まで水がとどいた！');}
  if(s.expired&&!before.expired)msg(expiredNote());
