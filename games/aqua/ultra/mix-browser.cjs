@@ -93,6 +93,15 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
     A.equal(await e('recipe6').textContent(),state);
     A.equal(await scene.evaluate(n=>getComputedStyle(n).touchAction),'pan-y');
     A.equal(await e('touchGrip6').evaluate(n=>getComputedStyle(n).touchAction),'none');
+    if(w===844){
+     await p.evaluate(()=>scrollTo(0,0));
+     const layout=await scene.evaluate(o=>({bottom:o.getBoundingClientRect().bottom,view:innerHeight}));
+     A.ok(layout.bottom<=layout.view+1,JSON.stringify(layout));
+     for(const id of ['wellWater','wellGold','mixVessel']){
+      const r=await e(id).boundingBox();
+      A.ok(r.y>=0&&r.y+r.height<=h+1,JSON.stringify({id,r,view:h}));
+     }
+    }
     await e('touchGrip6').scrollIntoViewIfNeeded();
     await aligned();
     const grip=await e('touchGrip6').boundingBox();A.ok(grip.width>=44&&grip.height>=44);
