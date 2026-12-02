@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>古代の調合室｜AQUA QUEST ULTRA</title><link rel="stylesheet" href="mix.css"><link rel="stylesheet" href="companion.css"><script src="sound.js" defer></script><script src="replay-dialog.js" defer></script><script src="companion.js" defer></script><script src="mix-model.js" defer></script><script src="mix.js" defer></script><link rel="stylesheet" href="polish.css"></head><body><main>
 <header><a class="brand" href="reservoir.html" aria-label="第5の神殿へ戻る"><b aria-hidden="true">◇</b><span>AQUA QUEST<small>アクアクエスト　失われた水の文明</small></span></a><div class="sceneTools"><button id="sceneSound" type="button" aria-label="効果音をつける" aria-pressed="false">音：切</button><span class="chapter">第6の神殿</span></div></header>
-<section class="mission"><div><p class="kicker">古代の調合室</p><h1>さいごのカギを調合しよう</h1><p>スポイトで<strong>水を2しずく、金色の水を1しずく</strong>入れよう。</p></div><span class="seal">Ⅵ</span></section>
+<section class="mission"><div><p class="kicker">古代の調合室</p><h1>さいごのカギを調合しよう</h1><p>壁の石板を見つけて、同じしずくを調合びんに入れよう。</p></div><span class="seal">Ⅵ</span></section>
 <section class="visual"><svg id="mixroom" width="880" height="440" viewBox="0 0 880 440" role="group" aria-label="水と金色の水のびん、調合びんとスポイト">
 <defs><linearGradient id="glass6" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d3fff3" stop-opacity=".63"/><stop offset=".06" stop-color="#effff7" stop-opacity=".76"/><stop offset=".16" stop-color="#71bdce" stop-opacity=".28"/><stop offset=".35" stop-color="#e7ffff" stop-opacity=".06"/><stop offset=".72" stop-color="#e7ffff" stop-opacity=".04"/><stop offset=".88" stop-color="#79b7c8" stop-opacity=".23"/><stop offset=".96" stop-color="#e5fff7" stop-opacity=".63"/><stop offset="1" stop-color="#9dd8df" stop-opacity=".40"/></linearGradient><radialGradient id="amber6"><stop stop-color="#f8f4b9" stop-opacity=".75"/><stop offset="1" stop-color="#f7ed9d" stop-opacity="0"/></radialGradient>
 <radialGradient id="rubber6" cx=".32" cy=".23" r=".8"><stop stop-color="#73afa8"/><stop offset=".3" stop-color="#427a77"/><stop offset=".72" stop-color="#294749"/><stop offset="1" stop-color="#182e31"/></radialGradient>
@@ -40,6 +40,19 @@
   <g id="doseExtra6" hidden><circle cx="718" cy="128" r="8.5" fill="#63433c" stroke="#e9a07e" stroke-width="1.5"/><path d="M714 128h8m-4-4v8" stroke="#ffe2b8" stroke-width="2"/></g>
  </g>
  </g>
+</g>
+
+<!-- The ancient recipe is an object in the room, not the live drop counter. -->
+<g id="recipeTablet6" role="img" aria-label="石板の調合。水を2しずく、金色の水を1しずく。" pointer-events="none">
+ <path d="M130 61h172l12 14v75l-13 14H130l-13-14V75Z" fill="#3b2d2b" stroke="#513c36" stroke-width="7"/>
+ <path d="M130 58h172l12 14v75l-13 14H130l-13-14V72Z" fill="url(#tabletStone6)" stroke="#c6a378" stroke-width="3.4"/>
+ <path d="M135 65h162l9 10v67l-10 9H135l-9-10V76Z" fill="none" stroke="#e3be87" stroke-opacity=".82" stroke-width="1.5"/>
+ <g fill="#e3c394" stroke="#674a3a" stroke-width="1.1"><circle cx="133" cy="73" r="3.3"/><circle cx="297" cy="73" r="3.3"/></g>
+ <path d="M143 101h145m-73 4v40" stroke="#b49265" stroke-width="1.15" opacity=".75"/>
+ <text x="216" y="93" text-anchor="middle" class="recipeEtch6">石板の調合</text>
+ <g id="recipeWaterMarks6" fill="#83e3e5" stroke="#d1f5e7" stroke-width="1.15"><use href="#dropSymbol6" x="169" y="121"/><use href="#dropSymbol6" x="192" y="121"/></g>
+ <g id="recipeGoldMarks6" fill="#ffd887" stroke="#faedbe" stroke-width="1.15"><use href="#dropSymbol6" x="255" y="121"/></g>
+ <text x="179" y="145" text-anchor="middle" class="recipeLabel6">水</text><text x="255" y="145" text-anchor="middle" class="recipeLabel6">金色の水</text>
 </g>
 <g id="doseCam6" role="button" tabindex="0" aria-label="スポイトの調節つまみ、しずく二つ分に切り替える" aria-pressed="false">
  <rect id="doseCamHit6" x="430" y="55" width="111" height="108" rx="15" fill="transparent" pointer-events="all"/>
@@ -149,7 +162,7 @@
  <p id="mixTouchCue">スポイトの管をつかんで動かす。丸いゴムはタップ。</p>
  <button id="inspect6">調合を確認</button><button id="rinse6">びんを空ける</button><button id="reset6">やり直す</button>
  <details id="mixAssist"><summary id="mixAssistToggle">ボタンで操作する</summary>
- <div class="mixFallback"><button id="doseButton6" type="button" aria-pressed="false">採る量：1しずく分</button><button id="air6">先を上げる</button><button id="water6">水へ</button><button id="gold6">金色の水へ</button><button id="cup6">調合びんへ</button><button id="handle6">ゴムを押す</button></div>
+ <p class="recipeAssist6">石板の調合：水を2しずく、金色の水を1しずく。</p><div class="mixFallback"><button id="doseButton6" type="button" aria-pressed="false">採る量：1しずく分</button><button id="air6">先を上げる</button><button id="water6">水へ</button><button id="gold6">金色の水へ</button><button id="cup6">調合びんへ</button><button id="handle6">ゴムを押す</button></div>
  </details>
 </div>
 <section class="discover"><article><h2>びんの中</h2><p id="recipe6">水 0 ／ 金色の水 0</p><p id="carriedDose6" aria-live="off"></p></article><article><h2>はっけんノート</h2><p id="note6" aria-live="polite">スポイトのゴムを押したり、はなしたりしてみよう。</p>
