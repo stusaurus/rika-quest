@@ -94,3 +94,11 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 .cisternDrag2:active{cursor:grabbing}
 #pumpTouch2{border-radius:8%}
 #hoseTouch2{border-radius:50%}
+
+.hoseCards2:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:7px}
+.hoseCards2 figure{margin:0;padding:3px;min-width:0;border:1px solid #97745691;border-radius:5px;background:#f0dbac78;text-align:center}
+.hoseCards2 svg{display:block;width:100%;height:auto;border-radius:3px;background:#123b46}
+.hoseCards2 figcaption{color:#4b351f;font-size:clamp(.62rem,1.8vw,.78rem);line-height:1.25;margin:3px 0}
+.hoseSketchPool2{fill:#226e83}.hoseSketchSurface2{stroke:#b7eee5;stroke-width:3}
+.hoseSketchFill2{fill:#6dc9ca}.hoseSketchCup2{fill:none;stroke:#eeebc2;stroke-width:5;stroke-linejoin:round}
+.hoseSketchTip2 path{fill:none;stroke:#ffd18e;stroke-width:9;stroke-linecap:round}.hoseSketchTip2 circle{fill:#ffe8a5}

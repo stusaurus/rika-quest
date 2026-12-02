@@ -36,7 +36,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({s:state,t:tip,obser
 const msg=t=>$('clue').textContent=t;
 function recordTrial(){
  if(!trial)return;
- observed=[...observed,{caught:state.air>trial.air,y:trial.y}].slice(-8);
+ observed=[...observed,{caught:state.air>trial.air,x:trial.x,y:trial.y,before:trial.air,after:state.air}].slice(-8);
  trial=null;showComparison();
 }
 function paintDepth(){
@@ -49,8 +49,25 @@ function paintDepth(){
  }
 }
 function showComparison(){
- const found=observed.some((a,i)=>observed.slice(i+1).some(b=>a.caught!==b.caught&&Math.abs(a.y-b.y)<=9));
+ const matched=(a,b)=>a.caught!==b.caught&&Math.abs(a.y-b.y)<=9;
+ const found=observed.some((a,i)=>observed.slice(i+1).some(b=>matched(a,b)));
  $('hoseComparison').hidden=!found;paintDepth();
+ const usable=o=>Number.isFinite(o.x)&&o.x>=349&&o.x<=808&&o.y>=160&&o.y<=374&&
+  Number.isInteger(o.before)&&o.before>=0&&o.before<=M.RISE_START&&
+  Number.isInteger(o.after)&&o.after>=o.before&&o.after<=M.CAP&&o.caught===(o.after>o.before);
+ let pair=null;
+ for(let i=observed.length-1;i>=0&&!pair;i--)for(let j=i-1;j>=0&&!pair;j--){
+  const a=observed[i],b=observed[j];
+  if(matched(a,b)&&usable(a)&&usable(b)&&a.before===b.before&&Math.abs(a.x-b.x)>=18)pair=a.caught?[b,a]:[a,b];
+ }
+ const cards=$('hoseCards2');cards.hidden=!pair;
+ if(!pair)return;
+ cards.querySelectorAll('figure').forEach((f,i)=>{
+  const o=pair[i],x=o.x+13,y=o.y-9,surface=224+113*o.after/M.CAP;
+  f.dataset.x=String(x);f.dataset.y=String(y);f.dataset.after=String(o.after);
+  f.querySelector('.hoseSketchTip2').setAttribute('transform',`translate(${x} ${y})`);
+  f.querySelector('.hoseSketchFill2').setAttribute('d',`M544 ${surface}H655V337H544Z`);
+ });
 }
 const surface=$('surfaceWake2');
 function clearSurface(){
@@ -124,7 +141,7 @@ function pump(v,end){
   else{
    msg('あわがどこへ行くか見てみよう。');
    if(!raf){
-    if(state.air<=M.RISE_START)trial={air:state.air,y:tip.y};
+    if(state.air<=M.RISE_START)trial={air:state.air,x:tip.x,y:tip.y};
     last=performance.now();raf=requestAnimationFrame(advance);
    }else trial=null; // overlapping strokes are not a controlled comparison
   }

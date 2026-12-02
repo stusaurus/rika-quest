@@ -76,11 +76,22 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  await drag([710,365],[710,327]);
  A.equal(await depth.getAttribute('transform'),ruler);A.equal(await depth.getAttribute('data-matched'),'false');
  await drag([710,327],[710,365]);A.equal(await depth.getAttribute('data-matched'),'true');
- const comparison=p.locator('#hoseComparison');
- A.equal(await comparison.isVisible(),false);
+ const comparison=p.locator('#hoseComparison'),cards=p.locator('#hoseCards2');
+ const rows=()=>cards.locator('figure').evaluateAll(xs=>xs.map(x=>({
+  tx:x.querySelector('.hoseSketchTip2').getAttribute('transform'),fill:x.querySelector('.hoseSketchFill2').getAttribute('d'),
+  x:+x.dataset.x,y:+x.dataset.y,after:+x.dataset.after
+ })));
+ A.equal(await comparison.isVisible(),false);A.equal(await cards.isVisible(),false);
  await drag([710,365],[600,365]);A.equal(await depth.getAttribute('transform'),ruler);A.equal(await depth.getAttribute('data-matched'),'true');
  await drag([209,177],[209,81]); await drag([209,81],[209,177]);
- await airIs(8);await comparison.waitFor();A.equal(await wake.isVisible(),false);A.equal(await depth.isVisible(),false);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'0');A.equal(await p.locator('#passed').isVisible(),false);
+ await airIs(8);await comparison.waitFor();await cards.waitFor();
+ const actual=await rows();
+ A.ok(actual[0].x>700&&actual[1].x>=550&&actual[1].x<=650&&Math.abs(actual[0].y-actual[1].y)<=9,JSON.stringify(actual));
+ A.deepEqual(actual.map(r=>r.after),[0,8]);
+ A.deepEqual(actual.map(r=>r.fill),['M544 224H655V337H544Z','M544 280.5H655V337H544Z']);
+ A.ok(actual.every(r=>r.tx===`translate(${r.x} ${r.y})`));
+ if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-real-observations-'+width+'.png'),animations:'disabled'});
+ A.equal(await wake.isVisible(),false);A.equal(await depth.isVisible(),false);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'0');A.equal(await p.locator('#passed').isVisible(),false);
  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-half.png'),animations:'disabled'});}
  await stroke();await airIs(16);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'35');A.equal(await p.locator('#floatPulley').getAttribute('transform'),'rotate(143.5 610 198)');A.equal(await p.locator('#passed').isVisible(),true);A.match(await p.locator('#clue').textContent(),/縄/);
  A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -90,7 +101,14 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  if(width===834)await entry.click();else await p.locator('#nextShaft').click();await p.waitForFunction(()=>document.querySelector('#shaft')?.dataset.ready==='true');
  A.match(p.url(),/shaft[.]html$/);await p.locator('.brand').click();await airIs(16);
  await p.reload();await airIs(16);A.equal(await comparison.isVisible(),true);A.equal(await h.getAttribute('aria-pressed'),'true');
- await p.locator('#stageReset').click();await p.locator('#aquaReplayYes').click();await airIs(0);A.equal(await comparison.isVisible(),false);A.equal(await h.getAttribute('aria-pressed'),'false');
+ A.deepEqual(await rows(),actual);
+ await p.evaluate(()=>{
+  const key='rika-quest.aqua.ultra2.v1',d=JSON.parse(localStorage.getItem(key));
+  d.observed=d.observed.map(({y,caught})=>({y,caught}));localStorage.setItem(key,JSON.stringify(d));
+ });
+ await p.reload();await airIs(16);
+ A.equal(await comparison.isVisible(),true);A.equal(await cards.isVisible(),false,'old observations must not invent horizontal positions');
+ await p.locator('#stageReset').click();await p.locator('#aquaReplayYes').click();await airIs(0);A.equal(await comparison.isVisible(),false);A.equal(await cards.isVisible(),false);A.equal(await h.getAttribute('aria-pressed'),'false');
  const toggle=p.locator('#cisternAssistToggle');await toggle.focus();await p.keyboard.press('Enter');
  A.equal(await h.isVisible(),true);await h.click();A.equal(await coupler.getAttribute('aria-pressed'),'true');
  A.deepEqual(errors,[]);console.log(engine,width,'cistern offline hose/piston drag, detached and missed, caught bubbles, gate, save/reset');await p.close();
