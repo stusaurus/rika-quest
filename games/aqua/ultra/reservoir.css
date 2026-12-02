@@ -156,3 +156,6 @@ html[data-reservoir-won=true] .targetLine5{stroke:#fff2a1;stroke-dasharray:none}
 #supplyLever5[data-ready=true] #supplyGrip5{fill:#bf9051;stroke:#f4d799}
 #supplyLever5[data-ready=true] #supplyLamp5{fill:#ffe4a3;filter:drop-shadow(0 0 5px #ffda7f)}
 #refillPulse5{opacity:0;stroke-dasharray:1;stroke-dashoffset:0}
+
+#missedPool5[hidden],#spillSideImpact5[hidden],#spillChuteImpact5[hidden]{display:none!important}
+#leakTrayWater5,#missedPool5,#spillSideImpact5,#spillChuteImpact5{pointer-events:none}

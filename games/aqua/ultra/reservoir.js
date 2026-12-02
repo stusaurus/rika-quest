@@ -15,7 +15,21 @@ try{
 function save(){try{localStorage.setItem(SAVE,JSON.stringify({s,vent,aligned,notes:[...noted],outletBeats}));}catch{}}
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let ripple,spray,supplyPulse;
+const spillEffects=new Map();
+function clearSpill(id){
+ const prev=spillEffects.get(id);clearTimeout(prev?.timer);prev?.animation?.cancel();
+ $(id).toggleAttribute('hidden',true);spillEffects.delete(id);
+}
+function splash(id){
+ clearSpill(id);
+ const e=$(id);e.toggleAttribute('hidden',false);
+ const animation=reduceMotion.matches?null:e.animate([{opacity:.89},{opacity:0}],{duration:295,easing:'ease-out'});
+ const timer=setTimeout(()=>clearSpill(id),330);
+ spillEffects.set(id,{animation,timer});
+}
 function impact(before){
+ if(s.sideLeak>before.sideLeak)splash('spillSideImpact5');
+ if(s.missedChute>before.missedChute)splash('spillChuteImpact5');
  if(s.channel<=before.channel||reduceMotion.matches)return;
  const steady=s.channel-before.channel>1;
  ripple?.cancel();spray?.cancel();
@@ -62,6 +76,16 @@ function draw(){
  $('reservoir').dataset.outlet=String(open);
  $('reservoir').dataset.water=String(s.water);
  $('reservoir').dataset.spill=String(s.spill);
+ const side=s.sideLeak??0,miss=s.missedChute??0;
+ $('reservoir').dataset.sideLeak=String(side);
+ $('reservoir').dataset.missedChute=String(miss);
+ if(side){const r=6+side*1.48;
+  $('leakTrayWater5').setAttribute('d',`M${370-r} 394Q370 ${386-side*.18} ${370+r} 392Q370 ${404+side*.05} ${370-r} 394Z`);
+ }else $('leakTrayWater5').setAttribute('d','');
+ const patch=$('missedPool5');
+ patch.toggleAttribute('hidden',!miss);
+ const grow=.20+Math.sqrt(miss/M.MAX)*.71;
+ patch.setAttribute('transform',`translate(592 421) scale(${grow} ${grow})`);
  $('bubbles5').hidden=s.phase!=='bubble';$('bubbles5').toggleAttribute('hidden',s.phase!=='bubble');
  const atOutlet=s.water>0&&open&&s.phase==='bubble',atTop=vent==='high'&&running();
  $('outletIntake5').toggleAttribute('hidden',!atOutlet);
@@ -103,8 +127,8 @@ function step(){
  const before=s;sideFlow=vent==='low'&&s.water>M.vents.low;s=M.tick(s,{vent,open,aligned});
  if(outletBeats&&s.remaining===before.remaining-1)outletBeats.push(s.channel-before.channel);
  const observe=(id,line)=>{if(!noted.has(id)){noted.add(id);msg(line);}};
- if(sideFlow){if(!noted.has('low'))window.AquaCompanion?.('surprise');observe('low','下の口が水につかっていると、そこから水がもれた。');}
- if(s.phase==='spill')observe('spill','水は流れたけれど、水路を外れてしまった。');
+ if(sideFlow){if(!noted.has('low'))window.AquaCompanion?.('surprise');observe('low','下の口が水につかっていると、そこから下の受け皿へ水がもれた。右の水そうには届かない。');}
+ if(s.phase==='spill')observe('spill','水は流れたけれど、水路を外れて床にたまった。');
  if(s.priorSlow&&!before.priorSlow)observe('slow','同じ口から水が出たり、空気が入ったりして、流れがとぎれた。');
  if(s.phase==='bubble'&&before.phase!=='bubble')window.AquaSound?.('glug');
  if((s.phase==='stream'||s.phase==='spill')&&!running()&&!s.won)window.AquaSound?.('drop');
@@ -130,7 +154,7 @@ $('outlet').onclick=toggle;$('waterRoute').onclick=route;
 function button(id,fn){const e=$(id);e.onclick=fn;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();fn();}}}
 button('ventHigh5',()=>choose(vent==='high'?'sealed':'high'));button('ventLow5',()=>choose(vent==='low'?'sealed':'low'));button('valve5',toggle);button('chute5',route);
 function refill(all){
- supplyPulse?.cancel();
+ supplyPulse?.cancel();for(const id of spillEffects.keys())clearSpill(id);
  if(job)clearInterval(job);job=0;open=false;sideFlow=false;ripple?.cancel();spray?.cancel();window.AquaCompanion?.('idle',true);
  s={...M.fresh(),priorSlow:!all&&s.priorSlow};outletBeats=[];
  if(all){aligned=false;vent='sealed';noted.clear();}

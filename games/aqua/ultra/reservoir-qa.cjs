@@ -46,3 +46,18 @@ test('closing pauses but never refills the window; time-out freezes the attempt'
  A.equal(M.tick(expired,{vent:'high',open:true,aligned:true}),expired);
  A.equal(M.fresh().remaining,M.WINDOW);
 });
+
+test('lower leakage and a missed chute conserve water in different physical places',()=>{
+ let s=M.fresh();
+ s=M.tick(s,{vent:'low',open:false,aligned:true});A.deepEqual([s.channel,s.sideLeak,s.missedChute,s.spill],[0,2,0,2]);A.ok(M.valid(s));
+ const a=M.tick(M.fresh(),{vent:'low',open:true,aligned:false});
+ A.ok(M.valid(a));A.deepEqual([a.channel,a.sideLeak,a.missedChute,a.spill],[0,2,1,3]);
+ const b=M.tick(M.fresh(),{vent:'high',open:true,aligned:false});
+ A.ok(M.valid(b));A.deepEqual([b.channel,b.sideLeak,b.missedChute,b.spill],[0,0,3,3]);
+ const c=M.tick(M.fresh(),{vent:'high',open:true,aligned:true});
+ A.ok(M.valid(c));A.deepEqual([c.channel,c.sideLeak,c.missedChute,c.spill],[3,0,0,0]);
+ let old={...s};delete old.sideLeak;delete old.missedChute;
+ A.ok(M.valid(old));const d=M.tick(old,{vent:'high',open:true,aligned:false});
+ A.deepEqual([d.spill,d.sideLeak,d.missedChute],[5,0,3]);A.ok(M.valid(d));
+ A.equal(M.valid({...d,missedChute:6}),false);
+});

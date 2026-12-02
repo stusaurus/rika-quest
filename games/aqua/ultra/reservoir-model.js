@@ -2,7 +2,7 @@
  'use strict';
  const MAX=24,ENOUGH=20,WINDOW=12,BEAT_MS=390;
  const vents=Object.freeze({sealed:null,low:6,high:26});
- const fresh=()=>({water:MAX,channel:0,spill:0,cycle:0,priorSlow:false,upperObserved:false,steady:0,phase:'idle',won:false,remaining:WINDOW,expired:false});
+ const fresh=()=>({water:MAX,channel:0,spill:0,sideLeak:0,missedChute:0,cycle:0,priorSlow:false,upperObserved:false,steady:0,phase:'idle',won:false,remaining:WINDOW,expired:false});
  function tick(s,{vent='sealed',open=false,aligned=true}={}){
   if(!Object.hasOwn(vents,vent))throw new RangeError('missing seal');
   if(!s.water||s.won||s.expired)return s;
@@ -24,9 +24,12 @@
   // At most twelve outlet beats means a shared mouth cannot fill this basin.
   const won=channel>=ENOUGH;
   const expired=!won&&remaining===0;
-  return {...s,water,channel,spill,cycle:c,steady,remaining,expired,phase:won||expired?'idle':glug?'bubble':pulse?(aligned?'stream':'spill'):spillAtSide?'side':'idle',
+  return {...s,water,channel,spill,sideLeak:(s.sideLeak??0)+spillAtSide,
+   missedChute:(s.missedChute??0)+(aligned?0:pulse),cycle:c,steady,remaining,expired,phase:won||expired?'idle':glug?'bubble':pulse?(aligned?'stream':'spill'):spillAtSide?'side':'idle',
    priorSlow,upperObserved,won};
  }
- const valid=s=>s&&Number.isInteger(s.water)&&Number.isInteger(s.channel)&&Number.isInteger(s.spill)&&[s.water,s.channel,s.spill].every(x=>x>=0&&x<=MAX)&&s.water+s.channel+s.spill===MAX;
+ const valid=s=>s&&Number.isInteger(s.water)&&Number.isInteger(s.channel)&&Number.isInteger(s.spill)&&[s.water,s.channel,s.spill].every(x=>x>=0&&x<=MAX)&&s.water+s.channel+s.spill===MAX&&
+  [s.sideLeak??0,s.missedChute??0].every(n=>Number.isInteger(n)&&n>=0)&&
+  (s.sideLeak??0)+(s.missedChute??0)<=s.spill;
  return {MAX,ENOUGH,WINDOW,BEAT_MS,vents,fresh,tick,valid};
 });
