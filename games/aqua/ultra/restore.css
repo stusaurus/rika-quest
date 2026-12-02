@@ -99,3 +99,10 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 .cityNow7:is([data-flow="blocked"],[data-flow="empty"]) strong{color:#ffe3a9}
 #cityLastLabel7:not([hidden]){width:max-content;max-width:100%;border:1px solid #a47a4c;border-radius:99px;padding:1px 6px;margin-bottom:4px;color:#594025;font-size:.73rem;font-weight:750}
 @media(max-width:690px){.cityNow7{font-size:.78rem;padding:5px 8px}}
+
+.junctionStop7{fill:#504938;stroke:#b59b68}
+#cityRoom[data-branch="wheel"] #branchPortWheel7,#cityRoom[data-branch="garden"] #branchPortGarden7{fill:#dcc17f;stroke:#ffe5a4}
+#cityRoom[data-current="wheel"] #branchPortWheel7,#cityRoom[data-current="garden"] #branchPortGarden7{fill:#87dce0;stroke:#e7fff2}
+@media(prefers-reduced-motion:no-preference){
+ #selector7,#lever7{transition:transform .17s cubic-bezier(.24,.75,.37,1)}
+}

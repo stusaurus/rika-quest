@@ -21,7 +21,7 @@ function paintNow(v){
   phase='running';
   line={wheel:'水が水車へ流れている。',garden:'水が庭へ流れている。',none:'水が途中でこぼれている。'}[v.route];
  }else if(s.flow){phase='blocked';line='出口は開いているが、水は流れていない。';}
- else if(s.vent){phase='primed';line='上の空気口は開いている。水の出口は閉じている。';}
+ else if(s.vent){phase='primed';line='空気口は開いた。出口はまだ閉じている。';}
  const plate=$('cityNow7'),read=$('cityNowText7');
  if(plate.dataset.flow!==phase)plate.dataset.flow=phase;
  if(read.textContent!==line)read.textContent=line;
@@ -33,14 +33,15 @@ function paint(){
  window.AquaWaterFlow?.(v.route!==null);
  room.dataset.runningWheel=String(v.wheel);room.dataset.lampPhase=String(v.lamps);room.dataset.wheelCharge=String(v.power);
  room.dataset.current=v.route??'stopped';
+ room.dataset.branch=s.hose;
  const h=78*s.reservoir/9;$('tank7').setAttribute('y',380-h);$('tank7').setAttribute('height',h);
  for(const id of ['lid7','lidMark7']) $(id).setAttribute('transform',s.seal?'': 'translate(0 -17) rotate(-7 240 299)');
  $('shutter7').setAttribute('transform',s.vent?'rotate(80 432 258.5)':'');
  $('intakeOpening7').toggleAttribute('hidden',!s.vent);
  $('breath7').toggleAttribute('hidden',v.route===null);
  $('bookWet7').toggleAttribute('hidden',s.libraryDry);
- $('selector7').setAttribute('transform',s.hose==='garden'?'rotate(44 593 337)':s.hose==='none'?'rotate(-90 593 337)':'');
- $('lever7').setAttribute('transform',s.flow||s.city?'rotate(45 508 308)':'');
+ $('selector7').setAttribute('transform',s.hose==='garden'?'rotate(44 593 337)':s.hose==='none'?'rotate(-90 593 337)':'rotate(0 593 337)');
+ $('lever7').setAttribute('transform',s.flow||s.city?'rotate(55 508 308)':'rotate(0 508 308)');
   $('routeStream7').setAttribute('d',v.route===null?'':paths[v.route]);
  $('routeBed7').setAttribute('d',v.route===null?'':paths[v.route]);
  // The same nearby splash is visible with either lid position. Only an open case admits it.
