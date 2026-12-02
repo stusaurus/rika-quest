@@ -14,7 +14,7 @@ try{
 }catch{}
 function save(){try{localStorage.setItem(SAVE,JSON.stringify({s,vent,aligned,notes:[...noted],outletBeats}));}catch{}}
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
-let ripple,spray;
+let ripple,spray,supplyPulse;
 function impact(before){
  if(s.channel<=before.channel||reduceMotion.matches)return;
  const steady=s.channel-before.channel>1;
@@ -75,7 +75,10 @@ function draw(){
 
  for(const id of ['flow5','flowBody5'])$(id).setAttribute('d',s.water?f:'');
  $('sideFlow5').setAttribute('d',sideFlow&&s.water?'M323 292q16 2 26 23t23 77':'');
- const cue=s.won?'右の目印まで水がとどいた。光った門から次の神殿へ。':s.expired||!s.water?(recoveredFlow()?'つなぎ方はそのまま。「水を入れ直す」で再挑戦。':'「水を入れ直す」で、もう一度試せるよ。'):open?'出口のハンドルをもう一度触ると、時計が止まるよ。':paused?'考え直したら、出口のハンドルで再開。':'画面の栓、出口のハンドル、水路のつぎ手に触れて試そう。';
+ const canSupply=!s.won&&(s.expired||!s.water);
+ const supply=$('supplyLever5');
+ supply.dataset.ready=String(canSupply);supply.setAttribute('aria-disabled',String(!canSupply));supply.setAttribute('tabindex',canSupply?'0':'-1');
+ const cue=s.won?'右の目印まで水がとどいた。光った門から次の神殿へ。':s.expired||!s.water?(recoveredFlow()?'つなぎ方はそのまま。左の給水レバーで再挑戦。':'左の給水レバーで水を入れ直せるよ。'):open?'出口のハンドルをもう一度触ると、時計が止まるよ。':paused?'考え直したら、出口のハンドルで再開。':'画面の栓、出口のハンドル、水路のつぎ手に触れて試そう。';
  if($('reservoirCue').textContent!==cue)$('reservoirCue').textContent=cue;
  $('refill').classList.toggle('primary',!s.won&&(s.expired||!s.water));
  for(const [id,place] of [['ventHigh5','high'],['ventLow5','low']]){
@@ -127,12 +130,18 @@ $('outlet').onclick=toggle;$('waterRoute').onclick=route;
 function button(id,fn){const e=$(id);e.onclick=fn;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();fn();}}}
 button('ventHigh5',()=>choose(vent==='high'?'sealed':'high'));button('ventLow5',()=>choose(vent==='low'?'sealed':'low'));button('valve5',toggle);button('chute5',route);
 function refill(all){
+ supplyPulse?.cancel();
  if(job)clearInterval(job);job=0;open=false;sideFlow=false;ripple?.cancel();spray?.cancel();window.AquaCompanion?.('idle',true);
  s={...M.fresh(),priorSlow:!all&&s.priorSlow};outletBeats=[];
  if(all){aligned=false;vent='sealed';noted.clear();}
  else {if(vent==='low')vent='sealed';noted.delete('upper');}
  msg(all?'まず出口を開けて、流れ方を見よう。':'貯水そうを満たした。');draw();save();
 }
+button('supplyLever5',()=>{
+ if(s.won||(!s.expired&&s.water))return;
+ refill(false);window.AquaSound?.('contact');
+ if(!reduceMotion.matches)supplyPulse=$('refillPulse5').animate([{opacity:0,strokeDashoffset:1},{opacity:.97,offset:.27},{opacity:0,strokeDashoffset:0}],{duration:560,easing:'ease-out'});
+});
 $('refill').onclick=()=>{if(!s.won)refill(false);};
 window.AquaReplay.bind($('reservoirReset'),()=>{refill(true);});
 if(s.won){window.AquaCompanion?.('delight',true);msg('時間内に右の目印まで水がとどいた！');}
