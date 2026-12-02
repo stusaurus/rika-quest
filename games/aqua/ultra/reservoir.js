@@ -1,9 +1,18 @@
 (()=>{
 'use strict';
 const M=window.AquaReservoir,$=id=>document.getElementById(id),SAVE='rika-quest.aqua.ultra5.v1';
-let s=M.fresh(),vent='sealed',open=false,aligned=false,job=0,sideFlow=false,noted=new Set();
-try{const a=JSON.parse(localStorage.getItem(SAVE));if(a&&M.valid(a.s)&&Object.hasOwn(M.vents,a.vent)&&typeof a.aligned==='boolean'){s={...M.fresh(),...a.s};vent=a.vent;aligned=a.aligned;noted=new Set(a.notes??[]);}}catch{}
-function save(){try{localStorage.setItem(SAVE,JSON.stringify({s,vent,aligned,notes:[...noted]}));}catch{}}
+let s=M.fresh(),vent='sealed',open=false,aligned=false,job=0,sideFlow=false,noted=new Set(),outletBeats=[];
+try{
+ const a=JSON.parse(localStorage.getItem(SAVE));
+ if(a&&M.valid(a.s)&&Object.hasOwn(M.vents,a.vent)&&typeof a.aligned==='boolean'){
+  s={...M.fresh(),...a.s};vent=a.vent;aligned=a.aligned;noted=new Set(a.notes??[]);
+  const trace=a.outletBeats;
+  outletBeats=Array.isArray(trace)&&trace.length===M.WINDOW-s.remaining&&
+   trace.every(x=>Number.isInteger(x)&&x>=0&&x<=3)&&trace.reduce((a,b)=>a+b,0)===s.channel
+   ?trace:s.remaining===M.WINDOW&&s.channel===0?[]:null; // Old saves have no evidence for elapsed beats.
+ }
+}catch{}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify({s,vent,aligned,notes:[...noted],outletBeats}));}catch{}}
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let ripple,spray;
 function impact(before){
@@ -19,6 +28,17 @@ const expiredNote=()=>recoveredFlow()
  ?'上の口から空気が入って、水の流れは続いた。でも右の目印まであと少し。水を入れ直して、同じつなぎ方で最初から試そう。'
  :'時間切れで出口が閉じた。右の目印に届かなかった。水を入れ直して試そう。';
 const running=()=>!!s.water&&open&&(s.phase==='stream'||s.phase==='spill')&&M.vents[vent]!==null&&M.vents[vent]>s.water;
+const pattern=$('outletPattern5');
+const bars=Array.from({length:M.WINDOW},()=>{
+ const n=document.createElement('i');n.setAttribute('aria-hidden','true');pattern.append(n);return n;
+});
+function drawOutletRecord(){
+ const show=Boolean(outletBeats?.length&&(s.expired||s.won));
+ $('outletRecord5').hidden=!show;
+ if(!show)return;
+ bars.forEach((n,i)=>{n.dataset.drop=String(outletBeats[i]??'pending');});
+ pattern.setAttribute('aria-label','右へ届いた水の記録。最初から順に '+outletBeats.join('、')+'。');
+}
 function draw(){
  window.AquaWaterFlow?.(running());
  const left=Math.ceil(s.remaining*M.BEAT_MS/1000), paused=!open&&s.remaining<M.WINDOW&&!s.expired&&s.water>0;
@@ -37,7 +57,7 @@ function draw(){
  $('basinMeter5').style.width=s.channel/M.MAX*100+'%';
  $('basin5').textContent=s.channel===0?'まだ流れていない':s.channel<M.ENOUGH?'水がたまってきた':'水がとどいた';
  $('basin5').dataset.channel=String(s.channel);
- $('flowCompare5').hidden=!(s.priorSlow&&s.upperObserved);
+ $('flowCompare5').hidden=!(s.priorSlow&&s.upperObserved);drawOutletRecord();
  $('reservoir').dataset.phase=s.phase;
  $('reservoir').dataset.outlet=String(open);
  $('reservoir').dataset.water=String(s.water);
@@ -78,6 +98,7 @@ function step(){
  if(document.hidden)return;
  if(!s.water){open=false;clearInterval(job);job=0;draw();return;}
  const before=s;sideFlow=vent==='low'&&s.water>M.vents.low;s=M.tick(s,{vent,open,aligned});
+ if(outletBeats&&s.remaining===before.remaining-1)outletBeats.push(s.channel-before.channel);
  const observe=(id,line)=>{if(!noted.has(id)){noted.add(id);msg(line);}};
  if(sideFlow){if(!noted.has('low'))window.AquaCompanion?.('surprise');observe('low','下の口が水につかっていると、そこから水がもれた。');}
  if(s.phase==='spill')observe('spill','水は流れたけれど、水路を外れてしまった。');
@@ -107,7 +128,7 @@ function button(id,fn){const e=$(id);e.onclick=fn;e.onkeydown=k=>{if(k.key==='En
 button('ventHigh5',()=>choose(vent==='high'?'sealed':'high'));button('ventLow5',()=>choose(vent==='low'?'sealed':'low'));button('valve5',toggle);button('chute5',route);
 function refill(all){
  if(job)clearInterval(job);job=0;open=false;sideFlow=false;ripple?.cancel();spray?.cancel();window.AquaCompanion?.('idle',true);
- s={...M.fresh(),priorSlow:!all&&s.priorSlow};
+ s={...M.fresh(),priorSlow:!all&&s.priorSlow};outletBeats=[];
  if(all){aligned=false;vent='sealed';noted.clear();}
  else {if(vent==='low')vent='sealed';noted.delete('upper');}
  msg(all?'まず出口を開けて、流れ方を見よう。':'貯水そうを満たした。');draw();save();

@@ -131,3 +131,19 @@ html[data-reservoir-won=true] .targetLine5{stroke:#fff2a1;stroke-dasharray:none}
  #sluiceFloat5,#sluiceLatch5,#sluiceBloom5,
  html[data-reservoir-won=true] #sluiceSignal5,html[data-reservoir-won=true] #gate5{transition:none}
 }
+
+/* Engraved witness shown only when the current timed attempt ends. */
+.outletRecord5{margin:.46rem 0 .3rem;padding:.36rem .44rem;background:#f3e2b96b;
+ border:1px solid #996d4c86;border-radius:6px;color:#433327}
+.outletRecord5 figcaption{font-size:.77rem;font-weight:750;margin:0 0 .27rem}
+#outletPattern5{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+#outletPattern5 i{position:relative;display:block;height:1.30rem;border-bottom:1px solid #88694b99;
+ border-radius:2px 2px 0 0;background:#997f562b}
+#outletPattern5 i::before{content:'';position:absolute;left:1px;right:1px;bottom:1px;height:var(--level5,0%);
+ background:linear-gradient(#388c88,#1e555e);border-radius:2px 2px 0 0}
+#outletPattern5 i[data-drop="0"]::before{height:2px;background:#755337}
+#outletPattern5 i[data-drop="1"]{--level5:29%}
+#outletPattern5 i[data-drop="2"]{--level5:58%}
+#outletPattern5 i[data-drop="3"]{--level5:88%}
+#outletPattern5 i[data-drop="pending"]{background:none;border-bottom:1px dashed #8d7359}
+.outletRecord5 p{font-size:.68rem;margin:.26rem 0 0}
