@@ -31,6 +31,13 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  await drag([209,81],[209,177]);A.equal(await disk.getAttribute('transform'),'translate(0 310)');
  A.match(await p.locator('#clue').textContent(),/ポンプの口/);A.equal(await wake.isVisible(),false);
  const coupler=p.locator('#hoseCoupler'),entry=p.locator('#gateExit');
+ const weight=p.locator('#gateCounter'),roller=p.locator('#gatePulley2'),rope=p.locator('#gateRope');
+ const guide=p.locator('#gateWeightGuide2');
+ A.ok(await weight.isVisible()&&await guide.isVisible());A.equal(await weight.getAttribute('transform'),'translate(0 0)');
+ A.equal(await roller.getAttribute('transform'),'rotate(0 796 198)');
+ A.match(await rope.getAttribute('d'),/Q807 187 807 203 V231$/);
+ const weightAtRest=await weight.evaluate(n=>n.getBoundingClientRect().top);
+ if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-weight-before-'+width+'.png'),animations:'disabled'});
  A.equal(await entry.isVisible(),false);
  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-direct-first.png'),animations:'disabled'});}
  await coupler.tap();
@@ -41,7 +48,12 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   for(const [w,h] of [[844,390],[1112,834]]){
    await p.setViewportSize({width:w,height:h});await stage.scrollIntoViewIfNeeded();await aligned();
    await airIs(0);
-   A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+   A.equal(await weight.getAttribute('transform'),'translate(0 26)');
+ A.equal(await roller.getAttribute('transform'),'rotate(143.5 796 198)');
+ A.match(await rope.getAttribute('d'),/Q807 187 807 203 V257$/);
+ A.ok(await weight.evaluate(n=>n.getBoundingClientRect().top)>weightAtRest+7);
+ if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-weight-open-'+width+'.png'),animations:'disabled'});
+ A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    A.equal(await stage.evaluate(e=>getComputedStyle(e).touchAction),'pan-y');
    if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-landscape-'+w+'.png'),animations:'disabled'});
    await drag([433,285],[454,285]);await drag([454,285],[433,285]);
@@ -110,6 +122,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  A.equal(await comparison.isVisible(),true);A.equal(await cards.isVisible(),false,'old observations must not invent horizontal positions');
  await p.locator('#stageReset').click();await p.locator('#aquaReplayYes').click();await airIs(0);A.equal(await comparison.isVisible(),false);A.equal(await cards.isVisible(),false);A.equal(await h.getAttribute('aria-pressed'),'false');
  const toggle=p.locator('#cisternAssistToggle');await toggle.focus();await p.keyboard.press('Enter');
+ A.equal(await weight.getAttribute('transform'),'translate(0 0)');
  A.equal(await h.isVisible(),true);await h.click();A.equal(await coupler.getAttribute('aria-pressed'),'true');
  A.deepEqual(errors,[]);console.log(engine,width,'cistern offline hose/piston drag, detached and missed, caught bubbles, gate, save/reset');await p.close();
  }}finally{await b.close();}

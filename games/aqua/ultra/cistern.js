@@ -112,6 +112,7 @@ function film(){
  const rope=`M599 ${tipRoof} L610 187 H790 Q807 187 807 203 V${231+26*lift/M.MAX_RISE}`;
  for(const a of ['gateRope','gateRopeShadow'])$(a).setAttribute('d',rope);
  $('floatPulley').setAttribute('transform',`rotate(${lift*4.1} 610 198)`);
+ $('gatePulley2').setAttribute('transform',`rotate(${lift*4.1} 796 198)`);
  $('liftCup').setAttribute('transform',`translate(0 ${-lift})`);
  $('liftCup').dataset.lift=String(lift);
  $('gateCounter').setAttribute('transform',`translate(0 ${26*lift/M.MAX_RISE})`);
