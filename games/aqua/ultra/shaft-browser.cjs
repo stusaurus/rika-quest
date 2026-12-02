@@ -30,11 +30,11 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    const svg=n.ownerSVGElement;const pt=svg.createSVGPoint();pt.x=n.cx.baseVal.value;pt.y=n.cy.baseVal.value;
    return {local:pt.y,world:pt.matrixTransform(n.getCTM()).y};
   });
-  const sleeve=p.locator('#shaftCouplerSleeve'),joint=p.locator('#shaftCoupler'),socket=p.locator('#shaftCouplerSocket');
-  const separation=async()=>{
-   const b=await sleeve.boundingBox(),a=await socket.boundingBox();
-   return a.x-(b.x+b.width);
-  };
+  const sleeve=p.locator('#shaftCouplerSleeve'),joint=p.locator('#shaftCoupler');
+  const separation=()=>p.evaluate(()=>{
+   const a=document.querySelector('#shaftCouplerSocket').getBoundingClientRect(),b=document.querySelector('#shaftCouplerSleeve').getBoundingClientRect();
+   return a.left-b.right;
+  });
   A.equal(await sleeve.getAttribute('data-position'),'joined');
   A.ok(await separation()<0,'closed faces overlap');
   const lowest=await rollerGeometry();await shot('shaft-initial');
