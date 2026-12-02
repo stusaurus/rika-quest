@@ -61,6 +61,8 @@ function paint(){
  $('intakeOpening7').toggleAttribute('hidden',!s.vent);
  $('breath7').toggleAttribute('hidden',v.route===null);
  $('bookWet7').toggleAttribute('hidden',s.libraryDry);
+ $('closedManuscript7').toggleAttribute('hidden',s.city);
+ $('openManuscript7').toggleAttribute('hidden',!s.city);
  $('selector7').setAttribute('transform',s.hose==='garden'?'rotate(44 593 337)':s.hose==='none'?'rotate(-90 593 337)':'rotate(0 593 337)');
  $('lever7').setAttribute('transform',s.flow||s.city?'rotate(55 508 308)':'rotate(0 508 308)');
   $('routeStream7').setAttribute('d',v.route===null?'':paths[v.route]);

@@ -130,3 +130,10 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 #catchControls7 strong,#catchControls7 small{display:block}
 #catchControls7 small{color:#d5ede3;font-size:.76rem;line-height:1.2}
 #catchControls7 button{flex-shrink:0}
+
+/* Keep the ending's bright ink readable even without animation or color alone. */
+#openManuscript7[hidden],#closedManuscript7[hidden]{display:none!important}
+#openManuscript7:not([hidden]) #manuscriptInk7{stroke-dasharray:5 3;animation:inkReveal7 1.35s ease-out both}
+@keyframes inkReveal7{from{opacity:0;stroke-dashoffset:21}to{opacity:.95;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#openManuscript7:not([hidden]) #manuscriptInk7{animation:none}}
+#manuscriptFinal7{line-height:1.5;color:#fbe2aa}

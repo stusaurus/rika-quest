@@ -58,7 +58,9 @@ const server=createServer((req,res)=>{
   }
   await p.goto(offline?pathToFileURL(join(__dirname,'index.html')).href:`http://127.0.0.1:${server.address().port}/index.html`);
   // Stage 1: explore, compare at equal depth, and retrieve the paper dry.
-  await ready('findCup');A.equal(await e('nextCistern').isVisible(),false);A.equal(await e('worldWaterGate').isVisible(),false);
+  await ready('findCup');
+  const riverSeal=await e('scrollRiverSeal').locator('.riverImprint').getAttribute('d');A.ok(riverSeal?.startsWith('M-3-2'));
+  A.equal(await e('nextCistern').isVisible(),false);A.equal(await e('worldWaterGate').isVisible(),false);
   await click('findCup');await stat('findCup','found',true);await click('launch');await vis('tank');
   await drag('tank',[174,145],[343,278]);await stat('tank','wet',true);await click('findTools');
   for(const id of ['findPlug','findTube']){await click(id);await stat(id,'found',true);}
@@ -106,11 +108,14 @@ const server=createServer((req,res)=>{
   for(const source of ['water6','gold6']){await click(source);await click('handle6');await click('cup6');await click('handle6');}
   await click('inspect6');await vis('mixWon');await shot('06');await gate('nextFromMix','restore');
   // Stage 7: safe reservoir routing restores the town visibly and survives reload.
-  await ready('cityRoom');A.equal(await e('cityWon').isVisible(),false);await click('bookCase7');await click('mouth7');await click('branch7');await click('sluice7');
+  await ready('cityRoom');A.equal(await e('cityWon').isVisible(),false);
+  A.equal(await e('returnRiverSeal7').locator('.riverImprint').getAttribute('d'),riverSeal);
+  A.equal(await e('closedManuscript7').isVisible(),true);A.equal(await e('openManuscript7').isVisible(),false);await click('bookCase7');await click('mouth7');await click('branch7');await click('sluice7');
   await stat('cityRoom','status','gardenReady');A.equal(await e('cityWon').isVisible(),false);
   await click('branch7');await click('sluice7');await vis('cityWon');
   await p.waitForFunction(()=>Number(getComputedStyle(document.querySelector('#cityLights7')).opacity)>.9);
-  await shot('07');await p.reload();await vis('cityWon');
+  A.equal(await e('closedManuscript7').isVisible(),false);A.equal(await e('openManuscript7').isVisible(),true);
+  await shot('07');await p.reload();await vis('cityWon');A.equal(await e('openManuscript7').isVisible(),true);
   A.equal(await e('meter7').textContent(),'5 / 5');
   const checkpoints=[['mix','mixWon'],['reservoir','reservoirWon'],['relay','relayWon'],['shaft','shaftPassed'],['cistern','passed'],['index','nextCistern']];
   for(const [name,win] of checkpoints){await f('a.brand').click();await p.waitForURL(url(name));await vis(win);}
