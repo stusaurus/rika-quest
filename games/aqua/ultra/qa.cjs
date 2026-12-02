@@ -297,3 +297,14 @@ test('a brisk sideways cup drag can vent underwater without making careful lower
  A.equal(q.escapeSample?.medium,'water');
  A.equal(M.traverse(q,{...q,a:0},'plug').wet,true);
 });
+
+test('a workshop recheck uses a real upright wet trial, never a different handle or a guessed outcome',()=>{
+ const X=require('./quest-model.js'),st={...X.init(),fit:'plug'};
+ A.equal(X.workshopRecheck(st),null);
+ st.trials=[{kind:'wet',depth:302,angle:0,handle:false,fit:'open'}];A.equal(X.workshopRecheck(st),302);
+ A.equal(X.workshopRecheck({...st,handle:true}),null);
+ A.equal(X.workshopRecheck({...st,fit:'tube'}),null);
+ A.equal(X.workshopRecheck({...st,won:true}),null);
+ A.equal(X.workshopRecheck({...st,trials:[...st.trials,{kind:'wet',depth:302,angle:22,handle:false,fit:'open'}]}),null);
+ A.equal(X.workshopRecheck({...st,trials:[...st.trials,{kind:'wet',depth:315,angle:1,handle:true,fit:'open'}]}),null);
+});

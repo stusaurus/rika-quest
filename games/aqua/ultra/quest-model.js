@@ -244,6 +244,19 @@ const AquaUltra=(()=>{
   }
   return null;
  }
+ // A workshop retest can point to a true, comparable prior attempt, not a solution.
+ function workshopRecheck(st){
+  if(st.won||!['plug','tape','plain'].includes(st.fit))return null;
+  const depth=comparisonDepth(st);
+  if(depth===null)return null;
+  for(let i=(st.trials?.length??0)-1;i>=0;i--){
+   const row=st.trials[i];
+   if(row?.kind==='wet'&&row.depth===depth){
+    return row.fit==='open'&&row.handle===st.handle&&Number.isFinite(row.angle)&&Math.abs(row.angle)<=4?depth:null;
+   }
+  }
+  return null;
+ }
  // The brass ruler seats only a nearly aligned vessel inside the
  // comparison area. This is control assistance, not a physics override.
  function gaugeDepth(r,depth){
@@ -271,7 +284,7 @@ const AquaUltra=(()=>{
   const target=elapsed<=65&&lateral>0?Math.sign(dx)*Math.min(78,lateral*54/dt):0;
   return Math.abs(target)>.8?target:Math.abs(previous)<2?0:previous*.42;
  }
- return {dragLean,TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,paperContact,canConnectFeed,pump,fits,traverse,trial,turnComparison,validTurnViews,validTurnMouth,repairComparison,bellTrial,comparisonDepth,gaugeDepth,canDeliver,tiltDelta};
+ return {dragLean,TOP,init,options,take,add,world,area,clip,surfaceContact,fresh,sim,safe,full,escapeClue,paperContact,canConnectFeed,pump,fits,traverse,trial,turnComparison,validTurnViews,validTurnMouth,repairComparison,bellTrial,comparisonDepth,workshopRecheck,gaugeDepth,canDeliver,tiltDelta};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;

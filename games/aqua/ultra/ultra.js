@@ -429,8 +429,8 @@ function showAssist(show){
  $('assistToggle').setAttribute('aria-expanded',String(show));
 }
 $('assistToggle').onclick=()=>showAssist($('labControls').hidden);
-let movedCup=false;
-function startTank(){routeChoiceSeen=false;if(!st.parts.includes('cup'))return;showLabHelp(false);showAssist(false);panel('bench',false);panel('experiment',true);r=M.fresh();movedCup=false;fed=false;clearHoseDrag();lastLabWet=false;lastLabWon=st.won;resetEscapeClue();labPose('idle');lab(false);}
+let movedCup=false,returningComparison=false;
+function startTank(fromWorkshop=false){returningComparison=fromWorkshop&&M.workshopRecheck(st)!==null;routeChoiceSeen=false;if(!st.parts.includes('cup'))return;showLabHelp(false);showAssist(false);panel('bench',false);panel('experiment',true);r=M.fresh();movedCup=false;fed=false;clearHoseDrag();lastLabWet=false;lastLabWon=st.won;resetEscapeClue();labPose('idle');lab(false);}
 $('returnTemple').onclick=()=>{panel('experiment',false);panel('bench',false);say('水路に光がもどった！');actorState('delight');$('launch').focus()};
 function returnToTemple(message){
  panel('experiment',false);panel('bench',false);say(message);display();
@@ -458,10 +458,10 @@ function travel(room,id,to,enter){
  walk(spot(id,to),enter,room);
 }
 const goWorkshop=()=>{if(haveTools())travel('workshop','workshopDoor',16,openBench);};
-const goWater=()=>{if(st.parts.includes('cup'))travel('water','launch',73,startTank);};
-$('workshopDoor').onclick=goWorkshop;$('workshop').onclick=goWorkshop;$('fromBench').onclick=goWater;$('launch').onclick=goWater;
+const goWater=(fromWorkshop=false)=>{if(st.parts.includes('cup'))travel('water','launch',73,()=>startTank(fromWorkshop));};
+$('workshopDoor').onclick=goWorkshop;$('workshop').onclick=goWorkshop;$('fromBench').onclick=()=>goWater(true);$('launch').onclick=()=>goWater();
 $('hint').onclick=()=>say(!st.parts.length?'台の上のコップをタップしてみよう。':!canSearch()?'そのまま水辺で試しても、神殿のものを調べてもいいよ。':!haveTools()?'神殿の台や水辺のそばを見てみよう。':$('experiment').hidden?'見つけた部品は工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
-window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;stopTide(false);clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();$('findCup').querySelector('.cupInspectRim').setAttribute('hidden','');routeChoiceSeen=false;resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);notebookMode('');display();try{localStorage.removeItem(K)}catch{}});
+window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;stopTide(false);clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();returningComparison=false;$('findCup').querySelector('.cupInspectRim').setAttribute('hidden','');routeChoiceSeen=false;resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);notebookMode('');display();try{localStorage.removeItem(K)}catch{}});
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
 let escapeTimer=0,lastPuff=-999,firstVent=null;
 function resetEscapeClue(){
@@ -664,6 +664,8 @@ function lab(record=true,settle=false,observed=undefined){
  $('labSignal').setAttribute('opacity',labSprite.dataset.pose==='surprise'||labSprite.dataset.pose==='delight'?'1':'0');
  $('tank').dataset.matched=String(!!st.matched);
  const formerDepth=fed?null:M.comparisonDepth(st);
+ const recheck=returningComparison&&!movedCup&&!drag&&formerDepth!==null&&!st.won;
+ $('observation').dataset.recheck=String(recheck);
  const mark=$('depthMemory');
  mark.toggleAttribute('hidden',formerDepth===null);
  $('depthGuide').toggleAttribute('hidden',formerDepth!==null);
@@ -704,12 +706,12 @@ function lab(record=true,settle=false,observed=undefined){
  $('tideTrial').hidden=!routeChoiceSeen||!canTryTide()||!!drag;
  if(drag||tide)$('turnRead').hidden=true;
  else if(!record)display();
- const coach=st.won?'光った水門から、次の神殿へ。':r.wet?(haveTools()?'工房に戻るか、入れ直してもう一度。':'ぬれてしまった。神殿に使える道具はないかな？'):!movedCup?'コップを指でつかんで、水まで動かそう。':shallow?'ぬらさず、右の台へ運ぼう。':'コップはつかんで動かせる。丸いつまみで回せるよ。';
+ const coach=st.won?'光った水門から、次の神殿へ。':r.wet?(haveTools()?'工房に戻るか、入れ直してもう一度。':'ぬれてしまった。神殿に使える道具はないかな？'):recheck?'前のしるしまで、同じ深さにしずめて見くらべよう。':!movedCup?'コップを指でつかんで、水まで動かそう。':shallow?'ぬらさず、右の台へ運ぼう。':'コップはつかんで動かせる。丸いつまみで回せるよ。';
  if($('labCoachText').textContent!==coach)$('labCoachText').textContent=coach;
  svg.dataset.dockReady=String(!!drag&&!st.won&&M.canDeliver(r));
  svg.dataset.dockSeat=String(st.won&&M.canDeliver(r));
  $('dockLight').setAttribute('fill',st.won?'#e8f7b2':'#cfa95b');
- $('observation').textContent=st.won?'古文書が台に届いた。水門が開いた！':r.wet?(turnJustObserved?'同じコップなのに、向きだけで結果が変わった。気づいたことをノートに記録したよ。':ventAround?'古文書がぬれた。空気が出た場所はどこだった？':'古文書がぬれた。何がコップの中に入った？'):oldWater!==null?'前は金色の線の高さまで水が入っていた。今はどうかな？':shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':'コップをつかんで水へ。';
+ $('observation').textContent=st.won?'古文書が台に届いた。水門が開いた！':r.wet?(turnJustObserved?'同じコップなのに、向きだけで結果が変わった。気づいたことをノートに記録したよ。':ventAround?'古文書がぬれた。空気が出た場所はどこだった？':'古文書がぬれた。何がコップの中に入った？'):oldWater!==null?'前は金色の線の高さまで水が入っていた。今はどうかな？':shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':recheck?'前のしるしまで、もう一度。結果は変わるかな？':'コップをつかんで水へ。';
 }
 function move(x,y,a=r.a,preview=false){
  if(tide&&!preview)return;

@@ -48,6 +48,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   });
   A.ok(place.fraction>.56&&place.fraction<.65&&place.plain&&place.hit&&place.physical,JSON.stringify(place));
   A.equal(await p.locator('#findCup .toolTick').isVisible(),false);
+  A.equal(await p.locator('#observation').getAttribute('data-recheck'),'false');
   for(const id of ['findPlug','findTube','workshop','workshopDoor','scout'])A.equal(await p.locator('#'+id).isVisible(),false);
   if(width===390&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'first-journey-390.png'),animations:'disabled'});}
   await click('noteBtn');A.match(await p.locator('#findings').textContent(),/まだ発見/);A.equal(await p.locator('#pairReview').isVisible(),false);await click('noteBtn');
@@ -455,6 +456,7 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
   A.equal(await stage.getAttribute('data-arrival'),'water');
   A.ok(await p.locator('#actor').evaluate(el=>parseFloat(el.style.getPropertyValue('--at'))>68));
   A.equal(await p.locator('#task').isVisible(),false);
+  A.equal(await p.locator('#observation').getAttribute('data-recheck'),'false','shallow failure does not invent a reference');
   async function fit(id){
    await p.locator('[data-close=experiment]').click();
    await p.locator('[data-part='+id+']').click();
@@ -1060,6 +1062,10 @@ const names=['index.html','sound.js','replay-dialog.js','ultra.css','ultra.js','
    A.equal(await trace.isVisible(),false,'old port witness must not follow a later motion without new observed loss');
    await click('backWorkshop');await p.locator('[data-part=plug]').click();await click('socket-port');
    await click('fromBench');await p.locator('#experiment').waitFor();
+  A.equal(await p.locator('#observation').getAttribute('data-recheck'),'true');
+  A.match(await p.locator('#observation').textContent(),/前のしるし.*結果は変わる/);
+  A.equal(await p.locator('#depthMemory').evaluate(e=>!e.hasAttribute('hidden')),true);
+  if(width===390&&!offline&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'stage1-workshop-recheck-390.png'),animations:'disabled'});
    if(width===834){
     // Rotate the actual circular control by about 3°, not a scripted save
     // edit. A small angle is still a recorded trial but not a fair A/B.
