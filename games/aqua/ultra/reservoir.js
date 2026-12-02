@@ -5,14 +5,18 @@ let s=M.fresh(),vent='sealed',open=false,aligned=false,job=0,sideFlow=false,note
 try{const a=JSON.parse(localStorage.getItem(SAVE));if(a&&M.valid(a.s)&&Object.hasOwn(M.vents,a.vent)&&typeof a.aligned==='boolean'){s={...M.fresh(),...a.s};vent=a.vent;aligned=a.aligned;noted=new Set(a.notes??[]);}}catch{}
 function save(){try{localStorage.setItem(SAVE,JSON.stringify({s,vent,aligned,notes:[...noted]}));}catch{}}
 const msg=t=>$('note5').textContent=t;
+const recoveredFlow=()=>s.expired&&s.upperObserved&&vent==='high'&&aligned;
+const expiredNote=()=>recoveredFlow()
+ ?'上の口から空気が入って、水の流れは続いた。でも右の目印まであと少し。水を入れ直して、同じつなぎ方で最初から試そう。'
+ :'時間切れで出口が閉じた。右の目印に届かなかった。水を入れ直して試そう。';
 const running=()=>!!s.water&&open&&(s.phase==='stream'||s.phase==='spill')&&M.vents[vent]!==null&&M.vents[vent]>s.water;
 function draw(){
  window.AquaWaterFlow?.(running());
- const left=Math.ceil(s.remaining*M.BEAT_MS/1000);
- $('windowDial5').setAttribute('data-window',s.won?'met':s.expired||!s.water?'spent':open?'open':'ready');
+ const left=Math.ceil(s.remaining*M.BEAT_MS/1000), paused=!open&&s.remaining<M.WINDOW&&!s.expired&&s.water>0;
+ $('windowDial5').setAttribute('data-window',s.won?'met':s.expired||!s.water?'spent':open?'open':paused?'paused':'ready');
  $('windowHand5').setAttribute('transform',`rotate(${360*(1-s.remaining/M.WINDOW)} 602 137)`);
  $('windowDigits5').textContent=s.won?'達成':s.expired||!s.water?'閉':`${left} 秒`;
- $('windowStatus5').textContent=s.won?'右の目印まで届いた':s.expired?'時間切れ。水を入れ直そう':open?`出口が閉じるまで 約 ${left} 秒`:'出口を開けるまで時計は動かない';
+ $('windowStatus5').textContent=s.won?'右の目印まで届いた':s.expired?'時間切れ。水を入れ直そう':open?`出口が閉じるまで 約 ${left} 秒`:paused?`一時停止中・残り 約 ${left} 秒`:'出口を開けるまで時計は動かない';
  $('reservoir').dataset.remaining=String(s.remaining);
  $('reservoir').dataset.expired=String(s.expired);
  const y=343-8.45*s.water;
@@ -40,7 +44,7 @@ function draw(){
 
  for(const id of ['flow5','flowBody5'])$(id).setAttribute('d',s.water?f:'');
  $('sideFlow5').setAttribute('d',sideFlow&&s.water?'M323 292q16 2 26 23t23 77':'');
- const cue=s.won?'右の目印まで水がとどいた。光った門から次の神殿へ。':s.expired||!s.water?'「水を入れ直す」で、もう一度試せるよ。':'画面の栓、出口のハンドル、水路のつぎ手に触れて試そう。';
+ const cue=s.won?'右の目印まで水がとどいた。光った門から次の神殿へ。':s.expired||!s.water?(recoveredFlow()?'つなぎ方はそのまま。「水を入れ直す」で再挑戦。':'「水を入れ直す」で、もう一度試せるよ。'):open?'出口のハンドルをもう一度触ると、時計が止まるよ。':paused?'考え直したら、出口のハンドルで再開。':'画面の栓、出口のハンドル、水路のつぎ手に触れて試そう。';
  if($('reservoirCue').textContent!==cue)$('reservoirCue').textContent=cue;
  $('refill').classList.toggle('primary',!s.won&&(s.expired||!s.water));
  for(const [id,place] of [['ventHigh5','high'],['ventLow5','low']]){
@@ -71,7 +75,7 @@ function step(){
  if((s.phase==='stream'||s.phase==='spill')&&!running()&&!s.won)window.AquaSound?.('drop');
  if(s.upperObserved&&!before.upperObserved){window.AquaCompanion?.('inspect');observe('upper','上の口から空気が入り、下の出口の流れが続いた。');}
  if(s.won&&!before.won){window.AquaSound?.('win');window.AquaCompanion?.('delight',true);msg('時間内に右の目印まで水がとどいた！');}
- if(s.expired&&!before.expired)msg('時間切れで出口が閉じた。右の目印に届かなかった。水を入れ直して試そう。');
+ if(s.expired&&!before.expired)msg(expiredNote());
  if(s.won||s.expired){open=false;clearInterval(job);job=0;}
  if(!s.water){if(!s.won&&!s.expired)msg('水そうが空になった。水を入れ直して、ちがうやり方を試そう。');open=false;clearInterval(job);job=0;}
  draw();save();
@@ -100,5 +104,5 @@ function refill(all){
 $('refill').onclick=()=>{if(!s.won)refill(false);};
 window.AquaReplay.bind($('reservoirReset'),()=>{refill(true);});
 if(s.won){window.AquaCompanion?.('delight',true);msg('時間内に右の目印まで水がとどいた！');}
-if(!s.won)s={...s,phase:'idle'};draw();$('reservoir').dataset.ready='true';
+if(!s.won){s={...s,phase:'idle'};if(s.expired)msg(expiredNote());}draw();$('reservoir').dataset.ready='true';
 })();

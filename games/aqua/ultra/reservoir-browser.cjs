@@ -22,7 +22,10 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await e('outletIntake5').isVisible(),true);
   A.equal(await e('upperIntake5').isVisible(),false);
   A.equal(await e('reservoir').getAttribute('data-air-source'),'outlet');
+  A.match(await e('reservoirCue').textContent(),/もう一度.*時計が止まる/);
   await tap('valve5');
+  A.equal(await e('windowDial5').getAttribute('data-window'),'paused');
+  A.match(await e('windowStatus5').textContent(),/一時停止中/);
   const held=await e('reservoir').getAttribute('data-remaining');
   await tap('ventHigh5');
   A.equal(await e('reservoir').getAttribute('data-remaining'),held);
@@ -60,6 +63,30 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await tap('high');await tap('outlet');A.equal(await e('valve5').getAttribute('aria-pressed'),'true');
   await e('reservoirWon').waitFor();
   A.ok(+await e('basin5').getAttribute('data-channel')>=20);
+  if(width===834){
+   // Actual touch: discover the air route late; the vessel does not clear
+   // until a new attempt with the same preparation from the beginning.
+   await tap('reservoirReset');await p.locator('#aquaReplayYes').click();
+   await p.clock.install({time:new Date('2026-01-01T00:00:00Z')});
+   await p.clock.pauseAt(new Date('2026-01-01T00:00:01Z'));
+   const direct=async id=>{const target=e(id);await target.evaluate(n=>n.scrollIntoView({block:'nearest'}));const box=await target.boundingBox();await p.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);};
+   await direct('chute5');await direct('valve5');await p.clock.runFor(7*390);
+   A.equal(await e('reservoir').getAttribute('data-remaining'),'5');
+   await direct('ventHigh5');await p.clock.runFor(5*390);
+   A.equal(await e('reservoir').getAttribute('data-expired'),'true');
+   A.equal(await e('gateExit5').isVisible(),false);
+   A.equal(await e('basin5').getAttribute('data-channel'),'17');
+   A.match(await e('note5').textContent(),/上の口から空気.*右の目印/);
+   A.match(await e('reservoirCue').textContent(),/つなぎ方はそのまま/);
+   await p.clock.resume();await shot('reservoir-right-idea-timeout');
+   await p.reload();A.match(await e('note5').textContent(),/上の口から空気/);
+   await tap('refill');
+   A.equal(await e('ventHigh5').getAttribute('aria-pressed'),'true');
+   A.equal(await e('chute5').getAttribute('aria-pressed'),'true');
+   A.equal(await e('reservoir').getAttribute('data-remaining'),'12');
+   await tap('valve5');await e('reservoirWon').waitFor();
+   A.equal(await e('gateExit5').isVisible(),true);
+  }
   if(width===390){
    // Check first landscape frame: clockwise cue, outlet and actual fill line together.
    await tap('reservoirReset');await p.locator('#aquaReplayYes').click();
