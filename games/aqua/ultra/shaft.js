@@ -49,7 +49,7 @@ function render(){
  const shift=Math.min(180,s.won?180:scale*180/M.LANDING);
  $('shaftCage').setAttribute('transform',`translate(0 ${-shift})`);
  for(const id of ['shaftRam','shaftRamGlint'])$(id).setAttribute('y1',373-shift);
- const chain=s.linked?'M255 357H307Q335 357 335 382V413H471V374':'M255 357h50m22 1q8 8 8 24v31h136v-39';
+ const chain=s.linked?'M255 357H307Q335 357 335 382V413H471V374':'M255 357H302M335 365Q335 378 335 382V413H471V374';
  for(const i of ['circuit','circuitCore'])$(i).setAttribute('d',chain);
  $('circuitCore').setAttribute('stroke',s.material==='water'&&s.linked?'#568e95':'#ac8251');
  const forceTrace=$('shaftForceTrace');
@@ -57,6 +57,12 @@ function render(){
  forceTrace.setAttribute('opacity',String(scale>0?Math.min(.86,.25+scale/90):0));
  pin.classList.toggle('off',!s.locked);pin.setAttribute('aria-pressed',String(s.locked));
  $('pin').textContent=s.locked?'止め金をはずす':'止め金をかける';$('pin').setAttribute('aria-pressed',String(s.locked));
+ const sleeve=$('shaftCouplerSleeve');
+ const end=s.linked?'joined':'apart';
+ if(sleeve.dataset.position!==end){
+  sleeve.dataset.position=end;
+  sleeve.setAttribute('transform',s.linked?'translate(0 0)':'translate(-19 0)');
+ }
  $('shaftCoupler').setAttribute('aria-pressed',String(s.linked));$('shaftCoupler').setAttribute('aria-label',s.linked?'管をはずす':'管をつなぐ');
  $('couple').textContent=s.linked?'管をはずす':'管をつなぐ';$('couple').setAttribute('aria-pressed',String(s.linked));
  for(const i of ['air','water'])$(i).setAttribute('aria-pressed',String(s.material===i));

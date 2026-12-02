@@ -30,6 +30,13 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    const svg=n.ownerSVGElement;const pt=svg.createSVGPoint();pt.x=n.cx.baseVal.value;pt.y=n.cy.baseVal.value;
    return {local:pt.y,world:pt.matrixTransform(n.getCTM()).y};
   });
+  const sleeve=p.locator('#shaftCouplerSleeve'),joint=p.locator('#shaftCoupler'),socket=p.locator('#shaftCouplerSocket');
+  const separation=async()=>{
+   const b=await sleeve.boundingBox(),a=await socket.boundingBox();
+   return a.x-(b.x+b.width);
+  };
+  A.equal(await sleeve.getAttribute('data-position'),'joined');
+  A.ok(await separation()<0,'closed faces overlap');
   const lowest=await rollerGeometry();await shot('shaft-initial');
   const hold=p.locator('#shaftTouchGrip');
   const aligned=async()=>{
@@ -50,8 +57,19 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await click('water');
   const witness=p.locator('#forceWitness'),label=p.locator('#forceWitnessLabel');
   A.equal(await witness.isVisible(),false,'force witness must not compare while the lift is unlocked');
-  await p.locator('#shaftCoupler').tap();await press();A.equal(await cage.getAttribute('transform'),c0);
-  await p.locator('#shaftCoupler').tap();await press();A.equal(await won.isVisible(),false);
+  await joint.tap();await press();A.equal(await cage.getAttribute('transform'),c0);
+  A.equal(await sleeve.getAttribute('data-position'),'apart');
+  await p.waitForFunction(()=>{const a=document.querySelector('#shaftCouplerSocket').getBoundingClientRect(),b=document.querySelector('#shaftCouplerSleeve').getBoundingClientRect();return a.left-b.right>2;});
+  A.ok(await separation()>2,'the removed collar leaves room between real shapes');
+  A.equal(await joint.getAttribute('aria-pressed'),'false');A.equal(await trace.getAttribute('d'),'');
+  A.match(await p.locator('#circuit').getAttribute('d'),/H302M335 365/);
+  if(process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'shaft-pipe-apart-'+width+'.png'),animations:'disabled'});}
+  await p.reload();A.equal(await sleeve.getAttribute('data-position'),'apart');A.equal(await joint.getAttribute('aria-pressed'),'false');
+  await joint.tap();await press();A.equal(await won.isVisible(),false);
+  A.equal(await sleeve.getAttribute('data-position'),'joined');
+  await p.waitForFunction(()=>{const a=document.querySelector('#shaftCouplerSocket').getBoundingClientRect(),b=document.querySelector('#shaftCouplerSleeve').getBoundingClientRect();return a.left-b.right<0;});
+  A.ok(await separation()<0);
+  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'shaft-pipe-reconnected-'+width+'.png'),animations:'disabled'});
   await p.locator('#shaftPin').tap();A.equal(await witness.isVisible(),true);
   A.match(await label.textContent(),/空気を押した力：100/);
   A.equal(await witness.getAttribute('data-matched'),'false');

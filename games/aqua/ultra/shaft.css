@@ -108,7 +108,6 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 #shaftAssistToggle:focus-visible,#shaftCoupler:focus-visible{outline:3px solid #ffdf94;outline-offset:2px;border-radius:4px}
 .shaftFallback{display:flex;gap:6px;flex-wrap:wrap}
 #shaftCoupler{cursor:pointer;touch-action:manipulation}
-#shaftCoupler[aria-pressed=false] .shaftCoupleRing{stroke-dasharray:4 3;fill:#392c2d}
 
 /* Controls stay in the first short landscape view. Empty art remains scrollable. */
 @media (orientation:landscape) and (max-height:520px){
@@ -121,3 +120,6 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 #shaftTouchGrip{position:absolute;z-index:3;min-width:44px;min-height:44px;transform:translate(-50%,-50%);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #shaftTouchGrip[hidden]{display:none}
 #shaftTouchGrip:active{cursor:grabbing}
+
+/* Brass sleeve slides off its physical socket, not a separate mode icon. */
+@media(prefers-reduced-motion:no-preference){#shaftCouplerSleeve{transition:transform .16s cubic-bezier(.28,.72,.34,1)}}
