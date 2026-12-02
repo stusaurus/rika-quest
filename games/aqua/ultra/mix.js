@@ -163,7 +163,15 @@ pressControl.onclick=e=>{
 };
 }
 bindPress($('handle6'));bindPress($('bulb6'),true);
-$('inspect6').onclick=()=>{const prior=s.won;s=M.check(s);if(s.won&&!prior)window.AquaSound?.('win');msg(s.won?'しるしが光った。ちょうどの量だ！':s.water>2||s.gold>1?'多く入れすぎた。びんを空けて試そう。':'まだ必要なしずくがそろっていない。');draw();save();};
+$('inspect6').onclick=()=>{
+ const prior=s.won;s=M.check(s);
+ if(s.won&&!prior)window.AquaSound?.('win');
+ const total=s.water+s.gold;
+ msg(s.won?'しるしが光った。ちょうどの量だ！':
+  total===M.recipe.water+M.recipe.gold?'液の高さは目印と合った。でも、２種類のしずくの数がちがう。':
+  s.water>M.recipe.water||s.gold>M.recipe.gold?'多く入れすぎた。びんを空けて試そう。':'まだ必要なしずくがそろっていない。');
+ draw();save();
+};
 $('rinse6').onclick=()=>{if(!s.won){effectsStop();s=M.rinse(s);msg('調合びんを空けた。');draw();save();}};
 window.AquaReplay.bind($('reset6'),()=>{effectsStop();s=M.fresh();p={...bays.air};window.AquaCompanion?.('idle',true);msg('スポイトのゴムを押したり、はなしたりしてみよう。');draw();save();});
 function point(e){const a=scene.createSVGPoint();a.x=e.clientX;a.y=e.clientY;return a.matrixTransform(scene.getScreenCTM().inverse());}
