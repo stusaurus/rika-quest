@@ -23,7 +23,7 @@ function sizeGrip(){
  positionGrip(s.locked&&s.linked?M.atForce(s.material,input).compressed:input*M.STROKE);
 }
 const clean=()=>({material:'air',locked:true,linked:true,notes:[],readings:[],cargo:'stone',cargoTrials:[],won:false});
-let s=clean(),input=0,drag=null,reboundFrame=0;
+let s=clean(),input=0,drag=null,tubeDrag=null,reboundFrame=0;
 const cancelRebound=()=>{if(reboundFrame){window.cancelAnimationFrame(reboundFrame);reboundFrame=0;}};
 try{const v=JSON.parse(localStorage.getItem(K));if(v&&['air','water'].includes(v.material)&&Array.isArray(v.readings)&&Array.isArray(v.notes))s={...v,cargo:!v.won&&v.cargo==='basket'?'basket':'stone',
  cargoTrials:Array.isArray(v.cargoTrials)?v.cargoTrials.filter(q=>q&&['air','water'].includes(q.material)&&['stone','basket'].includes(q.cargo)&&Number.isFinite(q.stroke)&&q.stroke>=.5&&q.stroke<=1).slice(-12):[]};}catch{}
@@ -90,10 +90,8 @@ function render(){
  $('pin').textContent=s.locked?'止め金をはずす':'止め金をかける';$('pin').setAttribute('aria-pressed',String(s.locked));
  const sleeve=$('shaftCouplerSleeve');
  const end=s.linked?'joined':'apart';
- if(sleeve.dataset.position!==end){
-  sleeve.dataset.position=end;
-  sleeve.setAttribute('transform',s.linked?'translate(0 0)':'translate(-19 0)');
- }
+ if(sleeve.dataset.position!==end)sleeve.dataset.position=end;
+ if(!tubeDrag?.moved)sleeve.setAttribute('transform',s.linked?'translate(0 0)':'translate(-19 0)');
  $('shaftCoupler').setAttribute('aria-pressed',String(s.linked));$('shaftCoupler').setAttribute('aria-label',s.linked?'管をはずす':'管をつなぐ');
  $('couple').textContent=s.linked?'管をはずす':'管をつなぐ';$('couple').setAttribute('aria-pressed',String(s.linked));
  for(const i of ['air','water']){
@@ -135,7 +133,7 @@ function render(){
  }
  $('readings').hidden=!s.notes.length;
  $('readings').replaceChildren(...s.notes.map(q=>{const l=document.createElement('li');l.textContent=lines[q];return l}));
- const cue=s.won?'石箱が受け台に着いた。ティラノンのいる扉に触れて次の神殿へ。':'左上のびんで中身を選び、押し棒を下へ。止め金・管の金具・荷台もタップ。';
+ const cue=s.won?'石箱が受け台に着いた。ティラノンのいる扉に触れて次の神殿へ。':'左上のびんで中身を選び、押し棒を下へ。管の金具は横に動かせる。';
  if($('shaftCue').textContent!==cue)$('shaftCue').textContent=cue;
  $('shaftPassed').hidden=!s.won;
  $('liftExit').setAttribute('aria-hidden',String(!s.won));
@@ -213,9 +211,52 @@ pin.onclick=e=>{
 };
 $('pin').onclick=latch;
 pin.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();latch();}};
-function toggleTube(){if(s.won)return;cancelRebound();s.linked=!s.linked;input=0;say(s.linked?'管がつながった。':'管をはずした。');save();render();}
-$('couple').onclick=$('shaftCoupler').onclick=toggleTube;
-$('shaftCoupler').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleTube();}};
+const tube=$('shaftCoupler'),sleeve=$('shaftCouplerSleeve');
+function setTube(linked){
+ if(s.won||drag||tubeDrag||s.linked===linked)return;
+ cancelRebound();s.linked=linked;input=0;
+ window.AquaSound?.('metal');
+ say(s.linked?'金具がはまり、管がつながった。':'金具を引いて管をはずした。');
+ save();render();
+}
+function toggleTube(){setTube(!s.linked)}
+let tubePointerAt=-Infinity;
+tube.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||s.won||drag||tubeDrag||(e.pointerType==='mouse'&&e.button!==0))return;
+ tubeDrag={id:e.pointerId,x:e.clientX,y:e.clientY,k:projection?.k||1,linked:s.linked};
+ try{tube.setPointerCapture(e.pointerId)}catch{}
+});
+function moveTube(q,e){
+ const x=e.clientX-q.x,y=e.clientY-q.y;
+ if(!q.moved&&Math.hypot(x,y)<6)return;
+ q.moved=true;tube.dataset.sliding='true';
+ q.horizontal=Math.abs(x)>=Math.abs(y)*1.3;
+ q.position=M.clamp((q.linked?0:-19)+(q.horizontal?x/q.k:0),-19,0);
+ sleeve.setAttribute('transform',`translate(${q.position} 0)`);
+}
+tube.addEventListener('pointermove',e=>{if(e.pointerId===tubeDrag?.id)moveTube(tubeDrag,e)});
+for(const event of ['pointerup','pointercancel','lostpointercapture'])tube.addEventListener(event,e=>{
+ const q=tubeDrag;if(e.pointerId!==q?.id)return;
+ if(event==='pointerup')moveTube(q,e);
+ tubeDrag=null;delete tube.dataset.sliding;
+ if(event==='pointerup'){
+  tubePointerAt=performance.now();
+  if(!q.moved)toggleTube();
+  else if(q.horizontal&&((q.linked&&q.position<=-14)||(!q.linked&&q.position>=-5)))setTube(!q.linked);
+ }
+ render();
+});
+$('couple').onclick=toggleTube;
+tube.onclick=e=>{
+ if(performance.now()-tubePointerAt<600&&(e.detail||e.pointerType||e.clientX||e.clientY))return;
+ toggleTube();
+};
+tube.onkeydown=e=>{
+ if(!['Enter',' ','ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();
+ if(e.key.startsWith('Arrow'))setTube(e.key==='ArrowRight');
+ else toggleTube();
+};
 $('press').onclick=()=>act(1,true);
 function release(){
  const spring=s.material==='air'&&s.locked&&s.linked&&input>.25&&!s.won;
@@ -234,7 +275,7 @@ function release(){
 }
 $('release').onclick=release;
 function startGrip(e){
- if(s.won||drag||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
+ if(s.won||drag||tubeDrag||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
  const k=projection?.k||Math.abs(stage.getScreenCTM()?.d)||1;
  e.preventDefault();cancelRebound();drag={id:e.pointerId,y:e.clientY,v:input,k};
  try{e.currentTarget.setPointerCapture(e.pointerId);}catch{}

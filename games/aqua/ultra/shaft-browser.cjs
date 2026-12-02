@@ -148,7 +148,8 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await stoneFlag.isVisible(),false);A.equal(await basketFlag.isVisible(),false);
   const witness=p.locator('#forceWitness'),label=p.locator('#forceWitnessLabel');
   A.equal(await witness.isVisible(),false,'force witness must not compare while the lift is unlocked');
-  await joint.tap();await press();A.equal(await cage.getAttribute('transform'),c0);
+  await drag([327,360],[327,383]);A.equal(await joint.getAttribute('aria-pressed'),'true','vertical drag is not a tap');
+  await drag([327,360],[290,360]);await press();A.equal(await cage.getAttribute('transform'),c0);
   A.equal(await sleeve.getAttribute('data-position'),'apart');
   await p.waitForFunction(()=>{const a=document.querySelector('#shaftCouplerSocket').getBoundingClientRect(),b=document.querySelector('#shaftCouplerSleeve').getBoundingClientRect();return a.left-b.right>2;});
   A.ok(await separation()>2,'the removed collar leaves room between real shapes');
@@ -156,7 +157,13 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.match(await p.locator('#circuit').getAttribute('d'),/H302M335 365/);
   if(process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'shaft-pipe-apart-'+width+'.png'),animations:'disabled'});}
   await p.reload();A.equal(await sleeve.getAttribute('data-position'),'apart');A.equal(await joint.getAttribute('aria-pressed'),'false');
-  await joint.tap();await press();A.equal(await won.isVisible(),false);
+  if(touch){
+   await drag([308,360],[349,360],true);
+   A.equal(await joint.getAttribute('aria-pressed'),'false','cancel leaves the real pipe separated');
+   A.equal(await sleeve.getAttribute('transform'),'translate(-19 0)');
+  }
+  await drag([307,360],[350,360]);
+  A.equal(await joint.getAttribute('aria-pressed'),'true');await press();A.equal(await won.isVisible(),false);
   A.equal(await sleeve.getAttribute('data-position'),'joined');
   await p.waitForFunction(()=>{const a=document.querySelector('#shaftCouplerSocket').getBoundingClientRect(),b=document.querySelector('#shaftCouplerSleeve').getBoundingClientRect();return a.left-b.right<0;});
   A.ok(await separation()<0);

@@ -109,7 +109,9 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 #shaftAssistToggle{width:max-content;max-width:100%;min-height:44px;cursor:pointer;padding:10px 5px 9px;font-weight:650;touch-action:manipulation}
 #shaftAssistToggle:focus-visible,#shaftCoupler:focus-visible{outline:3px solid #ffdf94;outline-offset:2px;border-radius:4px}
 .shaftFallback{display:flex;gap:6px;flex-wrap:wrap}
-#shaftCoupler{cursor:pointer;touch-action:manipulation}
+#shaftCoupler{cursor:grab;touch-action:none}
+#shaftCoupler[data-sliding=true]{cursor:grabbing}
+#shaftCoupler[data-sliding=true] #shaftCouplerSleeve{transition:none}
 
 /* Controls stay in the first short landscape view. Empty art remains scrollable. */
 @media (orientation:landscape) and (max-height:520px){
