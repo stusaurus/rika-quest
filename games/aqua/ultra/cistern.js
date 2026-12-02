@@ -107,7 +107,7 @@ function chooseBell(direction){
  paintBell();bellLast=performance.now();bellRAF=requestAnimationFrame(frameBell);
 }
 // Lift the rim with a finger, rather than pressing an abstract direction.
-const bellGlass=$('bellSource2');
+const bellGlass=$('bellSource2'),bellAirFill=$('bellSourceAir2');
 let rimDrag=null,lastRimPointer=-Infinity;
 function trackRim(q,event){
  const dx=event.clientX-q.x,dy=q.y-event.clientY;
@@ -115,7 +115,11 @@ function trackRim(q,event){
  q.moved=true;
  q.progress=dy>0&&Math.abs(dx)<dy*1.45?M.clamp(dy/(45*q.k),0,1):0;
  bellGlass.dataset.preview='true';
- bellGlass.setAttribute('transform',`rotate(${q.direction*-24*q.progress} 170 219)`);
+ // Preview stops before an edge clears the air-water boundary. The
+ // glass rotates around its pin but the trapped air's lower surface stays level.
+ const angle=q.direction*-12*q.progress;
+ bellGlass.setAttribute('transform',`rotate(${angle} 170 219)`);
+ bellAirFill.setAttribute('transform',`rotate(${-angle} 170 219)`);
 }
 for(const [id,direction] of [['bellTapLeft2',-1],['bellTapRight2',1]]){
  const rim=$(id);
@@ -129,7 +133,7 @@ for(const [id,direction] of [['bellTapLeft2',-1],['bellTapRight2',1]]){
  for(const type of ['pointerup','pointercancel','lostpointercapture'])rim.addEventListener(type,event=>{
   const q=rimDrag;if(q?.id!==event.pointerId)return;
   if(type==='pointerup')trackRim(q,event);
-  rimDrag=null;delete bellGlass.dataset.preview;
+  rimDrag=null;delete bellGlass.dataset.preview;bellAirFill.removeAttribute('transform');
   if(type==='pointerup'){
    lastRimPointer=performance.now();
    if(!q.moved||q.progress>=.62)chooseBell(direction);

@@ -194,6 +194,11 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    if(holdShot&&process.env.ULTRA_SHOTS)await alcove.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-air-bell-hold-'+width+'.png'),animations:'disabled'});
    A.equal(await source.getAttribute('data-preview'),'true',JSON.stringify({engine,width,reverse,cancel,events:await p.evaluate(()=>window.bellPointerWitness)}));
    if(!reverse)A.notEqual(await source.getAttribute('transform'),'rotate(0 170 219)');
+   if(!reverse)A.ok(await p.locator('#bellSourceAir2').evaluate(n=>{
+    const m=n.getCTM();return Math.abs(m.b)<.001&&Math.abs(m.c)<.001;
+   }), 'while the glass tilts, the air-water boundary stays horizontal');
+   A.equal(await p.locator('#bellBubbles2 circle').count(),0);
+
    await c.send('Input.dispatchTouchEvent',{type:cancel?'touchCancel':'touchEnd',touchPoints:[]});
    await c.detach();
   }else{
