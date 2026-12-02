@@ -144,3 +144,20 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 #airTrail2{pointer-events:none}
 #airTrailPath2{filter:drop-shadow(0 0 3px #fff0aa)}
 #airEscape2{filter:drop-shadow(0 0 3px #2c3e32)}
+
+/* Keep the mission and first action in view while the real scene stays swipeable. */
+@media (orientation:landscape) and (max-height:470px) and (min-width:700px) {
+ main{display:grid;grid-template-columns:clamp(185px,25vw,234px) minmax(0,1fr);gap:6px 10px;align-items:start;padding:7px 10px 12px}
+ main>header{grid-column:1/-1;grid-row:1;margin:0;min-width:0}
+ main>.mission{grid-column:1;grid-row:2;min-width:0;margin:0;gap:3px;padding:7px 8px;border-radius:8px}
+ main>.mission .seal{display:none}
+ main>.mission h1{font-size:1.04rem;line-height:1.22;text-wrap:balance}
+ main>.mission p{font-size:.76rem;line-height:1.42}
+ main>.visual{grid-column:2;grid-row:2/4;min-width:0;margin:0;border:1px solid #8f8066;border-radius:9px}
+ main>.visual #stageScene{max-height:64vh}
+ main>.cisternControls{grid-column:1;grid-row:3;align-content:start;gap:4px;padding:7px 6px;border-radius:8px;min-width:0}
+ .cisternControls #cisternTouchCue{width:100%;margin:0;font-size:.74rem;line-height:1.38}
+ .cisternControls>button{flex:1 1 auto;margin:0;padding:4px 5px;min-height:44px;font-size:.73rem}
+ .cisternControls summary{padding:9px 2px;font-size:.73rem}
+ main>.discover,main>.arrival,main>.tip,main>#bellAlcove2{grid-column:1/-1;min-width:0;margin-top:4px}
+}
