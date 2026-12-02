@@ -35,6 +35,7 @@ body{background:radial-gradient(ellipse at 35% 0,#284a44,#0a242c 76%);min-height
 #reservoir{display:block;width:100%;height:auto}
 [hidden]{display:none!important}
 #valve5,#ventHigh5,#ventLow5,#chute5{cursor:pointer;outline:none}
+#reservoir .largeTap{touch-action:manipulation}
 #reservoir [tabindex]:focus-visible .largeTap{stroke:#fff2b0;stroke-width:4}
 #gate5,#chuteTrack5{transition:transform .65s ease}
 #gate5{transform-origin:center}

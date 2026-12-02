@@ -188,7 +188,31 @@ function route(){if(s.won||s.expired)return;aligned=!aligned;window.AquaSound?.(
 function toggle(){if(s.won||s.expired||!s.water)return;open=!open;s={...s,phase:'idle'};window.AquaSound?.('contact');msg(open?'出口を開けた。右の目印まで水を届けよう。':'出口を閉じた。残り時間はそのままだよ。');sync();}
 for(const v of ['sealed','low','high'])$(v).onclick=()=>choose(v);
 $('outlet').onclick=toggle;$('waterRoute').onclick=route;
-function button(id,fn){const e=$(id);e.onclick=fn;e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();fn();}}}
+function button(id,fn){
+ const e=$(id),enabled=()=>e.getAttribute('aria-disabled')!=='true';
+ let finger=null,handledAt=-Infinity;
+ const moved=k=>finger?.id===k.pointerId&&Math.hypot(k.clientX-finger.x,k.clientY-finger.y)>13;
+ e.addEventListener('pointerdown',k=>{
+  if(!k.isPrimary)return;
+  if(k.pointerType==='touch'&&enabled())finger={id:k.pointerId,x:k.clientX,y:k.clientY};
+  else handledAt=-Infinity;
+ });
+ e.addEventListener('pointermove',k=>{if(moved(k))finger.escaped=true;});
+ e.addEventListener('pointercancel',k=>{if(finger?.id===k.pointerId)finger=null;});
+ e.addEventListener('pointerup',k=>{
+  if(finger?.id!==k.pointerId)return;
+  const cancelled=finger.escaped||moved(k);finger=null;
+  handledAt=performance.now();
+  if(!cancelled&&enabled()&&e.contains(document.elementFromPoint(k.clientX,k.clientY)))fn();
+ });
+ // Some touch engines omit or delay click; if it does arrive after touch-up,
+ // ignore it once and leave keyboard/assistive activation independent.
+ e.onclick=k=>{
+  if(performance.now()-handledAt<700&&(k.detail||k.pointerType==='touch'||k.clientX||k.clientY))return;
+  if(enabled())fn();
+ };
+ e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();if(!k.repeat&&enabled())fn();}};
+}
 button('ventHigh5',()=>choose(vent==='high'?'sealed':'high'));button('ventLow5',()=>choose(vent==='low'?'sealed':'low'));button('valve5',toggle);button('chute5',route);
 function refill(all){
  resetBench();bench.open=false;
