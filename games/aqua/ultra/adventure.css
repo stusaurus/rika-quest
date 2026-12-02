@@ -614,15 +614,16 @@ main:not(.closeup) .mission #task{color:#d8ebdd;line-height:1.42}
   display:grid;grid-template-columns:minmax(0,min(64vw,calc((100svh - 118px)*1.7471))) minmax(0,1fr);
   column-gap:10px;grid-template-rows:repeat(6,auto);align-items:start;
  }
- #experiment>.expHead{grid-area:1/2/2/3;align-items:start;flex-wrap:wrap}
+ #experiment>.expHead{grid-area:1/2/2/3;align-items:start;flex-wrap:wrap;padding-block:3px;gap:6px}
  #experiment>.labScene{grid-area:1/1/7/2}
- #experiment>#observation{grid-area:2/2/3/3;margin-top:4px}
- #experiment>#failureChoices{grid-area:3/2/4/3}
+ #experiment>#observation{grid-area:2/2/3/3;margin:4px 0 2px;font-size:.88rem}
+ #experiment>#failureChoices{grid-area:3/2/4/3;margin-top:4px;padding-top:4px}
  #experiment>#turnRead{grid-area:4/2/5/3}
  #experiment>#feedRead{grid-area:5/2/6/3}
  #experiment>#runeReward{grid-area:6/2/7/3}
  #experiment>#labHelp{grid-area:7/1/8/3}
  #experiment>#labControls{grid-area:8/1/9/3}
  #experiment>#bellTrial{grid-area:9/1/10/3}
- #experiment #retry{padding-inline:4px}
+ #experiment #retry{padding-inline:4px;font-size:.88rem}
+ #experiment #failureChoiceTitle{font-size:.9rem}
 }
