@@ -6,6 +6,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  const p=await b.newPage({viewport:{width,height},hasTouch:true});const errors=[];p.on('pageerror',x=>errors.push(x.message));
  await p.goto(pathToFileURL(join(__dirname,'cistern.html')).href);
  const air=p.locator('#vesselState'),pump=p.locator('#pumpPress'),h=p.locator('#hoseConnect');
+ const stage=p.locator('#stageScene');
  const stroke=async()=>{await drag([209,177],[209,81]);await drag([209,81],[209,177]);};
  const airIs=n=>p.waitForFunction(v=>document.querySelector('#vesselState').dataset.air===String(v),n);
  await airIs(0);A.equal(await pump.isVisible(),false);
@@ -18,7 +19,6 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  A.equal(await h.getAttribute('aria-pressed'),'true');
  await stroke();await p.waitForFunction(()=>!document.querySelector('#effects2').childElementCount);await airIs(0);
  A.equal(await p.locator('#nextShaft').isVisible(),false);
- const stage=p.locator('#stageScene');
  async function drag(a,b,steps=16){
   await stage.scrollIntoViewIfNeeded();
   const [u,v]=await stage.evaluate((s,pts)=>pts.map(([x,y])=>{const q=s.createSVGPoint();q.x=x;q.y=y;const w=q.matrixTransform(s.getScreenCTM());return [w.x,w.y]}),[a,b]);
