@@ -111,8 +111,19 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await tap('gold6');await tap('handle6');await tap('cup6');await tap('handle6');A.equal(await e('doseExtra6').isVisible(),true);
   await tap('inspect6');A.equal(await e('sealExit6').isVisible(),false);await shot('mix-extra-dose');
   await tap('rinse6');A.equal(await scene.locator('.dose6.filled').count(),0);A.equal(await e('doseExtra6').isVisible(),false);
+  A.equal(await e('flaskLevelMark6').isVisible(),true);
+  for(const k of ['water6','gold6','gold6']){await tap(k);await tap('handle6');await tap('cup6');await tap('handle6');}
+  const threeDropSurface=await e('mixture6').getAttribute('d');A.match(threeDropSurface,/ 303H/);
+  A.equal(await e('recipe6').getAttribute('data-water'),'1');A.equal(await e('recipe6').getAttribute('data-gold'),'2');
+  A.equal(await scene.locator('.dose6.filled').count(),2);A.equal(await e('doseExtra6').isVisible(),true);
+  await tap('inspect6');A.equal(await e('mixWon').isVisible(),false);
+  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-level-matched-wrong-'+width+'.png'),animations:'disabled'});
+  await tap('rinse6');A.equal(await e('mixture6').getAttribute('d'),'');
   for(const k of ['water6','water6','gold6']){await tap(k);await tap('handle6');await tap('cup6');await tap('handle6');}
-  A.equal(await scene.locator('.dose6.filled').count(),3);await tap('inspect6');A.equal(await e('mixWon').isVisible(),true);A.equal(await p.locator('.companion').getAttribute('data-companion'),'delight');await shot('mix-won');
+  A.equal(await e('mixture6').getAttribute('d'),threeDropSurface,'the same total rises to the exact same measured level');
+  A.equal(await scene.locator('.dose6.filled').count(),3);A.equal(await e('doseExtra6').isVisible(),false);
+  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-level-matched-right-'+width+'.png'),animations:'disabled'});
+  await tap('inspect6');A.equal(await e('mixWon').isVisible(),true);A.equal(await p.locator('.companion').getAttribute('data-companion'),'delight');await shot('mix-won');
   const seal=await e('sealExit6').boundingBox();A.ok(seal.width>=44&&seal.height>=44);
   await tap('sealExit6');await p.waitForURL(/restore\.html$/);A.equal(await e('cityRoom').getAttribute('data-ready'),'true');
   await p.locator('a.brand').tap();await p.waitForURL(/mix\.html$/);A.equal(await e('mixWon').isVisible(),true);
