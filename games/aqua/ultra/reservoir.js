@@ -43,7 +43,8 @@ function impact(before){
  ripple=$('basinRipple5').animate([{opacity:steady ? .86 : .54,transform:'scale(.16)'},{opacity:0,transform:'scale(1)'}],{duration:steady?350:265,easing:'ease-out'});
  spray=$('basinSpray5').animate([{opacity:0,transform:'translateY(3px) scale(.58)'},{opacity:steady ? .77 : .42,offset:.22},{opacity:0,transform:'translateY(-7px) scale(1)'}],{duration:360,easing:'ease-out'});
 }
-const bench=$('thresholdBench5'),benchDone=new Set();
+const bench=$('thresholdBench5'),benchDone=new Set(),benchTimeline=M.benchTimeline(),benchHandle=$('benchHandle5'),benchArt=$('benchHandleArt5');
+let benchFrame=0;
 const benchParts=Object.fromEntries([...bench.querySelectorAll('[data-tray]')].map(el=>[el.dataset.tray,el]));
 function paintBench(key,result){
  const el=benchParts[key],shown=result??M.benchRun(key),level=result?shown.after:shown.start,y=126-5*level;
@@ -56,12 +57,15 @@ function paintBench(key,result){
  bottom.toggleAttribute('hidden',!result?.bottom);
  bottom.classList.toggle('steady5',!!result?.air);
  const note=el.querySelector('.benchObserve5');
- note.dataset.result=result?(shown.air?'air':'water'):'waiting';
- note.textContent=result?(shown.air?'穴から空気が入った。下の出口から水が流れた。':'穴から水がこぼれた。下の出口の流れは弱い。'):'まだ開けていない';
+ note.dataset.result=result?(shown.air?'air':shown.level?'level':'water'):'waiting';
+ note.textContent=result?(shown.air?'穴から空気が入った。下の出口から水が流れた。':shown.level?'穴と水面がほぼ同じ高さ。水の出口と空気の入口はまだ分かれていない。':'穴から水がこぼれた。下の出口の流れは弱い。'):'まだ開けていない';
  $('bench5-'+key).setAttribute('aria-disabled',String(!!result));
 }
 function resetBench(){
- benchDone.clear();
+ benchDone.clear();benchFrame=0;bench.dataset.frame='0';
+ benchHandle.hidden=$('benchContinue5').hidden=true;benchArt.toggleAttribute('hidden',true);
+ benchHandle.disabled=false;delete benchArt.dataset.stepped;
+ $('benchContinue5').textContent='こんどは左の水そうだけ。下の真鍮のバルブを動かし、水面が下がる様子を見よう。';
  for(const name of Object.keys(benchParts))paintBench(name,null);
  $('benchConclusion5').hidden=$('benchReset5').hidden=true;
 }
@@ -71,7 +75,24 @@ for(const key of Object.keys(benchParts))$('bench5-'+key).onclick=()=>{
  if(!result)return;benchDone.add(key);
  paintBench(key,result);$('benchReset5').hidden=false;
  $('benchConclusion5').hidden=benchDone.size!==2;
+ if(benchDone.size===2){
+  benchFrame=1;bench.dataset.frame='1';benchHandle.hidden=$('benchContinue5').hidden=false;
+  benchArt.toggleAttribute('hidden',false);
+ }
  window.AquaSound?.(result.air?'glug':'drop');
+};
+benchHandle.onclick=()=>{
+ if(!s.won||!bench.open||benchDone.size!==2||benchFrame>=benchTimeline.length)return;
+ const r=benchTimeline[benchFrame++];bench.dataset.frame=String(benchFrame);
+ paintBench('full',r);
+ if(r.level&&r.after<r.start){
+  const note=benchParts.full.querySelector('.benchObserve5');
+  note.dataset.result='crossed';note.textContent='水面が穴より下がった。次に流すと、横の穴ではどちらが動くかな？';
+ }
+ benchArt.dataset.stepped=String(benchFrame%2===0);
+ if(benchFrame===benchTimeline.length){benchHandle.disabled=true;$('benchContinue5').textContent='横の穴は同じ場所。水が下がって、水の出口から空気の入口に変わった。';}
+ else $('benchContinue5').textContent='横の穴は同じ場所。左の下のバルブでもう一度、水の流れを見よう。';
+ window.AquaSound?.(r.air?'glug':r.side?'drop':'contact');
 };
 $('benchReset5').onclick=()=>{resetBench();$('bench5-full').focus({preventScroll:true});};
 resetBench();

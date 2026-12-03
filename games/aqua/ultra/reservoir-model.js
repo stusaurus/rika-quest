@@ -39,5 +39,19 @@
   const state=tick({...fresh(),water:start},{vent:'low',open:true,aligned:true});
   return {start,after:state.water,side:state.sideLeak,bottom:state.channel,air:vents.low>start};
  }
- return {MAX,ENOUGH,WINDOW,BEAT_MS,vents,fresh,tick,valid,benchRun};
+ // Keep the side hole still. This optional strip samples the very same
+ // small tank, including at the waterline, until air first uses the side hole.
+ function benchTimeline(){
+  let prev={...fresh(),water:14};
+  const frames=[];
+  while(prev.water>0&&frames.length<WINDOW){
+   const next=tick(prev,{vent:'low',open:true,aligned:true});
+   const air=prev.water<vents.low,level=prev.water===vents.low;
+   frames.push({start:prev.water,after:next.water,side:next.sideLeak-prev.sideLeak,bottom:next.channel-prev.channel,air,level});
+   if(air)break;
+   prev=next;
+  }
+  return frames;
+ }
+ return {MAX,ENOUGH,WINDOW,BEAT_MS,vents,fresh,tick,valid,benchRun,benchTimeline};
 });

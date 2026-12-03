@@ -70,3 +70,16 @@ test('same low opening can be either water exit or air entry relative to water l
  A.equal(M.benchRun('forged'),null);
  A.equal(M.fresh().water,24);A.equal(M.fresh().won,false);
 });
+
+test('same side hole crosses the actual waterline over the isolated bench timeline',()=>{
+ const {benchTimeline,vents}=require('./reservoir-model.js');
+ const rows=benchTimeline();A.equal(rows.length,7);
+ A.deepEqual(rows.map(q=>q.after),[11,9,7,6,6,5,2]);
+ for(const [i,q] of rows.entries()){
+  A.equal(q.start-q.after,q.side+q.bottom);
+  A.equal(q.air,q.start<vents.low);A.equal(q.level,q.start===vents.low);
+  if(i>0)A.equal(q.start,rows[i-1].after);
+  A.ok(!q.side||q.start>vents.low);
+ }
+ A.equal(rows.at(-1).air,true);A.equal(rows.at(-1).bottom,3);
+});
