@@ -469,10 +469,24 @@ spareVessel.onpointerup=e=>{
 for(const kind of ['pointercancel','lostpointercapture'])spareVessel.addEventListener(kind,e=>{
  if(e.pointerId===swapDrag?.id)clearSwap();
 });
+// The stain belongs to the parchment, not the vessel. Carry only the real
+// contact polygon from the live attempt; no invented stain for older saves.
+function showBenchStain(){
+ const evidence=!st.won&&r.wet&&paperStain;
+ $('benchPaperStain').toggleAttribute('hidden',!evidence);
+ if(!evidence)return false;
+ // Re-project the tank parchment into the closer workshop drawing.
+ const at=points=>points.map(([x,y])=>[139+x*1.2,202+y*1.56+x*.033].map(n=>n.toFixed(2)).join(',')).join(' ');
+ $('benchPaperSoak').setAttribute('points',at(evidence.wet));
+ $('benchPaperTide').setAttribute('points',at(evidence.edge));
+ return true;
+}
 function openBench(){
  if(!haveTools())return;
  panel('experiment',false);panel('bench',true);
- chosen=null;benchPose('idle');benchDraw();alignBenchSockets();benchHint('道具をコップまで運ぼう。タップでも使えるよ。');
+ chosen=null;benchPose('idle');benchDraw();alignBenchSockets();
+ const stain=showBenchStain();
+ benchHint(stain?'水辺でぬれたしみが残っている。次は何を変えてみる？':'道具をコップまで運ぼう。タップでも使えるよ。');
 }
 function showLabHelp(show){
  const elt=$('labHelp');
