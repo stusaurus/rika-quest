@@ -171,6 +171,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  if(width===834&&process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-open.png'),animations:'disabled'});
  await entry.waitFor();
  await p.waitForFunction(()=>Number(getComputedStyle(document.getElementById('restoredCanal')).opacity)>.95);
+ await p.waitForFunction(()=>Number(getComputedStyle(document.getElementById('shaftGlimpse2')).opacity)===1);
  A.equal(await glimpse.evaluate(n=>getComputedStyle(n).opacity),'1');
  A.equal(await glimpse.evaluate(n=>getComputedStyle(n).pointerEvents),'none');
  A.match(await p.locator('#passed p').textContent(),/昇降機のかご/);
