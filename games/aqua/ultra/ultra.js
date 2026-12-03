@@ -770,6 +770,9 @@ function lab(record=true,settle=false,observed=undefined){
    st=M.add(st,'delivery');
    st.won=true;wetReaction=false;cue('win');
    dockEffect?.cancel();
+   $('paper').toggleAttribute('hidden',true);
+   $('dockPaper').toggleAttribute('hidden',false);
+   if(!reduced.matches)$('dockPaper').animate([{opacity:0,transform:'translateY(-12px)'},{opacity:1,transform:'translateY(0)'}],{duration:245,easing:'ease-out'});
    if(!reduced.matches)dockEffect=$('dockHalo').animate([{opacity:1},{opacity:.56,offset:.4},{opacity:1}],{duration:190,easing:'ease-out'});
    gateReadyAt=performance.now()+(reduced.matches?0:900);say('神殿に光がもどった！');
   }
@@ -838,6 +841,11 @@ function lab(record=true,settle=false,observed=undefined){
  if($('labCoachText').textContent!==coach)$('labCoachText').textContent=coach;
  setLabAttr(svg,'data-dock-ready',!!drag&&!st.won&&M.canDeliver(r));
  setLabAttr(svg,'data-dock-seat',st.won&&M.canDeliver(r));
+ // A dry delivery seats the visible scroll on the cradle, not in the cup.
+ $('paper').toggleAttribute('hidden',st.won);
+ $('dockPaper').toggleAttribute('hidden',!st.won);
+ setLabAttr(svg,'data-scroll',st.won?'cradle':'cup');
+ setLabAttr(cup,'aria-label',st.won?'古文書を届け終えた空のコップ':'古文書の入ったコップ');
  setLabAttr($('dockLight'),'fill',st.won?'#e8f7b2':'#cfa95b');
  setLabText('observation',st.won?'古文書が台に届いた。水門が開いた！':r.wet?(turnJustObserved?'同じコップなのに、向きだけで結果が変わった。気づいたことをノートに記録したよ。':showStain?'水から上げても、古文書にぬれたしみが残った。':ventAround?'古文書がぬれた。空気が出た場所はどこだった？':'古文書がぬれた。何がコップの中に入った？'):oldWater!==null?'前は金色の線の高さまで水が入っていた。今はどうかな？':shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':recheck?'前のしるしまで、もう一度。結果は変わるかな？':'コップをつかんで水へ。');
 }
