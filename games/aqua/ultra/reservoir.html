@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>水が流れない貯水そう｜AQUA QUEST ULTRA</title><link rel="stylesheet" href="reservoir.css"><link rel="stylesheet" href="companion.css"><script src="sound.js" defer></script><script src="replay-dialog.js" defer></script><script src="companion.js" defer></script><script src="reservoir-model.js" defer></script><script src="reservoir.js" defer></script><link rel="stylesheet" href="polish.css"></head><body><main>
 <header><a class="brand" href="relay.html" aria-label="第4の神殿へ戻る"><b aria-hidden="true">◇</b><span>AQUA QUEST<small>アクアクエスト　失われた水の文明</small></span></a><div class="sceneTools"><button id="sceneSound" type="button" aria-label="効果音をつける" aria-pressed="false">音：切</button><span class="chapter">第5の神殿</span></div></header>
-<section class="mission"><div><p class="kicker">深い貯水殿</p><h1>水が流れない貯水そう</h1><p>出口が閉じる前に、右の水そうの目印まで水を届けよう。</p></div><span class="seal">Ⅴ</span></section>
+<section class="mission"><div><p class="kicker">深い貯水殿</p><h1>水が流れない貯水そう</h1><p>出口が閉じる前に、右の水そうの浮きを目印まで上げよう。</p></div><span class="seal">Ⅴ</span></section>
 <section class="visual" aria-label="出口と空気の口がある水そう"><svg id="reservoir" width="880" height="450" viewBox="0 0 880 450" role="group" aria-label="貯水そう、水路と空気の口">
 <defs>
  <linearGradient id="pool5" x2="0" y2="1"><stop stop-color="#65d4cd" stop-opacity=".78"/><stop offset="1" stop-color="#185c84" stop-opacity=".83"/></linearGradient>
@@ -230,15 +230,30 @@
  </g>
 </g>
 <g id="sluiceLink5" aria-hidden="true" pointer-events="none">
- <path d="M780 398V356h31l13-17v-41h-42" fill="none" stroke="#293833" stroke-width="7" stroke-linejoin="round"/>
- <path d="M780 398V356h31l13-17v-41h-42" fill="none" stroke="url(#sluiceBrass5)" stroke-width="2.8" stroke-linejoin="round"/>
- <path id="sluiceSignal5" d="M780 363v-7h31l13-17v-41h-42" pathLength="1" fill="none" stroke="#ffdc89" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
- <circle cx="824" cy="298" r="11" fill="#263c3b" stroke="#b8844c" stroke-width="2.7"/>
- <path id="sluiceLatch5" d="M817 298h14m-7-7v14" stroke="#f3ce82" stroke-width="2.6" stroke-linecap="round"/>
+ <path d="M780 403V355h31l13-16v-41h-42" fill="none" stroke="#172927" stroke-width="9" stroke-linejoin="round"/>
+ <path d="M780 403V355h31l13-16v-41h-42" fill="none" stroke="url(#sluiceBrass5)" stroke-width="3.5" stroke-linejoin="round"/>
+ <path d="M783 402v-42m34-11 9-12v-28" fill="none" stroke="#e4ba72" stroke-opacity=".72" stroke-width="1"/>
+ <path id="sluiceSignal5" d="M780 361v-6h31l13-16v-41h-42" pathLength="1" fill="none" stroke="#ffdc89" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+ <g id="floatStrike5" transform="translate(0 -7)">
+  <path d="M764 348v6l6 2h20l5-3v-5" fill="#8c6a3f" stroke="#312e24" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M764 348h31m-26 5h22" stroke="#e9c17c" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="768" cy="351" r="1.1" fill="#fff0b5"/><circle cx="791" cy="351" r="1.1" fill="#fff0b5"/>
+ </g>
+ <g id="sluiceGear5">
+  <circle cx="824" cy="298" r="12" fill="#253830" stroke="#201e16" stroke-width="6"/>
+  <circle cx="824" cy="298" r="11" fill="url(#sluiceBrass5)" stroke="#c19759" stroke-width="2.4" stroke-dasharray="3.9 2"/>
+  <circle cx="824" cy="298" r="7.8" fill="#314844" stroke="#533d2b" stroke-width="1.5"/>
+  <path id="sluiceLatch5" d="M813 294h12l3 2v4l-3 2h-10l-2-2v-2h3v-2h-3Z" fill="url(#sluiceBrass5)" stroke="#f3ce82" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="824" cy="298" r="2" fill="#513e2c" stroke="#ffeead" stroke-width=".85"/>
+ </g>
  <g id="sluiceFloat5">
-  <ellipse cx="780" cy="0" rx="16" ry="5" fill="#182e31"/>
-  <path d="M766-3h28l-4 6h-20z" fill="url(#sluiceBrass5)" stroke="#ffe5a0" stroke-width="1.2"/>
-  <path d="M775-4h10" stroke="#fff1b0" stroke-width="1.8" stroke-linecap="round"/>
+  <ellipse cx="779" cy="4.5" rx="23" ry="4.5" fill="#0e2529" opacity=".69"/>
+  <path d="M759-1q0-8 16-9h8q17 1 17 9l-4 4q-17 8-33 0Z" fill="url(#sluiceBrass5)" stroke="#452e20" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M760-1q19 7 39 0m-35 4q14 5 30 0" fill="none" stroke="#f4c088" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M764-4q11-5 23-3m4 1 4 2" fill="none" stroke="#fff0b5" stroke-width="1.65" stroke-linecap="round"/>
+  <path id="floatTappet5" d="M775-8v-6.2h9v6.2Z" fill="#dbb476" stroke="#573e28" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M777-12.5h5" stroke="#fff0b1" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="767" cy="1.7" r="1.2" fill="#6e5234"/><circle cx="791" cy="1.7" r="1.2" fill="#6e5234"/>
  </g>
 </g>
 <g class="targetCue5" aria-hidden="true" pointer-events="none">
