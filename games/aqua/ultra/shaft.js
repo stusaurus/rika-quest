@@ -34,12 +34,19 @@ const lines={air:'空気は、押すと体積が小さくなった。',water:'�
 function render(){
  const run=M.drive(s.material,input*M.STROKE,s);
  const scale=run.out,light=s.cargo==='basket';
+ // A load can reach and press the receiving plate without opening the
+ // door. This demonstration is derived from the current throw, not saved.
+ const landed=!drag&&!s.won&&run.gate,trialLoad=$('receivingTrialLoad3');
+ const plate=s.won||landed&&!light?'weight':landed?'light':'rest';
+ stage.dataset.plate=plate;
+ trialLoad.toggleAttribute('hidden',!landed);
+ if(landed)$('receivingTrialObject3').setAttribute('href',light?'#basketLoadArt3':'#stoneLoadArt3');
  stage.dataset.cargo=s.cargo;stage.dataset.medium=s.material;
  stage.dataset.receiving=s.won?'unloaded':run.gate?'bridged':'waiting';
  stage.dataset.lightLanding=String(!s.won&&light&&run.gate);
  if(!s.won)stage.classList.toggle('shaftUnloadPlay3',false);
- $('liftStone3').toggleAttribute('hidden',light||s.won);$('unloadedStone3').toggleAttribute('hidden',!s.won);$('dockBasket3').toggleAttribute('hidden',light);
- $('liftBasket3').toggleAttribute('hidden',!light);$('dockStone3').toggleAttribute('hidden',!light);
+ $('liftStone3').toggleAttribute('hidden',light||s.won||landed);$('unloadedStone3').toggleAttribute('hidden',!s.won);$('dockBasket3').toggleAttribute('hidden',light);
+ $('liftBasket3').toggleAttribute('hidden',!light||landed);$('dockStone3').toggleAttribute('hidden',!light);
  if(cargoDrag?.moved&&cargoDrag.ready)$(light?'dockStone3':'dockBasket3').toggleAttribute('hidden',true);
  const swap=light?'石箱に戻す':'軽いかごに入れ替える';
  $('cargoSwap3').textContent=swap;$('cargoSwap3').disabled=s.won;
@@ -168,10 +175,10 @@ function sample(){
   const stroke=Math.round(input*20)/20;
   if(stroke>=.5&&Math.abs(input-stroke)<.0001)s.cargoTrials=[...s.cargoTrials.filter(t=>!(t.material===s.material&&t.cargo===s.cargo&&t.stroke===stroke)),{material:s.material,cargo:s.cargo,stroke}].slice(-12);
   if(s.cargo==='basket'){
-   if(q.gate){window.AquaSound?.('metal');say('軽いかごは上に届いた！ 上の扉を開けるには、受け台まで石箱を届けよう。');}
+   if(q.gate){window.AquaSound?.('metal');say('軽いかごは上に届いた！ でも、軽くて受け台のばねを押し切れない。');}
    else say(q.out>0?'軽いかごも、今の押し方では上まで届かない。':'かごが動かない。');
   }else if(q.gate&&M.paired(s.readings)){add('relay');s.won=true;stage.classList.toggle('shaftUnloadPlay3',true);window.AquaSound?.('win');say('石箱が上の受け台を押し下げて、奥の扉が開いた！');}
-  else if(q.gate)say('石箱は上まで届いた。でも扉の横の目もりがそろっていない。止め金をかけ、空気と水を同じ力で押そう。');
+  else if(q.gate)say('石箱がばねを押し下げた。でも、扉のもう一つの金具がつながっていない。止め金をかけ、空気と水を同じ力で押そう。');
   else say(q.out>0?'かごは動いたけれど、上の階には届かない。':'かごが動かない。押し棒の中をよく見てみよう。');
  }
  save();

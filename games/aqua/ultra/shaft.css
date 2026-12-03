@@ -206,3 +206,26 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 #cargoTransfer3[data-near=true] #cargoLanding3{stroke:#f8f3bf;filter:drop-shadow(0 0 4px #efd980)}
 
 #liftCalibrator3 [hidden]{display:none!important}
+
+/* The same sprung landing plate physically distinguishes reaching it from
+   having enough weight to push its rod. The calibration link stays separate. */
+#receivingTrialLoad3[hidden]{display:none!important}
+#receivingTrialLoad3{transform:translate(618px,188px)}
+#shaft[data-plate=weight]:not([data-receiving=unloaded]) #receivingTrialLoad3{transform:translate(618px,191px)}
+#shaft[data-plate=light] #receivingPad3{transform:translateY(1px)}
+#shaft[data-plate=light] #receivingSpring3{transform:scaleY(.95)}
+#shaft[data-plate=weight]:not([data-receiving=unloaded]) #receivingPad3{transform:translateY(4px)}
+#shaft[data-plate=weight]:not([data-receiving=unloaded]) #receivingSpring3{transform:scaleY(.80)}
+#shaft[data-plate=weight] #receivingRod3{stroke:#d9ad6f}
+#shaft[data-plate=light] #receivingLatch3{fill:#8b704d}
+@media(prefers-reduced-motion:no-preference){
+ #shaft[data-plate=light] #receivingTrialLoad3:not([hidden]){animation:shaftPlaceBasket3 .64s ease-out both}
+ #shaft[data-plate=weight]:not([data-receiving=unloaded]) #receivingTrialLoad3:not([hidden]){animation:shaftUnload3 .64s ease-out both}
+ #shaft[data-plate=light] #receivingPad3{animation:receiveBasketPlate3 .64s ease-out both}
+ #shaft[data-plate=light] #receivingSpring3{animation:receiveBasketSpring3 .64s ease-out both}
+ #shaft[data-plate=weight]:not([data-receiving=unloaded]) #receivingPad3{animation:receivePad3 .64s ease-out both}
+ #shaft[data-plate=weight]:not([data-receiving=unloaded]) #receivingSpring3{animation:receiveSpring3 .64s ease-out both}
+}
+@keyframes shaftPlaceBasket3{0%{transform:translate(476px,167px)}48%{transform:translate(535px,167px)}82%{transform:translate(598px,187px)}100%{transform:translate(618px,188px)}}
+@keyframes receiveBasketPlate3{0%,85%{transform:none}100%{transform:translateY(1px)}}
+@keyframes receiveBasketSpring3{0%,85%{transform:none}100%{transform:scaleY(.95)}}

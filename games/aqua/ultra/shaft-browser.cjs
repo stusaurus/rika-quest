@@ -10,14 +10,15 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   const click=id=>p.locator('#'+id).click(),input=p.locator('#shaftPlunger'),svg=p.locator('#shaft'),won=p.locator('#shaftPassed');
   const press=async()=>{await input.focus();await p.keyboard.press('End');};
   const gel=p.locator('#mediumFill'),cage=p.locator('#shaftCage'),notes=p.locator('#readings');
-  async function drag(a,bv,cancel=false,scroll=true){
+  async function drag(a,bv,cancel=false,scroll=true,whileHeld){
    if(scroll)await svg.scrollIntoViewIfNeeded();
    const [u,v]=await svg.evaluate((s,ps)=>ps.map(([x,y])=>{const o=s.createSVGPoint();o.x=x;o.y=y;const w=o.matrixTransform(s.getScreenCTM());return [w.x,w.y]}),[a,bv]);
    if(touch){
     await send('touchStart',[{x:u[0],y:u[1]}]);
     for(let j=1;j<=18;j++)await send('touchMove',[{x:u[0]+(v[0]-u[0])*j/18,y:u[1]+(v[1]-u[1])*j/18}]);
+    if(whileHeld)await whileHeld();
     await send(cancel?'touchCancel':'touchEnd',[]);
-   }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps:18});await p.mouse.up();}
+   }else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps:18});if(whileHeld)await whileHeld();await p.mouse.up();}
   }
   const shot=async n=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'.png'),animations:'disabled'});}};
   A.deepEqual(errors,[]);A.equal(await svg.getAttribute('data-ready'),'true');
@@ -125,7 +126,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'shaft-latch-released-'+width+'.png'),animations:'disabled'});
   const cargo=p.locator('#cargoDock3'),light=p.locator('#liftBasket3'),heavy=p.locator('#liftStone3'),record=p.locator('#cargoCompare3');
   const cargoHit=await cargo.locator('.cargoHit3').boundingBox();A.ok(cargoHit.width>=44&&cargoHit.height>=44,JSON.stringify(cargoHit));
-  const receiver=p.locator('#unloadedStone3'),bridge=p.locator('#shaftBridge3');
+  const receiver=p.locator('#unloadedStone3'),bridge=p.locator('#shaftBridge3'),tryLoad=p.locator('#receivingTrialLoad3'),tryObject=p.locator('#receivingTrialObject3');
   const pad=p.locator('#receivingPad3'),spring=p.locator('#receivingSpring3'),latchLight=p.locator('#receivingLatch3');
   const padTravel=()=>pad.evaluate(n=>new DOMMatrix(getComputedStyle(n).transform).f);
   const springTravel=()=>spring.evaluate(n=>new DOMMatrix(getComputedStyle(n).transform).d);
@@ -143,10 +144,19 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'shaft-cargo-heavy-air-'+width+'.png'),animations:'disabled'});
   await cargo.tap();A.equal(await svg.getAttribute('data-cargo'),'basket');
   A.equal(await light.isVisible(),true);A.equal(await heavy.isVisible(),false);
-  await press();A.equal(await svg.getAttribute('data-light-landing'),'true');
+  await drag([220,180],[220,254],false,true,async()=>{
+   A.equal(await svg.getAttribute('data-receiving'),'bridged');
+   A.equal(await tryLoad.isVisible(),false,'do not slide onto the pad during the uncommitted push');
+   A.equal(await light.isVisible(),true);
+  });
+  A.equal(await svg.getAttribute('data-light-landing'),'true');
   A.equal(await svg.getAttribute('data-receiving'),'bridged');A.equal(await receiver.isVisible(),false);
-  A.equal(await padTravel(),0);A.equal(await springTravel(),1);
-  A.equal(await latchLight.evaluate(n=>getComputedStyle(n).fill),latchIdle);
+  A.equal(await svg.getAttribute('data-plate'),'light');
+  A.equal(await tryLoad.isVisible(),true);A.equal(await light.isVisible(),false);
+  A.equal(await tryObject.getAttribute('href'),'#basketLoadArt3');
+  await p.waitForFunction(()=>new DOMMatrix(getComputedStyle(document.getElementById('receivingPad3')).transform).f===1);
+  A.equal(await springTravel(),.95);
+  A.notEqual(await latchLight.evaluate(n=>getComputedStyle(n).fill),latchIdle);
   A.equal(await cage.getAttribute('transform'),'translate(0 -180)');A.equal(await won.isVisible(),false);
   A.match(await p.locator('#observe').textContent(),/軽いかごは上に届いた/);
   A.equal(await flagY(basketFlag),195);
@@ -158,6 +168,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await p.locator('#basketResult3').textContent(),'上に届く');
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'shaft-cargo-light-air-'+width+'.png'),animations:'disabled'});
   await p.reload();A.equal(await svg.getAttribute('data-cargo'),'basket');A.equal(await record.isVisible(),true);
+  A.equal(await svg.getAttribute('data-plate'),'rest');A.equal(await tryLoad.isVisible(),false);
   A.equal(await stoneFlag.isVisible(),true);A.equal(await basketFlag.isVisible(),true);
   A.equal(await flagY(basketFlag),195);
   await drag([220,180],[220,221]);
@@ -187,6 +198,13 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await drag([307,360],[350,360]);
   A.equal(await joint.getAttribute('aria-pressed'),'true');await press();A.equal(await won.isVisible(),false);
   A.equal(await sleeve.getAttribute('data-position'),'joined');
+  A.equal(await svg.getAttribute('data-plate'),'weight');
+  A.equal(await tryLoad.isVisible(),true);A.equal(await tryObject.getAttribute('href'),'#stoneLoadArt3');
+  A.equal(await p.locator('#calibrationLink3').isVisible(),false);
+  await p.waitForFunction(()=>new DOMMatrix(getComputedStyle(document.getElementById('receivingPad3')).transform).f===4);
+  A.equal(await springTravel(),.8);
+  A.match(await p.locator('#observe').textContent(),/もう一つの金具/);
+  if(process.env.ULTRA_SHOTS)await svg.screenshot({path:join(process.env.ULTRA_SHOTS,'shaft-heavy-without-calibration-'+width+'.png'),animations:'disabled'});
   await p.waitForFunction(()=>{const a=document.querySelector('#shaftCouplerSocket').getBoundingClientRect(),b=document.querySelector('#shaftCouplerSleeve').getBoundingClientRect();return a.left-b.right<0;});
   A.ok(await separation()<0);
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'shaft-pipe-reconnected-'+width+'.png'),animations:'disabled'});
