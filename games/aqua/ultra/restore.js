@@ -247,11 +247,18 @@ function paint(){
  $('recover7').disabled=s.flow||!hasCatch;
  if(bowlDrag&&!canCarry())bowlDrag=null;
  showBowl();
+ const balance=M.recoveryNeed(s);
  const catchNote=s.catchWater+' / '+M.CATCH+'　'+(s.flow?'出口を閉じると戻せる':'水そうのじょうごに運べる');
  if($('catchNote7').textContent!==catchNote)$('catchNote7').textContent=catchNote;
- const mustReset=!s.city&&(!s.libraryDry||(!s.reservoir&&!s.catchWater));
+ const mustReset=!s.city&&(!s.libraryDry||balance.short||(!s.reservoir&&!s.catchWater));
  $('resetWater7').classList.toggle('primary',mustReset);
- const cue=s.city?'町にあかりがともった。町を見渡してみよう。':mustReset?'「水を入れ直す」で、つぎ手やふたの設定を残して再挑戦。':'ふたと空気口はタップ。つぎ手は右で水車、ななめ下で庭。タップでも切りかえられる。';
+ if(mustReset)$('resetWater7').setAttribute('aria-describedby','cityTapCue');
+ else $('resetWater7').removeAttribute('aria-describedby');
+ const cue=s.city?'町にあかりがともった。町を見渡してみよう。':
+   !s.libraryDry?'古文書がぬれた。「水を入れ直す」で、つぎ手・ふた・空気口の設定を残してやり直せる。':
+   balance.short?'受け皿の水を全部戻しても、庭と水車に届ける水が足りない。「水を入れ直す」で装置の設定を残してやり直せる。':
+   mustReset?'「水を入れ直す」で、つぎ手やふたの設定を残して再挑戦。':
+   'ふたと空気口はタップ。つぎ手は右で水車、ななめ下で庭。タップでも切りかえられる。';
  if($('cityTapCue').textContent!==cue)$('cityTapCue').textContent=cue;
  $('gate7').textContent=s.city?'水車が回った':s.flow?'水の出口を閉じる':'水の出口を開ける';
  $('hose7').textContent='つぎ手：'+names[s.hose];
