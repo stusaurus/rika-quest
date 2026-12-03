@@ -139,7 +139,11 @@ function draw(){
  $('reservoir').dataset.remaining=String(s.remaining);
  $('reservoir').dataset.expired=String(s.expired);
  const y=343-8.45*s.water;
- $('tankWater5').setAttribute('d',s.water?`M142 ${y}q40 -6 75 0t75 0 75 0 73 0V347H142Z`:'');
+ const wave=`M142 ${y}q40 -6 75 0t75 0 75 0 73 0`;
+ const filled=s.water?wave+'V347H142Z':'';
+ $('tankWater5').setAttribute('d',filled);
+ $('tankDepthFill5').setAttribute('d',filled);
+ $('tankDryMask5').setAttribute('d',s.water?wave+'V99H142Z':'M142 99H440V347H142Z');
  const z=405-s.channel*2.1;
  $('sluiceFloat5').style.setProperty('--float-5',Math.min(402,z).toFixed(1)+'px');
  $('basinImpactPoint5').setAttribute('transform',`translate(675 ${z.toFixed(1)})`);
@@ -166,6 +170,7 @@ function draw(){
  const atOutlet=s.water>0&&open&&s.phase==='bubble',atTop=vent==='high'&&running();
  $('outletIntake5').toggleAttribute('hidden',!atOutlet);
  $('upperIntake5').toggleAttribute('hidden',!atTop);
+ $('tankAirRoute5').toggleAttribute('hidden',!atTop);
  $('reservoir').dataset.airSource=atOutlet?'outlet':atTop?'upper':vent==='low'&&running()?'lower':'none';
  const carriesWater=s.water>0&&open&&['stream','spill'].includes(s.phase);
  const mode=atOutlet?'air':carriesWater?'water':'waiting';

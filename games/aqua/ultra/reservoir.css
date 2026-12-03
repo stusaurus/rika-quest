@@ -232,3 +232,10 @@ html[data-reservoir-won=true] .targetLine5{stroke:#fff2a1;stroke-dasharray:none}
 #thresholdBench5 #benchHandle5:is(:hover,:focus-visible){border-color:#ffe1a4;background:#e5c38a28}
 #benchHandleArt5{transform-box:view-box;transform-origin:65px 137px}
 #benchHandleArt5[data-stepped=true]{transform:rotate(27deg)}
+
+/* Dry headspace and deep water share the same real moving boundary. */
+#tankAirRoute5[hidden]{display:none!important}
+#tankAirRoute5{pointer-events:none}
+.tankAirDashes5{stroke:#ffe1a8;stroke-width:3.3;stroke-dasharray:4 8;stroke-linecap:round;animation:tankBreathe5 .44s linear infinite}
+@keyframes tankBreathe5{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){.tankAirDashes5{animation:none}}
