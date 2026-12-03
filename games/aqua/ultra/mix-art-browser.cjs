@@ -13,10 +13,10 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    A.ok(await mount.isVisible());A.equal(await mount.locator('use[href="#mixBenchRosette6"]').count(),2);
    const inert=await mount.evaluate(g=>[...g.querySelectorAll('*'),g].every(el=>getComputedStyle(el).pointerEvents==='none'));
    A.equal(inert,true);
-   const hit=async()=>page.evaluate(()=>Object.fromEntries([['#doseCamHit6','doseCam6'],['#assayHit6','assay6'],['#bulbHit6','bulb6']].map(([sel,id])=>{
+   const hit=async()=>page.evaluate(()=>Object.fromEntries([['#doseCamHit6','doseCam6'],['#assayHit6','assay6'],['#touchBulb6','touchBulb6']].map(([sel,id])=>{
     const r=document.querySelector(sel).getBoundingClientRect();
     const n=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
-    return [id,{id:n?.closest('[role=button],#shaftTouchGrip')?.id,w:r.width,h:r.height}];
+    return [id,{id:n?.closest('[role=button],#shaftTouchGrip,#touchBulb6')?.id,w:r.width,h:r.height}];
    })));
    const targets=await hit(); for(const [name,q] of Object.entries(targets))A.ok(q.id===name&&q.w>=44&&q.h>=44,JSON.stringify({width,name,q}));
    if(process.env.ULTRA_SHOTS){

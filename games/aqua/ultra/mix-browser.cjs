@@ -9,6 +9,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   const e=id=>p.locator('#'+id),scene=e('mixroom');
   const send=(type,coords)=>d.send('Input.dispatchTouchEvent',{type,touchPoints:coords});
   const tap=async id=>{
+   if(id==='bulb6')id='touchBulb6';
    if(!d||id==='nextFromMix'||id==='sealExit6'||id==='reset6')return e(id).tap();
    await e(id).scrollIntoViewIfNeeded();
    const z=await e(id).boundingBox();if(!z)throw Error('No tap target: '+id);
@@ -45,6 +46,8 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await aligned();
   const shape=e('bulbShape6');
   const base=await shape.boundingBox();
+  const para=await e('touchBulb6').boundingBox(),svgBulb=await e('bulbHit6').boundingBox();
+  A.ok(['x','y','width','height'].every(k=>Math.abs(para[k]-svgBulb[k])<1.5),JSON.stringify({para,svgBulb}));
   // Compare intrinsic SVG shapes. CSS device bounds include painted stroke
   // which makes a tall, intentionally narrow stem look wider to some engines.
   const forms=await p.evaluate(()=>{
@@ -56,12 +59,42 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await e('handle6').isVisible(),false);await shot('mix-direct-first');
   A.equal(await p.locator('.recipeAssist6').isVisible(),false);
   if(process.env.ULTRA_SHOTS)await scene.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-etched-recipe-'+width+'.png'),animations:'disabled'});
-  await tap('bulb6');
+  async function squeeze(dir,{short=false,cancel=false,wrong=false,witness=false}={}){
+   const target=e('touchBulb6');await target.scrollIntoViewIfNeeded();
+   const {a,y:unit}=await scene.evaluate(n=>({a:n.getScreenCTM().a,y:n.getScreenCTM().d}));
+   const b=await target.boundingBox(),x=b.x+b.width/2,y=b.y+b.height/2;
+   A.equal(await p.evaluate(([x,y])=>document.elementFromPoint(x,y)?.id,[x,y]),'touchBulb6');
+   const pressed=await e('bulb6').getAttribute('aria-pressed');
+   const contents=await e('liquid6').getAttribute('data-liquid');
+   const mixContent=await e('recipe6').textContent();
+   const dx=wrong?48*a:0,dy=wrong?0:dir*(short?22:49)*unit;
+   if(d){
+    await send('touchStart',[{x,y}]);
+    for(let j=1;j<=7;j++)await send('touchMove',[{x:x+dx*j/7,y:y+dy*j/7}]);
+   }else {await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+dx,y+dy,{steps:7});}
+   A.equal(await e('bulb6').getAttribute('data-squeeze'),'true',JSON.stringify({eng,width,dir}));
+   A.equal(await e('bulb6').getAttribute('aria-pressed'),pressed);
+   A.equal(await e('liquid6').getAttribute('data-liquid'),contents);
+   A.equal(await e('recipe6').textContent(),mixContent);
+   if(!short&&!wrong){
+    const scale=await shape.evaluate(n=>Number(n.style.getPropertyValue('--rubber-y')));
+    A.ok(dir>0?scale<.66:scale>.88,JSON.stringify({dir,scale}));
+   }
+   if(witness&&process.env.ULTRA_SHOTS)await scene.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-bulb-held-'+width+'.png'),animations:'disabled'});
+   if(d)await send(cancel?'touchCancel':'touchEnd',[]);else await p.mouse.up();
+   A.equal(await e('bulb6').getAttribute('data-squeeze'),null);
+   if(short||cancel||wrong){A.equal(await e('bulb6').getAttribute('aria-pressed'),pressed);A.equal(await e('liquid6').getAttribute('data-liquid'),contents);}
+   else A.equal(await e('bulb6').getAttribute('aria-pressed'),dir>0?'true':'false');
+  }
+  await squeeze(1,{short:true});
+  await squeeze(1,{wrong:true});
+  if(d)await squeeze(1,{cancel:true});
+  await squeeze(1,{witness:true});
   await p.waitForFunction(size=>document.querySelector('#bulbShape6').getBoundingClientRect().height<size*.66,base.height);
   A.ok((await shape.boundingBox()).width>base.width);
   A.equal(await e('liquid6').isVisible(),false);
   await shot('mix-bulb-squeezed');
-  await tap('bulb6');A.match(await e('note6').textContent(),/空気が入った/);A.equal(await e('liquid6').isVisible(),false);A.equal(await e('pipetteCompare6').isVisible(),false);
+  await squeeze(-1);A.match(await e('note6').textContent(),/空気が入った/);A.equal(await e('liquid6').isVisible(),false);A.equal(await e('pipetteCompare6').isVisible(),false);
   A.equal(await e('airWitness6').isVisible(),true);await shot('mix-air-witness');
   async function dragTip(a,b){
    await scene.scrollIntoViewIfNeeded();
@@ -106,7 +139,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await scene.getAttribute('data-tip'),'water');
   A.equal(await e('bulb6').getAttribute('aria-pressed'),'true');
   A.equal(await e('liquid6').isVisible(),false);
-  await tap('bulb6');
+  if(width===834)await squeeze(-1);else {await e('bulb6').focus();await p.keyboard.press('Enter');}
   await p.waitForFunction(()=>document.getElementById('liquid6').dataset.liquid==='water',null,{timeout:2000}).catch(async ex=>{throw Error('Release after drag: '+await e('note6').textContent()+' / '+await e('handle6').getAttribute('aria-pressed'),{cause:ex})});
   await e('liquid6').waitFor({state:'visible',timeout:2000});
   A.equal(await e('bulb6').getAttribute('aria-pressed'),'false');

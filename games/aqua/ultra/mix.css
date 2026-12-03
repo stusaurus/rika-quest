@@ -168,3 +168,11 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 #assayDials6[hidden]{display:none!important}
 .assayDial6[data-reading=match] .assayPointer6{stroke:#b9ffdd;filter:drop-shadow(0 0 2px #a3ffe0)}
 .assayDial6[data-reading=empty] .assayPointer6{opacity:.28}
+
+/* The rubber gives under a finger while its neck remains on the glass. */
+#bulb6,#bulbHit6,#touchBulb6{touch-action:none}
+#touchBulb6{position:absolute;z-index:3;cursor:ns-resize;border-radius:50%;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#bulb6{cursor:ns-resize}
+#bulb6[data-squeeze=true] #bulbShape6,#mixroom[data-dose="2"] #bulb6[aria-pressed=true][data-squeeze=true] #bulbShape6{
+ transition:none;transform:scale(var(--rubber-x,1),var(--rubber-y,1));
+}

@@ -36,15 +36,18 @@ const rest={x:314,y:324};
 const TIP_OFFSET=5,shade=k=>k==='gold'?'#ffd887':'#76dce2';
 // Chromium may pan a transformed SVG descendant despite its touch-action.
 // An HTML hit plane tracks the accessible SVG grip without stealing focus.
-const svgGrip=$('grip6'),touchGrip=$('touchGrip6'),box=scene.viewBox.baseVal,frame=scene.parentElement;
+const svgGrip=$('grip6'),touchGrip=$('touchGrip6'),touchBulb=$('touchBulb6'),box=scene.viewBox.baseVal,frame=scene.parentElement;
 const g=Object.fromEntries(['x','y','width','height'].map(k=>[k,Number(svgGrip.getAttribute(k))]));
+const h=$('bulbHit6'),bulbPad={r:Number(h.getAttribute('r')),cy:Number(h.getAttribute('cy'))};
 let touchProjection=null;
 function placeGrip(at){
  const t=touchProjection;
- touchGrip.hidden=!t||s.won;
+ touchGrip.hidden=touchBulb.hidden=!t||s.won;
  if(!touchGrip.hidden){
   touchGrip.style.left=t.x+(at.x+g.x-box.x)*t.k+'px';
   touchGrip.style.top=t.y+(at.y+g.y-box.y)*t.k+'px';
+  touchBulb.style.left=t.x+(at.x-bulbPad.r-box.x)*t.k+'px';
+  touchBulb.style.top=t.y+(at.y+bulbPad.cy-bulbPad.r-box.y)*t.k+'px';
  }
 }
 function resizeGrip(){
@@ -53,10 +56,11 @@ function resizeGrip(){
  touchProjection=k>0?{k,x:a.left-b.left-frame.clientLeft+(a.width-box.width*k)/2,y:a.top-b.top-frame.clientTop+(a.height-box.height*k)/2}:null;
  if(touchProjection){
   touchGrip.style.width=g.width*k+'px';touchGrip.style.height=g.height*k+'px';
+  touchBulb.style.width=touchBulb.style.height=2*bulbPad.r*k+"px";
  }
  placeGrip(s.won?rest:p);
 }
-let s=M.fresh(),p={...bays.air},drag=null,fx=[],stillTimer=0;
+let s=M.fresh(),p={...bays.air},drag=null,bulbGesture=null,fx=[],stillTimer=0;
 try{
  const q=JSON.parse(localStorage.getItem(K));
  if(M.valid(q)){const {tipPose,...model}=q;s={dose:1,carried:M.load(model),...model,assaySample:M.counterexample(model.assaySample)};p=M.savedPose(tipPose)??p;}
@@ -98,7 +102,7 @@ function draw(){
  $('handle6').setAttribute('aria-pressed',String(s.pressed));$('bulb6').setAttribute('aria-pressed',String(s.pressed));
  $('handle6').textContent=s.pressed?'ゴムをはなす':'ゴムを押す';
  $('bulb6').setAttribute('aria-label',s.pressed?'スポイトのゴムをはなす':'スポイトのゴムを押す');
- const cue=s.won?'開いた石の扉から、さいごの神殿へ。':s.water+s.gold?'丸いゴムはタップ。調合は、びんの横の真鍮レバーで確認。':'管をつかんで動かす。丸いゴムはタップ。壁のつまみで量を変えられる。';
+ const cue=s.won?'開いた石の扉から、さいごの神殿へ。':s.water+s.gold?'丸いゴムは押し下げるかタップ。調合は、びんの横の真鍮レバーで確認。':'管をつかんで動かす。丸いゴムは下へ押し、上へ戻す。タップでも操作できる。';
  if($('mixTouchCue').textContent!==cue)$('mixTouchCue').textContent=cue;
  $('grip6').setAttribute('aria-valuenow',String(Object.keys(bays).indexOf(where)));
  $('grip6').setAttribute('aria-valuetext',({air:'空中',water:'水',gold:'金色の水',cup:'調合びん'})[where]);
@@ -192,7 +196,7 @@ function feedback(event,from,amount){
  }
 }
 function handle(){
- if(s.won)return;
+ if(s.won||bulbGesture||drag)return;
  const from=s.contents,amount=M.load(s);
  const q=s.pressed?M.release(s,site()):M.push(s,site());if(q===s)return;s=q;
  const lines={expelled:'空気を押し出した。',bubbles:'先から空気のあわが出た。',draw:'先を液の中に入れたままはなすと、液が'+M.load(s)+'しずく分入った。',air:'先が液の外にあったので、空気が入った。',resetAir:'ゴムが元の形に戻り、空気が入った。',drop:'調合びんに、'+amount+'しずく分入った。',lost:'液が調合びんの外へ出た。'};
@@ -200,7 +204,7 @@ function handle(){
  if(['draw','drop'].includes(s.event))window.AquaSound?.('drop');
  if(s.event==='draw')window.AquaCompanion?.('inspect');else if(['lost','air'].includes(s.event))window.AquaCompanion?.('surprise');draw();feedback(s.event,from,amount);save();
 }
-function choose(label){if(s.won)return;effectsStop();p={...bays[label]};draw();save()}
+function choose(label){if(s.won||bulbGesture||drag)return;effectsStop();p={...bays[label]};draw();save()}
 function button(id,fn){const e=$(id);e.onclick=fn;e.onkeydown=k=>{if(k.key===' '||k.key==='Enter'){k.preventDefault();fn();}}}
 for(const label of Object.keys(bays))$(''+label+'6').onclick=()=>choose(label);
 button('wellWater',()=>choose('water'));button('wellGold',()=>choose('gold'));button('mixVessel',()=>choose('cup'));
@@ -228,16 +232,58 @@ pressControl.onclick=e=>{
  activate();
 };
 }
-bindPress($('handle6'));bindPress($('bulb6'),true);
+bindPress($('handle6'));
+const bulb=$('bulb6'),rubber=$('bulbShape6');
+let lastBulbPointer=-Infinity;
+function discardBulb(){
+ bulbGesture=null;
+ delete bulb.dataset.squeeze;
+ rubber.style.removeProperty('--rubber-x');rubber.style.removeProperty('--rubber-y');
+}
+function previewBulb(e,q){
+ const dx=e.clientX-q.x,dy=e.clientY-q.y;
+ if(!q.moved&&Math.hypot(dx,dy)<6)return;
+ q.moved=true;
+ const motion=(q.pressed?-dy:dy)/q.k;
+ q.squeeze=motion>0&&Math.abs(dx)<Math.abs(dy)*1.22?Math.min(1,motion/49):0;
+ const a=q.pressed?1-q.squeeze:q.squeeze;
+ bulb.dataset.squeeze='true';
+ rubber.style.setProperty('--rubber-x',String(1+a*(s.dose===2?.17:.11)));
+ rubber.style.setProperty('--rubber-y',String(1-a*(s.dose===2?.67:.46)));
+}
+for(const control of [touchBulb,bulb]){
+control.addEventListener('pointerdown',e=>{
+ if(s.won||drag||bulbGesture||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
+ const k=Math.abs(scene.getScreenCTM()?.d)||1;
+ bulbGesture={id:e.pointerId,x:e.clientX,y:e.clientY,k,pressed:s.pressed,moved:false,squeeze:0};
+ try{control.setPointerCapture(e.pointerId)}catch{}
+});
+control.addEventListener('pointermove',e=>{if(bulbGesture?.id===e.pointerId)previewBulb(e,bulbGesture)});
+for(const t of ['pointerup','pointercancel','lostpointercapture'])control.addEventListener(t,e=>{
+ const q=bulbGesture;if(q?.id!==e.pointerId)return;
+ if(t==='pointerup')previewBulb(e,q);
+ discardBulb();
+ lastBulbPointer=performance.now();
+ if(t==='pointerup'&&(!q.moved||q.squeeze>=.66))handle();
+});
+control.addEventListener('click',e=>{
+ if(performance.now()-lastBulbPointer<700&&(e.detail||e.clientX||e.clientY||e.pointerType==='touch'))return;
+ handle();
+});
+}
+bulb.addEventListener('keydown',e=>{
+ if(['Enter',' '].includes(e.key)){e.preventDefault();if(!e.repeat)handle();}
+});
+
 function changeDose(){
- if(s.won||drag)return;
+ if(s.won||drag||bulbGesture)return;
  const q=M.doseMode(s,(s.dose??1)===1?2:1);
  if(q===s){msg('量を変えるときは、スポイトを空にして、ゴムを元の形に戻そう。');return;}
  s=q;window.AquaSound?.('contact');msg('つまみを'+s.dose+'に合わせた。今度は、どこまで液が入るかな？');draw();save();
 }
 bindPress($('doseCam6'),true,changeDose);bindPress($('doseButton6'),false,changeDose);
 function assay(){
- if(s.won)return;
+ if(s.won||bulbGesture||drag)return;
  const lever=$('assay6'),arm=$('assayArm6');
  if(!reduced.matches){arm.getAnimations().forEach(a=>a.cancel());
   arm.animate([{transform:'translateY(0)'},{transform:'translateY(8px)',offset:.32},{transform:'translateY(0)'}],{duration:270});}
@@ -256,11 +302,11 @@ function assay(){
  draw();save();
 }
 bindPress($('assay6'),true,assay);$('inspect6').onclick=assay;
-$('rinse6').onclick=()=>{if(!s.won){effectsStop();s=M.rinse(s);msg('調合びんを空けた。');draw();save();}};
-window.AquaReplay.bind($('reset6'),()=>{effectsStop();s=M.fresh();p={...bays.air};window.AquaCompanion?.('idle',true);msg('スポイトのゴムを押したり、はなしたりしてみよう。');draw();save();});
+$('rinse6').onclick=()=>{if(!s.won&&!bulbGesture&&!drag){effectsStop();s=M.rinse(s);msg('調合びんを空けた。');draw();save();}};
+window.AquaReplay.bind($('reset6'),()=>{discardBulb();drag=null;effectsStop();s=M.fresh();p={...bays.air};window.AquaCompanion?.('idle',true);msg('スポイトのゴムを押したり、はなしたりしてみよう。');draw();save();});
 function point(e){const a=scene.createSVGPoint();a.x=e.clientX;a.y=e.clientY;return a.matrixTransform(scene.getScreenCTM().inverse());}
 function startGrip(e){
- if(s.won||drag||(e.pointerType==='mouse'&&e.button!==0))return;
+ if(s.won||drag||bulbGesture||(e.pointerType==='mouse'&&e.button!==0))return;
  e.preventDefault();effectsStop();const q=point(e);
  drag={id:e.pointerId,dx:q.x-p.x,dy:q.y-p.y,old:p};
  try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}
