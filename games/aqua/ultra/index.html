@@ -235,6 +235,18 @@
    </g>
    <path d="M54 205h28m116 0h28" stroke="#f6c681" stroke-opacity=".65" stroke-linecap="round"/>
    <circle cx="56" cy="207" r="1.4" fill="#592f21"/><circle cx="224" cy="207" r="1.4" fill="#592f21"/>
+   <!-- The test plate closes the lower rim; the hand bellows feeds it underneath. -->
+   <g id="benchBellowsArt">
+    <path d="M57 196Q140 208 223 196v7q-80 17-166 0Z" fill="#353229" stroke="#22241c" stroke-width="1.6"/>
+    <path d="M57 196q84 12 166 0" fill="none" stroke="#e1a85a" stroke-width="2.6"/>
+    <path d="M140 207v10H68" fill="none" stroke="#30221b" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M140 207v10H68" fill="none" stroke="url(#benchBrass)" stroke-width="6" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="224" rx="37" ry="5" fill="#170f0a" opacity=".68"/>
+    <path class="jigPleats" d="M20 200 66 203l10 13-10 6H20l6-6-6-5 6-5Z" fill="#865038" stroke="#2d211b" stroke-width="1.5"/>
+    <path class="jigPleats" d="M25 206h43m-44 5h48m-48 5h48" fill="none" stroke="#d39556" stroke-width="1.45"/>
+    <path class="jigLid" d="M15 198q22-8 53 3l5 5-18-1-40-1Z" fill="url(#benchBrass)" stroke="#4b3326" stroke-width="1.35"/>
+    <path d="M16 221h51l4 4H16Z" fill="#a87446" stroke="#4c3425"/>
+   </g>
    <path d="M55 195 73 75Q75 59 91 57H188Q204 59 207 75L225 195Z" fill="url(#benchGlass)" stroke="url(#benchEdge)" stroke-width="3.4" stroke-linejoin="round"/>
    <path d="M67 180 84 77q2-8 13-10m103 12 15 101m-150 18h150" stroke="#edfff2" stroke-opacity=".42" stroke-linecap="round" stroke-width="1.55" fill="none"/>
    <path d="M91 78 76 167l11-2 14-90Z" fill="#ffefba" opacity=".15"/><path d="M190 74 205 168l5 3-14-97Z" fill="#ccffff" opacity=".21"/>
@@ -250,8 +262,17 @@
     <g id="benchTube" hidden=""><path d="M140 58v-13q0-14 15-14h35q20 0 20 18v31" fill="none" stroke="#342c24" stroke-width="11"/><path d="M140 58v-13q0-14 15-14h35q20 0 20 18v31" fill="none" stroke="#d5c092" stroke-width="7"/><path d="M140 56v-12q0-12 15-12h35q18 0 18 18v27" fill="none" stroke="#f9e2b0" stroke-width="1.5"/></g>
     <g id="benchHandle" hidden=""><path d="M157 57v-19q17-19 34 0v22" fill="none" stroke="#6d472a" stroke-width="10"/><path d="M157 57v-19q17-19 34 0v22" fill="none" stroke="#d8ac65" stroke-width="6"/></g>
    </g>
+   <g id="benchPuffArt" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="jigFeed" d="M73 217h68v-23l-24-13q-28-17-17-52l18-43" pathLength="100"/>
+    <path class="jigOpen" d="M118 86q21-12 22-30 0-13-8-25m8 25q7-10 17-13" pathLength="100"/>
+    <path class="jigTube" d="M118 86q21-12 22-30V45q0-14 15-14h35q20 0 20 18v47m0-13q-7 5-10 14" pathLength="100"/>
+    <path class="jigStop" d="M118 86q17-8 19-22m-9 1 10-4 7 9m-12-1 5 4 7-1" pathLength="100"/>
+    <path class="jigWind jigOpen" d="M131 27l-5-9m31 19 9-6M141 27l3-11"/>
+    <path class="jigWind jigTube" d="m210 99 4 12m-17-11-5 8m26-12 8 6"/>
+   </g>
   </svg>
   <div class="benchAlly sceneAlly" data-pose="idle" aria-hidden="true"><img src="assets/tyranon-idle.webp" alt=""><span></span></div>
+  <button type="button" id="benchPuff" class="jigControl" aria-label="ふいごを押して空気の通り道を試す"><span>ふいごを押す</span></button>
   <button class="socket port" id="socket-port" data-socket="port" aria-label="コップの上の穴">穴の場所</button>
   <button class="socket grip" id="socket-grip" hidden data-socket="grip" aria-label="取っ手を取りつける場所">取っ手</button>
   <button id="benchRestore" class="spareVessel" type="button" aria-label="予備のコップに替える">

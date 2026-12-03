@@ -218,7 +218,7 @@ document.addEventListener('keydown',e=>{
 function panel(n,show){
  $(n).hidden=!show;
  if(n==='experiment'&&!show){stopTide(true);closeBell(false);if($('notebook').dataset.compare){panel('notebook',false);notebookMode('');}}
- if(n==='bench'&&!show){partDrag=null;hideCarry();clearSwap();delete $('bench').dataset.drag;delete $('bench').dataset.seat;}
+ if(n==='bench'&&!show){clearBenchPuff();partDrag=null;hideCarry();clearSwap();delete $('bench').dataset.drag;delete $('bench').dataset.seat;}
  if(n==='experiment'||n==='bench'){
   const room=!$('experiment').hidden?'water':!$('bench').hidden?'workshop':'hall';
   stage.classList.toggle('closeup',room!=='hall');stage.dataset.room=room;
@@ -309,13 +309,26 @@ function returnCarry(g,x,y){
 function alignBenchSockets(){
  const svg=$('benchVessel'),ctm=svg.getScreenCTM(),frame=benchScene.getBoundingClientRect();
  if(!ctm||!frame.width||!frame.height)return;
- for(const [id,x,y] of [['port',140,58],['grip',191,56]]){
-  const a=svg.createSVGPoint();a.x=x;a.y=y;const p=a.matrixTransform(ctm),b=$('socket-'+id);
+ for(const [id,x,y] of [['socket-port',140,58],['socket-grip',191,56],['benchPuff',43,207]]){
+  const a=svg.createSVGPoint();a.x=x;a.y=y;const p=a.matrixTransform(ctm),b=$(id);
   b.style.setProperty('--joint-x',p.x-frame.left-benchScene.clientLeft+'px');
   b.style.setProperty('--joint-y',p.y-frame.top-benchScene.clientTop+'px');
  }
 }
 new ResizeObserver(alignBenchSockets).observe(benchScene);
+function clearBenchPuff(){
+ const scene=$('bench');delete scene.dataset.puff;delete scene.dataset.puffFit;
+}
+$('benchPuff').onclick=()=>{
+ const path=M.benchAir(st.fit);if(!path||partDrag||swapDrag)return;
+ const scene=$('bench');clearBenchPuff();
+ // Restart the finite pulse on repeat. No change to fit, evidence, or the save.
+ void $('benchPuffArt').getBoundingClientRect();
+ scene.dataset.puff=path;scene.dataset.puffFit=st.fit;
+ if(path!=='stopped')window.AquaAirEscape?.();else cue('metal');
+ benchPose('inspect');
+ benchHint(({hole:'ふいごで送った空気が、上の穴から出た。',tube:'上の穴は見えない。でも、空気は管の先から出た。',stopped:'ふいごで空気を送った。上からは出てこない。'})[path]);
+};
 function benchDraw(){
  const elems=[['open',partLabels.open],...['plug','tape','tube'].filter(i=>st.parts.includes(i)).map(i=>[i,labels[i]])];
  $('parts').style.setProperty('--pieces',String(elems.length));
@@ -392,7 +405,7 @@ function attach(place){
   else if(st.fit==='plain'){benchHint('その部品をつける穴が、まだないよ。');return;}
   else{st.fit=st.fit===chosen?'open':chosen;benchHint(st.fit==='open'?'部品をはずした。':partLabels[chosen]+'をつけた。');}
  }else{benchHint('部品が合う場所をさがそう。');return;}
- chosen=null;save();benchDraw();benchPose('delight');
+ chosen=null;clearBenchPuff();save();benchDraw();benchPose('delight');
  const target=$('socket-'+place);target.focus({preventScroll:true});cue('metal');
  if(!reduced.matches){
   target.animate([{boxShadow:'0 0 0 0 #ffe39ba8'},{boxShadow:'0 0 0 9px #ffe39b00'}],{duration:235,easing:'ease-out'});
@@ -408,7 +421,7 @@ const spareVessel=$('benchRestore'),spareArt=spareVessel.querySelector('.spareGl
 let swapDrag=null,skipSpareClick=false;
 let canceledPartButton=null;
 function swapVessel(){
- st.fit='plain';st.handle=false;chosen=null;save();benchDraw();benchPose('delight');cue('metal');
+ st.fit='plain';st.handle=false;chosen=null;clearBenchPuff();save();benchDraw();benchPose('delight');cue('metal');
  benchHint('予備のコップを台に置いた。穴は見当たらない。');
  if(!reduced.matches)$('benchVessel').animate([{opacity:.64,transform:'translateY(-3px)'},{opacity:1,transform:'none'}],{duration:210,easing:'ease-out'});
 }

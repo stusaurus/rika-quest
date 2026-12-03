@@ -1,6 +1,7 @@
 'use strict';
 const AquaUltra=(()=>{
  const TOP=222, init=()=>({version:1,actor:12,parts:[],searched:false,introWet:false,fit:'plain',handle:false,seen:[],trials:[],won:false});
+ const benchAir=fit=>({plain:'stopped',open:'hole',plug:'stopped',tape:'stopped',tube:'tube'})[fit]??null;
  const options=['plain','open','plug','tape','tube'];
  const copy=s=>({...s,parts:[...s.parts],seen:[...s.seen]});
  function take(s,p){const q=copy(s);if(!q.parts.includes(p))q.parts.push(p);return q}
@@ -293,7 +294,7 @@ const AquaUltra=(()=>{
   const target=elapsed<=65&&lateral>0?Math.sign(dx)*Math.min(78,lateral*54/dt):0;
   return Math.abs(target)>.8?target:Math.abs(previous)<2?0:previous*.42;
  }
- return {dragLean,TOP,init,options,take,add,world,area,clip,surfaceContact,lipExit,fresh,sim,safe,full,escapeClue,paperContact,canConnectFeed,pump,fits,traverse,trial,turnComparison,validTurnViews,validTurnMouth,repairComparison,bellTrial,comparisonDepth,workshopRecheck,gaugeDepth,canDeliver,tiltDelta};
+ return {dragLean,TOP,init,benchAir,options,take,add,world,area,clip,surfaceContact,lipExit,fresh,sim,safe,full,escapeClue,paperContact,canConnectFeed,pump,fits,traverse,trial,turnComparison,validTurnViews,validTurnMouth,repairComparison,bellTrial,comparisonDepth,workshopRecheck,gaugeDepth,canDeliver,tiltDelta};
 })();
 if(typeof module!=='undefined')module.exports=AquaUltra;
 else window.AquaUltra=AquaUltra;

@@ -639,3 +639,34 @@ main:not(.closeup) .mission #task{color:#d8ebdd;line-height:1.42}
 #world[data-carrying] #launch:disabled{opacity:.87}
 #world[data-carrying=land] #launch .landingArt{filter:drop-shadow(0 0 8px #c9fff1)}
 #world[data-carrying] #findCup .firstVessel>:not(defs):not(.cupPedestal){opacity:0}
+
+/* Dry rehearsal: a real hand bellows on the cup's gasketed test cradle. */
+#bench button#benchPuff{
+ position:absolute;z-index:3;left:var(--joint-x,26%);top:var(--joint-y,78%);
+ transform:translate(-50%,-50%);width:56px;height:46px;
+ border:0;background:none;box-shadow:none;padding:0;touch-action:manipulation;color:#fff0c6
+}
+#bench .jigControl span{
+ position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+ background:#30261c;color:inherit;border-radius:4px;padding:0 4px;font-size:.71rem;white-space:nowrap
+}
+#bench .jigControl:focus-visible{outline:2px solid #fff1b6;outline-offset:2px}
+#bench .jigControl:is(:hover,:active) span{background:#6b472e}
+#benchBellowsArt .jigLid,#benchBellowsArt .jigPleats{transform-box:fill-box;transform-origin:center bottom}
+#bench[data-puff] .jigLid{animation:jig-press .36s ease-in-out}
+#bench[data-puff] .jigPleats{animation:jig-squeeze .36s ease-in-out}
+#benchPuffArt path{opacity:0;stroke:#d0fbef;stroke-width:2.75;stroke-dasharray:4 4}
+#bench[data-puff] .jigFeed,
+#bench[data-puff=hole] .jigOpen,
+#bench[data-puff=tube] .jigTube,
+#bench[data-puff=stopped] .jigStop{opacity:1;animation:jig-air 1s ease-out both}
+#bench[data-puff=hole] .jigOpen,#bench[data-puff=tube] .jigTube,#bench[data-puff=stopped] .jigStop{animation-delay:.17s}
+#bench[data-puff] .jigWind{stroke-width:2;stroke-dasharray:none}
+#bench[data-puff=stopped] .jigStop{stroke:#ffe0a4}
+@keyframes jig-air{0%{opacity:0;stroke-dashoffset:0}32%{opacity:1}100%{opacity:.86;stroke-dashoffset:-24}}
+@keyframes jig-press{43%{transform:translateY(6px)}}
+@keyframes jig-squeeze{43%{transform:scaleY(.62)}}
+@media(prefers-reduced-motion:reduce){#bench[data-puff] :is(.jigFeed,.jigOpen,.jigTube,.jigStop,.jigLid,.jigPleats){animation:none}}
+@media (orientation:landscape) and (max-height:500px){
+ #bench .benchScene{height:clamp(206px,calc(100dvh - 103px),360px)}
+}

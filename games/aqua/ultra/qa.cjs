@@ -319,3 +319,8 @@ test('a drip comes from the last wet lip when lifted, not from the parchment or 
  A.ok(left.x<before.x&&left.y<222);
  A.deepEqual(M.lipExit({...before,wet:true},{...after,wet:true}),M.lipExit(before,after));
 });
+
+test('gasketed workshop cradle distinguishes a plugged hole from an open tube',()=>{
+ A.deepEqual(['plain','open','plug','tape','tube'].map(M.benchAir),['stopped','hole','stopped','stopped','tube']);
+ A.equal(M.benchAir('unknown'),null);
+});
