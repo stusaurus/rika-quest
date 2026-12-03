@@ -31,6 +31,26 @@ function samples(){
  show(prior,sample);if(s.won)show(after,s);
  $('assayFinding6').textContent=s.won?'液の高さは同じ。しずくの内訳を変えたら、石の扉が開いた。':'液は目印まで来た。でも、石の扉は開かない。';
 }
+function volumeRecord(){
+ const prev=M.amountExample(s.assayOverfill);
+ const card=$('overfillWitness6'),after=$('overfillAfter6');
+ card.hidden=!prev;after.hidden=!prev||!s.won;
+ if(!prev)return;
+ const oldTotal=prev.water+prev.gold;
+ for(const [id,trial] of [['overfillPrior6',prev],['overfillAfter6',s]]){
+  if(id==='overfillAfter6'&&!s.won)continue;
+  const row=$(id),glass=row.querySelector('.sampleGlass6'),liquid=row.querySelector('.sampleLiquid6');
+  const total=trial.water+trial.gold;
+  const level=Math.max(0,Math.min(100,100-82*total/oldTotal));
+  liquid.style.top=level+'%';
+  liquid.style.background='linear-gradient('+tint(trial.water,trial.gold).join(',')+')';
+  row.dataset.total=String(total);
+  glass.style.setProperty('--target-fill-6',100-82*(M.recipe.water+M.recipe.gold)/oldTotal+'%');
+  row.querySelector('.sampleDose6').textContent='水 '+trial.water+' ／ 金色の水 '+trial.gold;
+ }
+ $('overfillFinding6').textContent=s.won?'しずくの割合が同じなら、色も同じ。全体の量を目印に合わせたら、扉が開いた。':
+ '水と金色の水の割合が合い、色は見本と同じだった。でも、水面は目印より上だった。';
+}
 const bays={air:{x:310,y:177},water:{x:208,y:292},gold:{x:438,y:292},cup:{x:670,y:201}};
 const rest={x:314,y:324};
 const TIP_OFFSET=5,shade=k=>k==='gold'?'#ffd887':'#76dce2';
@@ -60,10 +80,10 @@ function resizeGrip(){
  }
  placeGrip(s.won?rest:p);
 }
-let s=M.fresh(),p={...bays.air},drag=null,bulbGesture=null,assayDrag=null,fx=[],stillTimer=0;
+let s=M.fresh(),p={...bays.air},drag=null,bulbGesture=null,assayDrag=null,fx=new Map(),stillTimer=0;
 try{
  const q=JSON.parse(localStorage.getItem(K));
- if(M.valid(q)){const {tipPose,...model}=q;s={dose:1,carried:M.load(model),...model,assaySample:M.counterexample(model.assaySample)};p=M.savedPose(tipPose)??p;}
+ if(M.valid(q)){const {tipPose,...model}=q;s={dose:1,carried:M.load(model),...model,assaySample:M.counterexample(model.assaySample),assayOverfill:M.amountExample(model.assayOverfill)};p=M.savedPose(tipPose)??p;}
 }catch{}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify({...s,tipPose:drag?.old??p}))}catch{}};
 const msg=v=>$('note6').textContent=v;
@@ -116,7 +136,7 @@ function draw(){
  $('rinse6').disabled=!canFlush;
  const colors=tint(s.water,s.gold);
  $('flaskSurface6').setAttribute('stop-color',colors[0]);$('flaskBottom6').setAttribute('stop-color',colors[1]);
- samples();
+ samples();volumeRecord();
  for(const [id,on] of [['doseWaterOne6',s.water>=1],['doseWaterTwo6',s.water>=2],['doseGoldOne6',s.gold>=1]])$(id).classList.toggle('filled',on);
  $('doseExtra6').toggleAttribute('hidden',!(s.water>M.recipe.water||s.gold>M.recipe.gold));
  const reading=s.won||s.event==='recipe'?M.assayReading(s):null;
@@ -147,14 +167,22 @@ function draw(){
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 function effectsStop(){
  if(stillTimer)clearTimeout(stillTimer);stillTimer=0;
- for(const a of fx)a.cancel();fx=[];
+ for(const [a,t] of fx){clearTimeout(t);a.onfinish=null;a.cancel();}fx.clear();
  $('ripple6').classList.remove('static6');
  for(const id of ['drop6','dropExtra6','bubbles6','ripple6','airWitness6'])$(id).toggleAttribute('hidden',true);
 }
 function play(id,k,duration,wait=0){
  const e=$(id);e.toggleAttribute('hidden',false);
  const a=e.animate(k,{duration,delay:wait,easing:'ease-out',fill:'both'});
- fx.push(a);a.onfinish=()=>{if(fx.includes(a)&&id!=='liquid6')e.toggleAttribute('hidden',true);};
+ const finish=()=>{
+  if(!fx.has(a))return;
+  clearTimeout(fx.get(a));fx.delete(a);a.onfinish=null;
+  if(id!=='liquid6')e.toggleAttribute('hidden',true);
+  a.cancel();
+ };
+ // A throttled compositor may omit finish. Never leave transient drops
+ // covering the flask; the timer is scoped to this animation, not the model.
+ fx.set(a,setTimeout(finish,wait+duration+180));a.onfinish=finish;
 }
 function feedback(event,from,amount){
  effectsStop();

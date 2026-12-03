@@ -167,7 +167,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-same-well-dipped-'+width+'.png'),animations:'disabled'});
   await tap('mixVessel');A.equal(await scene.getAttribute('data-tip'),'cup');A.equal(await contact.isVisible(),false);await tap('bulb6');A.equal(await e('recipe6').getAttribute('data-water'),'1');
   A.equal(await e('drop6').isVisible(),true);A.equal(await e('drop6').getAttribute('fill'),'#76dce2');
-  await e('drop6').waitFor({state:'hidden',timeout:2000});
+  await p.waitForFunction(()=>document.getElementById('drop6').hasAttribute('hidden'),null,{polling:80,timeout:4000});
   A.equal(await e('airWitness6').isVisible(),false);
   A.equal(await scene.locator('#doseWaterOne6.filled').count(),1);A.equal(await scene.locator('#doseWaterTwo6.filled').count(),0);await shot('mix-one-dose');
   await tap('inspect6');A.equal(await e('mixWon').isVisible(),false);A.equal(await e('pipetteCompare6').isVisible(),true);

@@ -82,3 +82,17 @@ test('the assay separately recognizes amount and mixture without widening the su
  A.deepEqual(read(3,0),{amount:'match',ratio:'waterHeavy'});
  A.equal(M.check({...M.fresh(),water:4,gold:2,observed:true}).won,false);
 });
+
+test('matching color with excess volume has its own real record, conserved across rinsing but not a win',()=>{
+ const add=(s,k)=>M.release(M.push(M.release(M.push(s,'air'),k),'cup'),'cup');
+ const batch=(s,order)=>[...order].reduce((q,c)=>add(q,c==='w'?'water':'gold'),s);
+ const over=batch(M.fresh(),'wwwwgg');
+ A.equal(over.assayOverfill,null);
+ const checked=M.check(over);
+ A.equal(checked.won,false);A.equal(checked.assaySample,null);A.ok(M.valid(checked));
+ A.deepEqual(checked.assayOverfill,{water:4,gold:2});
+ const cleared=M.rinse(checked);A.ok(M.valid(cleared));
+ const correct=M.check(batch(cleared,'wwg'));A.equal(correct.won,true);A.ok(M.valid(correct));
+ A.deepEqual(correct.assayOverfill,checked.assayOverfill);
+ for(const q of [null,{water:2,gold:1},{water:4,gold:3},{water:'4',gold:2},{water:Infinity,gold:Infinity}])A.equal(M.amountExample(q),null);
+});

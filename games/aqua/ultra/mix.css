@@ -128,9 +128,9 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 @media(prefers-reduced-motion:reduce){#doseCamLever6{transition:none}}
 
 /* A saved sample sits in a brass sight glass with a matching etched fill mark. */
-#assayWitness6{margin:10px 0;padding:12px 14px;border:1px solid #af8255;border-radius:12px;color:#f6e4bc;background:radial-gradient(ellipse at 50% 0,#624536,#302529 76%);box-shadow:inset 0 1px #c49c7255}
-#assayWitness6 h2{margin:0;font-size:1rem;color:#ffedbf}
-#assayWitness6 p{margin:7px 0 0;font-size:.86rem}
+:is(#assayWitness6,#overfillWitness6){margin:10px 0;padding:12px 14px;border:1px solid #af8255;border-radius:12px;color:#f6e4bc;background:radial-gradient(ellipse at 50% 0,#624536,#302529 76%);box-shadow:inset 0 1px #c49c7255}
+:is(#assayWitness6,#overfillWitness6) h2{margin:0;font-size:1rem;color:#ffedbf}
+:is(#assayWitness6,#overfillWitness6) p{margin:7px 0 0;font-size:.86rem}
 .assaySamples6{margin-top:9px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .assaySamples6 figure{display:flex;align-items:center;gap:8px;margin:0;min-width:0;padding:7px;background:#1e2329a6;border-radius:7px;border:1px solid #d6a77455}
 .assaySamples6 figure[hidden]{display:none}
@@ -159,7 +159,7 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
  .mixControls #mixTouchCue{width:100%;margin:0;font-size:.74rem;line-height:1.38}
  .mixControls>button{flex:1 1 auto;margin:0;padding:4px 5px;min-height:44px;font-size:.73rem}
  .mixControls summary{padding:9px 2px;font-size:.73rem}
- main>.discover,main>.arrival,main>.tip,main>#assayWitness6{grid-column:1/-1;min-width:0;margin-top:4px}
+ main>.discover,main>.arrival,main>.tip,main>:is(#assayWitness6,#overfillWitness6){grid-column:1/-1;min-width:0;margin-top:4px}
 }
 
 #assayGlassMemory6[hidden],#memoryBridge6[hidden]{display:none!important}
@@ -197,3 +197,5 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 #ratioDial6[data-reading=empty] #assayCurrentGlass6{opacity:.65}
 @keyframes assay-lens-light{from{stroke-dasharray:10 230;stroke-dashoffset:0}to{stroke-dasharray:230 0;stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){#assayLightRay6:not([hidden]){animation:none}}
+
+#overfillWitness6 .sampleEtch6{top:var(--target-fill-6,59%);z-index:1}

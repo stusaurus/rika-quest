@@ -29,7 +29,11 @@
  const targetTotal=recipe.water+recipe.gold;
  const isCounterexample=q=>!!q&&Number.isInteger(q.water)&&Number.isInteger(q.gold)&&q.water>=0&&q.gold>=0&&q.water+q.gold===targetTotal&&q.water!==recipe.water;
  const counterexample=q=>isCounterexample(q)?{water:q.water,gold:q.gold}:null;
- const fresh=()=>({water:0,gold:0,escaped:0,drawn:0,dose:1,carried:0,pressed:false,contents:null,wrongAir:false,assaySample:null,observed:false,won:false,event:'idle'});
+ function amountExample(q){
+  if(!q||!Number.isSafeInteger(q.water)||!Number.isSafeInteger(q.gold)||q.gold<2||q.water!==2*q.gold)return null;
+  return {water:q.water,gold:q.gold};
+ }
+ const fresh=()=>({water:0,gold:0,escaped:0,drawn:0,dose:1,carried:0,pressed:false,contents:null,wrongAir:false,assaySample:null,assayOverfill:null,observed:false,won:false,event:'idle'});
  const load=s=>s?.contents?(s.carried??1):0;
  function doseMode(s,amount){
   if(![1,2].includes(amount)||s.contents||s.pressed||s.won)return s;
@@ -60,7 +64,8 @@
   return {amount:total===targetTotal?'match':total<targetTotal?'low':'high',
    ratio:total===0?'empty':relative===0?'match':relative<0?'goldHeavy':'waterHeavy'};
  }
- function check(s){return {...s,won:s.won||(s.observed&&s.water===recipe.water&&s.gold===recipe.gold),assaySample:s.observed?counterexample(s)??counterexample(s.assaySample):null,event:'recipe'};}
+ function check(s){return {...s,won:s.won||(s.observed&&s.water===recipe.water&&s.gold===recipe.gold),assaySample:s.observed?counterexample(s)??counterexample(s.assaySample):null,
+  assayOverfill:s.observed?amountExample(s)??amountExample(s.assayOverfill):null,event:'recipe'};}
  function rinse(s){return {...s,water:0,gold:0,escaped:s.escaped+s.water+s.gold,won:false,event:'rinse'};}
- return {recipe,APERTURES,locateTip,position,savedPose,fresh,push,release,check,rinse,valid,load,doseMode,counterexample,assayReading};
+ return {recipe,APERTURES,locateTip,position,savedPose,fresh,push,release,check,rinse,valid,load,doseMode,counterexample,amountExample,assayReading};
 });
