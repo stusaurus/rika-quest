@@ -241,3 +241,9 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 @keyframes shaftPlaceBasket3{0%{transform:translate(476px,167px)}48%{transform:translate(535px,167px)}82%{transform:translate(598px,187px)}100%{transform:translate(618px,188px)}}
 @keyframes receiveBasketPlate3{0%,85%{transform:none}100%{transform:translateY(1px)}}
 @keyframes receiveBasketSpring3{0%,85%{transform:none}100%{transform:scaleY(.95)}}
+
+#couplingMark3[hidden]{display:none}
+.couplingCompare3{border-color:#6b928c;background:#182921}
+.couplingCompare3 b{background:#85d7c9}
+.couplingCompare3 div:last-child i::before{content:"";position:absolute;left:1px;top:0;height:100%;border-left:3px solid #e8ae73}
+.couplingCompare3 div{grid-template-columns:62px minmax(32px,1fr) 94px}

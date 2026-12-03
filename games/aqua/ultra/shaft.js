@@ -22,10 +22,11 @@ function sizeGrip(){
  }
  positionGrip(s.locked&&s.linked?M.atForce(s.material,input).compressed:input*M.STROKE);
 }
-const clean=()=>({material:'air',locked:true,linked:true,notes:[],readings:[],cargo:'stone',cargoTrials:[],won:false});
+const clean=()=>({material:'air',locked:true,linked:true,notes:[],readings:[],cargo:'stone',cargoTrials:[],couplingTrials:[],won:false});
 let s=clean(),input=0,drag=null,tubeDrag=null,cargoDrag=null,reboundFrame=0;
 const cancelRebound=()=>{if(reboundFrame){window.cancelAnimationFrame(reboundFrame);reboundFrame=0;}};
 try{const v=JSON.parse(localStorage.getItem(K));if(v&&['air','water'].includes(v.material)&&Array.isArray(v.readings)&&Array.isArray(v.notes))s={...v,cargo:!v.won&&v.cargo==='basket'?'basket':'stone',
+ couplingTrials:M.couplingReadings(v.couplingTrials),
  cargoTrials:Array.isArray(v.cargoTrials)?v.cargoTrials.filter(q=>q&&['air','water'].includes(q.material)&&['stone','basket'].includes(q.cargo)&&Number.isFinite(q.stroke)&&q.stroke>=.5&&q.stroke<=1).slice(-12):[]};}catch{}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(s))}catch{}};
 const add=key=>{if(!s.notes.includes(key))s.notes.push(key)};
@@ -141,6 +142,19 @@ function render(){
    $(k+'Remaining').dataset.ratio=String(remaining);
   }
  }
+ const joinPair=M.couplingPair(s.couplingTrials,s.material,s.cargo);
+ const joint=$('couplingCompare3'),railMark=$('couplingMark3');
+ joint.hidden=!joinPair;
+ railMark.toggleAttribute('hidden',!joinPair||s.locked||s.won);
+ if(joinPair){
+  $('couplingCondition3').textContent=(s.material==='air'?'空気':'水')+'・'+(light?'軽いかご':'石箱')+'・押し棒 '+Math.round(100*joinPair.stroke);
+  for(const [key,result] of Object.entries({apart:joinPair.apart,joined:joinPair.joined})){
+   const amt=Math.round(100*Math.min(1,result.out/M.LANDING));
+   $(key+'CouplingBar3').style.width=amt+'%';
+   $(key+'CouplingResult3').textContent=result.out<=0?'動かない':result.gate?'上に届く':'途中まで上がる';
+  }
+  $('couplingUp3').setAttribute('transform',`translate(0 ${375-Math.min(180,joinPair.joined.out*180/M.LANDING)})`);
+ }
  const loadPair=M.cargoPair(s.cargoTrials);
  $('cargoCompare3').hidden=!loadPair;
  if(loadPair){
@@ -163,7 +177,12 @@ function render(){
 function sample(){
  if(input<.5||s.won)return;
  window.AquaSound?.('pressure');
- if(!s.linked){say('管がはずれていて、かごには力が届かない。');return;}
+ if(!s.locked){
+  const trial={material:s.material,cargo:s.cargo,stroke:input,linked:s.linked};
+  const match=t=>t.material===trial.material&&t.cargo===trial.cargo&&t.stroke===trial.stroke&&t.linked===trial.linked;
+  s.couplingTrials=M.couplingReadings([...s.couplingTrials.filter(t=>!match(t)),trial]);
+ }
+ if(!s.linked){say(s.locked?'管がはずれている。止め金もかかったままだ。':'押し棒は動いた。でも、切れ目の先のかごは動かなかった。');save();return;}
  if(s.locked){
   const q=M.atForce(s.material,input);
   s.readings=[...s.readings.filter(v=>v.medium!==s.material||Math.abs(v.force-q.force)>.04),{medium:s.material,force:q.force}].slice(-12);
@@ -183,7 +202,7 @@ function sample(){
  }
  save();
 }
-function act(v,ended){if(cargoDrag)return;cancelRebound();input=ended&&s.linked?M.detent(v):M.clamp(v,0,1);if(ended)sample();render();}
+function act(v,ended){if(cargoDrag)return;cancelRebound();input=ended&&(s.linked||!s.locked)?M.detent(v):M.clamp(v,0,1);if(ended)sample();render();}
 function swapCargo(){
  if(s.won||drag||tubeDrag||cargoDrag)return;
  cancelRebound();input=0;s.cargo=s.cargo==='stone'?'basket':'stone';

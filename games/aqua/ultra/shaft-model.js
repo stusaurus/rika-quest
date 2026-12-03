@@ -55,5 +55,19 @@
   }
   return null;
  }
- return {STROKE,LANDING,LOAD,PAYLOAD,cargoPair,atForce,drive,detent,comparison,paired,oppositeForce,clamp};
+ function couplingReadings(rows) {
+  return Array.isArray(rows)?rows.filter(q=>q&&typeof q.linked==='boolean'&&Object.hasOwn(MEDIUM,q.material)&&Object.hasOwn(PAYLOAD,q.cargo)&&Number.isFinite(q.stroke)&&q.stroke>=.5&&q.stroke<=1&&q.stroke===detent(q.stroke)).slice(-16):[];
+ }
+ function couplingPair(rows,material,cargo){
+  const seen=new Map();
+  for(const q of couplingReadings(rows).reverse()){
+   if(q.material!==material||q.cargo!==cargo)continue;
+   if(seen.has(q.stroke)&&seen.get(q.stroke)!==q.linked)return {
+    stroke:q.stroke,joined:drive(material,q.stroke*STROKE,{cargo}),apart:drive(material,q.stroke*STROKE,{cargo,linked:false})
+   };
+   seen.set(q.stroke,q.linked);
+  }
+  return null;
+ }
+ return {STROKE,LANDING,LOAD,PAYLOAD,couplingReadings,couplingPair,cargoPair,atForce,drive,detent,comparison,paired,oppositeForce,clamp};
 });

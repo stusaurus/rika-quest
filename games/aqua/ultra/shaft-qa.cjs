@@ -53,3 +53,15 @@ test('same push and circuit: air reaches the landing with light cargo but not st
  A.equal(M.cargoPair([x,{...x,cargo:'basket',material:'water'}]),null);
  A.deepEqual(M.cargoPair([x,{...x,cargo:'basket'}]),{material:'air',stroke:1,stone:b,basket:a});
 });
+test('the tube comparison only pairs the same liquid, cargo and settled stroke',()=>{
+ const one={material:'water',cargo:'stone',stroke:1,linked:false};
+ const other={...one,linked:true};
+ A.equal(M.couplingPair([one,{...other,stroke:.85}],'water','stone'),null);
+ A.equal(M.couplingPair([one,{...other,cargo:'basket'}],'water','stone'),null);
+ A.equal(M.couplingPair([one,{...other,material:'air'}],'water','stone'),null);
+ A.deepEqual(M.couplingReadings([one,{...other,stroke:.87},{...other,linked:'true'},null]),[one]);
+ const pair=M.couplingPair([one,other],'water','stone');
+ A.equal(pair.joined.travel,pair.apart.travel);
+ A.equal(pair.apart.out,0);
+ A.equal(pair.joined.gate,true);
+});
