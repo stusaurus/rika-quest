@@ -47,6 +47,7 @@ body{background:radial-gradient(ellipse at 47% 0,#584032,#172430 75%);min-height
 #touchGrip6{position:absolute;z-index:3;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #touchGrip6:active{cursor:grabbing}
 #bulb6,#wellWater,#wellGold,#mixVessel{cursor:pointer}
+#mixroom [tabindex]{outline:none}
 #mixroom [tabindex]:focus-visible{outline:none;filter:drop-shadow(0 0 4px #fff2b1)}
 #bubbles6{fill:none;stroke:#e1f9ed;stroke-width:2}
 #mixGlow{transition:opacity .7s}
@@ -176,3 +177,15 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 #bulb6[data-squeeze=true] #bulbShape6,#mixroom[data-dose="2"] #bulb6[aria-pressed=true][data-squeeze=true] #bulbShape6{
  transition:none;transform:scale(var(--rubber-x,1),var(--rubber-y,1));
 }
+
+#assay6,#assayHit6{touch-action:none;cursor:grab;outline:none}
+#assay6[data-pulling=true],#assay6[data-pulling=true] #assayHit6{cursor:grabbing}
+#assay6[data-detent=true] #assayDetent6{opacity:1}
+
+#flushTap6{cursor:pointer;outline:none;touch-action:manipulation}
+#flushTap6[aria-disabled=true] #flushHit6{pointer-events:none}
+#flushTap6[aria-disabled=false] #flushWheel6{filter:drop-shadow(0 0 3px #ffd48d95)}
+#flushTap6[data-draining=true] #flushWheel6{transform:rotate(70deg);transform-origin:664px 357px}
+#flushStream6{stroke-dasharray:7 3;animation:flushStripe6 .38s linear infinite}
+@keyframes flushStripe6{to{stroke-dashoffset:-10}}
+@media(prefers-reduced-motion:reduce){#flushStream6{animation:none}}

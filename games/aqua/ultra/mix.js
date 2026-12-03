@@ -60,7 +60,7 @@ function resizeGrip(){
  }
  placeGrip(s.won?rest:p);
 }
-let s=M.fresh(),p={...bays.air},drag=null,bulbGesture=null,fx=[],stillTimer=0;
+let s=M.fresh(),p={...bays.air},drag=null,bulbGesture=null,assayDrag=null,fx=[],stillTimer=0;
 try{
  const q=JSON.parse(localStorage.getItem(K));
  if(M.valid(q)){const {tipPose,...model}=q;s={dose:1,carried:M.load(model),...model,assaySample:M.counterexample(model.assaySample)};p=M.savedPose(tipPose)??p;}
@@ -102,7 +102,7 @@ function draw(){
  $('handle6').setAttribute('aria-pressed',String(s.pressed));$('bulb6').setAttribute('aria-pressed',String(s.pressed));
  $('handle6').textContent=s.pressed?'ゴムをはなす':'ゴムを押す';
  $('bulb6').setAttribute('aria-label',s.pressed?'スポイトのゴムをはなす':'スポイトのゴムを押す');
- const cue=s.won?'開いた石の扉から、さいごの神殿へ。':s.water+s.gold?'丸いゴムは押し下げるかタップ。調合は、びんの横の真鍮レバーで確認。':'管をつかんで動かす。丸いゴムは下へ押し、上へ戻す。タップでも操作できる。';
+ const cue=s.won?'開いた石の扉から、さいごの神殿へ。':s.water+s.gold?'丸いゴムは押し下げるかタップ。調合は、びんの横の真鍮レバーを下に引いて確認。':'管をつかんで動かす。丸いゴムは下へ押し、上へ戻す。タップでも操作できる。';
  if($('mixTouchCue').textContent!==cue)$('mixTouchCue').textContent=cue;
  $('grip6').setAttribute('aria-valuenow',String(Object.keys(bays).indexOf(where)));
  $('grip6').setAttribute('aria-valuetext',({air:'空中',water:'水',gold:'金色の水',cup:'調合びん'})[where]);
@@ -110,6 +110,10 @@ function draw(){
  if(s.won)window.AquaCompanion?.('delight',true);
  const y=surface();
  $('mixture6').setAttribute('d',s.water+s.gold>0?`M${585+(333-y)*.77} ${y}H${753-(333-y)*.77}l${(333-y)*.77} ${333-y}H585Z`:'');
+ const flush=$('flushTap6'),canFlush=!s.won&&s.water+s.gold>0;
+ flush.setAttribute('aria-disabled',String(!canFlush));
+ flush.setAttribute('tabindex',canFlush?'0':'-1');
+ $('rinse6').disabled=!canFlush;
  const colors=tint(s.water,s.gold);
  $('flaskSurface6').setAttribute('stop-color',colors[0]);$('flaskBottom6').setAttribute('stop-color',colors[1]);
  samples();
@@ -196,7 +200,7 @@ function feedback(event,from,amount){
  }
 }
 function handle(){
- if(s.won||bulbGesture||drag)return;
+ if(s.won||bulbGesture||drag||assayDrag)return;
  const from=s.contents,amount=M.load(s);
  const q=s.pressed?M.release(s,site()):M.push(s,site());if(q===s)return;s=q;
  const lines={expelled:'空気を押し出した。',bubbles:'先から空気のあわが出た。',draw:'先を液の中に入れたままはなすと、液が'+M.load(s)+'しずく分入った。',air:'先が液の外にあったので、空気が入った。',resetAir:'ゴムが元の形に戻り、空気が入った。',drop:'調合びんに、'+amount+'しずく分入った。',lost:'液が調合びんの外へ出た。'};
@@ -204,7 +208,7 @@ function handle(){
  if(['draw','drop'].includes(s.event))window.AquaSound?.('drop');
  if(s.event==='draw')window.AquaCompanion?.('inspect');else if(['lost','air'].includes(s.event))window.AquaCompanion?.('surprise');draw();feedback(s.event,from,amount);save();
 }
-function choose(label){if(s.won||bulbGesture||drag)return;effectsStop();p={...bays[label]};draw();save()}
+function choose(label){if(s.won||bulbGesture||drag||assayDrag)return;effectsStop();p={...bays[label]};draw();save()}
 function button(id,fn){const e=$(id);e.onclick=fn;e.onkeydown=k=>{if(k.key===' '||k.key==='Enter'){k.preventDefault();fn();}}}
 for(const label of Object.keys(bays))$(''+label+'6').onclick=()=>choose(label);
 button('wellWater',()=>choose('water'));button('wellGold',()=>choose('gold'));button('mixVessel',()=>choose('cup'));
@@ -253,7 +257,7 @@ function previewBulb(e,q){
 }
 for(const control of [touchBulb,bulb]){
 control.addEventListener('pointerdown',e=>{
- if(s.won||drag||bulbGesture||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
+ if(s.won||drag||bulbGesture||assayDrag||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
  const k=Math.abs(scene.getScreenCTM()?.d)||1;
  bulbGesture={id:e.pointerId,x:e.clientX,y:e.clientY,k,pressed:s.pressed,moved:false,squeeze:0};
  try{control.setPointerCapture(e.pointerId)}catch{}
@@ -276,14 +280,14 @@ bulb.addEventListener('keydown',e=>{
 });
 
 function changeDose(){
- if(s.won||drag||bulbGesture)return;
+ if(s.won||drag||bulbGesture||assayDrag)return;
  const q=M.doseMode(s,(s.dose??1)===1?2:1);
  if(q===s){msg('量を変えるときは、スポイトを空にして、ゴムを元の形に戻そう。');return;}
  s=q;window.AquaSound?.('contact');msg('つまみを'+s.dose+'に合わせた。今度は、どこまで液が入るかな？');draw();save();
 }
 bindPress($('doseCam6'),true,changeDose);bindPress($('doseButton6'),false,changeDose);
 function assay(){
- if(s.won||bulbGesture||drag)return;
+ if(s.won||bulbGesture||drag||assayDrag)return;
  const lever=$('assay6'),arm=$('assayArm6');
  if(!reduced.matches){arm.getAnimations().forEach(a=>a.cancel());
   arm.animate([{transform:'translateY(0)'},{transform:'translateY(8px)',offset:.32},{transform:'translateY(0)'}],{duration:270});}
@@ -301,12 +305,71 @@ function assay(){
   s.water>M.recipe.water||s.gold>M.recipe.gold?'多く入れすぎた。びんを空けて試そう。':'まだ必要なしずくがそろっていない。');
  draw();save();
 }
-bindPress($('assay6'),true,assay);$('inspect6').onclick=assay;
-$('rinse6').onclick=()=>{if(!s.won&&!bulbGesture&&!drag){effectsStop();s=M.rinse(s);msg('調合びんを空けた。');draw();save();}};
-window.AquaReplay.bind($('reset6'),()=>{discardBulb();drag=null;effectsStop();s=M.fresh();p={...bays.air};window.AquaCompanion?.('idle',true);msg('スポイトのゴムを押したり、はなしたりしてみよう。');draw();save();});
+const lever6=$('assay6'),arm6=$('assayArm6');
+let suppressAssay6=0;
+function clearAssay6(){
+ assayDrag=null;delete lever6.dataset.pulling;delete lever6.dataset.detent;
+ arm6.removeAttribute('transform');
+}
+function pullAssay6(e){
+ if(assayDrag?.id!==e.pointerId)return;
+ const a=assayDrag,z=point(e),dx=z.x-a.sx,dy=z.y-a.sy;
+ if(Math.hypot(e.clientX-a.x,e.clientY-a.y)>6)a.moved=true;
+ const vertical=dy>0&&dy>=Math.abs(dx)*1.15;
+ a.engaged=a.moved&&vertical&&dy>=37;
+ if(a.moved){
+  lever6.dataset.pulling='true';
+  lever6.dataset.detent=String(a.engaged);
+  arm6.setAttribute('transform',`translate(0 ${vertical?Math.min(27,dy*.66):0})`);
+ }
+}
+lever6.addEventListener('touchstart',e=>{if(!s.won&&e.touches.length===1&&e.cancelable)e.preventDefault();},{passive:false});
+lever6.onpointerdown=e=>{
+ if(s.won||drag||bulbGesture||assayDrag||!e.isPrimary||e.button!==0)return;
+ const a=point(e);e.preventDefault();
+ arm6.getAnimations().forEach(anim=>anim.cancel());
+ assayDrag={id:e.pointerId,x:e.clientX,y:e.clientY,sx:a.x,sy:a.y,moved:false,engaged:false};
+ try{lever6.setPointerCapture(e.pointerId);}catch{}
+};
+lever6.onpointermove=pullAssay6;
+lever6.onpointerup=e=>{
+ if(assayDrag?.id!==e.pointerId)return;
+ pullAssay6(e);const a=assayDrag,correct=a.engaged||(!a.moved&&lever6.contains(document.elementFromPoint(e.clientX,e.clientY)));
+ clearAssay6();suppressAssay6=performance.now()+700;
+ if(correct)assay();
+};
+lever6.onpointercancel=lever6.onlostpointercapture=e=>{
+ if(assayDrag?.id===e.pointerId){clearAssay6();suppressAssay6=performance.now()+700;}
+};
+lever6.onclick=e=>{
+ if(performance.now()<suppressAssay6&&(e.detail||e.pointerType||e.clientX||e.clientY))return;
+ assay();
+};
+lever6.onkeydown=e=>{
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)assay();}
+};
+$('inspect6').onclick=assay;
+let flushTimer6=0;
+function clearFlush6(){
+ clearTimeout(flushTimer6);flushTimer6=0;
+ $('flushFlow6').toggleAttribute('hidden',true);
+ delete $('flushTap6').dataset.draining;
+}
+function rinse6(){
+ if(s.won||bulbGesture||drag||assayDrag||s.water+s.gold===0)return;
+ clearFlush6();effectsStop();
+ const [surfaceTint]=tint(s.water,s.gold),o=$('flushTap6');
+ $('flushStream6').setAttribute('stroke',surfaceTint);$('flushPool6').setAttribute('fill',surfaceTint);
+ $('flushFlow6').toggleAttribute('hidden',false);o.dataset.draining='true';
+ flushTimer6=setTimeout(clearFlush6,610);
+ s=M.rinse(s);msg('下のつまみから流して、調合びんを空けた。');window.AquaSound?.('water');draw();save();
+ if(document.activeElement===o||document.activeElement===$('rinse6'))lever6.focus({preventScroll:true});
+}
+bindPress($('flushTap6'),true,rinse6);$('rinse6').onclick=rinse6;
+window.AquaReplay.bind($('reset6'),()=>{discardBulb();clearAssay6();clearFlush6();drag=null;effectsStop();s=M.fresh();p={...bays.air};window.AquaCompanion?.('idle',true);msg('スポイトのゴムを押したり、はなしたりしてみよう。');draw();save();});
 function point(e){const a=scene.createSVGPoint();a.x=e.clientX;a.y=e.clientY;return a.matrixTransform(scene.getScreenCTM().inverse());}
 function startGrip(e){
- if(s.won||drag||bulbGesture||(e.pointerType==='mouse'&&e.button!==0))return;
+ if(s.won||drag||bulbGesture||assayDrag||(e.pointerType==='mouse'&&e.button!==0))return;
  e.preventDefault();effectsStop();const q=point(e);
  drag={id:e.pointerId,dx:q.x-p.x,dy:q.y-p.y,old:p};
  try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}

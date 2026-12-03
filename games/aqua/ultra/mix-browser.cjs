@@ -195,7 +195,15 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await memoryLight.getAttribute('fill'),wrongColor);
   A.equal(await line.getAttribute('d'),'M560 303H608.1');
   A.equal(await memory.evaluate(n=>getComputedStyle(n).pointerEvents),'none');
-  await tap('rinse6');A.equal(await e('mixture6').getAttribute('d'),'');
+  const drain=e('flushTap6'),stream=e('flushFlow6'),target=e('flushHit6');
+  A.equal(await drain.getAttribute('aria-disabled'),'false');
+  const flushBox=await target.boundingBox();A.ok(flushBox.width>=44&&flushBox.height>=44,JSON.stringify({width,flushBox}));
+  await tap('flushHit6');A.equal(await e('mixture6').getAttribute('d'),'');
+  A.equal(await drain.getAttribute('data-draining'),'true');A.equal(await stream.isVisible(),true);
+  A.equal(await drain.getAttribute('aria-disabled'),'true');A.equal(await drain.getAttribute('tabindex'),'-1');
+  if(process.env.ULTRA_SHOTS)await scene.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-drain-actual-'+width+'.png')});
+  await stream.waitFor({state:'hidden'});
+  A.equal(await drain.getAttribute('data-draining'),null);
   A.equal(await memory.isVisible(),true);A.equal(await line.evaluate(n=>getComputedStyle(n).display!=='none'),false);A.equal(await memory.getAttribute('data-match'),'false');
   A.equal(await memoryLight.getAttribute('fill'),wrongColor);
   await p.reload();await p.waitForFunction(()=>document.getElementById('mixroom').dataset.ready==='true');
@@ -211,7 +219,24 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.match(await memory.getAttribute('aria-label'),/水が1、金色の水が2。今と水面の高さが同じ/);
   A.equal(await scene.locator('.dose6.filled').count(),3);A.equal(await e('doseExtra6').isVisible(),false);
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-level-matched-right-'+width+'.png'),animations:'disabled'});
-  await tap('assayHit6');A.equal(await e('assay6').getAttribute('data-reading'),'open');A.equal(await e('mixWon').isVisible(),true);A.equal(await vault.getAttribute('data-door'),'open');
+  const lever=e('assay6'),arm=e('assayArm6');
+  await e('assayHit6').scrollIntoViewIfNeeded();
+  async function pullLever(dx,dy,end){
+   const k=await scene.evaluate(n=>n.getScreenCTM().a),box=await e('assayHit6').boundingBox(),x=box.x+box.width/2,y=box.y+box.height/2;
+   if(d){
+    await send('touchStart',[{x,y}]);
+    for(let j=1;j<=9;j++)await send('touchMove',[{x:x+dx*k*j/9,y:y+dy*k*j/9}]);
+   }else{await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+dx*k,y+dy*k,{steps:9});}
+   A.equal(await vault.getAttribute('data-door'),'closed');A.equal(await lever.getAttribute('data-detent'),dy>=37&&dy>=Math.abs(dx)*1.15?'true':'false');
+   A.match(await arm.getAttribute('transform'),/^translate/);
+   if(end==='finish'&&process.env.ULTRA_SHOTS)await scene.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-assay-lever-held-'+width+'.png')});
+   if(d)await send(end==='cancel'?'touchCancel':'touchEnd',[]);else await p.mouse.up();
+   A.equal(await arm.getAttribute('transform'),null);
+  }
+  await pullLever(-47,5,'miss');A.equal(await vault.getAttribute('data-door'),'closed');
+  await pullLever(0,22,'miss');A.equal(await vault.getAttribute('data-door'),'closed');
+  if(d){await pullLever(0,49,'cancel');A.equal(await vault.getAttribute('data-door'),'closed');}
+  await pullLever(0,49,'finish');A.equal(await e('assay6').getAttribute('data-reading'),'open');A.equal(await e('mixWon').isVisible(),true);A.equal(await vault.getAttribute('data-door'),'open');
   await p.waitForFunction(()=>getComputedStyle(document.getElementById('vaultStairs6')).opacity==='1');A.equal(await opacity(circuit),1);A.ok(await gap()>closedGap+15);A.equal(await e('pipette6').getAttribute('transform'),'translate(314 324)');A.equal(await p.locator('.companion').getAttribute('data-companion'),'delight');await shot('mix-won');
   A.deepEqual(await readings(),['match','match']);A.equal(await dials.isVisible(),true);
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'mix-assay-open-'+width+'.png'),animations:'disabled'});
