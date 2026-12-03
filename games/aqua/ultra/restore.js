@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const M=window.AquaRestore,$=x=>document.getElementById(x),room=$('cityRoom'),key='rika-quest.aqua.ultra7.v1';
 const evidenceKeys=['noAir','bookWet','garden','spill'];
-let s={...M.INITIAL},last='',evidence=new Set(),flowClock=0,overlook=false,lookStop='',mapRaised=false;
+let s={...M.INITIAL},last='',evidence=new Set(),flowClock=0,overlook=false,lookStop='',mapRaised=false,replayFrame=-1;
 try{
  const q=JSON.parse(localStorage.getItem(key));
  const restored=M.restore(q);
@@ -42,9 +42,35 @@ const districts={
  crown:['丘の塔','町がよみがえり、古文書の地図に描かれていた塔まで明るくなった。']
 };
 const spots={bank:$('lookBank7'),terrace:$('lookTerrace7'),crown:$('lookCrown7')};
+// This lens replays the lamp sequence in the overview only. It never rewinds
+// the water ledger, changes the town's restored state, or writes a new save.
+const replayDial=$('cityReplayDial7');
+const replayNotes=[
+ ['灯りの記録：はじまり','水車に水が届く前。町の灯りは、まだともっていない。'],
+ ['灯りの記録：川べり','水車が回り、たまった力で川べりの家から灯りがともった。'],
+ ['灯りの記録：石段','水を送り続けると力がたまり、灯りが石段の上まで広がった。'],
+ ['灯りの記録：丘の塔','町がよみがえり、丘の塔まで明るくなった。もう一度つまみを回すと見晴らし台にもどる。']
+];
+function paintLamps(v=M.visual(s)){
+ room.dataset.lampPhase=String(overlook&&replayFrame>=0?replayFrame:v.lamps);
+}
+function turnReplay(){
+ if(!s.city||!overlook)return;
+ replayFrame=replayFrame===3?-1:replayFrame+1;lookStop='';
+ window.AquaSound?.('contact');paintOverlook();
+}
+replayDial.onclick=turnReplay;
+replayDial.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)turnReplay();}};
 function paintOverlook(){
  if(!s.city)overlook=false;
- if(!overlook){lookStop='';mapRaised=false;}
+ if(!overlook){lookStop='';mapRaised=false;replayFrame=-1;}
+ room.dataset.cityReplay=String(replayFrame);
+ replayDial.toggleAttribute('hidden',!overlook);
+ replayDial.setAttribute('tabindex',overlook?'0':'-1');
+ replayDial.setAttribute('aria-label',replayFrame===3?'灯りの記録を閉じる':replayFrame<0?'灯りがともる順を見直す':'灯りの記録を次へ進める');
+ $('cityReplayNeedle7').setAttribute('transform',`rotate(${[-92,-46,0,46,92][replayFrame+1]} 818 354)`);
+ for(const [i,p] of [...$('cityReplayMarks7').children].entries())p.classList.toggle('currentReplay7',i===replayFrame);
+ paintLamps();
  room.dataset.overlook=String(overlook);
  room.dataset.lookStop=lookStop;
  const panel=$('cityView7');
@@ -60,9 +86,9 @@ function paintOverlook(){
  $('cityNow7').hidden=overlook;
  for(const [id,spot] of Object.entries(spots)){
   spot.setAttribute('tabindex',overlook?'0':'-1');
-  spot.setAttribute('aria-pressed',String(id===lookStop));
+  spot.setAttribute('aria-pressed',String(replayFrame<0&&id===lookStop));
  }
- const [name,line]=districts[lookStop]??['夜の見晴らし台','光っている目印に触れて、町を見てみよう。'];
+ const [name,line]=replayNotes[replayFrame]??districts[lookStop]??['夜の見晴らし台','目印に触れて町を見よう。手前の真鍮のつまみで、灯りがともる順も見直せるよ。'];
  if($('cityTourTitle7').textContent!==name)$('cityTourTitle7').textContent=name;
  const message=mapRaised?line+' 紙の絵と、町の灯りを見くらべよう。':line;
  if($('cityTourText7').textContent!==message)$('cityTourText7').textContent=message;
@@ -73,7 +99,7 @@ $('cityView7').onclick=()=>{
 };
 $('cityMap7').onclick=()=>{if(s.city&&overlook){mapRaised=!mapRaised;paintOverlook();}};
 for(const [id,spot] of Object.entries(spots)){
- const visit=()=>{if(s.city&&overlook){lookStop=id;paintOverlook();}};
+ const visit=()=>{if(s.city&&overlook){lookStop=id;replayFrame=-1;paintOverlook();}};
  spot.onclick=visit;
  spot.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();visit();}};
 }
@@ -83,7 +109,7 @@ function paint(){
  const v=M.visual(s);
  paintNow(v);
  window.AquaWaterFlow?.(v.route!==null);
- room.dataset.runningWheel=String(v.wheel);room.dataset.lampPhase=String(v.lamps);room.dataset.wheelCharge=String(v.power);
+ room.dataset.runningWheel=String(v.wheel);paintLamps(v);room.dataset.wheelCharge=String(v.power);
  room.dataset.current=v.route??'stopped';
  room.dataset.branch=s.hose;room.dataset.catchWater=String(s.catchWater);room.dataset.garden=String(s.garden??'legacy');
  $('gardenWet7').toggleAttribute('hidden',!(s.garden>0));

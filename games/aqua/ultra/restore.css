@@ -204,3 +204,8 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 #manuscriptOverlay7:not([hidden])+#cityTour7 .cityLookStop7 circle{r:11px;fill:none;stroke:#fff0bf;stroke-width:1.6;stroke-dasharray:17 18}
 #manuscriptOverlay7:not([hidden])+#cityTour7 .cityLookStop7 .cross7{opacity:0}
 #manuscriptOverlay7:not([hidden])+#cityTour7 .cityLookStop7:is([aria-pressed=true],:focus-visible) circle{r:14px;stroke-width:2.8;stroke-dasharray:none}
+
+#cityReplayDial7{outline:none;touch-action:manipulation}
+#cityReplayDial7 .replayHit7{fill:transparent;stroke:transparent;stroke-width:3}
+#cityReplayDial7:is(:hover,:focus-visible) .replayHit7{stroke:#ffedaf;stroke-dasharray:5 4}
+#cityReplayMarks7 .currentReplay7{fill:#fff0a9;stroke:#fff5c8;filter:drop-shadow(0 0 3px #ffdf8c)}
