@@ -83,7 +83,7 @@ function resizeGrip(){
 let s=M.fresh(),p={...bays.air},drag=null,bulbGesture=null,assayDrag=null,fx=new Map(),stillTimer=0;
 try{
  const q=JSON.parse(localStorage.getItem(K));
- if(M.valid(q)){const {tipPose,...model}=q;s={dose:1,carried:M.load(model),...model,assaySample:M.counterexample(model.assaySample),assayOverfill:M.amountExample(model.assayOverfill)};p=M.savedPose(tipPose)??p;}
+ if(M.valid(q)){const {tipPose,...model}=q;s={dose:1,carried:M.load(model),...model,assaySample:M.counterexample(model.assaySample),assayOverfill:M.amountExample(model.assayOverfill),splitSample:M.sample(model.splitSample)};p=M.savedPose(tipPose)??p;}
 }catch{}
 const save=()=>{try{localStorage.setItem(K,JSON.stringify({...s,tipPose:drag?.old??p}))}catch{}};
 const msg=v=>$('note6').textContent=v;
@@ -122,7 +122,7 @@ function draw(){
  $('handle6').setAttribute('aria-pressed',String(s.pressed));$('bulb6').setAttribute('aria-pressed',String(s.pressed));
  $('handle6').textContent=s.pressed?'ゴムをはなす':'ゴムを押す';
  $('bulb6').setAttribute('aria-label',s.pressed?'スポイトのゴムをはなす':'スポイトのゴムを押す');
- const cue=s.won?'開いた石の扉から、さいごの神殿へ。':s.water+s.gold?'丸いゴムは押し下げるかタップ。調合は、びんの横の真鍮レバーを下に引いて確認。':'管をつかんで動かす。丸いゴムは下へ押し、上へ戻す。タップでも操作できる。';
+ const cue=s.won?'開いた石の扉から、さいごの神殿へ。':M.canSplit(s)?'量が上の目印まで来た。受けびんのレバーで半分を分けて、量と色を見くらべられる。':s.water+s.gold?'丸いゴムは押し下げるかタップ。調合は、びんの横の真鍮レバーを下に引いて確認。':'管をつかんで動かす。丸いゴムは下へ押し、上へ戻す。タップでも操作できる。';
  if($('mixTouchCue').textContent!==cue)$('mixTouchCue').textContent=cue;
  $('grip6').setAttribute('aria-valuenow',String(Object.keys(bays).indexOf(where)));
  $('grip6').setAttribute('aria-valuetext',({air:'空中',water:'水',gold:'金色の水',cup:'調合びん'})[where]);
@@ -130,6 +130,10 @@ function draw(){
  if(s.won)window.AquaCompanion?.('delight',true);
  const y=surface();
  $('mixture6').setAttribute('d',s.water+s.gold>0?`M${585+(333-y)*.77} ${y}H${753-(333-y)*.77}l${(333-y)*.77} ${333-y}H585Z`:'');
+ const q=M.sample(s.splitSample),canSplit=M.canSplit(s),splitTap=$('splitTap6'),jar=$('splitSample6');
+ splitTap.setAttribute('aria-disabled',String(!canSplit));splitTap.setAttribute('tabindex',canSplit?'0':'-1');
+ $('splitButton6').hidden=!canSplit;jar.toggleAttribute('hidden',!q);
+ if(q)jar.setAttribute('fill',tint(q.water,q.gold)[0]);
  const flush=$('flushTap6'),canFlush=!s.won&&s.water+s.gold>0;
  flush.setAttribute('aria-disabled',String(!canFlush));
  flush.setAttribute('tabindex',canFlush?'0':'-1');
@@ -382,9 +386,9 @@ lever6.onkeydown=e=>{
  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)assay();}
 };
 $('inspect6').onclick=assay;
-let flushTimer6=0;
+let flushTimer6=0,splitTimer6=0;
 function clearFlush6(){
- clearTimeout(flushTimer6);flushTimer6=0;
+ clearTimeout(flushTimer6);flushTimer6=0;clearTimeout(splitTimer6);splitTimer6=0;$('splitStream6').toggleAttribute('hidden',true);
  $('flushFlow6').toggleAttribute('hidden',true);
  delete $('flushTap6').dataset.draining;
 }
@@ -398,6 +402,16 @@ function rinse6(){
  s=M.rinse(s);msg('下のつまみから流して、調合びんを空けた。');window.AquaSound?.('water');draw();save();
  if(document.activeElement===o||document.activeElement===$('rinse6'))lever6.focus({preventScroll:true});
 }
+function split6(){
+ if(bulbGesture||drag||assayDrag)return;
+ const q=M.split(s);if(q===s)return;s=q;effectsStop();
+ const flow=$('splitStream6');flow.setAttribute('stroke',tint(q.water,q.gold)[0]);flow.toggleAttribute('hidden',false);
+ clearTimeout(splitTimer6);splitTimer6=setTimeout(()=>flow.toggleAttribute('hidden',true),590);
+
+ window.AquaSound?.('water');msg('受けびんに半分を分けた。水面は下がった。色も変わったかな？');draw();save();
+ if(document.activeElement===$('splitTap6')||document.activeElement===$('splitButton6'))lever6.focus({preventScroll:true});
+}
+bindPress($('splitTap6'),true,split6);bindPress($('splitButton6'),false,split6);
 bindPress($('flushTap6'),true,rinse6);$('rinse6').onclick=rinse6;
 window.AquaReplay.bind($('reset6'),()=>{discardBulb();clearAssay6();clearFlush6();drag=null;effectsStop();s=M.fresh();p={...bays.air};window.AquaCompanion?.('idle',true);msg('スポイトのゴムを押したり、はなしたりしてみよう。');draw();save();});
 function point(e){const a=scene.createSVGPoint();a.x=e.clientX;a.y=e.clientY;return a.matrixTransform(scene.getScreenCTM().inverse());}

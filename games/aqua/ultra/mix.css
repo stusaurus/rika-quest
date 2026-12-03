@@ -199,3 +199,8 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 @media(prefers-reduced-motion:reduce){#assayLightRay6:not([hidden]){animation:none}}
 
 #overfillWitness6 .sampleEtch6{top:var(--target-fill-6,59%);z-index:1}
+
+#splitTap6{cursor:pointer;outline:none;touch-action:manipulation}
+#splitTap6[aria-disabled=true] #splitHit6{pointer-events:none}
+#splitTap6[aria-disabled=false] #splitLever6{filter:drop-shadow(0 0 4px #ffee9c);stroke:#fff0a7}
+#splitTap6:focus-visible #splitHit6{stroke:#ffefaa;stroke-width:2}

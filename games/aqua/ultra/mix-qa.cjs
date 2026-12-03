@@ -96,3 +96,19 @@ test('matching color with excess volume has its own real record, conserved acros
  A.deepEqual(correct.assayOverfill,checked.assayOverfill);
  for(const q of [null,{water:2,gold:1},{water:4,gold:3},{water:'4',gold:2},{water:Infinity,gold:Infinity}])A.equal(M.amountExample(q),null);
 });
+
+test('a six-drop sample splits each ingredient in half, without fixing a wrong ratio',()=>{
+ const add=(s,k)=>M.release(M.push(M.release(M.push(s,'air'),k),'cup'),'cup');
+ const make=t=>[...t].reduce((s,c)=>add(s,c==='w'?'water':'gold'),M.fresh());
+ for(const [order,expected,won] of [['wwwwgg',[2,1],true],['wwgggg',[1,2],false],['wwwwwg',[2.5,.5],false]]){
+  const x=M.check(make(order));A.equal(x.won,false);
+  const q=M.split(x);A.ok(M.valid(q));A.deepEqual([q.water,q.gold],expected);
+  A.deepEqual(q.splitSample,{water:q.water,gold:q.gold});A.equal(q.escaped,3);
+  A.equal(M.assayReading(x).ratio,M.assayReading(q).ratio);A.equal(M.assayReading(q).amount,'match');
+  A.equal(M.check(q).won,won);A.equal(M.split(q),q);
+  const reset=M.rinse(q);A.ok(M.valid(reset));A.equal(reset.splitSample,null);
+ }
+ for(const order of ['ww','wwg','wwwww','wwwwwgg']){
+  const x=make(order);A.equal(M.split(x),x);
+ }
+});

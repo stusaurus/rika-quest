@@ -111,6 +111,7 @@
 <g id="wellGold" role="button" tabindex="0" aria-label="金色の水のびんにスポイトを入れる"><path d="M393 209h89v35q13 10 13 26v65H380v-65q0-16 13-26Z" fill="url(#glass6)" stroke="#dedfbb" stroke-width="4"/><path d="M384 275h108v55H384Z" fill="url(#golden6)" opacity=".90"/><path d="M393 214h89m-83 9v32" stroke="#f4dfaa" stroke-width="4"/><path d="M390 275h93" class="meniscus6" stroke="#fae3a5"/><path d="M389 206h96v8h-96Z" fill="url(#metal6)" stroke="#e2ba86"/>
 <ellipse cx="438" cy="207" rx="47" ry="8.3" fill="url(#metal6)" stroke="#f1cb96" stroke-width="1.8"/><ellipse cx="438" cy="207" rx="39" ry="5.5" fill="#3a352d" stroke="#d8bd83" stroke-width="1.55"/><text x="437" y="359" text-anchor="middle" fill="#fde2b5" font-size="21">金色の水</text></g>
 <g id="mixVessel" role="button" tabindex="0" aria-label="調合びんにスポイトを持っていく"><ellipse id="mixGlow" cx="670" cy="284" rx="128" ry="118" fill="url(#amber6)" opacity="0"/><path d="M632 201h75v55l55 70q9 12-9 12H586q-18 0-9-12l55-70Z" fill="url(#glass6)" stroke="#eed4a2" stroke-width="4"/><path id="mixture6" d="" fill="url(#flaskTint6)"/>
+<path id="splitLevelMark6" d="M699 277h25" fill="none" stroke="#d7cfa4" stroke-width="1.8" stroke-dasharray="4 2" pointer-events="none"/>
 <!-- Three drops reach this etched line even if they are the wrong liquids. -->
 <g id="flaskLevelMark6" aria-hidden="true" pointer-events="none">
  <path d="M716 303h25" stroke="#534531" stroke-width="3.9" stroke-linecap="round"/>
@@ -252,6 +253,20 @@
   </g>
  </g>
 </g>
+<g id="splitTap6" role="button" tabindex="-1" aria-disabled="true" aria-label="受けびんの横のレバー。上の目印から半分を分ける">
+ <rect id="splitHit6" x="725" y="334" width="114" height="106" rx="15" fill="transparent" pointer-events="all"/>
+ <g aria-hidden="true" pointer-events="none">
+  <path d="M688 334v33h68v10" fill="none" stroke="#432b25" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M688 334v33h68v10" fill="none" stroke="url(#metal6)" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M742 376h28v7l5 7v23q-19 6-38 0v-23l5-7Z" fill="#386376" fill-opacity=".78" stroke="#d0e8df" stroke-width="2.4"/>
+  <path id="splitSample6" d="M739 393h34v19q-17 5-34 0Z" fill="#82cec9" hidden/>
+  <path d="M742 378h28m-29 15h12m-12 7h8" stroke="#eff3ca" stroke-width="1.5" fill="none"/>
+  <path id="splitLever6" d="M756 367h26" stroke="#e4b877" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="784" cy="367" r="8" fill="#c29456" stroke="#f4d18c" stroke-width="2"/>
+  <path id="splitStream6" d="M756 378v15" fill="none" stroke-width="3.5" stroke-linecap="round" hidden/>
+  <text x="806" y="419" font-size="12" fill="#ffe9b9" text-anchor="middle">受けびん</text>
+ </g>
+</g>
 <g id="flushFlow6" aria-hidden="true" pointer-events="none" hidden>
  <path id="flushStream6" d="M645 375q-3 5 0 9t0 6" fill="none" stroke="#90d9d8" stroke-width="5.8" stroke-linecap="round"/>
  <ellipse id="flushPool6" cx="645" cy="392" rx="14" ry="2.7" fill="#90d9d8" stroke="#d5efde" stroke-width="1.2"/>
@@ -262,7 +277,7 @@
 </svg><div id="touchBulb6" aria-hidden="true" hidden></div><div id="touchGrip6" aria-hidden="true" hidden></div><figure class="mixActor companion" data-companion="idle"><img src="assets/tyranon-idle.webp" alt=""><span class="pose" aria-hidden="true"></span></figure></section>
 <div class="controls mixControls">
  <p id="mixTouchCue">スポイトの管をつかんで動かす。丸いゴムはタップ。</p>
- <button id="inspect6">調合を確認</button><button id="rinse6">びんを空ける</button><button id="reset6">やり直す</button>
+ <button id="inspect6">調合を確認</button><button id="splitButton6" hidden>受けびんに半分を分ける</button><button id="rinse6">びんを空ける</button><button id="reset6">やり直す</button>
  <details id="mixAssist"><summary id="mixAssistToggle">ボタンで操作する</summary>
  <p class="recipeAssist6">石板の調合：水を2しずく、金色の水を1しずく。</p><div class="mixFallback"><button id="doseButton6" type="button" aria-pressed="false">採る量：1しずく分</button><button id="air6">先を上げる</button><button id="water6">水へ</button><button id="gold6">金色の水へ</button><button id="cup6">調合びんへ</button><button id="handle6">ゴムを押す</button></div>
  </details>

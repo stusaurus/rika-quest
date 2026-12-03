@@ -27,19 +27,29 @@
   return exact&&exact.x===p.x&&exact.y===p.y?exact:null;
  }
  const targetTotal=recipe.water+recipe.gold;
- const isCounterexample=q=>!!q&&Number.isInteger(q.water)&&Number.isInteger(q.gold)&&q.water>=0&&q.gold>=0&&q.water+q.gold===targetTotal&&q.water!==recipe.water;
+ const measured=n=>Number.isSafeInteger(n*2)&&n>=0;
+ const isCounterexample=q=>!!q&&measured(q.water)&&measured(q.gold)&&q.water+q.gold===targetTotal&&q.water!==recipe.water;
  const counterexample=q=>isCounterexample(q)?{water:q.water,gold:q.gold}:null;
  function amountExample(q){
   if(!q||!Number.isSafeInteger(q.water)||!Number.isSafeInteger(q.gold)||q.gold<2||q.water!==2*q.gold)return null;
   return {water:q.water,gold:q.gold};
  }
- const fresh=()=>({water:0,gold:0,escaped:0,drawn:0,dose:1,carried:0,pressed:false,contents:null,wrongAir:false,assaySample:null,assayOverfill:null,observed:false,won:false,event:'idle'});
+ const fresh=()=>({water:0,gold:0,escaped:0,drawn:0,dose:1,carried:0,pressed:false,contents:null,wrongAir:false,assaySample:null,assayOverfill:null,splitSample:null,observed:false,won:false,event:'idle'});
  const load=s=>s?.contents?(s.carried??1):0;
  function doseMode(s,amount){
   if(![1,2].includes(amount)||s.contents||s.pressed||s.won)return s;
   return s.dose===amount?s:{...s,dose:amount};
  }
- const valid=s=>s&&['water','gold',null].includes(s.contents)&&['water','gold','escaped','drawn'].every(k=>Number.isInteger(s[k])&&s[k]>=0)&&[1,2].includes(s.dose??1)&&
+ function sample(q){
+  return q&&measured(q.water)&&measured(q.gold)&&q.water+q.gold===targetTotal?{water:q.water,gold:q.gold}:null;
+ }
+ const canSplit=s=>!!s&&!s.won&&!s.splitSample&&Number.isSafeInteger(s.water)&&Number.isSafeInteger(s.gold)&&s.water+s.gold===targetTotal*2;
+ function split(s){
+  if(!canSplit(s))return s;
+  const water=s.water/2,gold=s.gold/2;
+  return {...s,water,gold,escaped:s.escaped+water+gold,splitSample:{water,gold},event:'split'};
+ }
+ const valid=s=>s&&['water','gold',null].includes(s.contents)&&['water','gold','escaped','drawn'].every(k=>measured(s[k]))&&Number.isSafeInteger(s.drawn)&&(!s.splitSample||!!sample(s.splitSample))&&[1,2].includes(s.dose??1)&&
   (s.carried===undefined||(s.contents?[1,2].includes(s.carried):s.carried===0))&&s.drawn===s.water+s.gold+s.escaped+load(s);
  function push(s,loc){
   if(!cups.includes(loc)||s.pressed||s.won)return s;
@@ -66,6 +76,6 @@
  }
  function check(s){return {...s,won:s.won||(s.observed&&s.water===recipe.water&&s.gold===recipe.gold),assaySample:s.observed?counterexample(s)??counterexample(s.assaySample):null,
   assayOverfill:s.observed?amountExample(s)??amountExample(s.assayOverfill):null,event:'recipe'};}
- function rinse(s){return {...s,water:0,gold:0,escaped:s.escaped+s.water+s.gold,won:false,event:'rinse'};}
- return {recipe,APERTURES,locateTip,position,savedPose,fresh,push,release,check,rinse,valid,load,doseMode,counterexample,amountExample,assayReading};
+ function rinse(s){return {...s,water:0,gold:0,escaped:s.escaped+s.water+s.gold,won:false,splitSample:null,event:'rinse'};}
+ return {recipe,APERTURES,locateTip,position,savedPose,fresh,push,release,check,rinse,valid,load,doseMode,counterexample,amountExample,assayReading,canSplit,split,sample};
 });
