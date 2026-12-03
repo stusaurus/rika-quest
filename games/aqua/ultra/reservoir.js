@@ -112,10 +112,33 @@ function newBars(id){
  });
 }
 const pattern=$('outletPattern5'),bars=newBars('outletPattern5'),closedBars=newBars('closedPattern5');
+// These are copies of observed beats, not a second simulation or save write.
+let replayTrace5=null,replayIndex5=0;
+function paintReplay5(){
+ if(!replayTrace5)return;
+ const end=Math.min(...replayTrace5.map(a=>a.length));
+ replayIndex5=Math.min(end,Math.max(0,replayIndex5));
+ const sum=a=>a.slice(0,replayIndex5).reduce((t,n)=>t+n,0);
+ const amounts=replayTrace5.map(sum);
+ for(const [i,k] of ['Closed','Open'].entries()){
+  const n=amounts[i],y=84-2.8*n,left=23-(84-y)*8/70,right=117+(84-y)*8/70;
+  $('replay'+k+'Water5').setAttribute('d',n?`M${left} ${y}H${right}L117 84H23Z`:'');
+  $('replay'+k+'Float5').setAttribute('y',y-5);
+  $('replay'+k+'Value5').textContent=n+'目盛り';
+ }
+ $('replayPrev5').disabled=replayIndex5===0;$('replayNext5').disabled=replayIndex5===end;
+ const label=replayIndex5===0?'出口を開ける前':replayIndex5+'拍目';
+ $('replayStep5').textContent=label+'（閉 '+amounts[0]+'／開 '+amounts[1]+'）';
+}
+$('replayPrev5').onclick=()=>{replayIndex5--;paintReplay5();};
+$('replayNext5').onclick=()=>{replayIndex5++;paintReplay5();};
 function drawOutletRecord(){
  const show=Boolean(outletBeats?.length&&(s.expired||s.won));
  const pair=show&&s.won&&comparisonKind==='high'&&checkedClosed(sealedRecord);
  $('outletRecord5').hidden=!show;$('sameRun5').hidden=!pair;
+ const replay=$('basinReplay5');replay.hidden=!pair;
+ if(!pair){replay.open=false;replayTrace5=null;replayIndex5=0;}
+ else if(!replayTrace5){replayTrace5=[sealedRecord.slice(),outletBeats.slice()];paintReplay5();}
  $('outletRecordCaption5').textContent=pair?'同じ水の量と水路で、上の栓だけを変えた':'出口を開けていた間の流れ';
  if(!show)return;
  bars.forEach((n,i)=>{n.dataset.drop=String(outletBeats[i]??'pending');});

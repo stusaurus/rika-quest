@@ -301,6 +301,28 @@
    <b>上の栓を外して試したとき</b>
   </div>
   <div id="outletPattern5" role="img" aria-label="右へ届いた水の記録"></div>
+
+   <details id="basinReplay5" hidden>
+    <summary>右の水そうを同じ時点で見くらべる</summary>
+    <div class="basinReplayPair5">
+     <figure><figcaption>上の口を閉じた</figcaption><svg viewBox="0 0 140 96" aria-hidden="true">
+      <path class="comparisonTank5" d="M15 14H125L117 84H23Z"/><path id="replayClosedWater5" class="comparisonWater5" d=""/>
+      <path class="comparisonTarget5" d="M20 28H121"/><rect id="replayClosedFloat5" class="comparisonFloat5" x="83" y="79" width="21" height="5" rx="2.5"/>
+      <path class="comparisonRim5" d="M15 14H125L117 84H23Z"/>
+     </svg><span id="replayClosedValue5"></span></figure>
+     <figure><figcaption>上の口を開けた</figcaption><svg viewBox="0 0 140 96" aria-hidden="true">
+      <path class="comparisonTank5" d="M15 14H125L117 84H23Z"/><path id="replayOpenWater5" class="comparisonWater5" d=""/>
+      <path class="comparisonTarget5" d="M20 28H121"/><rect id="replayOpenFloat5" class="comparisonFloat5" x="83" y="79" width="21" height="5" rx="2.5"/>
+      <path class="comparisonRim5" d="M15 14H125L117 84H23Z"/>
+     </svg><span id="replayOpenValue5"></span></figure>
+    </div>
+    <div class="basinReplayControls5">
+     <button type="button" id="replayPrev5" aria-label="前の拍へ">戻る</button>
+     <output id="replayStep5" aria-live="polite"></output>
+     <button type="button" id="replayNext5" aria-label="次の拍へ">進む</button>
+    </div>
+    <p>両方に記録があるところまで。金色の線は、門が開く水の高さ。</p>
+   </details>
   <p>山が高いほど、一度に右へ届いた水が多い。</p>
  </figure>
  <figure id="waterRecord5" class="waterRecord5" hidden>

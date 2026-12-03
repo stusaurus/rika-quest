@@ -261,3 +261,25 @@ html[data-reservoir-linked=true] #chuteGrip5{transform:rotate(0deg)}
 .waterRecord5 li:nth-child(2) i::before{background:#9ce8c7}
 .waterRecord5 li:nth-child(n+3) i::before{background:#e3ae7d}
 .discover .waterRecord5 p{color:#e5cfa1;font-size:.82rem;line-height:1.5;margin:6px 0 0}
+
+/* Equal-scale copies of the receiving tank, driven only by recorded trials. */
+#basinReplay5{margin-top:.55rem;padding:.28rem .44rem;background:#fff3cf75;border:1px solid #9c785b8f;border-radius:.42rem}
+#basinReplay5[hidden]{display:none}
+#basinReplay5 summary{min-height:44px;display:list-item;align-content:center;cursor:pointer;font-weight:750;font-size:.77rem}
+.basinReplayPair5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.58rem;text-align:center}
+.basinReplayPair5 figure{margin:.14rem 0;padding:.28rem .14rem;background:#ead8af;border:1px solid #986c51aa;border-radius:.32rem;min-width:0}
+.basinReplayPair5 svg{display:block;width:100%;max-width:140px;margin:auto;height:auto}
+.basinReplayPair5 span{font-size:.72rem;font-weight:800;font-variant-numeric:tabular-nums}
+.comparisonTank5{fill:#e6d6b9}
+.comparisonWater5{fill:#5c9fa6;stroke:#2b5f68;stroke-width:1.15}
+.comparisonTarget5{fill:none;stroke:#936018;stroke-width:2.2;stroke-dasharray:5 3}
+.comparisonFloat5{fill:#b78034;stroke:#68451b;stroke-width:1.1}
+.comparisonRim5{fill:none;stroke:#775f42;stroke-width:2}
+.basinReplayControls5{display:grid;grid-template-columns:50px minmax(0,1fr) 50px;align-items:center;text-align:center;gap:.25rem;margin-block:.35rem}
+.basinReplayControls5 button{min-height:44px;padding:.15rem;font-size:.72rem}
+.basinReplayControls5 output{font-size:.7rem;font-weight:750;color:#49321f}
+@media(max-width:550px){
+ .discover:has(#basinReplay5:not([hidden])){grid-template-columns:1fr}
+ .basinReplayControls5{grid-template-columns:64px minmax(0,1fr) 64px}
+ .basinReplayPair5 figcaption{white-space:nowrap}
+}
