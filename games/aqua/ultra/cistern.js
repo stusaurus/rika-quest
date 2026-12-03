@@ -274,6 +274,12 @@ function surfaceHit(x){
  surface.toggleAttribute('hidden',false);
  wakeTimer=setTimeout(clearSurface,440);
 }
+let pumpAirTimer=0;
+function showPumpAir(mode){
+ if(pumpAirTimer)clearTimeout(pumpAirTimer);
+ const body=$('brassPump2');body.dataset.stroke=mode;
+ pumpAirTimer=mode==='rest'?0:setTimeout(()=>{pumpAirTimer=0;body.dataset.stroke='rest'},720);
+}
 function film(){
  $('piston').setAttribute('transform',`translate(0 ${177-handle.travel*96})`);
  const rod=`M209 ${181-handle.travel*96} V202`;
@@ -281,6 +287,8 @@ function film(){
  const disk=Number((310-handle.travel*67).toFixed(2));
  $('pistonRodInside2').setAttribute('d',`M209 230V${disk}`);
  $('pistonDisk2').setAttribute('transform',`translate(0 ${disk})`);
+ $('pumpAirVolume2').setAttribute('y',String(disk+7));
+ $('pumpAirVolume2').setAttribute('height',String(327-disk));
  $('pumpPress').textContent=handle.primed?'ポンプを押す':'ポンプをひく';
  const canVent=!state.won&&state.air>0&&!raf&&!drag;
  $('cupVent2').setAttribute('aria-disabled',String(!canVent));
@@ -361,7 +369,12 @@ function advance(time){
 }
 function pump(v,end){
  if(bleedAt)return;
- const a=M.handle(handle,v,end);handle=a.state;
+ const from=handle.travel,a=M.handle(handle,v,end);handle=a.state;
+ if(!state.won){
+  if(a.discharge)showPumpAir('discharge');
+  else if(handle.travel>from+.003)showPumpAir('intake');
+  else if(handle.travel<from-.003)showPumpAir('rest');
+ }
  if(a.discharge&&!state.won){
   clearSurface();
   window.AquaSound?.('pump');
@@ -415,7 +428,7 @@ function step(n){const a=arrows[n];if(a){move(tip.x+a[0],tip.y+a[1]);save();}}
 nozzle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();step(e.key.slice(5).toLowerCase());}};
 for(const b of document.querySelectorAll('[data-move]'))b.onclick=()=>step(b.dataset.move);
 window.AquaReplay.bind($('stageReset'),()=>{if(raf)cancelAnimationFrame(raf);
- clearSurface();clearAirTrace();clearExchange();raf=0;bleedAt=0;trial=null;observed=[];showComparison();
+ clearSurface();clearAirTrace();clearExchange();showPumpAir('rest');raf=0;bleedAt=0;trial=null;observed=[];showComparison();
  discardBellGestures();if(bellRAF)cancelAnimationFrame(bellRAF);bellRAF=0;bell=M.bellInitial();sawMiss=false;bellRoom.open=false;
  noteBell('ポンプを使わずに、ガラスにたまった空気で鐘を鳴らせるかな？');
  paintBell();bellSave();state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();});

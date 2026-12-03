@@ -205,3 +205,15 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 #shaftGlimpse2{opacity:0;transition:opacity .5s linear .28s}
 html[data-open=true] #shaftGlimpse2{opacity:1}
 @media(prefers-reduced-motion:reduce){#shaftGlimpse2{transition:none}}
+
+/* Copper pump cutaway: movement and air witnesses never change the hit areas. */
+#pumpAirVolume2{opacity:.26}
+#brassPump2[data-stroke=intake] #pumpAirVolume2,
+#brassPump2[data-stroke=discharge] #pumpAirVolume2{opacity:.8}
+#pumpIntakeFlap2{transform-origin:141.8px 316.8px;transition:transform 110ms ease-out}
+#brassPump2[data-stroke=intake] #pumpIntakeFlap2{transform:rotate(-53deg)}
+.pumpAirWitness2{display:none;fill:none;stroke:#c1ffdc;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+#brassPump2[data-stroke=intake] #pumpAirIntake2,#brassPump2[data-stroke=discharge] #pumpAirDischarge2{display:inline}
+.pumpAirTrack2{stroke-dasharray:3 6;animation:pumpAirSweep2 .48s linear infinite}
+@keyframes pumpAirSweep2{to{stroke-dashoffset:-18}}
+@media(prefers-reduced-motion:reduce){.pumpAirTrack2{animation:none}#pumpIntakeFlap2{transition:none}}

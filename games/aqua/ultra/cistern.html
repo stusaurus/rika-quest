@@ -22,6 +22,10 @@
  <pattern id="stones" width="125" height="61" patternUnits="userSpaceOnUse"><path d="M0 0H125M0 31H125M58 0V31M11 31v30" fill="none" stroke="#d6cda0" stroke-opacity=".11" stroke-width="2"/></pattern>
  <linearGradient id="gateCurrent" x2="0" y2="1"><stop stop-color="#2d98a6" stop-opacity=".12"/><stop offset=".45" stop-color="#3cd1d8" stop-opacity=".64"/><stop offset="1" stop-color="#75ddd5" stop-opacity=".16"/></linearGradient>
  <clipPath id="gateOpening"><path d="M841 377V195q0-26 16-41l21-17 22 17q15 15 15 41v182Z"/></clipPath>
+ <linearGradient id="pumpGlass2" x2="1" y2="0"><stop stop-color="#0c181c"/><stop offset=".2" stop-color="#479391" stop-opacity=".62"/><stop offset=".51" stop-color="#10282b"/><stop offset=".85" stop-color="#397272" stop-opacity=".66"/><stop offset="1" stop-color="#152629"/></linearGradient>
+ <linearGradient id="pumpAirLight2" x2="0" y2="1"><stop stop-color="#aef7de" stop-opacity=".6"/><stop offset="1" stop-color="#5ad3bd" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="pumpPedestal2" x2="0" y2="1"><stop stop-color="#806142"/><stop offset=".24" stop-color="#493b30"/><stop offset="1" stop-color="#201d1d"/></linearGradient>
+ <clipPath id="pumpGlassClip2"><rect x="191" y="228" width="36" height="106" rx="11"/></clipPath>
  <clipPath id="cupBody2"><path d="M542 337V244q0-20 20-20h71q22 0 22 20v93Z"/></clipPath>
 </defs>
 <g aria-hidden="true">
@@ -101,13 +105,31 @@
 </g>
 <path d="M590 225v-5q9-12 18 0v5" fill="none" stroke="#e1bf80" stroke-width="3"/></g>
 <path d="M218 380v-14m-41 11h83" stroke="#f0cb88" stroke-width="2" opacity=".4"/>
-<g id="brassPump2" aria-hidden="true" pointer-events="none">
+<g id="brassPump2" data-stroke="rest" aria-hidden="true" pointer-events="none">
+ <ellipse cx="207" cy="389" rx="72" ry="10" fill="#071513" opacity=".68"/>
+ <path d="M164 357h87l24 19-11 13H145l-3-12Z" fill="#191d1b" stroke="#30342b" stroke-width="4"/>
+ <path d="M166 357h84l22 19-10 9H147l-2-8Z" fill="url(#pumpPedestal2)" stroke="#9b835b" stroke-width="2"/>
+ <path d="M151 377h114m-110 4h55m5 0h43" stroke="#d9b47e" stroke-opacity=".48" stroke-width="1.4"/>
+ <path d="M149 312h20v20h-24v-10Z" fill="#192522" stroke="#72553b" stroke-width="3"/>
+ <path d="M142 317h21v9h-23Z" fill="url(#pbronze)" stroke="#4c392a" stroke-width="2"/>
+ <ellipse cx="142" cy="321.5" rx="5.5" ry="7" fill="#213a32" stroke="#c6a06b" stroke-width="2"/>
+ <path id="pumpIntakeFlap2" d="M141.8 316.8v9.8" stroke="#dfba72" stroke-width="3.9" stroke-linecap="round"/>
  <path d="M160 368V213q0-15 17-18h62q18 3 18 18v155z" fill="#574336" stroke="#3e352d" stroke-width="6"/>
  <path d="M166 367V213q0-14 15-14h55q16 0 16 14v154Z" fill="url(#pbronze)" stroke="#d4b37b" stroke-width="3"/>
  <path d="M169 218h80m-80 126h80M163 367h91" stroke="#4b3b2e" stroke-width="7"/>
  <path d="M170 216h79m-79 125h79m-85 21h89" stroke="#f2ca83" stroke-opacity=".62" stroke-width="2"/>
  <path d="M190 200v-7q0-7 19-7t19 7v7z" fill="url(#pbronze)" stroke="#c5a269" stroke-width="2.8"/>
- <rect x="191" y="228" width="36" height="106" rx="11" fill="#1c323a" stroke="#7a573b" stroke-width="5"/>
+ <rect x="191" y="228" width="36" height="106" rx="11" fill="url(#pumpGlass2)" stroke="#725235" stroke-width="5"/>
+ <rect x="188.7" y="225.7" width="40.6" height="111.3" rx="13.5" fill="none" stroke="#201e1c" stroke-width="1.65"/>
+ <path d="M190 243v-5q0-11 12-12h13m11 82v15q0 13-10 13h-12" fill="none" stroke="#f3d2a1" stroke-opacity=".55" stroke-width="1.35"/>
+ <g clip-path="url(#pumpGlassClip2)">
+  <rect id="pumpAirVolume2" x="192" y="317" width="34" height="17" fill="url(#pumpAirLight2)" />
+  <path d="M194 236v87m28-87v87" stroke="#9feece" stroke-opacity=".32" stroke-width="1.6"/>
+ </g>
+ <path d="M171 226v108m73-101v17m0 8v74m-71-111h66" stroke="#49382a" stroke-opacity=".65" stroke-width="2"/>
+ <path d="M177 230v77m68-80v16m1 21v64m-72-105h19m33 0h14" stroke="#f7cc85" stroke-opacity=".32" stroke-width="1.25"/>
+ <g fill="#5a4636" stroke="#ddb881" stroke-width="1.1"><circle cx="176" cy="224" r="3.1"/><circle cx="241" cy="224" r="3.1"/><circle cx="176" cy="336" r="3.1"/><circle cx="241" cy="336" r="3.1"/></g>
+ <path d="M174 224h4m61 0h4m-69 112h4m61 0h4" stroke="#291e18" stroke-width="1.1"/>
  <path d="M195 236v87m28-87v87" stroke="#7db3ab" stroke-opacity=".7" stroke-width="2.1"/>
  <path id="pistonRodInside2" d="M209 228V300" fill="none" stroke="#b49a66" stroke-width="4.8"/>
  <g id="pistonDisk2">
@@ -119,6 +141,15 @@
  <path d="M235 249v65" stroke="#ffeac1" stroke-opacity=".43" stroke-width="2" stroke-linecap="round"/>
  <path d="M167 366h84l7 13H158z" fill="url(#pbronze)" stroke="#745b40" stroke-width="3"/>
  <path d="M173 378v7m73-7v7" stroke="#d0ac71" stroke-width="5" stroke-linecap="round"/>
+ <path d="M183 356h49m-47 2h13m19 0h11" stroke="#f2c98e" stroke-opacity=".43" stroke-width="1.3" stroke-linecap="round"/>
+ <g id="pumpAirIntake2" class="pumpAirWitness2">
+  <path class="pumpAirTrack2" d="M98 321h41q13 0 28 0h37q5 0 5-6" pathLength="100"/>
+  <path d="M119 315l7 6-7 6m26-12 7 6-7 6"/>
+ </g>
+ <g id="pumpAirDischarge2" class="pumpAirWitness2">
+  <path class="pumpAirTrack2" d="M209 320v7h23q10 0 18-9h37" pathLength="100"/>
+  <path d="m222 321 7 6-7 6m27-15 7-5-8-2"/>
+ </g>
 </g>
 <path d="M250 318h47l10-9h15" fill="none" stroke="#c39561" stroke-width="10" stroke-linecap="round"/>
 <path id="hoseBack" d="" fill="none" stroke="#533e2c" stroke-width="12"/>
