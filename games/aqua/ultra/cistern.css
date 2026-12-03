@@ -200,3 +200,8 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 #cupExchange2[data-flow=in] .exchangeTrace2{animation-direction:reverse}
 @keyframes cup-water-out{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.exchangeTrace2{animation:none}}
+
+/* A peek through the real stone threshold, not another menu. */
+#shaftGlimpse2{opacity:0;transition:opacity .5s linear .28s}
+html[data-open=true] #shaftGlimpse2{opacity:1}
+@media(prefers-reduced-motion:reduce){#shaftGlimpse2{transition:none}}
