@@ -676,3 +676,18 @@ main:not(.closeup) .mission #task{color:#d8ebdd;line-height:1.42}
 @media (orientation:landscape) and (max-height:500px){
  #bench .benchScene{height:clamp(206px,calc(100dvh - 103px),360px)}
 }
+
+/* The real cup temporarily leaves the plinth and travels in front of the
+   character. A carried prop never intercepts an input or duplicates a target. */
+#world[data-vessel-transit] #findCup .firstVessel>:not(defs):not(.cupPedestal),
+#world[data-vessel-transit] #findCup .toolTick,#world[data-vessel-transit] #findCup b{opacity:0}
+#actorCarryVessel[hidden],#actorCarryVessel [hidden]{display:none!important}
+#actorCarryVessel{
+ position:absolute;top:50%;left:58%;width:34%;height:auto;pointer-events:none;
+ transform:translateX(calc((1 - var(--face,1)) * -76%)) scaleX(var(--face,1));
+ transform-origin:50% 75%;filter:drop-shadow(0 2px 1px #1d3028ac);
+}
+#world .actor[data-state=walk] #actorCarryVessel{animation:carriedToolsStep .54s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#world .actor #actorCarryVessel{animation:none}}
+/* A completed search tap can be handled without blocking nearby scrolling. */
+#findTools{touch-action:manipulation}

@@ -133,15 +133,35 @@ function display(){
   $('pairEvidenceCaption').textContent=evidence?'点線は水そうの水面。コップの中の明るい青は水。':'この記録には、コップの中の水の位置は残っていません。';
  }
 }
+// Let the same vessel travel through the room instead of leaving a second
+// copy on its plinth while Tyranon carries the parchment to the next station.
+function paintTransit(journey=''){
+ const held=!st.won&&st.parts.includes('cup')&&['search','water','workshop'].includes(journey);
+ const vessel=$('actorCarryVessel'),stain=$('carryScrollStain'),world=$('world'),actor=$('actor');
+ vessel.toggleAttribute('hidden',!held);
+ if(!held){
+  if(world.hasAttribute('data-vessel-transit')){
+   delete world.dataset.vesselTransit;
+   actor.removeAttribute('aria-description');
+  }
+  stain.setAttribute('hidden','');return;
+ }
+ world.dataset.vesselTransit=journey;
+ const wet=r.wet&&paperStain;
+ stain.toggleAttribute('hidden',!wet);
+ if(wet)stain.setAttribute('points',wet.wet.map(([x,y])=>[31+x*.51,60+y*.625].map(n=>n.toFixed(2)).join(',')).join(' '));
+ actor.setAttribute('aria-description',wet?'ぬれた古文書が入ったコップを運んでいる':'古文書が入ったコップを運んでいる');
+}
 function walk(to,after=null,journey=''){
  if(journey)stage.dataset.journey=journey;else delete stage.dataset.journey;
+ paintTransit(journey);
  walkPace=journey?82:45;callback=after;target=Math.max(6,Math.min(79,to));
  if(Math.abs(target-st.actor)>.3)$('actor').style.setProperty('--face',target>st.actor?'1':'-1');
  if(!frame){prev=performance.now();frame=requestAnimationFrame(walking)}
 }
 function walking(t){
  const dx=target-st.actor,step=Math.min(.09,Math.max(.001,(t-prev)/1000))*walkPace;prev=t;
- if(Math.abs(dx)<=step+.03||reduced.matches){st.actor=target;frame=0;actorState('idle');const done=callback,arrival=stage.dataset.journey;callback=null;delete stage.dataset.journey;if(arrival)stage.dataset.arrival=arrival;display();save();done?.();return;}
+ if(Math.abs(dx)<=step+.03||reduced.matches){st.actor=target;frame=0;actorState('idle');const done=callback,arrival=stage.dataset.journey;callback=null;delete stage.dataset.journey;if(arrival)stage.dataset.arrival=arrival;paintTransit();display();save();done?.();return;}
  st.actor+=Math.sign(dx)*step;actorState('walk');$('actor').style.setProperty('--at',st.actor+'%');frame=requestAnimationFrame(walking);
 }
 function discover(at,parts,after=null){
@@ -550,7 +570,26 @@ function searchTemple(){
   if(st.actor>lookout+2)walk(lookout,null,'search');
  }
 }
-$('findTools').onclick=searchTemple;$('scout').onclick=searchTemple;
+// Chromium can suppress the compatibility click after lifting the cup and
+// immediately tapping this plaque. A complete in-bounds touch still counts.
+const searchPlaque=$('findTools');
+let searchTouch=null,searchActivated=-Infinity;
+searchPlaque.addEventListener('pointerdown',e=>{
+ if(e.pointerType==='touch'&&e.isPrimary&&!searchPlaque.hidden)searchTouch={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+searchPlaque.addEventListener('pointercancel',e=>{if(searchTouch?.id===e.pointerId)searchTouch=null;});
+searchPlaque.addEventListener('pointerup',e=>{
+ if(searchTouch?.id!==e.pointerId)return;
+ const origin=searchTouch;searchTouch=null;
+ const b=searchPlaque.getBoundingClientRect(),x=e.clientX,y=e.clientY;
+ if(searchPlaque.hidden||Math.hypot(x-origin.x,y-origin.y)>13||x<b.left||x>b.right||y<b.top||y>b.bottom)return;
+ e.preventDefault();searchActivated=performance.now();searchTemple();
+});
+searchPlaque.onclick=e=>{
+ if(e.detail!==0&&(e.pointerType==='touch'||e.sourceCapabilities?.firesTouchEvents)&&performance.now()-searchActivated<650)return;
+ searchTemple();
+};
+$('scout').onclick=searchTemple;
 $('leaveWater').onclick=()=>{returnToTemple('水辺で試すか、神殿を見回せるよ。');$('launch').focus({preventScroll:true});};
 function travel(room,id,to,enter){
  if(stage.dataset.journey===room)return;
@@ -563,7 +602,7 @@ const goWorkshop=()=>{if(haveTools())travel('workshop','workshopDoor',16,openBen
 const goWater=(fromWorkshop=false)=>{if(st.parts.includes('cup'))travel('water','launch',73,()=>startTank(fromWorkshop));};
 $('workshopDoor').onclick=goWorkshop;$('workshop').onclick=goWorkshop;$('fromBench').onclick=()=>goWater(true);$('launch').onclick=()=>goWater();
 $('hint').onclick=()=>say(!st.parts.length?'台の上のコップをタップしてみよう。':!canSearch()?'そのまま水辺で試しても、神殿のものを調べてもいいよ。':!haveTools()?'神殿の台や水辺のそばを見てみよう。':$('experiment').hidden?'見つけた部品は工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
-window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;clearCarry();stopTide(false);clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();returningComparison=false;$('findCup').querySelector('.cupInspectRim').setAttribute('hidden','');routeChoiceSeen=false;resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);notebookMode('');display();try{localStorage.removeItem(K)}catch{}});
+window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;clearCarry();stopTide(false);clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();paintTransit();returningComparison=false;$('findCup').querySelector('.cupInspectRim').setAttribute('hidden','');routeChoiceSeen=false;resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);notebookMode('');display();try{localStorage.removeItem(K)}catch{}});
 const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
 let escapeTimer=0,lastPuff=-999,firstVent=null,paperStain=null;
 function resetEscapeClue(){
