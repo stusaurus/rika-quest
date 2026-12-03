@@ -22,6 +22,28 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   const shot=async n=>{if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,n+'.png'),animations:'disabled'});}};
   A.deepEqual(errors,[]);A.equal(await svg.getAttribute('data-ready'),'true');
   for(const selector of ['.plungerHit', '.pinHit','.shaftCoupleHit','#chargeAir3 .chargeHit3','#chargeWater3 .chargeHit3']){const b=await p.locator(selector).boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify({selector,width,b}));}
+  async function carry(end,{cancel=false,snap=false,photo=false}={}){
+   const hit=p.locator('#cargoDock3 .cargoHit3');await hit.scrollIntoViewIfNeeded();
+   const old=await svg.getAttribute('data-cargo'),save=await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra3.v1'));
+   const [u,v]=await svg.evaluate((s,ps)=>ps.map(([x,y])=>{const a=s.createSVGPoint();a.x=x;a.y=y;const z=a.matrixTransform(s.getScreenCTM());return [z.x,z.y]}),[[794,347],end]);
+   A.equal(await p.evaluate(([x,y])=>document.elementFromPoint(x,y)?.closest('[role=button]')?.id,u),'cargoDock3');
+   if(touch){await send('touchStart',[{x:u[0],y:u[1]}]);for(let i=1;i<=16;i++)await send('touchMove',[{x:u[0]+(v[0]-u[0])*i/16,y:u[1]+(v[1]-u[1])*i/16}]);}
+   else{await p.mouse.move(...u);await p.mouse.down();await p.mouse.move(...v,{steps:16});}
+   const ghost=p.locator('#cargoTransfer3');A.equal(await ghost.isVisible(),true);
+   A.equal(await ghost.getAttribute('data-near'),String(snap));
+   A.equal(await svg.getAttribute('data-cargo'),old);
+   A.equal(await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra3.v1')),save);
+   if(photo&&process.env.ULTRA_SHOTS)await svg.screenshot({path:join(process.env.ULTRA_SHOTS,'shaft-cargo-in-hand-'+width+'.png'),animations:'disabled'});
+   if(touch)await send(cancel?'touchCancel':'touchEnd',[]);else await p.mouse.up();
+   A.equal(await ghost.isVisible(),false);
+   A.equal(await svg.getAttribute('data-cargo'),snap&&!cancel?(old==='stone'?'basket':'stone'):old);
+  }
+  await carry([715,347]);
+  if(touch)await carry([476,347],{snap:true,cancel:true});
+  await carry([476,347],{snap:true,photo:true});
+  A.equal(await p.locator('#liftBasket3').isVisible(),true);
+  await p.locator('#cargoDock3').focus();await p.keyboard.press('Enter');
+  A.equal(await svg.getAttribute('data-cargo'),'stone');
   A.equal(await notes.isVisible(),false);A.equal(await p.locator('#sameForce').isVisible(),false);A.equal(await p.locator('#nextRelay').isVisible(),false);
   A.equal(await p.locator('#press').isVisible(),false);
   A.equal(await p.locator('#shaftPalmGrip').isVisible(),true);

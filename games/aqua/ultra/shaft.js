@@ -23,7 +23,7 @@ function sizeGrip(){
  positionGrip(s.locked&&s.linked?M.atForce(s.material,input).compressed:input*M.STROKE);
 }
 const clean=()=>({material:'air',locked:true,linked:true,notes:[],readings:[],cargo:'stone',cargoTrials:[],won:false});
-let s=clean(),input=0,drag=null,tubeDrag=null,reboundFrame=0;
+let s=clean(),input=0,drag=null,tubeDrag=null,cargoDrag=null,reboundFrame=0;
 const cancelRebound=()=>{if(reboundFrame){window.cancelAnimationFrame(reboundFrame);reboundFrame=0;}};
 try{const v=JSON.parse(localStorage.getItem(K));if(v&&['air','water'].includes(v.material)&&Array.isArray(v.readings)&&Array.isArray(v.notes))s={...v,cargo:!v.won&&v.cargo==='basket'?'basket':'stone',
  cargoTrials:Array.isArray(v.cargoTrials)?v.cargoTrials.filter(q=>q&&['air','water'].includes(q.material)&&['stone','basket'].includes(q.cargo)&&Number.isFinite(q.stroke)&&q.stroke>=.5&&q.stroke<=1).slice(-12):[]};}catch{}
@@ -40,6 +40,7 @@ function render(){
  if(!s.won)stage.classList.toggle('shaftUnloadPlay3',false);
  $('liftStone3').toggleAttribute('hidden',light||s.won);$('unloadedStone3').toggleAttribute('hidden',!s.won);$('dockBasket3').toggleAttribute('hidden',light);
  $('liftBasket3').toggleAttribute('hidden',!light);$('dockStone3').toggleAttribute('hidden',!light);
+ if(cargoDrag?.moved&&cargoDrag.ready)$(light?'dockStone3':'dockBasket3').toggleAttribute('hidden',true);
  const swap=light?'石箱に戻す':'軽いかごに入れ替える';
  $('cargoSwap3').textContent=swap;$('cargoSwap3').disabled=s.won;
  $('cargoDock3').setAttribute('aria-label','荷台で'+swap);
@@ -133,7 +134,7 @@ function render(){
  }
  $('readings').hidden=!s.notes.length;
  $('readings').replaceChildren(...s.notes.map(q=>{const l=document.createElement('li');l.textContent=lines[q];return l}));
- const cue=s.won?'石箱が受け台に着いた。ティラノンのいる扉に触れて次の神殿へ。':'左上のびんで中身を選び、押し棒を下へ。管の金具は横に動かせる。';
+ const cue=s.won?'石箱が受け台に着いた。ティラノンのいる扉に触れて次の神殿へ。':s.locked?'左上のびんで中身を選び、押し棒を下へ。管の金具は横に動かせる。':input<.005?'右の台からかごへ荷物を運べる。荷台をタップしても交換できるよ。':'押し棒を戻すと荷物を運べる。台をタップしても交換できるよ。';
  if($('shaftCue').textContent!==cue)$('shaftCue').textContent=cue;
  $('shaftPassed').hidden=!s.won;
  $('liftExit').setAttribute('aria-hidden',String(!s.won));
@@ -163,16 +164,53 @@ function sample(){
  }
  save();
 }
-function act(v,ended){cancelRebound();input=ended&&s.linked?M.detent(v):M.clamp(v,0,1);if(ended)sample();render();}
+function act(v,ended){if(cargoDrag)return;cancelRebound();input=ended&&s.linked?M.detent(v):M.clamp(v,0,1);if(ended)sample();render();}
 function swapCargo(){
- if(s.won||drag)return;
+ if(s.won||drag||tubeDrag||cargoDrag)return;
  cancelRebound();input=0;s.cargo=s.cargo==='stone'?'basket':'stone';
  window.AquaSound?.('contact');say(s.cargo==='basket'?'軽いかごに入れ替えた。高さのしるしを見ながら、石箱のときと同じだけ押してみよう。':'石箱に戻した。上の階まで届けよう。');
  save();render();
 }
-$('cargoSwap3').onclick=$('cargoDock3').onclick=swapCargo;
-$('cargoDock3').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();swapCargo();}};
-function medium(key){if(s.won||drag)return;cancelRebound();s.material=key;input=0;say((key==='air'?'空気':'水')+'を入れた。');save();render();}
+const dock=$('cargoDock3'),cargoTransfer=$('cargoTransfer3'),cargoInHand=$('cargoInHand3');
+let lastCargoPointer=-Infinity;
+dock.addEventListener('dragstart',e=>e.preventDefault());
+dock.addEventListener('pointerdown',e=>{
+ if(s.won||drag||tubeDrag||cargoDrag||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
+ // Take ownership before WebKit starts a native drag and stops sending pointer updates.
+ e.preventDefault();
+ cargoDrag={id:e.pointerId,x:e.clientX,y:e.clientY,k:projection?.k||1,ready:input<.005,moved:false};
+ try{dock.setPointerCapture(e.pointerId)}catch{}
+});
+function moveCargo(q,e){
+ const dx=e.clientX-q.x,dy=e.clientY-q.y;
+ if(!q.moved&&Math.hypot(dx,dy)<6)return;
+ q.moved=true;if(!q.ready)return;
+ const x=M.clamp(794+dx/q.k,435,820),y=M.clamp(348+dy/q.k,275,390);
+ q.snap=x>=438&&x<=515&&Math.abs(y-347)<=42;
+ dock.dataset.carrying='true';cargoTransfer.dataset.near=String(q.snap);
+ cargoTransfer.toggleAttribute('hidden',false);
+ cargoInHand.setAttribute('href',s.cargo==='basket'?'#stoneLoadArt3':'#basketLoadArt3');
+ cargoInHand.setAttribute('transform',`translate(${x} ${y}) scale(1.24)`);
+ $(s.cargo==='basket'?'dockStone3':'dockBasket3').toggleAttribute('hidden',true);
+}
+function discardCargo(){
+ cargoDrag=null;delete dock.dataset.carrying;delete cargoTransfer.dataset.near;
+ cargoTransfer.toggleAttribute('hidden',true);
+}
+dock.addEventListener('pointermove',e=>{if(cargoDrag?.id===e.pointerId)moveCargo(cargoDrag,e);});
+for(const name of ['pointerup','pointercancel','lostpointercapture'])dock.addEventListener(name,e=>{
+ const q=cargoDrag;if(q?.id!==e.pointerId)return;
+ if(name==='pointerup')moveCargo(q,e);
+ discardCargo();lastCargoPointer=performance.now();
+ if(name==='pointerup'&&(!q.moved||q.snap))swapCargo();else render();
+});
+$('cargoSwap3').onclick=swapCargo;
+dock.onclick=e=>{
+ if(performance.now()-lastCargoPointer<650&&(e.detail||e.clientX||e.clientY||e.pointerType==='touch'))return;
+ swapCargo();
+};
+dock.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();swapCargo();}};
+function medium(key){if(s.won||drag||cargoDrag)return;cancelRebound();s.material=key;input=0;say((key==='air'?'空気':'水')+'を入れた。');save();render();}
 for(const k of ['air','water']){
  $(k).onclick=()=>medium(k);
  const b=$(k==='air'?'chargeAir3':'chargeWater3');
@@ -188,7 +226,7 @@ for(const k of ['air','water']){
  b.onclick=e=>{if(performance.now()-last<700&&(e.detail||e.pointerType==='touch'||e.clientX||e.clientY))return;medium(k);};
  b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();medium(k);}};
 }
-function latch(){if(s.won)return;cancelRebound();s.locked=!s.locked;input=0;say(s.locked?'止め金でかごを固定した。':'止め金がはずれた。');save();render();}
+function latch(){if(s.won||cargoDrag)return;cancelRebound();s.locked=!s.locked;input=0;say(s.locked?'止め金でかごを固定した。':'止め金がはずれた。');save();render();}
 // The SVG control must take exactly one tap following a captured grip gesture.
  // Some touch engines delay or suppress the compatibility click after rotation.
 let pinTouch=null,lastPinTouch=-Infinity;
@@ -213,7 +251,7 @@ $('pin').onclick=latch;
 pin.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();latch();}};
 const tube=$('shaftCoupler'),sleeve=$('shaftCouplerSleeve');
 function setTube(linked){
- if(s.won||drag||tubeDrag||s.linked===linked)return;
+ if(s.won||drag||tubeDrag||cargoDrag||s.linked===linked)return;
  cancelRebound();s.linked=linked;input=0;
  window.AquaSound?.('metal');
  say(s.linked?'金具がはまり、管がつながった。':'金具を引いて管をはずした。');
@@ -222,7 +260,7 @@ function setTube(linked){
 function toggleTube(){setTube(!s.linked)}
 let tubePointerAt=-Infinity;
 tube.addEventListener('pointerdown',e=>{
- if(!e.isPrimary||s.won||drag||tubeDrag||(e.pointerType==='mouse'&&e.button!==0))return;
+ if(!e.isPrimary||s.won||drag||tubeDrag||cargoDrag||(e.pointerType==='mouse'&&e.button!==0))return;
  tubeDrag={id:e.pointerId,x:e.clientX,y:e.clientY,k:projection?.k||1,linked:s.linked};
  try{tube.setPointerCapture(e.pointerId)}catch{}
 });
@@ -259,6 +297,7 @@ tube.onkeydown=e=>{
 };
 $('press').onclick=()=>act(1,true);
 function release(){
+ if(cargoDrag)return;
  const spring=s.material==='air'&&s.locked&&s.linked&&input>.25&&!s.won;
  cancelRebound();
  if(!spring){act(0,false);return;}
@@ -275,7 +314,7 @@ function release(){
 }
 $('release').onclick=release;
 function startGrip(e){
- if(s.won||drag||tubeDrag||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
+ if(s.won||drag||tubeDrag||cargoDrag||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
  const k=projection?.k||Math.abs(stage.getScreenCTM()?.d)||1;
  e.preventDefault();cancelRebound();drag={id:e.pointerId,y:e.clientY,v:input,k};
  try{e.currentTarget.setPointerCapture(e.pointerId);}catch{}
@@ -292,7 +331,7 @@ plunger.onkeydown=e=>{
  const n={ArrowDown:input+.17,ArrowUp:input-.17,End:1,Home:0,Enter:input}[e.key];
  if(n!==undefined){e.preventDefault();act(n,true);}
 };
-window.AquaReplay.bind($('shaftReset'),()=>{cancelRebound();s=clean();input=0;say('中身をえらび、押し棒を下へ動かそう。');save();render();});
+window.AquaReplay.bind($('shaftReset'),()=>{discardCargo();cancelRebound();s=clean();input=0;say('中身をえらび、押し棒を下へ動かそう。');save();render();});
 render();sizeGrip();
 if(window.ResizeObserver)new ResizeObserver(sizeGrip).observe(stage);
 else window.addEventListener?.('resize',sizeGrip);

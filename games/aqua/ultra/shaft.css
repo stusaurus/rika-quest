@@ -199,3 +199,8 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 @media(prefers-reduced-motion:no-preference){
  #shaft.shaftUnloadPlay3[data-receiving=unloaded] #shaftGate{transition-delay:.68s;transition-duration:.38s}
 }
+
+#cargoDock3,#cargoDock3 .cargoHit3{cursor:grab;touch-action:pan-y}
+#cargoDock3[data-carrying=true]{cursor:grabbing}
+#cargoTransfer3[hidden]{display:none!important}
+#cargoTransfer3[data-near=true] #cargoLanding3{stroke:#f8f3bf;filter:drop-shadow(0 0 4px #efd980)}
