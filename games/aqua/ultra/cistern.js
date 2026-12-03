@@ -313,7 +313,18 @@ function film(){
  $('cupVent2').setAttribute('transform',`translate(0 ${-M.rise(state.air)})`);
  $('cupVentHandle2').setAttribute('transform',bleedAt?'rotate(28 630 219)':'');
  $('cupVentFallback2').hidden=!canVent;
- const cue=canVent?'コップの上の金具で、空気をぬいて同じ水面から試せる。':'ホースの金具はタップ。ホースの先とポンプの取っ手はドラッグ。';
+ const cue=state.won?'浮いたコップが縄を引いた。右の水門から昇降機へ。鐘の寄り道もできるよ。':
+  canVent?'コップの上の金具で、空気をぬいて同じ水面から試せる。':'ホースの金具はタップ。ホースの先とポンプの取っ手はドラッグ。';
+ for(const el of [piston,nozzle,$('hoseCoupler')]){
+  if(el.getAttribute('aria-disabled')!==String(state.won))el.setAttribute('aria-disabled',String(state.won));
+  if(el.getAttribute('tabindex')!==(state.won?'-1':'0'))el.setAttribute('tabindex',state.won?'-1':'0');
+ }
+ for(const el of [$('hoseConnect'),$('pumpPress'),...document.querySelectorAll('.cisternFallback [data-move]')]){
+  if(el.disabled!==state.won)el.disabled=state.won;
+ }
+ const active=document.activeElement;
+ const focusExit=state.won&&(active===piston||active===nozzle||active===$('hoseCoupler')||$('cisternAssist').contains(active));
+ $('cisternAssist').hidden=state.won;
  if($('cisternTouchCue').textContent!==cue)$('cisternTouchCue').textContent=cue;
  nozzle.setAttribute('transform',`translate(${tip.x} ${tip.y})`);
  paintTouch();
@@ -345,6 +356,7 @@ function film(){
  $('liftCup').dataset.lift=String(lift);
  $('gateCounter').setAttribute('transform',`translate(0 ${26*lift/M.MAX_RISE})`);
  $('stageSeal').setAttribute('aria-label',state.won?'水門は開いています':'水門は閉まっています');$('passed').hidden=bellRoom.hidden=!state.won;
+ if(focusExit)$('gateExit').focus({preventScroll:true});
 }
 const exchange=$('cupExchange2');
 let exchangeTimer=0;
@@ -367,6 +379,8 @@ function advance(time){
   state=M.bleed(state);bleedAt=time+110;
  }
  state=M.tick(state,step);last=time;
+ // The gate is already usable even if later bubbles are still in motion.
+ if(!old.won&&state.won)save();
  showExchange(old,state);
  // Reuse the same surface threshold and velocity as the model, in screen space.
  // A successful catch is never treated as a bubble surfacing.
@@ -385,7 +399,7 @@ function advance(time){
  }
 }
 function pump(v,end){
- if(bleedAt)return;
+ if(state.won||bleedAt)return;
  const from=handle.travel,a=M.handle(handle,v,end);handle=a.state;
  if(!state.won){
   if(a.discharge)showPumpAir('discharge');
@@ -410,21 +424,22 @@ function pump(v,end){
  }
  film();
 }
-function move(x,y){if(airTraceTimer)clearAirTrace();tip={...tip,x:M.clamp(x,349,808),y:M.clamp(y,160,374)};film();}
+function move(x,y){if(state.won)return;if(airTraceTimer)clearAirTrace();tip={...tip,x:M.clamp(x,349,808),y:M.clamp(y,160,374)};film();}
 function point(e){const p=stage.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(stage.getScreenCTM().inverse());}
 for(const [el,isPump] of [[piston,true],[nozzle,false],[pumpPad,true],[hosePad,false]]){
- el.onpointerdown=e=>{if(drag||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();const p=point(e);
+ el.onpointerdown=e=>{if(state.won||drag||(e.pointerType==='mouse'&&e.button!==0))return;e.preventDefault();const p=point(e);
   drag={id:e.pointerId,x:p.x,y:p.y,tip,handle};el.setPointerCapture(e.pointerId);};
  el.onpointermove=e=>{if(e.pointerId!==drag?.id)return;const p=point(e);
   if(isPump)pump(drag.handle.travel+(drag.y-p.y)/96,false);
   else move(drag.tip.x+p.x-drag.x,drag.tip.y+p.y-drag.y);};
  for(const name of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(name,e=>{
   if(e.pointerId!==drag?.id)return;const a=drag;drag=null;
+  if(state.won)return;
   if(name==='pointercancel'){tip=a.tip;handle=a.handle;film();}
   else if(name==='pointerup'){if(isPump)pump(handle.travel,true);save();}
  });
 }
-function toggleHose(){if(airTraceTimer)clearAirTrace();tip={...tip,linked:!tip.linked};msg(tip.linked?'ホースをつないだ。':'ホースをはずした。');film();save();}
+function toggleHose(){if(state.won)return;if(airTraceTimer)clearAirTrace();tip={...tip,linked:!tip.linked};msg(tip.linked?'ホースをつないだ。':'ホースをはずした。');film();save();}
 function ventCup(){
  if(raf||drag||state.won||!state.air)return;
  if(document.activeElement===$('cupVent2')||document.activeElement===$('cupVentFallback2'))piston.focus({preventScroll:true});
@@ -441,7 +456,7 @@ $('hoseCoupler').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault
 $('pumpPress').onclick=()=>pump(handle.primed?0:1,true);
 piston.onkeydown=e=>{if(['ArrowUp','ArrowDown','Enter',' '].includes(e.key)){e.preventDefault();pump(e.key==='ArrowUp'?1:e.key==='ArrowDown'?0:handle.primed?0:1,true);}};
 const arrows={left:[-17,0],right:[17,0],up:[0,-17],down:[0,17]};
-function step(n){const a=arrows[n];if(a){move(tip.x+a[0],tip.y+a[1]);save();}}
+function step(n){if(state.won)return;const a=arrows[n];if(a){move(tip.x+a[0],tip.y+a[1]);save();}}
 nozzle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();step(e.key.slice(5).toLowerCase());}};
 for(const b of document.querySelectorAll('[data-move]'))b.onclick=()=>step(b.dataset.move);
 window.AquaReplay.bind($('stageReset'),()=>{if(raf)cancelAnimationFrame(raf);
@@ -449,6 +464,7 @@ window.AquaReplay.bind($('stageReset'),()=>{if(raf)cancelAnimationFrame(raf);
  discardBellGestures();if(bellRAF)cancelAnimationFrame(bellRAF);bellRAF=0;bell=M.bellInitial();sawMiss=false;bellRoom.open=false;
  noteBell('ポンプを使わずに、ガラスにたまった空気で鐘を鳴らせるかな？');
  paintBell();bellSave();state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();});
+if(state.won)msg('コップが浮いて、つないだ縄が水門を引いた！');
 film();showComparison();resizeTouch();
 if(window.ResizeObserver)new ResizeObserver(resizeTouch).observe(stage);
 else window.addEventListener('resize',resizeTouch);
