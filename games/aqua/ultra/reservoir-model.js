@@ -31,6 +31,16 @@
  const valid=s=>s&&Number.isInteger(s.water)&&Number.isInteger(s.channel)&&Number.isInteger(s.spill)&&[s.water,s.channel,s.spill].every(x=>x>=0&&x<=MAX)&&s.water+s.channel+s.spill===MAX&&
   [s.sideLeak??0,s.missedChute??0].every(n=>Number.isInteger(n)&&n>=0)&&
   (s.sideLeak??0)+(s.missedChute??0)<=s.spill;
+ function readDistribution(a){
+  if(!Array.isArray(a)||a.length!==4||!a.every(n=>Number.isInteger(n)&&n>=0&&n<=MAX)||
+     a.reduce((sum,n)=>sum+n,0)!==MAX)return null;
+  return a.slice();
+ }
+ function distribution(s){
+  if(!valid(s)||!Number.isInteger(s.sideLeak)||!Number.isInteger(s.missedChute)||
+     s.sideLeak+s.missedChute!==s.spill)return null;
+  return readDistribution([s.water,s.channel,s.sideLeak,s.missedChute]);
+ }
  // Optional post-clear bench. Two independent starts use the identical side
  // opening; lab volumes never enter the campaign or contribute to its goal.
  function benchRun(level){
@@ -53,5 +63,5 @@
   }
   return frames;
  }
- return {MAX,ENOUGH,WINDOW,BEAT_MS,vents,fresh,tick,valid,benchRun,benchTimeline};
+ return {MAX,ENOUGH,WINDOW,BEAT_MS,vents,fresh,tick,valid,readDistribution,distribution,benchRun,benchTimeline};
 });

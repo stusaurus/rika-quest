@@ -250,3 +250,14 @@ html[data-reservoir-linked=true] #chuteGrip5{transform:rotate(0deg)}
 #chute5[data-dragging=true] #chuteGripHit5{cursor:grabbing}
 #chute5[aria-disabled=true] #chuteGripHit5{pointer-events:none;cursor:default}
 @media(prefers-reduced-motion:reduce){#chuteGrip5{transition:none}}
+
+.waterRecord5{margin:10px 0;padding:11px;background:#222f35;border:1px solid #9c875e;border-radius:7px;color:#f7e5bd}
+.waterRecord5 figcaption{font-weight:800;margin-bottom:8px}
+.waterRecord5 b{display:block;color:#fff2d1;margin-top:7px}
+.waterRecord5 ul{list-style:none;padding:0;margin:2px 0 7px}
+.waterRecord5 li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 8px;font-size:.85rem;line-height:1.45;padding:3px 0}
+.waterRecord5 li i{grid-column:1/-1;display:block;height:4px;border-radius:4px;background:#0c1b22;overflow:hidden}
+.waterRecord5 li i::before{content:"";display:block;height:100%;width:var(--tilt-water5,0%);background:#73b8c6}
+.waterRecord5 li:nth-child(2) i::before{background:#9ce8c7}
+.waterRecord5 li:nth-child(n+3) i::before{background:#e3ae7d}
+.discover .waterRecord5 p{color:#e5cfa1;font-size:.82rem;line-height:1.5;margin:6px 0 0}

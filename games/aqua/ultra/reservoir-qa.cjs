@@ -83,3 +83,15 @@ test('same side hole crosses the actual waterline over the isolated bench timeli
  }
  A.equal(rows.at(-1).air,true);A.equal(rows.at(-1).bottom,3);
 });
+
+test('the attempt record accounts for all original water without inventing old spill locations',()=>{
+ const locked={vent:'sealed',open:true,aligned:false};
+ let s=M.fresh();for(let i=0;i<M.WINDOW;i++)s=M.tick(s,locked);
+ A.deepEqual(M.distribution(s),[21,0,0,3]);A.equal(s.won,false);
+ let q=M.fresh();for(let i=0;i<M.WINDOW;i++)q=M.tick(q,{vent:'high',open:true,aligned:true});
+ A.deepEqual(M.distribution(q),[3,21,0,0]);A.equal(q.won,true);
+ const old={...s};delete old.missedChute;A.equal(M.distribution(old),null);
+ A.equal(M.readDistribution([1,2,3,4]),null);A.equal(M.readDistribution([20,4,-5,5]),null);
+ const record=M.distribution(q);record[0]=0;
+ A.deepEqual(M.distribution(q),[3,21,0,0]);
+});

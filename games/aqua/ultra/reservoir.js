@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const M=window.AquaReservoir,$=id=>document.getElementById(id),SAVE='rika-quest.aqua.ultra5.v1';
-let s=M.fresh(),vent='sealed',open=false,aligned=false,job=0,sideFlow=false,noted=new Set(),outletBeats=[],sealedRecord=null,comparisonKind=null;
+let s=M.fresh(),vent='sealed',open=false,aligned=false,job=0,sideFlow=false,noted=new Set(),outletBeats=[],sealedRecord=null,comparisonKind=null,previousWater=null;
 const checkedClosed=xs=>Array.isArray(xs)&&xs.length===M.WINDOW&&xs.every((v,i)=>v===(i%5===0?1:0));
 try{
  const a=JSON.parse(localStorage.getItem(SAVE));
@@ -11,11 +11,13 @@ try{
   outletBeats=Array.isArray(trace)&&trace.length===M.WINDOW-s.remaining&&
    trace.every(x=>Number.isInteger(x)&&x>=0&&x<=3)&&trace.reduce((a,b)=>a+b,0)===s.channel
    ?trace:s.remaining===M.WINDOW&&s.channel===0?[]:null; // Old saves have no evidence for elapsed beats.
+  const prior=M.readDistribution(a.previousWater);
+  previousWater=prior&&prior[1]<M.ENOUGH?prior:null;
   sealedRecord=checkedClosed(a.sealedRecord)?a.sealedRecord:null;
   comparisonKind=s.won&&a.completedHigh===true&&outletBeats?.every(v=>v===3)?'high':null;
  }
 }catch{}
-function save(){try{localStorage.setItem(SAVE,JSON.stringify({s,vent,aligned,notes:[...noted],outletBeats,sealedRecord,completedHigh:s.won&&comparisonKind==='high'}));}catch{}}
+function save(){try{localStorage.setItem(SAVE,JSON.stringify({s,vent,aligned,notes:[...noted],outletBeats,sealedRecord,previousWater,completedHigh:s.won&&comparisonKind==='high'}));}catch{}}
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
 let ripple,spray,supplyPulse;
 const spillEffects=new Map();
@@ -123,6 +125,26 @@ function drawOutletRecord(){
   $('closedPattern5').setAttribute('aria-label','栓を閉じたときに右へ届いた水。最初から順に '+sealedRecord.join('、')+'。');
  }
 }
+const waterPlaces=['貯水そうに残った','右の水そうに届いた','下の口からもれた','水路を外れてこぼれた'];
+function drawWaterRecord(){
+ const done=s.won||s.expired||!s.water;
+ const now=done?M.distribution(s):null, past=previousWater;
+ const primary=past??now, compare=past&&now;
+ $('waterRecord5').hidden=!primary;
+ if(!primary)return;
+ const writeWater=(id,a,title)=>{
+  const row=$(id);row.hidden=!a;if(!a)return;
+  row.querySelector('b').textContent=title;
+  row.querySelectorAll('li').forEach((e,i)=>{
+   e.dataset.amount=String(a[i]);
+   e.querySelector('span').textContent=waterPlaces[i];
+   e.querySelector('strong').textContent=String(a[i]);
+   e.querySelector('i').style.setProperty('--tilt-water5',100*a[i]/M.MAX+'%');
+  });
+ };
+ writeWater('waterBefore5',primary,past?'前に試したとき':s.won?'門が開いたとき':'出口が閉じたとき');
+ writeWater('waterAfter5',compare?now:null,s.won?'門が開いたとき':'今回、出口が閉じたとき');
+}
 function draw(){
  bench.hidden=!s.won;
  const station=$('benchStation5');
@@ -151,7 +173,7 @@ function draw(){
  $('basinMeter5').style.width=s.channel/M.MAX*100+'%';
  $('basin5').textContent=s.channel===0?'まだ流れていない':s.channel<M.ENOUGH?'水がたまってきた':'水がとどいた';
  $('basin5').dataset.channel=String(s.channel);
- $('flowCompare5').hidden=!(s.priorSlow&&s.upperObserved);drawOutletRecord();
+ $('flowCompare5').hidden=!(s.priorSlow&&s.upperObserved);drawOutletRecord();drawWaterRecord();
  $('reservoir').dataset.phase=s.phase;
  $('reservoir').dataset.outlet=String(open);
  $('reservoir').dataset.water=String(s.water);
@@ -339,6 +361,7 @@ function refill(all){
  clearChuteGrip();resetBench();bench.open=false;
  supplyPulse?.cancel();for(const id of spillEffects.keys())clearSpill(id);
  if(job)clearInterval(job);job=0;open=false;sideFlow=false;ripple?.cancel();spray?.cancel();window.AquaCompanion?.('idle',true);
+ if(all)previousWater=null;else if(!s.won&&(s.expired||!s.water))previousWater=M.distribution(s)??previousWater;
  s={...M.fresh(),priorSlow:!all&&s.priorSlow};outletBeats=[];comparisonKind=null;if(all)sealedRecord=null;
  if(all){aligned=false;vent='sealed';noted.clear();}
  else {if(vent==='low')vent='sealed';noted.delete('upper');}
