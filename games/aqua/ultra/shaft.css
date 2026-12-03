@@ -85,15 +85,27 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 .shaftCompare {margin:12px 0;padding:10px 12px;border:1px solid #b38e58;border-radius:11px;background:linear-gradient(135deg,#3a302f,#233b43);color:#ffebbc;}
 .compareIntro{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
 .compareIntro span{font-size:.78rem;color:#ddcda5;}
+.vialKey3{color:#d8cfb3;font-size:.73rem;margin:0 0 6px;}
 .testVials{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
 .testVials figure{margin:0;display:flex;gap:8px;align-items:center;min-width:0;background:#122d33;padding:7px;border:1px solid #927552;border-radius:6px;}
 .testVials figcaption{font-weight:700;font-size:.89rem;}
 .testVials small{display:block;line-height:1.35;font-weight:500;font-size:.74rem;color:#e2d9bc;}
-.measure{flex:0 0 23px;height:44px;position:relative;border:1.5px solid #b4d5cc;border-radius:4px;background:linear-gradient(90deg,#bcf4e426,transparent 34%,transparent 77%,#98d6cf39);}
-.measure::before{content:"";position:absolute;inset:3px -2px auto;border-top:1px dashed #dbc897;z-index:2;}
-.measure i{position:absolute;inset:auto 2px 1px;height:var(--held,100%);}
-.measure i::before{content:"";position:absolute;inset:0 -2px auto;border-top:3px solid #dcab69;filter:drop-shadow(0 1px 0 #573b24);}
-.waterVolume i{background:linear-gradient(90deg,#2092ab,#40a8b8);}
+.measure{flex:0 0 35px;height:60px;position:relative;isolation:isolate;
+ border:1px solid #b4d5cc;border-top:0;border-radius:5px 5px 4px 4px;
+ background:linear-gradient(90deg,#bdecda31,transparent 25%,transparent 71%,#98d6cf48),
+ repeating-linear-gradient(to top,transparent 0 12px,#afcbc02d 12px 13px),#0e2b32;
+ box-shadow:inset 3px 0 7px #0b24288f,0 2px 0 1px #593c2d;}
+.measure::before{content:"";position:absolute;inset:0 -3px auto;border-top:1px dashed #f0d194;z-index:3;}
+.measure::after{content:"";position:absolute;inset:auto -2px -2px;height:5px;border-radius:2px;z-index:2;
+ background:linear-gradient(#edcc88,#b27d49 47%,#604230);box-shadow:0 1px 2px #101e25;}
+.measure i{position:absolute;inset:auto 2px 1px;height:calc(var(--held,100%) - 2px);}
+.measure i::before{content:"";position:absolute;inset:-1px -2px auto;height:5px;border:1px solid #684c34;border-radius:2px;z-index:2;
+ background:linear-gradient(#f2d18c,#c18c54 50%,#8c633e);filter:drop-shadow(0 1px 0 #573b24);}
+.measure b{position:absolute;top:-4px;bottom:calc(var(--held,100%) - 2px);left:calc(50% - 3px);width:6px;border-radius:2px 2px 0 0;
+ background:linear-gradient(90deg,#755438,#efd49a 34%,#d5a96b 63%,#715237);border:1px solid #5e482f;}
+.airVolume i{background:linear-gradient(90deg,#bee5d529,transparent 55%,#b1d7be27);}
+.waterVolume i{background:linear-gradient(90deg,#247d8f,#70d2d6 33%,#3596a6 78%,#296676);}
+
 
 #liftExit[aria-hidden=true]{visibility:hidden;pointer-events:none;}
 #liftExit{cursor:pointer;outline:none;}
