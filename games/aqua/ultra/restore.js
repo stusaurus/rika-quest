@@ -21,7 +21,7 @@ function paintBranch(){
 const save=()=>{try{localStorage.setItem(key,JSON.stringify({...s,cityEvidence:[...evidence]}));}catch{}};
 const text={ready:'まだ水を流していない。',noAir:'水そうの空気口が閉じていて、水は流れなかった。',garden:'水が庭に届いた。水車の方へは流れていない。',gardenReady:'庭に水がたまり、花が開いた。',wheelReady:'水車に必要な水が届いた。',spill:'水がこぼれた。受け皿に入るのは二つ分まで。',recovered:'受け皿の水を、水そうに戻した。',bookWet:'ふたが開いていたので、古文書がぬれた。',turning:'空気が入り、水が水車に届いた。',empty:'水そうの水を使いきった。',restored:'水車でためた力が、町のあかりをともした！'};
 const names={none:'なし',garden:'庭',wheel:'水車'};
-const paths={none:'M454 331H529q18 0 31 27l11 24',garden:'M454 331h70q30 0 58 9q20 1 40 23l13 12h27',wheel:'M454 331h70q30 0 58 9h117'};
+const paths={none:'M454 331H529q18 0 31 27l11 24',garden:'M454 331h70q30 0 58 9q20 1 40 23l13 12q8 1 17 4',wheel:'M454 331h70q30 0 58 9h117'};
 function paintNow(v){
  let phase='idle',line='水の出口は閉じている。';
  if(s.city){phase='lit';line='町にあかりがともっている。';}

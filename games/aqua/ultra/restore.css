@@ -190,7 +190,11 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
   transform-origin:639px 378px;
   animation:gardenUnfurl7 .58s cubic-bezier(.26,.78,.41,1) both;
  }
+ #gardenBed7[data-bloom-animated=true] .gardenFlower7{
+  transform-origin:0 0;animation:petalUnfurl7 .51s var(--delay,0ms) cubic-bezier(.26,.78,.41,1) both;
+ }
 }
+@keyframes petalUnfurl7{from{transform:scale(.08);opacity:.42}70%{transform:scale(1.11)}to{transform:none;opacity:1}}
 @keyframes gardenUnfurl7{from{transform:scale(.8,.44)}66%{transform:scale(1.03,1.08)}to{transform:none}}
 
 #branch7,#branch7 .cityTap{touch-action:none;cursor:grab}
