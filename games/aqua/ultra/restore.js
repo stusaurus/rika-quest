@@ -1,12 +1,12 @@
 (()=>{'use strict';
 const M=window.AquaRestore,$=x=>document.getElementById(x),room=$('cityRoom'),key='rika-quest.aqua.ultra7.v1';
 const evidenceKeys=['noAir','bookWet','garden','spill'];
-let s={...M.INITIAL},last='',evidence=new Set(),flowClock=0,overlook=false,lookStop='',mapRaised=false,replayFrame=-1;
+let s={...M.INITIAL},last='',evidence=new Set(),lidTrials=[],flowClock=0,overlook=false,lookStop='',mapRaised=false,replayFrame=-1;
 try{
  const q=JSON.parse(localStorage.getItem(key));
  const restored=M.restore(q);
  if(restored){
-  s=restored;
+  s=restored;lidTrials=M.lidObservations(q.lidTrials);
   if(Array.isArray(q.cityEvidence))evidence=new Set(q.cityEvidence.filter(x=>evidenceKeys.includes(x)));
  }
 }catch{}
@@ -18,7 +18,7 @@ function paintBranch(){
  $('branch7').dataset.preview=visible?p:'';
  $('routePreview7').setAttribute('d',visible?paths[p]:'');
 }
-const save=()=>{try{localStorage.setItem(key,JSON.stringify({...s,cityEvidence:[...evidence]}));}catch{}};
+const save=()=>{try{localStorage.setItem(key,JSON.stringify({...s,cityEvidence:[...evidence],lidTrials}));}catch{}};
 const text={ready:'まだ水を流していない。',noAir:'水そうの空気口が閉じていて、水は流れなかった。',garden:'水が庭に届いた。水車の方へは流れていない。',gardenReady:'庭に水がたまり、花が開いた。',wheelReady:'水車に必要な水が届いた。',spill:'水がこぼれた。受け皿に入るのは二つ分まで。',recovered:'受け皿の水を、水そうに戻した。',bookWet:'ふたのすき間から水が入り、古文書がぬれた。インクがにじんだ。',turning:'空気が入り、水が水車に届いた。',empty:'水そうの水を使いきった。',restored:'水車でためた力が、町のあかりをともした！'};
 const names={none:'なし',garden:'庭',wheel:'水車'};
 const paths={none:'M454 331H529q18 0 31 27l11 24',garden:'M454 331h70q30 0 58 9q20 1 40 23l13 12q8 1 17 4',wheel:'M454 331h70q30 0 58 9h117'};
@@ -278,6 +278,10 @@ function paint(){
  $('cityWon').hidden=!s.city;
  $('cityReadings7').hidden=!evidence.size;
  for(const id of evidenceKeys)$('witness-'+id).hidden=!evidence.has(id);
+ const lid=M.lidPair(lidTrials);
+ $('lidCompare7').hidden=!lid;
+ if(lid)$('lidCompareContext7').textContent='観察直前の水：'+lid.level+' / 9・つぎ手：'+names[lid.hose];
+
 }
 function syncClock(){
  // One tick records a blocked inlet; don't wake a motionless city indefinitely.
@@ -285,7 +289,15 @@ function syncClock(){
  if(live&&!flowClock)flowClock=setInterval(()=>act('tick'),400);
  else if(!live&&flowClock){clearInterval(flowClock);flowClock=0;}
 }
-function act(cmd,v){const q=M.act(s,cmd,v);if(q===s)return;s=q;if(cmd==='tick'&&evidenceKeys.includes(s.status))evidence.add(s.status);if(cmd==='tick'&&s.status==='gardenReady')evidence.add('garden');paint();save();syncClock();}
+function act(cmd,v){const q=M.act(s,cmd,v);if(q===s)return;
+ if(cmd==='tick'){
+  const witness=M.lidObservation(s,q);
+  if(witness){
+   const duplicate=o=>o.hose===witness.hose&&o.level===witness.level&&o.closed===witness.closed;
+   lidTrials=M.lidObservations([...lidTrials.filter(o=>!duplicate(o)),witness]);
+  }
+ }
+ s=q;if(cmd==='tick'&&evidenceKeys.includes(s.status))evidence.add(s.status);if(cmd==='tick'&&s.status==='gardenReady')evidence.add('garden');paint();save();syncClock();}
 function direct(id,fn){const o=$(id);o.onclick=fn;o.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}}}
 const actions=[['bookCase7','plug7',()=>act('plug',!s.seal)],['mouth7','vent7',()=>act('vent',!s.vent)],['sluice7','gate7',()=>act('flow',!s.flow)]];
 for(const [g,b,f] of actions){direct(g,f);$(b).onclick=f;}
@@ -340,6 +352,6 @@ $('recover7').onclick=()=>{
  if(hadFocus&&$('catchControls7').hidden)$('branch7').focus({preventScroll:true});
 };
 $('resetWater7').onclick=()=>{stopBowl();act('newWater');};
-window.AquaReplay.bind($('reset7'),()=>{stopBowl();s={...M.INITIAL};evidence.clear();paint();save();syncClock();});
+window.AquaReplay.bind($('reset7'),()=>{stopBowl();s={...M.INITIAL};evidence.clear();lidTrials=[];paint();save();syncClock();});
 paint();syncClock();
 })();

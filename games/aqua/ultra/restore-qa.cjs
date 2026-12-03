@@ -85,3 +85,17 @@ t('junction detents map motion but not an unintentional tap or drag toward the i
  a.equal(f(27,5),'wheel');a.equal(f(25,23),'garden');a.equal(f(0,29),'garden');
  a.equal(f(0,-20),'none');a.equal(f(16,-26),'none');
 });
+t('a lid comparison only counts actual first wetting and protected dry paper at the same flow setting',()=>{
+ const M=require('./restore-model.js'),A=a;
+ const base={...M.INITIAL,vent:true,flow:true,hose:'wheel'};
+ const wet=M.lidObservation(base,M.act(base,'tick'));
+ A.deepEqual(wet,{hose:'wheel',level:9,closed:false});
+ const dryState={...base,seal:true};
+ const dry=M.lidObservation(dryState,M.act(dryState,'tick'));
+ A.deepEqual(M.lidPair([wet,dry]),{hose:'wheel',level:9});
+ A.equal(M.lidPair([wet,{...dry,level:8},{...dry,hose:'garden'}]),null);
+ A.equal(M.lidObservation({...base,vent:false},base),null);
+ const damaged=M.act(base,'tick');A.equal(M.lidObservation({...damaged,seal:true},M.act({...damaged,seal:true},'tick')),null);
+ A.equal(M.lidObservation({...base,flow:false},damaged),null);
+ A.deepEqual(M.lidObservations([null,{...dry,level:99},{...wet,closed:'false'},wet]),[wet]);
+});

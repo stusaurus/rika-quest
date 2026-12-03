@@ -59,5 +59,22 @@ function recoveryNeed(s){
  const needed=Math.max(0,WHEEL_GOAL-s.turbine)+Math.max(0,GARDEN_GOAL-(s.garden??0));
  return {available,needed,short:!s.city&&available<needed};
 }
-return {INITIAL,CATCH,HOSES,selectorIntent,act,valid,restore,visual,recoveryNeed};
+function lidObservations(rows){
+ return Array.isArray(rows)?rows.filter(o=>o&&HOSES.includes(o.hose)&&Number.isInteger(o.level)&&o.level>=1&&o.level<=9&&typeof o.closed==='boolean').slice(-18):[];
+}
+function lidObservation(prev,next){
+ if(!prev?.flow||!prev.vent||!prev.libraryDry||prev.city||prev.reservoir-next?.reservoir!==1)return null;
+ if((!prev.seal)!==(!next.libraryDry))return null;
+ return {hose:prev.hose,level:prev.reservoir,closed:prev.seal};
+}
+function lidPair(rows){
+ const known=new Map();
+ for(const o of lidObservations(rows).reverse()){
+  const key=o.hose+':'+o.level;
+  if(known.has(key)&&known.get(key)!==o.closed)return {hose:o.hose,level:o.level};
+  known.set(key,o.closed);
+ }
+ return null;
+}
+return {lidObservations,lidObservation,lidPair,INITIAL,CATCH,HOSES,selectorIntent,act,valid,restore,visual,recoveryNeed};
 });

@@ -249,3 +249,15 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 .lensStops7 button[aria-pressed=true]{background:#f0cf93;border-color:#fbe8b6;color:#2e3032}
 @media(max-width:420px){#cityLensOpen7{bottom:8px;left:8px;padding-inline:7px}}
 @media(orientation:landscape) and (max-height:450px){.cityLens7 svg{max-height:43dvh}}
+
+.lidCompare7{margin:12px 0;border:1px solid #7d775f;background:#162730;color:#f8ecd6;border-radius:12px;padding:12px}
+.lidCompare7[hidden]{display:none!important}
+.lidCompare7 header{display:block;margin:0 0 8px}.lidCompare7 h2{font-size:1rem;margin:0}.lidCompare7 p{font-size:.8rem;color:#d2d9d6;margin:3px 0 0}
+.lidCards7{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lidCards7 figure{background:#253945;border-radius:8px;padding:6px;margin:0;min-width:0}
+.lidCards7 svg{display:block;width:100%;max-height:85px}
+.lidCards7 figcaption{display:grid;gap:3px;font-size:.74rem;line-height:1.4}
+.lidCards7 strong{font-size:.82rem;color:#ffdfa0}
+.lidPlate7{fill:#456674;stroke:#a0c7c0;stroke-width:1.5}.lidRail7{fill:#9a7048;stroke:#f0c786;stroke-width:1.9}
+.lidPaper7{fill:#edd39b;stroke:#745439}.lidInk7{fill:none;stroke:#405257;stroke-width:1.1;stroke-linecap:round}.wetInk7{stroke-width:2;opacity:.68}
+.lidDrop7{fill:none;stroke:#99e0e9;stroke-width:1.8;stroke-dasharray:4 3;stroke-linecap:round}.lidWater7{fill:#adf4f2}
