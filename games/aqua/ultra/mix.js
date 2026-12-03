@@ -122,7 +122,8 @@ function draw(){
  $('handle6').setAttribute('aria-pressed',String(s.pressed));$('bulb6').setAttribute('aria-pressed',String(s.pressed));
  $('handle6').textContent=s.pressed?'ゴムをはなす':'ゴムを押す';
  $('bulb6').setAttribute('aria-label',s.pressed?'スポイトのゴムをはなす':'スポイトのゴムを押す');
- const cue=s.won?'開いた石の扉から、さいごの神殿へ。':M.canSplit(s)?'量が上の目印まで来た。受けびんのレバーで半分を分けて、量と色を見くらべられる。':s.water+s.gold?'丸いゴムは押し下げるかタップ。調合は、びんの横の真鍮レバーを下に引いて確認。':'管をつかんで動かす。丸いゴムは下へ押し、上へ戻す。タップでも操作できる。';
+ const canReturn=M.canReturn(s);
+ const cue=s.won?'開いた石の扉から、さいごの神殿へ。':canReturn?'受けびんを持ち上げて戻すこともできる。水面と色がどうなるか見よう。':M.canSplit(s)?'量が上の目印まで来た。受けびんのレバーで半分を分けて、量と色を見くらべられる。':s.water+s.gold?'丸いゴムは押し下げるかタップ。調合は、びんの横の真鍮レバーを下に引いて確認。':'管をつかんで動かす。丸いゴムは下へ押し、上へ戻す。タップでも操作できる。';
  if($('mixTouchCue').textContent!==cue)$('mixTouchCue').textContent=cue;
  $('grip6').setAttribute('aria-valuenow',String(Object.keys(bays).indexOf(where)));
  $('grip6').setAttribute('aria-valuetext',({air:'空中',water:'水',gold:'金色の水',cup:'調合びん'})[where]);
@@ -131,8 +132,12 @@ function draw(){
  const y=surface();
  $('mixture6').setAttribute('d',s.water+s.gold>0?`M${585+(333-y)*.77} ${y}H${753-(333-y)*.77}l${(333-y)*.77} ${333-y}H585Z`:'');
  const q=M.sample(s.splitSample),canSplit=M.canSplit(s),splitTap=$('splitTap6'),jar=$('splitSample6');
- splitTap.setAttribute('aria-disabled',String(!canSplit));splitTap.setAttribute('tabindex',canSplit?'0':'-1');
- $('splitButton6').hidden=!canSplit;jar.toggleAttribute('hidden',!q);
+ splitTap.setAttribute('aria-disabled',String(!(canSplit||canReturn)));splitTap.setAttribute('tabindex',canSplit||canReturn?'0':'-1');
+ splitTap.dataset.mode=canReturn?'return':canSplit?'split':'idle';
+ splitTap.setAttribute('aria-label',canReturn?'受けびんを持ち上げ、分けた液を戻す':'受けびんの横のレバー。上の目印から半分を分ける');
+ $('splitButton6').textContent=canReturn?'受けびんの液を戻す':'受けびんに半分を分ける';
+ $('splitButton6').hidden=!(canSplit||canReturn);jar.toggleAttribute('hidden',!q);
+ $('returnHint6').toggleAttribute('hidden',!canReturn);
  if(q)jar.setAttribute('fill',tint(q.water,q.gold)[0]);
  const flush=$('flushTap6'),canFlush=!s.won&&s.water+s.gold>0;
  flush.setAttribute('aria-disabled',String(!canFlush));
@@ -386,8 +391,14 @@ lever6.onkeydown=e=>{
  if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)assay();}
 };
 $('inspect6').onclick=assay;
-let flushTimer6=0,splitTimer6=0;
+let flushTimer6=0,splitTimer6=0,returnTimer6=0;
+function clearReturn6(){
+ clearTimeout(returnTimer6);returnTimer6=0;
+ $('returnPour6').toggleAttribute('hidden',true);
+ $('splitJar6').classList.remove('jarLifting6');
+}
 function clearFlush6(){
+ clearReturn6();
  clearTimeout(flushTimer6);flushTimer6=0;clearTimeout(splitTimer6);splitTimer6=0;$('splitStream6').toggleAttribute('hidden',true);
  $('flushFlow6').toggleAttribute('hidden',true);
  delete $('flushTap6').dataset.draining;
@@ -403,10 +414,24 @@ function rinse6(){
  if(document.activeElement===o||document.activeElement===$('rinse6'))lever6.focus({preventScroll:true});
 }
 function split6(){
- if(bulbGesture||drag||assayDrag)return;
+ if(bulbGesture||drag||assayDrag||returnTimer6||splitTimer6)return;
+ if(M.canReturn(s)){
+  const before=s,q=M.returnSplit(s);s=q;effectsStop();
+  const tone=tint(before.splitSample.water,before.splitSample.gold)[0],flow=$('returnPour6');
+  $('returnJarFill6').setAttribute('fill',tone);$('returnStream6').setAttribute('stroke',tone);
+  $('splitJar6').classList.add('jarLifting6');
+  flow.toggleAttribute('hidden',false);
+  returnTimer6=setTimeout(clearReturn6,590);
+  window.AquaSound?.('water');
+  const same=before.water*q.gold===before.gold*q.water;
+  msg(same?'分けた液を戻すと、水面は上がった。内訳の割合が同じだから、色は同じ。':'受けびんの液を戻した。今のしずくの内訳をもう一度たしかめよう。');
+  draw();save();
+  if(document.activeElement===$('splitTap6')||document.activeElement===$('splitButton6'))lever6.focus({preventScroll:true});
+  return;
+ }
  const q=M.split(s);if(q===s)return;s=q;effectsStop();
  const flow=$('splitStream6');flow.setAttribute('stroke',tint(q.water,q.gold)[0]);flow.toggleAttribute('hidden',false);
- clearTimeout(splitTimer6);splitTimer6=setTimeout(()=>flow.toggleAttribute('hidden',true),590);
+ clearTimeout(splitTimer6);splitTimer6=setTimeout(()=>{splitTimer6=0;flow.toggleAttribute('hidden',true)},590);
 
  window.AquaSound?.('water');msg('受けびんに半分を分けた。水面は下がった。色も変わったかな？');draw();save();
  if(document.activeElement===$('splitTap6')||document.activeElement===$('splitButton6'))lever6.focus({preventScroll:true});

@@ -112,3 +112,15 @@ test('a six-drop sample splits each ingredient in half, without fixing a wrong r
   const x=make(order);A.equal(M.split(x),x);
  }
 });
+test('putting back the reserved half recreates the true old amount, never more',()=>{
+ const make=(water,gold)=>({...M.fresh(),water,gold,drawn:water+gold,observed:true});
+ for(const pair of [[4,2],[2,4],[3,3]]){
+  const original=make(...pair),half=M.split(original),returned=M.returnSplit(half);
+  A.ok(M.valid(half)&&M.valid(returned));A.equal(returned.drawn,original.drawn);
+  A.deepEqual([returned.water,returned.gold],pair);A.equal(returned.escaped,0);
+  A.equal(M.returnSplit(returned),returned);A.equal(M.check(returned).won,false);
+  A.equal(M.assayReading(half).ratio,M.assayReading(returned).ratio);
+  const over={...half,water:half.water+1,drawn:half.drawn+1};A.equal(M.returnSplit(over),over);
+  const corrupt={...half,escaped:0,drawn:3};A.equal(M.valid(corrupt),false);A.equal(M.returnSplit(corrupt),corrupt);
+ }
+});

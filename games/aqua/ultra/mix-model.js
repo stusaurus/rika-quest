@@ -49,7 +49,16 @@
   const water=s.water/2,gold=s.gold/2;
   return {...s,water,gold,escaped:s.escaped+water+gold,splitSample:{water,gold},event:'split'};
  }
- const valid=s=>s&&['water','gold',null].includes(s.contents)&&['water','gold','escaped','drawn'].every(k=>measured(s[k]))&&Number.isSafeInteger(s.drawn)&&(!s.splitSample||!!sample(s.splitSample))&&[1,2].includes(s.dose??1)&&
+ function canReturn(s){
+  const q=sample(s?.splitSample);
+  return !!q&&!s.won&&s.escaped>=targetTotal&&s.water+s.gold+targetTotal<=2*targetTotal;
+ }
+ function returnSplit(s){
+  if(!canReturn(s))return s;
+  const q=sample(s.splitSample);
+  return {...s,water:s.water+q.water,gold:s.gold+q.gold,escaped:s.escaped-targetTotal,splitSample:null,event:'return'};
+ }
+ const valid=s=>s&&['water','gold',null].includes(s.contents)&&['water','gold','escaped','drawn'].every(k=>measured(s[k]))&&Number.isSafeInteger(s.drawn)&&(!s.splitSample||!!sample(s.splitSample)&&s.escaped>=targetTotal)&&[1,2].includes(s.dose??1)&&
   (s.carried===undefined||(s.contents?[1,2].includes(s.carried):s.carried===0))&&s.drawn===s.water+s.gold+s.escaped+load(s);
  function push(s,loc){
   if(!cups.includes(loc)||s.pressed||s.won)return s;
@@ -77,5 +86,5 @@
  function check(s){return {...s,won:s.won||(s.observed&&s.water===recipe.water&&s.gold===recipe.gold),assaySample:s.observed?counterexample(s)??counterexample(s.assaySample):null,
   assayOverfill:s.observed?amountExample(s)??amountExample(s.assayOverfill):null,event:'recipe'};}
  function rinse(s){return {...s,water:0,gold:0,escaped:s.escaped+s.water+s.gold,won:false,splitSample:null,event:'rinse'};}
- return {recipe,APERTURES,locateTip,position,savedPose,fresh,push,release,check,rinse,valid,load,doseMode,counterexample,amountExample,assayReading,canSplit,split,sample};
+ return {recipe,APERTURES,locateTip,position,savedPose,fresh,push,release,check,rinse,valid,load,doseMode,counterexample,amountExample,assayReading,canSplit,split,canReturn,returnSplit,sample};
 });

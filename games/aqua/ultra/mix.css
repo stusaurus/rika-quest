@@ -204,3 +204,11 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 #splitTap6[aria-disabled=true] #splitHit6{pointer-events:none}
 #splitTap6[aria-disabled=false] #splitLever6{filter:drop-shadow(0 0 4px #ffee9c);stroke:#fff0a7}
 #splitTap6:focus-visible #splitHit6{stroke:#ffefaa;stroke-width:2}
+
+#splitTap6[data-mode=return] #splitLever6{stroke:#b8ead9;filter:drop-shadow(0 0 4px #8ae1ce)}
+#splitJar6.jarLifting6{visibility:hidden}
+#returnPour6:not([hidden]) #returnJarLift6{transform-origin:731px 213px;transform:translate(0,-36px) rotate(-60deg);animation:liftReturn6 .59s ease-in-out both}
+#returnPour6:not([hidden]) #returnStream6{animation:streamReturn6 .59s linear both}
+@keyframes liftReturn6{0%{transform:translate(25px,175px) rotate(0deg)}32%,76%{transform:translate(0,-36px) rotate(-60deg)}100%{transform:translate(25px,175px) rotate(0deg)}}
+@keyframes streamReturn6{0%,27%,80%,100%{opacity:0}37%,70%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#returnPour6:not([hidden]) #returnJarLift6,#returnPour6:not([hidden]) #returnStream6{animation:none}}
