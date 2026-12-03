@@ -195,7 +195,7 @@ function draw(){
  const canSupply=!s.won&&(s.expired||!s.water);
  const supply=$('supplyLever5');
  supply.dataset.ready=String(canSupply);supply.setAttribute('aria-disabled',String(!canSupply));supply.setAttribute('tabindex',canSupply?'0':'-1');
- const cue=s.won?'右の目印まで水がとどいた。光った門から次の神殿へ。':s.expired||!s.water?(recoveredFlow()?'つなぎ方はそのまま。左の給水レバーで再挑戦。':'左の給水レバーで水を入れ直せるよ。'):open?'出口のハンドルをもう一度触ると、時計が止まるよ。':paused?'考え直したら、出口のハンドルで再開。':'画面の栓、出口のハンドル、水路のつぎ手に触れて試そう。';
+ const cue=s.won?'右の目印まで水がとどいた。光った門から次の神殿へ。':s.expired||!s.water?(recoveredFlow()?'つなぎ方はそのまま。左の給水レバーで再挑戦。':'左の給水レバーで水を入れ直せるよ。'):open?'出口のハンドルをもう一度触ると、時計が止まるよ。':paused?'考え直したら、出口のハンドルで再開。':'栓と出口のハンドルはタップ。水路の取っ手は動かせるよ。';
  if($('reservoirCue').textContent!==cue)$('reservoirCue').textContent=cue;
  $('refill').classList.toggle('primary',!s.won&&(s.expired||!s.water));
  for(const [id,place] of [['ventHigh5','high'],['ventLow5','low']]){
@@ -275,6 +275,49 @@ function button(id,fn){
  e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();if(!k.repeat&&enabled())fn();}};
 }
 button('ventHigh5',()=>choose(vent==='high'?'sealed':'high'));button('ventLow5',()=>choose(vent==='low'?'sealed':'low'));button('valve5',toggle);button('chute5',route);
+// Only the visible brass grip owns a drag. The larger chute area, keyboard,
+ // and fallback stay tap controls; dragging elsewhere can still scroll.
+const chute=$('chute5'),grip=$('chuteGripHit5'),tank=$('reservoir');
+let chuteDrag=null,gripUp=-Infinity;
+function gripPoint(e){
+ const p=tank.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+ return p.matrixTransform(tank.getScreenCTM().inverse());
+}
+function clearChuteGrip(){
+ if(!chuteDrag)return;
+ chuteDrag=null;delete chute.dataset.dragging;chute.style.removeProperty('--chute-preview');
+}
+function gripMove(e){
+ const d=chuteDrag;if(!d||d.id!==e.pointerId)return;
+ const p=gripPoint(e),dy=p.y-d.start.y;
+ d.moved=d.moved||Math.hypot(e.clientX-d.x,e.clientY-d.y)>6;
+ if(!d.moved)return;
+ const angle=Math.max(0,Math.min(22,(d.aligned?0:22)+dy*.59));
+ chute.dataset.dragging='true';chute.style.setProperty('--chute-preview',angle+'deg');
+ d.snapped=d.aligned?angle>=18:angle<=4;
+}
+grip.addEventListener('touchstart',e=>{
+ if(e.touches.length===1&&!s.won&&!s.expired&&e.cancelable)e.preventDefault();
+},{passive:false});
+grip.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0||chuteDrag||s.won||s.expired)return;
+ e.preventDefault();e.stopPropagation();
+ grip.setPointerCapture(e.pointerId);
+ chuteDrag={id:e.pointerId,aligned,start:gripPoint(e),x:e.clientX,y:e.clientY,moved:false,snapped:false};
+});
+grip.addEventListener('pointermove',gripMove);
+grip.addEventListener('pointerup',e=>{
+ if(chuteDrag?.id!==e.pointerId)return;
+ e.stopPropagation();gripMove(e);
+ const d=chuteDrag;gripUp=performance.now();clearChuteGrip();
+ if(aligned===d.aligned&&(!d.moved||d.snapped))route();
+});
+for(const name of ['pointercancel','lostpointercapture'])grip.addEventListener(name,e=>{
+ if(chuteDrag?.id===e.pointerId)clearChuteGrip();
+});
+grip.addEventListener('click',e=>{
+ if(performance.now()-gripUp<700&&(e.detail||e.pointerType||e.clientX||e.clientY))e.stopPropagation();
+});
 // Keep the synthetic mouse down after a touch from pulling focus out of the bench.
 $('benchStation5').addEventListener('pointerdown',e=>{if(e.pointerType==='touch')e.preventDefault();});
 button('benchStation5',()=>{
@@ -293,7 +336,7 @@ $('benchBack5').onclick=()=>{
 };
 bench.addEventListener('toggle',()=>$('benchStation5').setAttribute('aria-expanded',String(bench.open)));
 function refill(all){
- resetBench();bench.open=false;
+ clearChuteGrip();resetBench();bench.open=false;
  supplyPulse?.cancel();for(const id of spillEffects.keys())clearSpill(id);
  if(job)clearInterval(job);job=0;open=false;sideFlow=false;ripple?.cancel();spray?.cancel();window.AquaCompanion?.('idle',true);
  s={...M.fresh(),priorSlow:!all&&s.priorSlow};outletBeats=[];comparisonKind=null;if(all)sealedRecord=null;

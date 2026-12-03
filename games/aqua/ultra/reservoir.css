@@ -239,3 +239,11 @@ html[data-reservoir-won=true] .targetLine5{stroke:#fff2a1;stroke-dasharray:none}
 .tankAirDashes5{stroke:#ffe1a8;stroke-width:3.3;stroke-dasharray:4 8;stroke-linecap:round;animation:tankBreathe5 .44s linear infinite}
 @keyframes tankBreathe5{to{stroke-dashoffset:-24}}
 @media(prefers-reduced-motion:reduce){.tankAirDashes5{animation:none}}
+
+#chuteGrip5{transform-origin:539px 369px;transform:rotate(22deg);transition:transform .65s ease}
+html[data-reservoir-linked=true] #chuteGrip5{transform:rotate(0deg)}
+#chuteGripHit5{touch-action:none;cursor:grab}
+#chute5[data-dragging=true] #chuteTrack5,#chute5[data-dragging=true] #chuteGrip5{transform:rotate(var(--chute-preview));transition:none}
+#chute5[data-dragging=true] #chuteGripHit5{cursor:grabbing}
+#chute5[aria-disabled=true] #chuteGripHit5{pointer-events:none;cursor:default}
+@media(prefers-reduced-motion:reduce){#chuteGrip5{transition:none}}
