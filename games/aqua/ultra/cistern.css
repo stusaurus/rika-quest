@@ -217,3 +217,14 @@ html[data-open=true] #shaftGlimpse2{opacity:1}
 .pumpAirTrack2{stroke-dasharray:3 6;animation:pumpAirSweep2 .48s linear infinite}
 @keyframes pumpAirSweep2{to{stroke-dashoffset:-18}}
 @media(prefers-reduced-motion:reduce){.pumpAirTrack2{animation:none}#pumpIntakeFlap2{transition:none}}
+
+/* Engraved field record of one real, split stroke rather than a preset hint. */
+.rimWitness2:not([hidden]){display:grid;grid-template-columns:minmax(74px,132px) 1fr;gap:.7rem;align-items:center;margin:.65rem 0;padding:.42rem .56rem;border:1px solid #9b865a;border-radius:9px;background:linear-gradient(155deg,#263d3e,#17272a);box-shadow:inset 0 0 0 2px #122629;color:#f4e5c3}
+.rimWitness2 svg{display:block;width:100%;border-radius:5px;background:#1d3036}
+.rimWitness2 figcaption{display:grid;gap:.24rem;font-size:.83rem;line-height:1.4}
+.rimWitness2 figcaption span{color:#d5eee2}
+@media(max-width:550px){
+ .rimWitness2:not([hidden]){grid-template-columns:1fr;justify-items:center;gap:.45rem}
+ .rimWitness2 svg{width:min(100%,128px)}
+ .rimWitness2 figcaption{justify-self:stretch}
+}

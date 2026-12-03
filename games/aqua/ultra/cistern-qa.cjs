@@ -101,3 +101,11 @@ test('moving the collector creates two real routes without sideways bubble guida
   A.equal(a.lost,dock===tilt?0:8);
  }
 });
+
+test('a split records only complete packets at the same rim, not a full stroke, a miss, or an invented legacy result',()=>{
+ const edge={x:536,y:369,before:0,after:4,caught:true,escaped:4};
+ A.deepEqual(M.splitAtRim(edge),{inside:2,outside:2,side:-1});
+ A.deepEqual(M.splitAtRim({...edge,x:636,after:2,escaped:6}),{inside:1,outside:3,side:1});
+ for(const changed of [{escaped:undefined},{escaped:0},{after:8,escaped:0},{after:0,caught:false,escaped:8},{x:590},{y:285},{after:3,escaped:5},{before:12,after:16}])
+  A.equal(M.splitAtRim({...edge,...changed}),null);
+});

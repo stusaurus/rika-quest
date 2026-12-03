@@ -210,8 +210,9 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({s:state,t:tip,obser
 const msg=t=>$('clue').textContent=t;
 function recordTrial(){
  if(!trial)return;
- observed=[...observed,{caught:state.air>trial.air,x:trial.x,y:trial.y,before:trial.air,after:state.air}].slice(-8);
+ observed=[...observed,{caught:state.air>trial.air,x:trial.x,y:trial.y,before:trial.air,after:state.air,escaped:state.vented-trial.vented}].slice(-8);
  trial=null;showComparison();
+ if(M.splitAtRim(observed.at(-1)))msg('入ったあわと、水面に出たあわがあった。深さはそのままで、ホースを少し横にずらしたらどうなる？');
 }
 function paintDepth(){
  const g=$('hoseDepthWitness2'),prior=observed.at(-1);
@@ -229,6 +230,7 @@ function showComparison(){
   ?'同じ水面から、ほぼ同じ深さでホースの場所だけを変えた。あわが入ったときだけ、コップの中の水面が下がった。'
   :'あわが入ったときと入らなかったときがある。同じ水面から、同じ深さで、ホースの場所だけを変えてみよう。';
  paintDepth();
+ paintRimWitness();
  const cards=$('hoseCards2');cards.hidden=$('hoseLineLegend2').hidden=!pair;
  if(!pair)return;
  cards.querySelectorAll('figure').forEach((f,i)=>{
@@ -240,6 +242,21 @@ function showComparison(){
   f.querySelector('.hoseSketchStart2').setAttribute('d',`M544 ${start}H655`);
   f.querySelector('.hoseSketchCurrent2').setAttribute('d',`M544 ${surface}H655`);
  });
+}
+function paintRimWitness(){
+ const panel=$('rimWitness2');
+ const split=observed.map(M.splitAtRim).filter(Boolean).at(-1);
+ panel.hidden=!split;
+ if(!split){$('rimIn2').replaceChildren();$('rimOut2').replaceChildren();$('rimOutcome2').textContent='';return;}
+ const circles=(count,x,y)=>Array.from({length:count},(_,i)=>{
+  const dot=document.createElementNS(NS,'circle');
+  dot.setAttribute('cx',String(x+(i%2)*10));dot.setAttribute('cy',String(y+Math.floor(i/2)*9));dot.setAttribute('r','3.6');
+  return dot;
+ });
+ $('rimIn2').replaceChildren(...circles(split.inside,79,48));
+ $('rimOut2').replaceChildren(...circles(split.outside,split.side<0?29:128,20));
+ $('rimNozzle2').setAttribute('transform',`translate(${split.side<0?60:113} 0)`);
+ $('rimOutcome2').textContent=`コップに入った：${split.inside}つ　水面に出た：${split.outside}つ`;
 }
 const airTrail=$('airTrail2'),airPath=$('airTrailPath2'),airEscape=$('airEscape2');
 let airTraceTimer=0,airFX=null;
@@ -385,7 +402,7 @@ function pump(v,end){
   else{
    msg('あわがどこへ行くか見てみよう。');
    if(!raf){
-    if(state.air<=M.RISE_START)trial={air:state.air,x:tip.x,y:tip.y};
+    if(state.air<=M.RISE_START)trial={air:state.air,vented:state.vented,x:tip.x,y:tip.y};
     last=performance.now();raf=requestAnimationFrame(advance);
    }else trial=null; // overlapping strokes are not a controlled comparison
   }

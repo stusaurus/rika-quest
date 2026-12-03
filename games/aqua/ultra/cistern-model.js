@@ -48,6 +48,16 @@
  const positioned=o=>Number.isFinite(o?.x)&&o.x>=349&&o.x<=808&&Number.isFinite(o.y)&&o.y>=160&&o.y<=374&&
   Number.isInteger(o.before)&&o.before>=0&&o.before<=RISE_START&&
   Number.isInteger(o.after)&&o.after>=o.before&&o.after<=CAP&&o.caught===(o.after>o.before);
+ // Only a settled, non-overlapping wet stroke can show a split. Each
+ // visible packet contains two units; distinguish partial capture from overflow.
+ function splitAtRim(o){
+  if(!positioned(o)||o.y-9<MOUTH_Y+3)return null;
+  const gained=o.after-o.before;
+  if(![2,4,6].includes(gained)||!Number.isInteger(o.escaped)||gained+o.escaped!==STROKE)return null;
+  const x=o.x+13,side=x<(MOUTH_LEFT+MOUTH_RIGHT)/2?-1:1;
+  if(Math.min(Math.abs(x-MOUTH_LEFT),Math.abs(x-MOUTH_RIGHT))>12)return null;
+  return {inside:gained/2,outside:o.escaped/2,side};
+ }
  function compareTrials(observed){
   let unpaired=false;
   for(let i=observed.length-1;i>=0;i--)for(let j=i-1;j>=0;j--){
@@ -90,5 +100,5 @@
   return {...s,caught,lost,bubbles};
  }
  const bellValid=s=>s.air+s.caught+s.lost+s.bubbles.reduce((n,b)=>n+b.units,0)===BELL_AIR;
- return {TOP,BUBBLE_SPEED,MOUTH_Y,MOUTH_LEFT,MOUTH_RIGHT,CAP,STROKE,LIFT,RISE_START,MAX_RISE,rise,initial,compareTrials,HANDLE,clamp,handle,pump,bleed,tick,validLedger,BELL_AIR,bellInitial,bellDock,bellTilt,bellTick,bellValid};
+ return {TOP,BUBBLE_SPEED,MOUTH_Y,MOUTH_LEFT,MOUTH_RIGHT,CAP,STROKE,LIFT,RISE_START,MAX_RISE,rise,initial,splitAtRim,compareTrials,HANDLE,clamp,handle,pump,bleed,tick,validLedger,BELL_AIR,bellInitial,bellDock,bellTilt,bellTick,bellValid};
 });
