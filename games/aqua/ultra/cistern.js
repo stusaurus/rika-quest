@@ -321,12 +321,28 @@ function film(){
  $('gateCounter').setAttribute('transform',`translate(0 ${26*lift/M.MAX_RISE})`);
  $('stageSeal').setAttribute('aria-label',state.won?'水門は開いています':'水門は閉まっています');$('passed').hidden=bellRoom.hidden=!state.won;
 }
+const exchange=$('cupExchange2');
+let exchangeTimer=0;
+function clearExchange(){
+ clearTimeout(exchangeTimer);exchangeTimer=0;
+ exchange.toggleAttribute('hidden',true);
+ delete exchange.dataset.flow;
+}
+function showExchange(previous,next){
+ if(previous.water===next.water)return;
+ exchange.dataset.flow=next.water<previous.water?'out':'in';
+ exchange.setAttribute('transform',`translate(0 ${M.MOUTH_Y-M.rise(next.air)})`);
+ exchange.toggleAttribute('hidden',false);
+ clearTimeout(exchangeTimer);
+ exchangeTimer=setTimeout(clearExchange,720);
+}
 function advance(time){
  const old=state,step=Math.max(0,Math.min(.12,(time-last)/1000));
  if(bleedAt&&time>=bleedAt&&state.air){
   state=M.bleed(state);bleedAt=time+110;
  }
  state=M.tick(state,step);last=time;
+ showExchange(old,state);
  // Reuse the same surface threshold and velocity as the model, in screen space.
  // A successful catch is never treated as a bubble surfacing.
  if(state.vented>old.vented){
@@ -399,7 +415,7 @@ function step(n){const a=arrows[n];if(a){move(tip.x+a[0],tip.y+a[1]);save();}}
 nozzle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();step(e.key.slice(5).toLowerCase());}};
 for(const b of document.querySelectorAll('[data-move]'))b.onclick=()=>step(b.dataset.move);
 window.AquaReplay.bind($('stageReset'),()=>{if(raf)cancelAnimationFrame(raf);
- clearSurface();clearAirTrace();raf=0;bleedAt=0;trial=null;observed=[];showComparison();
+ clearSurface();clearAirTrace();clearExchange();raf=0;bleedAt=0;trial=null;observed=[];showComparison();
  discardBellGestures();if(bellRAF)cancelAnimationFrame(bellRAF);bellRAF=0;bell=M.bellInitial();sawMiss=false;bellRoom.open=false;
  noteBell('ポンプを使わずに、ガラスにたまった空気で鐘を鳴らせるかな？');
  paintBell();bellSave();state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();});

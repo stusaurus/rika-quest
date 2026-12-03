@@ -192,3 +192,11 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 .bellAlcove2[data-rung=true] #bellEcho2{transform-origin:277px 58px;animation:bellEcho2 .92s ease-out 1}
 @keyframes bellEcho2{8%{opacity:.8} to{opacity:0;transform:scale(1.8)}}
 @media(prefers-reduced-motion:reduce){.bellAlcove2[data-rung=true] #bellEcho2{animation:none}}
+
+/* The water at the rim moves only when the measured water amount changes. */
+#cupExchange2[hidden],#cupExchange2[data-flow=out] .exchangeIn2,#cupExchange2[data-flow=in] .exchangeOut2{display:none}
+.exchangeShadow2{opacity:.65}
+.exchangeTrace2{stroke-dasharray:13 10;animation:cup-water-out .62s linear infinite}
+#cupExchange2[data-flow=in] .exchangeTrace2{animation-direction:reverse}
+@keyframes cup-water-out{from{stroke-dashoffset:23}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.exchangeTrace2{animation:none}}
