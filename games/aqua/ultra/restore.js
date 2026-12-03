@@ -19,7 +19,7 @@ function paintBranch(){
  $('routePreview7').setAttribute('d',visible?paths[p]:'');
 }
 const save=()=>{try{localStorage.setItem(key,JSON.stringify({...s,cityEvidence:[...evidence]}));}catch{}};
-const text={ready:'まだ水を流していない。',noAir:'水そうの空気口が閉じていて、水は流れなかった。',garden:'水が庭に届いた。水車の方へは流れていない。',gardenReady:'庭に水がたまり、花が開いた。',wheelReady:'水車に必要な水が届いた。',spill:'水がこぼれた。受け皿に入るのは二つ分まで。',recovered:'受け皿の水を、水そうに戻した。',bookWet:'ふたが開いていたので、古文書がぬれた。',turning:'空気が入り、水が水車に届いた。',empty:'水そうの水を使いきった。',restored:'水車でためた力が、町のあかりをともした！'};
+const text={ready:'まだ水を流していない。',noAir:'水そうの空気口が閉じていて、水は流れなかった。',garden:'水が庭に届いた。水車の方へは流れていない。',gardenReady:'庭に水がたまり、花が開いた。',wheelReady:'水車に必要な水が届いた。',spill:'水がこぼれた。受け皿に入るのは二つ分まで。',recovered:'受け皿の水を、水そうに戻した。',bookWet:'ふたのすき間から水が入り、古文書がぬれた。インクがにじんだ。',turning:'空気が入り、水が水車に届いた。',empty:'水そうの水を使いきった。',restored:'水車でためた力が、町のあかりをともした！'};
 const names={none:'なし',garden:'庭',wheel:'水車'};
 const paths={none:'M454 331H529q18 0 31 27l11 24',garden:'M454 331h70q30 0 58 9q20 1 40 23l13 12q8 1 17 4',wheel:'M454 331h70q30 0 58 9h117'};
 function paintNow(v){
@@ -225,6 +225,11 @@ function paint(){
  $('intakeOpening7').toggleAttribute('hidden',!s.vent);
  $('breath7').toggleAttribute('hidden',v.route===null);
  $('bookWet7').toggleAttribute('hidden',s.libraryDry);
+ const caseState=s.libraryDry?'dry':'wet',bookCase=$('bookCase7');
+ if(bookCase.dataset.paper!==caseState){
+  bookCase.dataset.paper=caseState;
+  bookCase.setAttribute('aria-label',s.libraryDry?'古文書のケースのふた。古文書は乾いている':'古文書のケースのふた。中の紙はぬれて、インクがにじんでいる');
+ }
  $('closedManuscript7').toggleAttribute('hidden',s.city);
  $('openManuscript7').toggleAttribute('hidden',!s.city);
  paintBranch();
@@ -255,7 +260,7 @@ function paint(){
  if(mustReset)$('resetWater7').setAttribute('aria-describedby','cityTapCue');
  else $('resetWater7').removeAttribute('aria-describedby');
  const cue=s.city?'町にあかりがともった。町を見渡してみよう。':
-   !s.libraryDry?'古文書がぬれた。「水を入れ直す」で、つぎ手・ふた・空気口の設定を残してやり直せる。':
+   !s.libraryDry?'ふたを閉じても、ぬれた紙は元に戻らない。「水を入れ直す」で、つぎ手やふたの設定を残して試し直そう。':
    balance.short?'受け皿の水を全部戻しても、庭と水車に届ける水が足りない。「水を入れ直す」で装置の設定を残してやり直せる。':
    mustReset?'「水を入れ直す」で、つぎ手やふたの設定を残して再挑戦。':
    'ふたと空気口はタップ。つぎ手は右で水車、ななめ下で庭。タップでも切りかえられる。';
