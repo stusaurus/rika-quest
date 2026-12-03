@@ -120,18 +120,23 @@ function draw(){
  for(const [id,on] of [['doseWaterOne6',s.water>=1],['doseWaterTwo6',s.water>=2],['doseGoldOne6',s.gold>=1]])$(id).classList.toggle('filled',on);
  $('doseExtra6').toggleAttribute('hidden',!(s.water>M.recipe.water||s.gold>M.recipe.gold));
  const reading=s.won||s.event==='recipe'?M.assayReading(s):null;
- const dials=$('assayDials6');dials.toggleAttribute('hidden',!reading);
+ const dials=$('assayDials6'),ray=$('assayLightRay6');dials.toggleAttribute('hidden',!reading);
+ const optical=!!reading&&reading.ratio!=='empty';
+ ray.toggleAttribute('hidden',!optical);
+ if(optical)ray.setAttribute('stroke',colors[0]);
  $('assay6').dataset.reading=s.won?'open':reading?'retry':'idle';
  if(reading){
   const amounts={low:['量は少ない',-53],match:['量は目印と同じ',0],high:['量は多い',53]};
   const ratios={empty:['割合は測れない',0],goldHeavy:['金色の水の割合が多い',-53],
    match:['割合は合っている',0],waterHeavy:['水の割合が多い',53]};
   const a=amounts[reading.amount],r=ratios[reading.ratio];
-  for(const [id,entry,status] of [['amountDial6',a,reading.amount],['ratioDial6',r,reading.ratio]]){
-   const g=$(id);g.dataset.reading=status;
-   g.querySelector('.assayPointer6').setAttribute('transform',`rotate(${entry[1]})`);
-  }
-  dials.setAttribute('aria-label',a[0]+'。'+r[0]+'。');
+  const size=$('amountDial6'),lenses=$('ratioDial6');
+  size.dataset.reading=reading.amount;
+  size.querySelector('.assayPointer6').setAttribute('transform',`rotate(${a[1]})`);
+  lenses.dataset.reading=reading.ratio;
+  $('assayCurrentGlass6').setAttribute('fill',optical?colors[0]:'#2c3732');
+  $('assayReferenceGlass6').setAttribute('fill',tint(M.recipe.water,M.recipe.gold)[0]);
+  dials.setAttribute('aria-label',a[0]+'。光で色を見くらべた。'+r[0]+'。');
  }
  $('mixWon').hidden=!s.won;document.documentElement.dataset.mixWon=String(s.won);
  const vault=$('vaultMechanism6');
@@ -300,7 +305,7 @@ function assay(){
  lever.dataset.reading=s.won?'open':'retry';
  const total=s.water+s.gold;
  msg(s.won?'調合台から光が走り、石の扉が開いた！':
-  total===M.recipe.water+M.recipe.gold?'液の高さは目印と合った。でも、２種類のしずくの数がちがう。':
+  total===M.recipe.water+M.recipe.gold?'液の高さは目印と合った。光を通すと見本と色がちがう。２種類のしずくの数がちがうみたい。':
   M.assayReading(s).ratio==='match'&&total>M.recipe.water+M.recipe.gold?'しずくの割合は合った。でも、全体の量が多すぎる。':
   s.water>M.recipe.water||s.gold>M.recipe.gold?'多く入れすぎた。びんを空けて試そう。':'まだ必要なしずくがそろっていない。');
  draw();save();

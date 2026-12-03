@@ -189,3 +189,11 @@ html[data-mix-won=true] #mixGlow{opacity:.9}
 #flushStream6{stroke-dasharray:7 3;animation:flushStripe6 .38s linear infinite}
 @keyframes flushStripe6{to{stroke-dashoffset:-10}}
 @media(prefers-reduced-motion:reduce){#flushStream6{animation:none}}
+
+/* A thin brass light guide connects the flask to two framed glass samples. */
+#assayLightRay6[hidden]{display:none!important}
+#assayLightRay6:not([hidden]){filter:drop-shadow(0 0 3px #fff3ab);animation:assay-lens-light .56s ease-out both}
+#ratioDial6[data-reading=match] :is(#assayCurrentGlass6,#assayReferenceGlass6){stroke:#ecffb9;stroke-width:1.7}
+#ratioDial6[data-reading=empty] #assayCurrentGlass6{opacity:.65}
+@keyframes assay-lens-light{from{stroke-dasharray:10 230;stroke-dashoffset:0}to{stroke-dasharray:230 0;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#assayLightRay6:not([hidden]){animation:none}}
