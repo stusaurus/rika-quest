@@ -1,0 +1,391 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>水が流れない貯水そう｜AQUA QUEST ULTRA</title><link rel="stylesheet" href="reservoir.css"><link rel="stylesheet" href="companion.css"><script src="sound.js" defer></script><script src="replay-dialog.js" defer></script><script src="companion.js" defer></script><script src="reservoir-model.js" defer></script><script src="reservoir.js" defer></script><link rel="stylesheet" href="polish.css"></head><body><main>
+<header><a class="brand" href="relay.html" aria-label="第4の神殿へ戻る"><b aria-hidden="true">◇</b><span>AQUA QUEST<small>アクアクエスト　失われた水の文明</small></span></a><div class="sceneTools"><button id="sceneSound" type="button" aria-label="効果音をつける" aria-pressed="false">音：切</button><span class="chapter">第5の神殿</span></div></header>
+<section class="mission"><div><p class="kicker">深い貯水殿</p><h1>水が流れない貯水そう</h1><p>出口が閉じる前に、右の水そうの浮きを目印まで上げよう。</p></div><span class="seal">Ⅴ</span></section>
+<section class="visual" aria-label="出口と空気の口がある水そう"><svg id="reservoir" width="880" height="450" viewBox="0 0 880 450" role="group" aria-label="貯水そう、水路と空気の口">
+<defs>
+ <linearGradient id="pool5" x2="0" y2="1"><stop stop-color="#65d4cd" stop-opacity=".78"/><stop offset="1" stop-color="#185c84" stop-opacity=".83"/></linearGradient>
+ <linearGradient id="bronze5" x2="1" y2="0"><stop stop-color="#453b38"/><stop offset=".43" stop-color="#bd9756"/><stop offset="1" stop-color="#68746b"/></linearGradient>
+ <linearGradient id="glass5" x2="1" y2="1"><stop stop-color="#defff0" stop-opacity=".23"/><stop offset=".53" stop-color="#386b6e" stop-opacity=".02"/><stop offset="1" stop-color="#b1edde" stop-opacity=".16"/></linearGradient>
+ <radialGradient id="plug5"><stop stop-color="#d5a866"/><stop offset="1" stop-color="#654a35"/></radialGradient>
+ <linearGradient id="tankSill5" x2="0" y2="1"><stop stop-color="#a5a284"/><stop offset=".28" stop-color="#68726a"/><stop offset="1" stop-color="#293935"/></linearGradient>
+ <linearGradient id="tankHeadspace5" x2="0" y2="1"><stop stop-color="#decab0" stop-opacity=".24"/><stop offset=".95" stop-color="#af9070" stop-opacity=".05"/></linearGradient>
+ <linearGradient id="tankDepth5" x2="0" y2="1"><stop stop-color="#e1f8dc" stop-opacity=".14"/><stop offset=".28" stop-color="#365e67" stop-opacity=".04"/><stop offset="1" stop-color="#061927" stop-opacity=".55"/></linearGradient>
+ <clipPath id="tankDryClip5"><path id="tankDryMask5" d="M142 99H440V140H142Z"/></clipPath>
+ <clipPath id="tankClip5"><rect x="142" y="99" width="298" height="245" rx="22"/></clipPath>
+ <linearGradient id="doorMetal5" x2="1" y2=".7"><stop stop-color="#26474d"/><stop offset=".48" stop-color="#688a7b"/><stop offset="1" stop-color="#243c3d"/></linearGradient>
+ <radialGradient id="doorWarm5"><stop stop-color="#fff1a8" stop-opacity=".9"/><stop offset=".56" stop-color="#d7af6c" stop-opacity=".48"/><stop offset="1" stop-color="#977b4b" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sluiceBrass5" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0ac"/><stop offset=".42" stop-color="#c99755"/><stop offset="1" stop-color="#654a31"/></linearGradient>
+ <radialGradient id="sluiceLight5"><stop stop-color="#ffdc89" stop-opacity=".88"/><stop offset="1" stop-color="#f4c274" stop-opacity="0"/></radialGradient>
+ <clipPath id="archCut5"><path d="M691 339V202Q727 145 764 202V339Z"/></clipPath>
+ <clipPath id="basinClip5"><path d="M651 339H809L796 409H662Z"/></clipPath>
+ <linearGradient id="drainStone5" x2="0" y2="1"><stop stop-color="#77847a"/><stop offset=".36" stop-color="#4e665e"/><stop offset="1" stop-color="#292f32"/></linearGradient>
+ <radialGradient id="missedPoolFill5"><stop stop-color="#7ed8cf" stop-opacity=".66"/><stop offset=".7" stop-color="#508e99" stop-opacity=".48"/><stop offset="1" stop-color="#508e99" stop-opacity=".04"/></radialGradient>
+ <g id="spillSplashArt5">
+  <ellipse rx="25" ry="5" fill="none" stroke="#e4fae7" stroke-width="2" stroke-opacity=".82"/>
+  <path d="M-15-5l-7-8m12 5-1-7m12 9 2-12m8 11 9-8" fill="none" stroke="#c5efe5" stroke-width="2" stroke-linecap="round" stroke-opacity=".73"/>
+ </g>
+</defs>
+<g aria-hidden="true" pointer-events="none">
+ <ellipse cx="290" cy="421" rx="183" ry="21" fill="#071517" opacity=".63"/>
+ <path d="M159 362h258l22 16v19H136v-17Z" fill="#263532" stroke="#26332e" stroke-width="6"/>
+ <path d="M160 362h259l19 17v17H137v-17Z" fill="url(#tankSill5)" stroke="#ae9b70" stroke-width="2.8"/>
+ <path d="M140 380h296m-279 9 19-1m192 1 42-1" fill="none" stroke="#c8b796" stroke-opacity=".52" stroke-width="2"/>
+ <path d="M172 397h39l-8 34h-40zm202 0h37l9 34h-39Z" fill="url(#tankSill5)" stroke="#7d8068" stroke-width="3"/>
+ <path d="M181 400l-7 23h21m186-22 8 22h21" stroke="#b1aa83" opacity=".74" stroke-width="2" fill="none"/>
+ <path d="M157 356h271l22-11v27H131v-16Z" fill="url(#bronze5)" stroke="#a98b5b" stroke-width="3"/>
+ <path d="M135 364h298l15-8" fill="none" stroke="#f0c691" stroke-opacity=".49" stroke-width="2"/>
+</g>
+<rect x="135" y="92" width="312" height="259" rx="29" fill="#174047" fill-opacity=".72" stroke="#383e35" stroke-width="10" pointer-events="none"/>
+<rect x="138" y="95" width="306" height="252" rx="26" fill="#12262c" fill-opacity=".59" stroke="url(#sluiceBrass5)" stroke-width="3.6" pointer-events="none"/>
+<g clip-path="url(#tankClip5)" aria-hidden="true" pointer-events="none">
+ <g clip-path="url(#tankDryClip5)">
+  <rect id="tankHeadspaceWitness5" x="143" y="99" width="297" height="244" fill="url(#tankHeadspace5)"/>
+  <g id="tankAirRoute5" hidden>
+   <path d="M411 114q-21 13-46 14l-99 0q-26 0-36 9" fill="none" stroke="#614735" stroke-width="7" stroke-opacity=".38"/>
+   <path d="M411 114q-21 13-46 14l-99 0q-26 0-36 9" fill="none" class="tankAirDashes5"/>
+   <path d="M345 123l-7 5 7 5m-62-10-7 5 7 5" fill="none" stroke="#fff3c7" stroke-width="2.9" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+ </g>
+ <path id="tankWater5" d="" fill="url(#pool5)" stroke="#99ebe4" stroke-width="3"/>
+ <path id="tankDepthFill5" d="" fill="url(#tankDepth5)" opacity=".72"/>
+ <rect x="143" y="99" width="298" height="245" rx="22" fill="url(#glass5)"/>
+ <path d="M151 128v177m275-187v194m-271-31 4 28m263-78 1 24" stroke="#d2f2da" stroke-opacity=".18" fill="none" stroke-width="1.6"/>
+ <path d="M174 125l-14 61m25-49-11 51m10 119-5 19" fill="none" stroke="#c8f2dc" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+ <path d="M202 146h-16m16 42h-11m11 42h-16m16 42h-11m11 42h-16" stroke="#c7dbc3" stroke-opacity=".56" stroke-width="2"/>
+</g>
+<path d="M154 324V118q0-12 12-12h244m-259 226q5 9 19 9h236m24-226v190" fill="none" stroke="#cfdbc0" stroke-opacity=".52" stroke-width="1.7" pointer-events="none"/>
+<g fill="#4b3f31" stroke="#d8ba7b" stroke-width="1.3" aria-hidden="true" pointer-events="none"><circle cx="149" cy="112" r="4"/><circle cx="432" cy="113" r="4"/><circle cx="149" cy="330" r="4"/><circle cx="432" cy="330" r="4"/></g>
+<!-- A supply pipe remains part of the room; its lever becomes active when a run ends. -->
+<g id="supplyPipe5" aria-hidden="true" pointer-events="none">
+ <path d="M65 260V192q0-19 19-19h55" fill="none" stroke="#29342e" stroke-width="15" stroke-linecap="round"/>
+ <path d="M65 260V192q0-19 19-19h55" fill="none" stroke="url(#sluiceBrass5)" stroke-width="8" stroke-linecap="round"/>
+ <path d="M70 225v-30q0-17 18-17h43" fill="none" stroke="#fff1b0" stroke-opacity=".48" stroke-width="1.8" stroke-linecap="round"/>
+ <path d="M131 162h12v22h-12Z" fill="url(#bronze5)" stroke="#b5a075" stroke-width="2"/>
+ <path id="refillPulse5" d="M65 212v-20q0-19 19-19h56" pathLength="1" fill="none" stroke="#c2fff1" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g id="supplyLever5" role="button" tabindex="-1" aria-disabled="true" aria-label="給水のレバーで水を入れ直す" data-ready="false">
+ <g aria-hidden="true" pointer-events="none">
+  <rect x="45" y="214" width="40" height="58" rx="9" fill="#293733" stroke="#ac8955" stroke-width="3"/>
+  <path d="M49 267h31m-31-47h31" stroke="#e3ce97" stroke-opacity=".56" stroke-width="1.6"/>
+  <circle cx="65" cy="242" r="13" fill="url(#bronze5)" stroke="#e9bc76" stroke-width="2"/>
+  <path d="M65 242L78 228" fill="none" stroke="#443e30" stroke-width="8" stroke-linecap="round"/>
+  <path d="M65 242L78 228" fill="none" stroke="#d5b475" stroke-width="3" stroke-linecap="round"/>
+  <path id="supplyGrip5" d="M72 224q5-6 13-4l5 4-6 10-10-3Z" stroke="#47352e" stroke-width="2.5"/>
+  <circle id="supplyLamp5" cx="65" cy="260" r="3.8" stroke="#a77f4d" stroke-width="1.5"/>
+ </g>
+ <rect x="13" y="188" width="106" height="112" rx="14" fill="transparent" class="largeTap"/>
+</g>
+<g id="ventHigh5" role="button" tabindex="0" aria-label="上の栓">
+ <g transform="translate(416 113)" pointer-events="none">
+  <ellipse rx="21" ry="18" fill="#263a34" stroke="url(#sluiceBrass5)" stroke-width="3"/>
+  <ellipse rx="13" ry="10" fill="#111e24" stroke="#65746a" stroke-width="1.6"/>
+  <path d="M-19 9q19 8 38 0" fill="none" stroke="#f1d298" stroke-opacity=".53" stroke-width="2"/>
+  <g class="pulledPlug5">
+   <path d="M-12-4-8 9Q0 14 8 9L12-4Z" fill="url(#plug5)" stroke="#825532" stroke-width="1.7"/>
+   <ellipse cy="-5" rx="14" ry="7" fill="url(#sluiceBrass5)" stroke="#f6d798" stroke-width="1.5"/>
+   <path d="M-6-6v-8q6-5 12 0v8M-4-8h8" fill="none" stroke="#5c422f" stroke-width="3" stroke-linecap="round"/>
+  </g>
+ </g>
+ <circle cx="416" cy="113" r="54" class="largeTap" fill="transparent" pointer-events="all"/>
+</g>
+<g id="ventLow5" role="button" tabindex="0" aria-label="下の栓">
+ <g transform="translate(323 292.3)" pointer-events="none">
+  <ellipse rx="21" ry="18" fill="#263a34" stroke="url(#sluiceBrass5)" stroke-width="3"/>
+  <ellipse rx="13" ry="10" fill="#111e24" stroke="#65746a" stroke-width="1.6"/>
+  <path d="M-19 9q19 8 38 0" fill="none" stroke="#f1d298" stroke-opacity=".53" stroke-width="2"/>
+  <g class="pulledPlug5">
+   <path d="M-12-4-8 9Q0 14 8 9L12-4Z" fill="url(#plug5)" stroke="#825532" stroke-width="1.7"/>
+   <ellipse cy="-5" rx="14" ry="7" fill="url(#sluiceBrass5)" stroke="#f6d798" stroke-width="1.5"/>
+   <path d="M-6-6v-8q6-5 12 0v8M-4-8h8" fill="none" stroke="#5c422f" stroke-width="3" stroke-linecap="round"/>
+  </g>
+ </g>
+ <circle cx="323" cy="292.3" r="54" class="largeTap" fill="transparent" pointer-events="all"/>
+</g>
+<path d="M440 336h90q8 0 8 7v5" fill="none" stroke="#4c3b2b" stroke-width="22"/>
+<path d="M440 336h90q8 0 8 7v5" fill="none" stroke="url(#bronze5)" stroke-width="14"/>
+<path d="M447 331h81q10 0 12 7" fill="none" stroke="#d4c88e" stroke-opacity=".65" stroke-width="2"/>
+<g id="windowDial5" aria-hidden="true" pointer-events="none" data-window="ready">
+ <path d="M561 163h-17q-11 0-11 12v11q0 10-13 10h-10" fill="none" stroke="#47372d" stroke-width="8" stroke-linecap="round"/>
+ <path d="M561 163h-17q-11 0-11 12v11q0 10-13 10h-10" fill="none" stroke="url(#sluiceBrass5)" stroke-width="4" stroke-linecap="round"/>
+ <path d="M562 163h-17q-10 0-10 11v10" fill="none" stroke="#f2cc90" stroke-width="1.2" stroke-opacity=".54"/>
+ <path d="M563 97h139l12 11v60l-11 12H564l-14-11v-60Z" fill="url(#sluiceBrass5)" stroke="#4c3d34" stroke-width="2.6"/>
+ <rect x="555" y="102" width="154" height="74" rx="12" class="windowPlate5"/>
+ <circle cx="602" cy="137" r="17" class="windowRim5"/>
+ <path d="M602 123v4m14 10h-4m-10 14v-4m-14-10h4" class="windowTicks5"/>
+ <circle id="windowGear5" cx="602" cy="137" r="23"/>
+ <circle id="windowRemainingRing5" cx="602" cy="137" r="19.5" pathLength="100" transform="rotate(-90 602 137)" stroke-dasharray="100 100"/>
+ <path d="M602 137v-10" id="windowHand5" class="windowTicks5"/>
+ <circle cx="602" cy="137" r="2.2" fill="#f5cf87" stroke="#755137"/>
+ <g id="windowPawl5" data-engaged="true"><path d="M625 114l-7 5-4 7 5 3 7-6 4-2Z" fill="url(#sluiceBrass5)" stroke="#583e2b" stroke-width="1.5"/><circle cx="625" cy="115" r="3" fill="#edc282" stroke="#654832" stroke-width="1.1"/></g>
+ <g fill="#715238" stroke="#dbb075" stroke-width="1.2"><circle cx="559" cy="107" r="2.6"/><circle cx="705" cy="107" r="2.6"/><circle cx="559" cy="170" r="2.6"/><circle cx="705" cy="170" r="2.6"/></g>
+ <text x="640" y="127" class="windowLabel5">出口の時計</text>
+ <text id="windowDigits5" x="640" y="153" class="windowDigits5">5 秒</text>
+</g>
+<!-- This close-up follows the same physical outlet and the same model beat. -->
+<g id="outletLens5" role="img" aria-label="出口の中" pointer-events="none" hidden>
+ <path d="M555 284q1 22-22 41l-8 7" fill="none" stroke="#dfbe7e" stroke-width="2" stroke-dasharray="4 5"/>
+ <circle cx="523" cy="335" r="6" fill="#263633" stroke="#e8cd94" stroke-width="2"/>
+ <rect x="471" y="204" width="170" height="82" rx="13" fill="#1c3232" stroke="#654f3d" stroke-width="4"/>
+ <rect x="475" y="208" width="162" height="74" rx="10" fill="none" stroke="#ceab6c" stroke-width="1.6"/>
+ <text x="556" y="225" text-anchor="middle" class="lensTitle5">出口の中</text>
+ <rect x="493" y="234" width="126" height="24" rx="11" fill="#172a30" stroke="#bba478" stroke-width="1.7"/>
+ <path d="M497 240h118" stroke="#f8dec0" stroke-opacity=".38" stroke-width="1.4"/>
+ <g id="lensWater5" hidden>
+  <rect id="lensWaterBody5" x="497" y="239" width="116" height="14" rx="7" fill="url(#pool5)"/>
+  <path d="M506 246h96m-6-5 7 5-7 5" fill="none" stroke="#d4fff0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+ </g>
+ <g id="lensAir5" hidden fill="none" stroke="#f6d9a6" stroke-width="2">
+  <circle cx="575" cy="246" r="4.3"/><circle cx="592" cy="246" r="2.5"/>
+  <path d="M568 246h-51m6-5-7 5 7 5" stroke-linejoin="round" stroke-linecap="round"/>
+ </g>
+ <text id="lensReading5" class="lensReading5" x="556" y="275" text-anchor="middle">動きなし</text>
+</g>
+<!-- A side experiment is a real pair of glass vessels unlocked after the main gate. -->
+<g id="benchStation5" role="button" aria-label="二つの水そうを調べる" aria-controls="thresholdBench5" aria-expanded="false" tabindex="-1" hidden>
+ <g aria-hidden="true" pointer-events="none">
+  <ellipse cx="570" cy="422" rx="62" ry="6" fill="#122b31" opacity=".7"/>
+  <path d="M528 278h12l-9 138h-15zm72 0h12l11 138h-15z" fill="url(#drainStone5)" stroke="#a68660" stroke-width="2.5"/>
+  <path d="M531 290l-9 122m83-122 11 122M544 304l54 27m-46 62h48" fill="none" stroke="#bd9f71" stroke-opacity=".52" stroke-width="2.4"/>
+  <path d="M517 266h108l10 7-1 10H508v-10Z" fill="url(#drainStone5)" stroke="#a9926a" stroke-width="2.6"/>
+  <path d="M518 280h106m-92 0-4 13m83-13 4 13" fill="none" stroke="url(#sluiceBrass5)" stroke-width="3.2" stroke-linecap="round"/>
+  <g transform="translate(523 218)">
+   <path d="M0 5q0-6 7-6h21q7 0 7 6v41H0Z" fill="#233e40" stroke="#d2b986" stroke-width="2.5"/>
+   <path d="M2 17h31v27H2Z" fill="url(#pool5)"/><path d="M2 17h30M6 8v31" fill="none" stroke="#bdf0e3" stroke-opacity=".75" stroke-width="1.8"/>
+   <path d="M34 25h6m-24 20v7h12" stroke="url(#sluiceBrass5)" stroke-width="3.5" stroke-linecap="round"/>
+   <circle cx="41" cy="25" r="4" fill="#f1c774" stroke="#715342" stroke-width="1.5"/>
+  </g>
+  <g transform="translate(578 218)">
+   <path d="M0 5q0-6 7-6h21q7 0 7 6v41H0Z" fill="#233e40" stroke="#d2b986" stroke-width="2.5"/>
+   <path d="M2 33h31v11H2Z" fill="url(#pool5)"/><path d="M2 33h30M6 8v31" fill="none" stroke="#bdf0e3" stroke-opacity=".75" stroke-width="1.8"/>
+   <path d="M34 25h6m-24 20v7h12" stroke="url(#sluiceBrass5)" stroke-width="3.5" stroke-linecap="round"/>
+   <circle cx="41" cy="25" r="4" fill="#f1c774" stroke="#715342" stroke-width="1.5"/>
+  </g>
+  <path d="M568 255v-45" stroke="url(#sluiceBrass5)" stroke-width="3.4"/>
+  <path id="benchLamp5" d="M562 204h12v10h-12Z" fill="#f5e2a4" stroke="#8d7250" stroke-width="2"/>
+  <path d="M514 243h112" stroke="#ffe1a0" stroke-width="1.2" stroke-dasharray="3 4" opacity=".57"/>
+ </g>
+ <rect x="511" y="193" width="121" height="108" rx="11" class="largeTap" fill="transparent" pointer-events="all"/>
+</g>
+<g id="valve5" role="button" tabindex="0" aria-label="出口のハンドル">
+ <circle cx="482" cy="336" r="24" fill="#263733" stroke="#5b4b36" stroke-width="3"/>
+ <g id="wheel5" pointer-events="none">
+  <circle cx="482" cy="336" r="21" fill="none" stroke="#4d3b2f" stroke-width="7"/>
+  <circle cx="482" cy="335" r="21" fill="none" stroke="url(#sluiceBrass5)" stroke-width="4.5"/>
+  <path d="M464 335h36m-18-18v36" stroke="url(#sluiceBrass5)" stroke-width="3.2"/>
+  <rect x="478" y="331" width="8" height="8" rx="2" fill="#ccb476" stroke="#fae2a0" stroke-width="1.25"/>
+  <circle cx="503" cy="335" r="4.2" fill="#765040" stroke="#f0cf88" stroke-width="1.4"/>
+ </g>
+ <circle cx="482" cy="336" r="54" class="largeTap" fill="transparent" pointer-events="all"/>
+</g>
+<g id="chute5" role="button" tabindex="0" aria-label="水路をつなぐ" aria-pressed="false">
+ <path d="M525 362v32h30v-32" fill="#765e47" stroke="#42392d" stroke-width="4"/><circle cx="539" cy="371" r="7" fill="#c6a06c" stroke="#614b36" stroke-width="3"/>
+ <g id="chuteTrack5"><path d="M519 353h152l-9 18H532Z" fill="url(#bronze5)" stroke="#ccaf75" stroke-width="4"/><path d="M527 355h145" stroke="#ded2a0" stroke-width="3"/><path d="M535 367h113" stroke="#172d37" stroke-opacity=".65" stroke-width="2"/></g>
+ <rect x="537" y="337" width="115" height="105" rx="16" class="largeTap" fill="transparent" pointer-events="all"/>
+ <g id="chuteGrip5" aria-hidden="true">
+  <path d="M629 356h24v10h-24" fill="#654534" stroke="#362e2a" stroke-width="2.3"/>
+  <path d="M632 356v-8q0-7 8-7h5q8 0 8 7v8" fill="none" stroke="#263738" stroke-width="9" stroke-linecap="round"/>
+  <path d="M632 356v-8q0-7 8-7h5q8 0 8 7v8" fill="none" stroke="url(#sluiceBrass5)" stroke-width="5" stroke-linecap="round"/>
+  <ellipse id="chuteGripHit5" cx="642" cy="351" rx="53" ry="53" fill="transparent" pointer-events="all"/>
+ </g>
+</g>
+<g aria-hidden="true" pointer-events="none">
+ <g id="leakTray5">
+  <path d="M322 389q37-7 91-2l-8 18q-27 9-70 3z" fill="#263437" stroke="#a18f6d" stroke-width="2.6"/>
+  <path d="M323 391l9 21q38 11 76-2l6-21m-79 17q40 8 71-1" fill="url(#drainStone5)" stroke="#ad9873" stroke-width="2"/>
+  <path d="M330 390q34-7 77-1l-9 11q-31 4-60 0z" fill="#263c43" stroke="#7eaca1" stroke-opacity=".61" stroke-width="1.2"/>
+  <path id="leakTrayWater5" d="" fill="url(#pool5)" stroke="#aae4d9" stroke-width="1.2"/>
+  <path d="M340 411l7 2m42-2 9-3" stroke="#ad9d7a" stroke-width="1.2" opacity=".8"/>
+ </g>
+ <g id="missedPool5" hidden>
+  <ellipse cx="0" cy="0" rx="82" ry="21" fill="url(#missedPoolFill5)"/>
+  <path d="M-59 0q21 7 48 6m-11-13q28-3 55 1m-28 13q24 0 43-6m-7-6 9 2" fill="none" stroke="#a9d9d2" stroke-opacity=".69" stroke-width="1.25" stroke-linecap="round"/>
+ </g>
+ <use id="spillSideImpact5" href="#spillSplashArt5" transform="translate(371 394)" hidden/>
+ <use id="spillChuteImpact5" href="#spillSplashArt5" transform="translate(592 418)" hidden/>
+</g>
+<ellipse id="sluiceBloom5" cx="731" cy="310" rx="133" ry="142" fill="url(#sluiceLight5)" aria-hidden="true" pointer-events="none"/>
+<g id="arch5" aria-hidden="true" pointer-events="none">
+ <path d="M677 341V196q50-77 101 0v145" fill="#1c3034" stroke="#a18f64" stroke-width="10"/>
+ <g clip-path="url(#archCut5)">
+  <path id="passage5" d="M685 340V191h87v149" fill="#102a33"/>
+  <ellipse id="gateGlow5" cx="727" cy="269" rx="49" ry="80" fill="url(#doorWarm5)"/>
+  <path id="gateSteps5" d="M691 333h74m-69-16h64m-59-15h54m-49-13h44" stroke="#a98e5f" stroke-width="3" opacity="0"/>
+  <g id="gate5">
+   <path d="M687 345V199q41-68 81 0v146Z" fill="url(#doorMetal5)" stroke="#c6a876" stroke-width="4"/>
+   <path d="M703 337V211m13 126V194m12 143V188m12 149V194m13 143V211" stroke="#b39262" stroke-width="4"/>
+   <path d="M687 257h83m-83 61h83" fill="none" stroke="#725d42" stroke-width="9"/>
+   <path d="M687 255h83m-83 61h83" fill="none" stroke="#d9c391" stroke-width="2"/>
+   <circle cx="728" cy="257" r="10" fill="#445749" stroke="#d0af75" stroke-width="3"/>
+  </g>
+ </g>
+ <path d="M675 341V197q53-80 106 0v144M685 335V201q42-67 86 0v134" fill="none" stroke="#d0bc88" stroke-width="3"/>
+ <circle cx="677" cy="296" r="6" class="gateLamp5"/><circle cx="779" cy="296" r="6" class="gateLamp5"/>
+</g>
+<path d="M650 339h159l-13 70H662Z" fill="#18343d" stroke="#af9d70" stroke-width="5" pointer-events="none"/>
+<path id="poolWater5" clip-path="url(#basinClip5)" d="" fill="url(#pool5)" stroke="#a1dad8" stroke-width="3" pointer-events="none"/>
+<g id="basinImpact5" clip-path="url(#basinClip5)" aria-hidden="true" pointer-events="none">
+ <g id="basinImpactPoint5">
+  <ellipse id="basinRipple5" rx="31" ry="7" fill="none" stroke="#cefff5" stroke-width="2" opacity="0"/>
+  <path id="basinSpray5" d="M-6 0q-6-10-10-11m16 10q2-13 5-16m3 18q8-6 12-7" fill="none" stroke="#dcfff3" stroke-width="2.4" stroke-linecap="round" opacity="0"/>
+ </g>
+</g>
+<g id="sluiceLink5" aria-hidden="true" pointer-events="none">
+ <path d="M780 403V355h31l13-16v-41h-42" fill="none" stroke="#172927" stroke-width="9" stroke-linejoin="round"/>
+ <path d="M780 403V355h31l13-16v-41h-42" fill="none" stroke="url(#sluiceBrass5)" stroke-width="3.5" stroke-linejoin="round"/>
+ <path d="M783 402v-42m34-11 9-12v-28" fill="none" stroke="#e4ba72" stroke-opacity=".72" stroke-width="1"/>
+ <path id="sluiceSignal5" d="M780 361v-6h31l13-16v-41h-42" pathLength="1" fill="none" stroke="#ffdc89" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+ <g id="floatStrike5" transform="translate(0 -7)">
+  <path d="M764 348v6l6 2h20l5-3v-5" fill="#8c6a3f" stroke="#312e24" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M764 348h31m-26 5h22" stroke="#e9c17c" stroke-width="1.5" stroke-linecap="round"/>
+  <circle cx="768" cy="351" r="1.1" fill="#fff0b5"/><circle cx="791" cy="351" r="1.1" fill="#fff0b5"/>
+ </g>
+ <g id="sluiceGear5">
+  <circle cx="824" cy="298" r="12" fill="#253830" stroke="#201e16" stroke-width="6"/>
+  <circle cx="824" cy="298" r="11" fill="url(#sluiceBrass5)" stroke="#c19759" stroke-width="2.4" stroke-dasharray="3.9 2"/>
+  <circle cx="824" cy="298" r="7.8" fill="#314844" stroke="#533d2b" stroke-width="1.5"/>
+  <path id="sluiceLatch5" d="M813 294h12l3 2v4l-3 2h-10l-2-2v-2h3v-2h-3Z" fill="url(#sluiceBrass5)" stroke="#f3ce82" stroke-width="1.1" stroke-linejoin="round"/>
+  <circle cx="824" cy="298" r="2" fill="#513e2c" stroke="#ffeead" stroke-width=".85"/>
+ </g>
+ <g id="sluiceFloat5">
+  <ellipse cx="779" cy="4.5" rx="23" ry="4.5" fill="#0e2529" opacity=".69"/>
+  <path d="M759-1q0-8 16-9h8q17 1 17 9l-4 4q-17 8-33 0Z" fill="url(#sluiceBrass5)" stroke="#452e20" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M760-1q19 7 39 0m-35 4q14 5 30 0" fill="none" stroke="#f4c088" stroke-width="1.35" stroke-linecap="round"/>
+  <path d="M764-4q11-5 23-3m4 1 4 2" fill="none" stroke="#fff0b5" stroke-width="1.65" stroke-linecap="round"/>
+  <path id="floatTappet5" d="M775-8v-6.2h9v6.2Z" fill="#dbb476" stroke="#573e28" stroke-width="1.25" stroke-linejoin="round"/>
+  <path d="M777-12.5h5" stroke="#fff0b1" stroke-width="1.2" stroke-linecap="round"/>
+  <circle cx="767" cy="1.7" r="1.2" fill="#6e5234"/><circle cx="791" cy="1.7" r="1.2" fill="#6e5234"/>
+ </g>
+</g>
+<g class="targetCue5" aria-hidden="true" pointer-events="none">
+ <path d="M657 363H802" class="targetLine5"/>
+ <path d="M809 363l10-7v14Z" class="targetMarker5"/>
+</g>
+<a id="gateExit5" href="mix.html" aria-label="古代の調合室へ進む" tabindex="-1" hidden>
+ <rect x="673" y="215" width="110" height="121" rx="14" fill="transparent" pointer-events="all"/>
+ <circle cx="728" cy="275" r="21" fill="#3b4438" stroke="#fbe2a1" stroke-width="3" pointer-events="none"/>
+ <path d="M718 275h20m-8-8 8 8-8 8" fill="none" stroke="#fff5c3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
+</a>
+<g class="waterFX5" fill="none" stroke-linecap="round" aria-hidden="true">
+ <path id="flowBody5" d="" stroke="#65bfd2" stroke-opacity=".53" stroke-width="11"/>
+ <path id="flow5" d="" stroke="#c6faf1" stroke-width="6"/>
+ <path id="sideFlow5" d="" stroke="#9edfeb" stroke-width="6"/>
+</g>
+<g id="bubbles5" class="bubbles" aria-hidden="true" hidden><circle cx="533" cy="347" r="4"/><circle cx="512" cy="336" r="5"/><circle cx="468" cy="336" r="3"/><circle cx="436" cy="325" r="5"/></g>
+<g id="outletIntake5" hidden aria-hidden="true" pointer-events="none">
+ <path class="airLane5" d="M543 358q-8-8-9-17H455"/>
+ <path class="airHead5" d="m458 335-10 6 10 6"/>
+</g>
+<g id="upperIntake5" hidden aria-hidden="true" pointer-events="none">
+ <path class="airLane5" d="M415 114q-5 4-10 8h-24"/>
+ <path class="airHead5" d="m386 115-11 7 11 7"/>
+</g>
+<path id="inlet5" class="airTrace5" d="M477 99q-27-9-61 14m7-11-7 11 12-1" fill="none" hidden/>
+<path id="lowInlet5" class="airTrace5" d="M375 278q-25-4-52 14m8-11-8 11 13-2" fill="none" hidden/>
+</svg><figure class="reservoirActor companion" data-companion="idle"><img src="assets/tyranon-idle.webp" alt=""><span class="pose" aria-hidden="true"></span></figure></section>
+<div class="controls reservoirControls">
+ <p id="windowStatus5">出口を開けるまで時計は動かない</p>
+ <p id="reservoirCue">栓と出口のハンドルはタップ。水路の取っ手は動かせるよ。</p>
+ <button id="refill">水を入れ直す</button><button id="reservoirReset">やり直す</button>
+ <details id="reservoirAssist"><summary id="reservoirAssistToggle">ボタンで操作する</summary><div class="reservoirFallback">
+ <div class="ventChoices" role="group" aria-label="空気を入れる口"><button id="sealed" aria-pressed="true">両方閉じる</button><button id="low" aria-pressed="false">下の栓</button><button id="high" aria-pressed="false">上の栓</button></div>
+ <button id="waterRoute" aria-pressed="false">水路をつなぐ</button><button id="outlet" class="primary" aria-pressed="false">出口を開ける</button>
+ </div></details>
+</div>
+<section class="discover"><article><h2>水路にとどいた水</h2><div class="meter" aria-hidden="true"><i id="basinMeter5"></i></div><p id="basin5">まだ流れていない</p></article>
+<article><h2>はっけんノート</h2><p id="note5" aria-live="polite">まず出口を開けて、流れ方を見よう。</p>
+ <figure id="outletRecord5" class="outletRecord5" hidden>
+  <figcaption id="outletRecordCaption5">出口を開けていた間の流れ</figcaption>
+  <div id="sameRun5" hidden>
+   <b>栓を閉じて試したとき</b>
+   <div id="closedPattern5" role="img" aria-label="栓を閉じたときに右へ届いた水"></div>
+   <b>上の栓を外して試したとき</b>
+  </div>
+  <div id="outletPattern5" role="img" aria-label="右へ届いた水の記録"></div>
+
+   <details id="basinReplay5" hidden>
+    <summary>右の水そうを同じ時点で見くらべる</summary>
+    <div class="basinReplayPair5">
+     <figure><figcaption>上の口を閉じた</figcaption><svg viewBox="0 0 140 96" aria-hidden="true">
+      <path class="comparisonTank5" d="M15 14H125L117 84H23Z"/><path id="replayClosedWater5" class="comparisonWater5" d=""/>
+      <path class="comparisonTarget5" d="M20 28H121"/><rect id="replayClosedFloat5" class="comparisonFloat5" x="83" y="79" width="21" height="5" rx="2.5"/>
+      <path class="comparisonRim5" d="M15 14H125L117 84H23Z"/>
+     </svg><span id="replayClosedValue5"></span></figure>
+     <figure><figcaption>上の口を開けた</figcaption><svg viewBox="0 0 140 96" aria-hidden="true">
+      <path class="comparisonTank5" d="M15 14H125L117 84H23Z"/><path id="replayOpenWater5" class="comparisonWater5" d=""/>
+      <path class="comparisonTarget5" d="M20 28H121"/><rect id="replayOpenFloat5" class="comparisonFloat5" x="83" y="79" width="21" height="5" rx="2.5"/>
+      <path class="comparisonRim5" d="M15 14H125L117 84H23Z"/>
+     </svg><span id="replayOpenValue5"></span></figure>
+    </div>
+    <div class="basinReplayControls5">
+     <button type="button" id="replayPrev5" aria-label="前の拍へ">戻る</button>
+     <output id="replayStep5" aria-live="polite"></output>
+     <button type="button" id="replayNext5" aria-label="次の拍へ">進む</button>
+    </div>
+    <p>両方に記録があるところまで。金色の線は、門が開く水の高さ。</p>
+   </details>
+  <p>山が高いほど、一度に右へ届いた水が多い。</p>
+ </figure>
+ <figure id="waterRecord5" class="waterRecord5" hidden>
+  <figcaption>はじめの水は、どこへ行った？</figcaption>
+  <div id="waterBefore5" hidden><b></b><ul><li><span></span><strong></strong><i aria-hidden="true"></i></li><li><span></span><strong></strong><i aria-hidden="true"></i></li><li><span></span><strong></strong><i aria-hidden="true"></i></li><li><span></span><strong></strong><i aria-hidden="true"></i></li></ul></div>
+  <div id="waterAfter5" hidden><b></b><ul><li><span></span><strong></strong><i aria-hidden="true"></i></li><li><span></span><strong></strong><i aria-hidden="true"></i></li><li><span></span><strong></strong><i aria-hidden="true"></i></li><li><span></span><strong></strong><i aria-hidden="true"></i></li></ul></div>
+  <p>どの回も、はじめは24目盛り。試すたびに、水の行き先を見くらべよう。</p>
+ </figure>
+ <div id="flowCompare5" hidden><b>空気が入る場所で、流れ方が変わった</b><ul><li>上の口を閉じる：下の出口で、流れがとぎれた。</li><li>上の口を開ける：下の出口から、流れが続いた。</li></ul></div></article></section>
+<section class="arrival" id="reservoirWon" hidden><h2>右の目印まで水が届いた！</h2><p>空気の入り口と水の出口を分けたら、流れがつづいた。</p><a href="mix.html" class="primaryLink" id="nextFromReservoir">古代の調合室へ進む</a> <a href="relay.html">空の連らく橋にもどる</a></section>
+<details id="thresholdBench5" class="thresholdBench5" hidden>
+ <summary>寄り道実験：同じ穴でも、水面がちがうと？</summary>
+ <p>左右の穴は同じ高さ。中の水だけちがう。横の栓に触れてみよう。水と空気、どちらが動くかな？</p>
+ <div class="ventTrials5"><figure class="ventTrial5" data-tray="full">
+  <figcaption>はじめの水面が高い</figcaption>
+  <div class="benchRigWrap5">
+  <svg class="ventRig5" viewBox="0 0 160 172" aria-hidden="true" focusable="false">
+   <path class="benchBase5" d="M12 146h134l8 11H5Z M12 158h134v7H12Z"/>
+   <path class="benchTank5" d="M32 32h78v98H32Z"/>
+   <path class="benchFluid5" d="M37 56h68v70H37Z"/>
+   <path class="benchWaterline5" d="M37 56h68"/>
+   <path class="benchLevel5" d="M29 96h100"/>
+   <path class="benchFittings5" d="M102 96h20M86 131v8h27"/>
+   <path class="benchRight5" d="M124 106h27l-3 14h-21Z"/>
+   <g class="benchCap5"><circle cx="121" cy="96" r="5"/><path d="M120 94h3" fill="none"/></g>
+   <path class="benchSideFlow5" d="M119 96q14 1 16 13m-4 5h13" hidden/>
+   <path class="benchAir5" d="M145 96h-22m7-5-7 5 7 5" hidden/>
+   <path class="benchBottom5" d="M91 138h21q10 0 12 8" hidden/>
+   <g id="benchHandleArt5" hidden>
+    <path d="M67 138h23" class="benchFittings5"/>
+    <circle cx="65" cy="137" r="9" fill="#624b35" stroke="#f3c88b" stroke-width="1.8"/>
+    <path d="M60 137h10m-5-5v10" stroke="#fff0b4" stroke-width="1.6" stroke-linecap="round"/>
+   </g>
+   <path class="benchTicks5" d="M40 43h8M40 54h6M40 65h8M40 76h6M40 87h8M40 98h6M40 109h8"/>
+  </svg>
+  <button class="benchPlugTap5" type="button" id="bench5-full" aria-label="水面が高い方の栓を外す"></button>
+  <button type="button" id="benchHandle5" aria-label="高い水そうの下のバルブを動かして続きを見る" hidden></button>
+  </div>
+  <p class="benchObserve5" data-result="waiting">まだ開けていない</p>
+ </figure><figure class="ventTrial5" data-tray="shallow">
+  <figcaption>はじめの水面が低い</figcaption>
+  <div class="benchRigWrap5">
+  <svg class="ventRig5" viewBox="0 0 160 172" aria-hidden="true" focusable="false">
+   <path class="benchBase5" d="M12 146h134l8 11H5Z M12 158h134v7H12Z"/>
+   <path class="benchTank5" d="M32 32h78v98H32Z"/>
+   <path class="benchFluid5" d="M37 106h68v20H37Z"/>
+   <path class="benchWaterline5" d="M37 106h68"/>
+   <path class="benchLevel5" d="M29 96h100"/>
+   <path class="benchFittings5" d="M102 96h20M86 131v8h27"/>
+   <path class="benchRight5" d="M124 106h27l-3 14h-21Z"/>
+   <g class="benchCap5"><circle cx="121" cy="96" r="5"/><path d="M120 94h3" fill="none"/></g>
+   <path class="benchSideFlow5" d="M119 96q14 1 16 13m-4 5h13" hidden/>
+   <path class="benchAir5" d="M145 96h-22m7-5-7 5 7 5" hidden/>
+   <path class="benchBottom5" d="M91 138h21q10 0 12 8" hidden/>
+   <path class="benchTicks5" d="M40 43h8M40 54h6M40 65h8M40 76h6M40 87h8M40 98h6M40 109h8"/>
+  </svg>
+  <button class="benchPlugTap5" type="button" id="bench5-shallow" aria-label="水面が低い方の栓を外す"></button>
+  </div>
+  <p class="benchObserve5" data-result="waiting">まだ開けていない</p>
+ </figure></div>
+ <p id="benchConclusion5" role="status" hidden>穴が水面より下なら水が出る。水面より上なら空気が入る。穴そのものの高さだけでは決まらない。</p>
+ <p id="benchContinue5" hidden>こんどは左の水そうだけ、下の真鍮のバルブで続きを見よう。横の穴は動かさず、水面が下がるよ。</p>
+ <button type="button" id="benchReset5" hidden>実験台だけ元にもどす</button>
+ <button type="button" id="benchBack5">貯水殿に戻る</button>
+</details>
+</main></body></html>

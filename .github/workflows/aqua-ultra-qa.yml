@@ -1,0 +1,54 @@
+name: Aqua Quest Ultra QA
+on:
+  pull_request:
+    paths:
+      - 'games/aqua/ultra/**'
+      - '.github/workflows/aqua-ultra-qa.yml'
+permissions:
+  contents: read
+jobs:
+  ultra-test:
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.56.1-noble
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Physics model and original Furiko isolation
+        run: |
+          node --test games/aqua/ultra/qa.cjs
+          node --test games/aqua/ultra/cistern-qa.cjs
+          node --test games/aqua/ultra/shaft-qa.cjs
+          node --test games/aqua/ultra/relay-qa.cjs
+          node --test games/aqua/ultra/reservoir-qa.cjs
+          node --test games/aqua/ultra/mix-qa.cjs
+          node --test games/aqua/ultra/restore-qa.cjs
+          node scripts/check-game.mjs
+      - name: Pilot movement, touch and screenshot
+        env:
+          ENGINE: ${{ matrix.engine }}
+          ULTRA_SHOTS: ultra-shots
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+        run: |
+          npm install --prefix /tmp/aqua-ultra-qa --no-audit --no-fund playwright@1.56.1
+          PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/browser-qa.cjs
+          PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/cistern-browser.cjs
+          PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/shaft-browser.cjs
+          PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/relay-browser.cjs
+          PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/reservoir-browser.cjs
+          PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/mix-browser.cjs
+          PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/restore-browser.cjs
+          PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/sound-browser.cjs
+      - name: Play all seven stages from a clean campaign
+        env:
+          ENGINE: ${{ matrix.engine }}
+          ULTRA_SHOTS: ultra-shots
+        run: PLAYWRIGHT_PACKAGE=/tmp/aqua-ultra-qa/node_modules/playwright node games/aqua/ultra/campaign-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: aqua-ultra-${{ matrix.engine }}
+          path: ultra-shots/
+          if-no-files-found: ignore

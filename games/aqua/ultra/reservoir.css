@@ -1,0 +1,285 @@
+*{box-sizing:border-box}:root{color-scheme:dark;--light:#e5f4ef;--gold:#efd393;--frame:#4f706a}
+body{margin:0;color:var(--light);background:radial-gradient(ellipse at 50% 0,#24494d,#12252d 62%);font:16px system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+main{max-width:1160px;margin:auto;padding:14px 20px 20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f2d499;font-size:1.15rem;font-weight:750;letter-spacing:.12em}
+.brand b{font-size:1.6rem;display:grid;place-items:center;width:40px;height:40px;border:1px solid #a58d61;border-radius:12px;background:#264447}
+.brand small{display:block;color:#afc5be;font-size:.62rem;letter-spacing:.07em;font-weight:400}
+.chapter{font-size:.8rem;color:#f2dbab;padding:6px 10px;border:1px solid var(--frame);border-radius:20px;white-space:nowrap}
+.mission{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border:1px solid var(--frame);border-radius:12px 12px 0 0;background:#153039}
+h1,.mission p,.discover h2,.arrival h2,.discover p,.arrival p{margin:0}.mission p.kicker{color:#edce92;font-size:.73rem;letter-spacing:.1em}h1{font-size:1.35rem;color:#ffdf9c;margin:2px 0 3px}.mission p{font-size:.86rem}.seal{width:34px;height:34px;border-radius:50%;border:1px solid #9a865a;background:#2b524f;display:grid;place-items:center;color:#efd496;font-weight:800;flex-shrink:0}
+.visual{border-inline:1px solid var(--frame);background:#213640;position:relative;overflow:hidden}
+#stageScene{width:100%;height:auto;max-height:62vh;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+#pumpHandle,#hoseTip{cursor:grab;touch-action:none;outline:none}
+#pumpHandle:active,#hoseTip:active{cursor:grabbing}
+.focusRing{opacity:0;pointer-events:none}
+#pumpHandle:focus-visible .focusRing,#hoseTip:focus-visible .focusRing{opacity:1}
+#effects2{pointer-events:none}#gateLeaf,#gateCounter{transition:transform .45s ease;transform-box:fill-box;transform-origin:center}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;background:#16353b;border:1px solid var(--frame);border-radius:0 0 12px 12px}
+button,.arrival a{font:inherit;font-weight:650;color:inherit;background:#255052;border:1px solid #729590;border-radius:9px;padding:8px 12px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover,.arrival a:hover{background:#376866}button:focus-visible,a:focus-visible{outline:3px solid #f8d996;outline-offset:3px}
+button.primary{background:#efd092;border-color:#ffe0a7;color:#1e352f;min-width:126px}button.primary:hover{background:#ffe2a5}
+#stageReset{margin-left:auto}.movePad{display:flex;gap:6px}.movePad button{min-width:44px}
+.discover{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin:12px 0}.discover article,.arrival{min-width:0;padding:10px 13px;border:1px solid #436764;border-radius:10px;background:#142e36}
+.discover h2,.arrival h2{color:#f1d497;font-size:.83rem;margin-bottom:6px}.discover p,.arrival p{font-size:.9rem;line-height:1.55}
+.meter{height:6px;margin-top:8px;background:#2783a0;border-radius:5px;overflow:hidden}.meter i{display:block;width:0;height:100%;background:#d4efd5;transition:width .3s}
+.arrival{margin-top:10px;border-color:#9f9361;background:#234239}.arrival[hidden]{display:none}.arrival a{display:inline-flex;align-items:center;text-decoration:none;margin-top:8px}
+.arrival a.primaryLink{background:#ebcf91;color:#243b34;border-color:#f7dba4}.arrival a.primaryLink:hover{background:#ffe5ac}
+.tip{color:#adc5bf;text-align:center;font-size:.74rem;margin:8px 0}
+@media(max-width:690px){main{padding:8px}.brand{font-size:.97rem;gap:7px}.brand b{width:32px;height:32px}.mission{padding:8px 10px}h1{font-size:1.1rem}.mission p{font-size:.75rem}.discover{gap:5px}.discover article{padding:8px}.discover p{font-size:.78rem}.controls{padding:6px;gap:6px}.controls button{padding:7px;min-width:44px;font-size:.82rem}.movePad{gap:3px}button.primary{min-width:104px}}
+@media(prefers-reduced-motion:reduce){#gateLeaf,#gateCounter,.meter i{transition:none}}
+
+body{background:radial-gradient(ellipse at 40% 0,#25494e,#061b25 78%)}
+body{background:radial-gradient(ellipse at 35% 0,#284a44,#0a242c 76%);min-height:100dvh}
+.visual{background:#16343a url("assets/reservoir.webp") center/cover;isolation:isolate}
+#reservoir{display:block;width:100%;height:auto}
+[hidden]{display:none!important}
+#valve5,#ventHigh5,#ventLow5,#chute5{cursor:pointer;outline:none}
+#reservoir .largeTap{touch-action:manipulation}
+#reservoir [tabindex]:focus-visible .largeTap{stroke:#fff2b0;stroke-width:4}
+#gate5,#chuteTrack5{transition:transform .65s ease}
+#gate5{transform-origin:center}
+html[data-reservoir-won=true] #gate5{transform:translateY(-154px)}
+#gateGlow5{opacity:0;transition:opacity .6s ease}
+#gateSteps5{transition:opacity .6s ease}
+.gateLamp5{fill:#3c5753;stroke:#caba86;stroke-width:2}
+html[data-reservoir-won=true] #gateGlow5,html[data-reservoir-won=true] #gateSteps5{opacity:1}
+html[data-reservoir-won=true] .gateLamp5{fill:#ffe6a2;filter:drop-shadow(0 0 4px #f7d383)}
+#gateExit5:hover circle,#gateExit5:focus-visible circle{fill:#576146;stroke-width:5}
+@media(prefers-reduced-motion:reduce){#gateGlow5,#gateSteps5{transition:none}}
+#chuteTrack5{transform-origin:539px 369px;transform:rotate(22deg)}
+html[data-reservoir-linked=true] #chuteTrack5{transform:none}
+.bubbles{fill:transparent;stroke:#b7f3ed;stroke-width:2;animation:glug .42s ease-out both}
+@keyframes glug{to{transform:translate(-9px,-9px);opacity:.25}}
+#flow5{stroke-dasharray:5 9;animation:pour .45s linear infinite}
+@keyframes pour{to{stroke-dashoffset:-28}}
+.reservoirActor{position:absolute;left:4%;bottom:9%;width:13%;pointer-events:none;filter:drop-shadow(0 4px 6px #162a22c1)}
+.ventChoices{display:flex;gap:4px}.controls button[aria-pressed=true]{border-color:#dcb977;color:#ffe7a6;background:#355349}
+#reservoirReset{margin-left:auto}
+@media(max-width:530px){.controls button{font-size:.78rem;padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){.bubbles,#flow5{animation:none}#gate5,#chuteTrack5{transition:none}}
+
+.pulledPlug5{transition:transform .25s cubic-bezier(.18,.76,.43,1.22)}
+.ventOpen .pulledPlug5{transform:translate(28px,-19px) rotate(15deg)}
+#wheel5{transform-origin:482px 336px;transition:transform .24s ease}
+#reservoir[data-outlet=true] #wheel5{transform:rotate(45deg)}
+.waterFX5,.airTrace5{pointer-events:none}
+#sideFlow5{stroke-dasharray:5 9;animation:pour .45s linear infinite}
+.airTrace5{stroke:#fff4b7;stroke-width:2.6;stroke-dasharray:4 5;animation:air5 .8s linear infinite}
+@keyframes air5{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#wheel5,.pulledPlug5{transition:none}#sideFlow5,.airTrace5{animation:none}}
+
+#flow5,#bubbles5,#inlet5{pointer-events:none}
+#reservoir [aria-disabled=true]{cursor:default}
+#reservoir [aria-disabled=true] .largeTap{pointer-events:none}
+.controls button:disabled{cursor:default;color:#aebfbb;background:#1b363c;border-color:#44615e}
+.controls button.primary:disabled{background:#2b4550;color:#ead49e;border-color:#887756}
+
+.sceneTools{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sceneTools button{min-inline-size:53px;min-block-size:44px;padding:4px 6px;font-size:.745rem}
+.sceneTools button[aria-pressed=true]{border-color:#e3c98a;color:#ffe4a2}
+@media(max-width:420px){.sceneTools{gap:4px}.sceneTools .chapter{font-size:.69rem;padding-inline:6px}.brand small{display:none}}
+
+#flowCompare5:not([hidden]){border-top:1px solid #8a6236;margin-top:8px;padding-top:6px;color:#422c1d;font-size:.83rem;line-height:1.5}
+#flowCompare5 ul{margin:3px 0 0;padding-left:1.1em}
+
+.reservoirControls #reservoirCue{width:100%;margin:0 0 2px;font-size:.86rem;line-height:1.4;color:#fff1c7}
+#reservoirAssist{flex:1 0 100%;color:#ecddb7}
+#reservoirAssistToggle{width:max-content;max-width:100%;min-height:44px;cursor:pointer;padding:10px 5px 9px;font-weight:650;touch-action:manipulation}
+#reservoirAssistToggle:focus-visible{outline:3px solid #ffdf94;outline-offset:2px;border-radius:4px}
+.reservoirFallback{display:flex;gap:6px;flex-wrap:wrap}
+
+#upperIntake5[hidden],#outletIntake5[hidden]{display:none!important}
+.airLane5,.airHead5{fill:none;stroke:#fff0ac;stroke-linecap:round;stroke-linejoin:round}
+.airLane5{stroke-width:3.1;stroke-dasharray:4 5;animation:airTravel5 .7s linear infinite}
+.airHead5{stroke-width:3.5}
+@keyframes airTravel5{from{stroke-dashoffset:18}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.airLane5{animation:none}}
+
+/* Separate the bronze countdown from the cyan receiving-level line. */
+.windowPlate5{fill:#25383a;stroke:#c1a271;stroke-width:2.4}
+.windowRim5{fill:#152f35;stroke:#d9b880;stroke-width:2}
+.windowTicks5{fill:none;stroke:#f7db9b;stroke-width:2.2;stroke-linecap:round}
+.windowDigits5,.windowLabel5{fill:#fff0c6;font-weight:700;dominant-baseline:middle}
+.windowLabel5{font-size:14px}.windowDigits5{font-size:25px}
+#windowDial5[data-window=open] .windowPlate5{stroke:#f6d17b;fill:#465041}
+#windowDial5[data-window=spent] .windowPlate5{stroke:#d1936a}
+#windowDial5[data-window=met] .windowPlate5{stroke:#95ddcd}
+.targetLine5{stroke:#d3fff2;stroke-width:3.3;stroke-dasharray:9 6}
+.targetMarker5{fill:#d3fff2;stroke:#254649;stroke-width:1.5}
+#windowStatus5{width:100%;margin:0;font-weight:700;color:#f7ddb0;font-size:.86rem}
+
+/* Keep the countdown, the outlet and the receiving mark in one view. */
+@media (orientation:landscape) and (max-height:520px){
+ main{padding-top:8px;padding-bottom:12px}
+ header{margin-bottom:6px}
+ .mission{padding-block:6px}
+ #reservoir{max-height:clamp(184px,55vh,280px)}
+ .reservoirActor{max-width:21vh}
+}
+
+/* The receiving basin is the mechanism: water lifts the brass float. */
+#sluiceFloat5{transform:translateY(var(--float-5,402px));transition:transform .18s cubic-bezier(.19,.73,.36,1)}
+#sluiceLatch5{transform-origin:824px 298px;transition:transform .24s .17s ease-out}
+#sluiceSignal5{opacity:0;stroke-dasharray:1;stroke-dashoffset:1}
+#sluiceBloom5{opacity:0;transition:opacity .75s .13s ease-out}
+html[data-reservoir-won=true] #sluiceSignal5{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset .25s ease-out,opacity .08s}
+html[data-reservoir-won=true] #sluiceLatch5{transform:rotate(48deg)}
+#floatStrike5{transition:filter .16s ease-out}
+html[data-reservoir-won=true] #floatStrike5{filter:brightness(1.3)}
+@media(prefers-reduced-motion:reduce){#floatStrike5{transition:none}}
+html[data-reservoir-won=true] #sluiceBloom5{opacity:.75}
+html[data-reservoir-won=true] #gate5{transition:transform .74s .26s cubic-bezier(.35,.03,.31,1)}
+html[data-reservoir-won=true] .targetLine5{stroke:#fff2a1;stroke-dasharray:none}
+@media(prefers-reduced-motion:reduce){
+ #sluiceFloat5,#sluiceLatch5,#sluiceBloom5,
+ html[data-reservoir-won=true] #sluiceSignal5,html[data-reservoir-won=true] #gate5{transition:none}
+}
+
+/* Engraved witness shown only when the current timed attempt ends. */
+.outletRecord5{margin:.46rem 0 .3rem;padding:.36rem .44rem;background:#f3e2b96b;
+ border:1px solid #996d4c86;border-radius:6px;color:#433327}
+.outletRecord5 figcaption{font-size:.77rem;font-weight:750;margin:0 0 .27rem}
+:is(#outletPattern5,#closedPattern5){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+:is(#outletPattern5,#closedPattern5) i{position:relative;display:block;height:1.30rem;border-bottom:1px solid #88694b99;
+ border-radius:2px 2px 0 0;background:#997f562b}
+:is(#outletPattern5,#closedPattern5) i::before{content:'';position:absolute;left:1px;right:1px;bottom:1px;height:var(--level5,0%);
+ background:linear-gradient(#388c88,#1e555e);border-radius:2px 2px 0 0}
+:is(#outletPattern5,#closedPattern5) i[data-drop="0"]::before{height:2px;background:#755337}
+:is(#outletPattern5,#closedPattern5) i[data-drop="1"]{--level5:29%}
+:is(#outletPattern5,#closedPattern5) i[data-drop="2"]{--level5:58%}
+:is(#outletPattern5,#closedPattern5) i[data-drop="3"]{--level5:88%}
+:is(#outletPattern5,#closedPattern5) i[data-drop="pending"]{background:none;border-bottom:1px dashed #8d7359}
+.outletRecord5 p{font-size:.68rem;margin:.26rem 0 0}
+
+#supplyLever5 .largeTap{pointer-events:none}
+#supplyLever5[data-ready=true] .largeTap{pointer-events:all;cursor:pointer;touch-action:manipulation}
+#supplyLever5[data-ready=true]:focus-visible .largeTap{stroke:#fbd489;stroke-width:2;stroke-dasharray:5 5}
+#supplyGrip5{fill:#786747}
+#supplyLamp5{fill:#354d41}
+#supplyLever5[data-ready=true] #supplyGrip5{fill:#bf9051;stroke:#f4d799}
+#supplyLever5[data-ready=true] #supplyLamp5{fill:#ffe4a3;filter:drop-shadow(0 0 5px #ffda7f)}
+#refillPulse5{opacity:0;stroke-dasharray:1;stroke-dashoffset:0}
+
+#missedPool5[hidden],#spillSideImpact5[hidden],#spillChuteImpact5[hidden]{display:none!important}
+#leakTrayWater5,#missedPool5,#spillSideImpact5,#spillChuteImpact5{pointer-events:none}
+.thresholdBench5:not([hidden]){margin:12px 0 0;padding:11px;border:1px solid #9a8356;border-radius:12px;background:#193b3e;color:#f2d7a4}
+.thresholdBench5[hidden],.thresholdBench5 [hidden]{display:none}
+.thresholdBench5 summary{display:list-item;min-height:44px;cursor:pointer;font-weight:800;padding:8px 4px;line-height:1.35}
+.thresholdBench5>p{font-size:.86rem;line-height:1.55;margin:4px 0 9px;color:#e0eee2}
+.ventTrials5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ventTrial5{margin:0;min-width:0;padding:6px;border:1px solid #947349;border-radius:8px;background:#122f37;text-align:center}
+.ventTrial5 figcaption{font-size:.85rem;font-weight:800}
+.benchRigWrap5{position:relative;max-width:224px;margin:0 auto}
+.ventRig5{display:block;width:100%;height:auto;margin:0 auto}
+.ventRig5 .benchBase5{fill:#8b6040;stroke:#e3b776}
+.ventRig5 .benchTank5{fill:#223c47;stroke:#e0c995;stroke-width:2.8}
+.ventRig5 .benchFluid5{fill:#389dbb}
+.ventRig5 .benchWaterline5{fill:none;stroke:#b3f8ed;stroke-width:1.6}
+.ventRig5 .benchLevel5{fill:none;stroke:#e4d59e;stroke-width:1.2;stroke-dasharray:2.8 2.4;opacity:.67}
+.ventRig5 .benchTicks5{fill:none;stroke:#dcf9e6;stroke-width:1;opacity:.48}
+.ventRig5 .benchFittings5,.ventRig5 .benchRight5{stroke:#be935b;stroke-width:3;fill:none;stroke-linecap:round}
+.ventRig5 .benchCap5{fill:#ecc57d;stroke:#593f35;stroke-width:1.4}
+.ventRig5 .benchSideFlow5,.ventRig5 .benchBottom5{fill:none;stroke:#9fe8e3;stroke-width:3.2;stroke-linecap:round}
+.ventRig5 .benchBottom5:not(.steady5){stroke-width:1.2;stroke-dasharray:2.2 4.2}
+.ventRig5 .benchAir5{fill:none;stroke:#f3e9b8;stroke-width:2;stroke-linecap:round}
+/* The tap target is centered on the illustrated cap, not on a panel button. */
+#thresholdBench5 .ventTrial5 .benchPlugTap5{position:absolute;top:55.814%;left:75.625%;width:44px;height:44px;translate:-50% -50%;padding:0;background:transparent;border:1px solid transparent;border-radius:50%;box-shadow:none}
+#thresholdBench5 .ventTrial5 .benchPlugTap5:not([aria-disabled=true]):is(:hover,:active){border-color:#edc984;background:#e5c38a25}
+#thresholdBench5 .ventTrial5 .benchPlugTap5[aria-disabled=true]{cursor:default;pointer-events:none}
+.benchCap5{transform-origin:121px 96px;transition:transform .22s cubic-bezier(.18,.76,.43,1.1)}
+.benchCap5.lifted5{transform:translate(14px,-16px) rotate(18deg)}
+#benchStation5 .largeTap{cursor:pointer}
+#benchLamp5{filter:drop-shadow(0 0 5px #ffd887)}
+#benchStation5:is(:hover,:focus-visible) #benchLamp5{fill:#fff6c8}
+@media(prefers-reduced-motion:reduce){.benchCap5{transition:none}}
+.benchObserve5{min-height:3.2em;margin:5px 0;color:#d3f3e6;font-size:clamp(.71rem,2vw,.86rem);line-height:1.42}
+#benchConclusion5:not([hidden]){border-top:1px solid #7fa29e;padding-top:8px;margin:10px 0 7px}
+
+/* Short landscape: instructions and rescue controls stay in sight beside the tank. */
+@media (orientation:landscape) and (max-height:470px) and (min-width:700px) {
+ main{display:grid;grid-template-columns:clamp(184px,25vw,234px) minmax(0,1fr);gap:6px 10px;align-items:start;padding:7px 10px 12px}
+ main>header{grid-column:1/-1;grid-row:1;margin:0;min-width:0}
+ main>.mission{grid-column:1;grid-row:2;min-width:0;margin:0;gap:3px;padding:7px 8px;border-radius:8px}
+ main>.mission .seal{display:none}
+ main>.mission h1{font-size:1.04rem;line-height:1.22}
+ main>.mission p{font-size:.76rem;line-height:1.42}
+ main>.visual{grid-column:2;grid-row:2/4;min-width:0;margin:0;border:1px solid #6a867e;border-radius:9px}
+ main>.visual #reservoir{max-height:64vh}
+ main>.reservoirControls{grid-column:1;grid-row:3;align-content:start;gap:4px;padding:7px 6px;border-radius:8px}
+ .reservoirControls #windowStatus5,.reservoirControls #reservoirCue{width:100%;margin:0;font-size:.74rem;line-height:1.38}
+ .reservoirControls>button{flex:1 1 auto;margin:0;padding:4px 5px;min-height:44px;font-size:.73rem}
+ #reservoirAssistToggle{padding:9px 2px;font-size:.73rem}
+ main>.discover,main>.arrival,main>.thresholdBench5,main>.tip{grid-column:1/-1;min-width:0;margin-top:4px}
+}
+
+/* The sight glass distinguishes inward air from outward water without color alone. */
+#outletLens5[hidden],#lensAir5[hidden],#lensWater5[hidden]{display:none!important}
+.lensTitle5,.lensReading5{font:700 13px system-ui,sans-serif;fill:#fce5b8}
+.lensReading5{font-size:15px}
+#outletLens5[data-reading=water] .lensReading5{fill:#dcfff2}
+#outletLens5[data-steady=false] #lensWaterBody5{opacity:.64}
+
+#sameRun5:not([hidden]){margin:4px 0}
+#sameRun5 b{display:block;margin:4px 0 2px;font-size:.72rem}
+
+#windowGear5{fill:none;stroke:#c69b60;stroke-width:3;stroke-dasharray:2.6 3.5}
+#windowRemainingRing5{fill:none;stroke:#d4aa61;stroke-width:2.3}
+#windowPawl5{transform-origin:625px 115px;transform:rotate(0deg)}
+#windowPawl5[data-engaged=false]{transform:rotate(38deg)}
+#windowDial5[data-window=met] #windowRemainingRing5{stroke:#a3e6c5}
+#windowDial5[data-window=spent] #windowGear5{stroke:#a67658}
+@media(prefers-reduced-motion:no-preference){#windowPawl5{transition:transform .17s cubic-bezier(.28,.72,.42,1)}}
+
+#thresholdBench5 #benchHandle5{position:absolute;top:79.65%;left:40.625%;width:44px;height:44px;translate:-50% -50%;padding:0;background:transparent;border:1px solid transparent;border-radius:50%;box-shadow:none}
+#thresholdBench5 #benchHandle5:is(:hover,:focus-visible){border-color:#ffe1a4;background:#e5c38a28}
+#benchHandleArt5{transform-box:view-box;transform-origin:65px 137px}
+#benchHandleArt5[data-stepped=true]{transform:rotate(27deg)}
+
+/* Dry headspace and deep water share the same real moving boundary. */
+#tankAirRoute5[hidden]{display:none!important}
+#tankAirRoute5{pointer-events:none}
+.tankAirDashes5{stroke:#ffe1a8;stroke-width:3.3;stroke-dasharray:4 8;stroke-linecap:round;animation:tankBreathe5 .44s linear infinite}
+@keyframes tankBreathe5{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){.tankAirDashes5{animation:none}}
+
+#chuteGrip5{transform-origin:539px 369px;transform:rotate(22deg);transition:transform .65s ease}
+html[data-reservoir-linked=true] #chuteGrip5{transform:rotate(0deg)}
+#chuteGripHit5{touch-action:none;cursor:grab}
+#chute5[data-dragging=true] #chuteTrack5,#chute5[data-dragging=true] #chuteGrip5{transform:rotate(var(--chute-preview));transition:none}
+#chute5[data-dragging=true] #chuteGripHit5{cursor:grabbing}
+#chute5[aria-disabled=true] #chuteGripHit5{pointer-events:none;cursor:default}
+@media(prefers-reduced-motion:reduce){#chuteGrip5{transition:none}}
+
+.waterRecord5{margin:10px 0;padding:11px;background:#222f35;border:1px solid #9c875e;border-radius:7px;color:#f7e5bd}
+.waterRecord5 figcaption{font-weight:800;margin-bottom:8px}
+.waterRecord5 b{display:block;color:#fff2d1;margin-top:7px}
+.waterRecord5 ul{list-style:none;padding:0;margin:2px 0 7px}
+.waterRecord5 li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 8px;font-size:.85rem;line-height:1.45;padding:3px 0}
+.waterRecord5 li i{grid-column:1/-1;display:block;height:4px;border-radius:4px;background:#0c1b22;overflow:hidden}
+.waterRecord5 li i::before{content:"";display:block;height:100%;width:var(--tilt-water5,0%);background:#73b8c6}
+.waterRecord5 li:nth-child(2) i::before{background:#9ce8c7}
+.waterRecord5 li:nth-child(n+3) i::before{background:#e3ae7d}
+.discover .waterRecord5 p{color:#e5cfa1;font-size:.82rem;line-height:1.5;margin:6px 0 0}
+
+/* Equal-scale copies of the receiving tank, driven only by recorded trials. */
+#basinReplay5{margin-top:.55rem;padding:.28rem .44rem;background:#fff3cf75;border:1px solid #9c785b8f;border-radius:.42rem}
+#basinReplay5[hidden]{display:none}
+#basinReplay5 summary{min-height:44px;display:list-item;align-content:center;cursor:pointer;font-weight:750;font-size:.77rem}
+.basinReplayPair5{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.58rem;text-align:center}
+.basinReplayPair5 figure{margin:.14rem 0;padding:.28rem .14rem;background:#ead8af;border:1px solid #986c51aa;border-radius:.32rem;min-width:0}
+.basinReplayPair5 svg{display:block;width:100%;max-width:140px;margin:auto;height:auto}
+.basinReplayPair5 span{font-size:.72rem;font-weight:800;font-variant-numeric:tabular-nums}
+.comparisonTank5{fill:#e6d6b9}
+.comparisonWater5{fill:#5c9fa6;stroke:#2b5f68;stroke-width:1.15}
+.comparisonTarget5{fill:none;stroke:#936018;stroke-width:2.2;stroke-dasharray:5 3}
+.comparisonFloat5{fill:#b78034;stroke:#68451b;stroke-width:1.1}
+.comparisonRim5{fill:none;stroke:#775f42;stroke-width:2}
+.basinReplayControls5{display:grid;grid-template-columns:50px minmax(0,1fr) 50px;align-items:center;text-align:center;gap:.25rem;margin-block:.35rem}
+.basinReplayControls5 button{min-height:44px;padding:.15rem;font-size:.72rem}
+.basinReplayControls5 output{font-size:.7rem;font-weight:750;color:#49321f}
+@media(max-width:550px){
+ .discover:has(#basinReplay5:not([hidden])){grid-template-columns:1fr}
+ .basinReplayControls5{grid-template-columns:64px minmax(0,1fr) 64px}
+ .basinReplayPair5 figcaption{white-space:nowrap}
+}

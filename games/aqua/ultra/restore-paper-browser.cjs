@@ -1,0 +1,24 @@
+const A=require('node:assert/strict'),{join}=require('node:path'),{pathToFileURL}=require('node:url');
+const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
+(async()=>{const eng=process.env.ENGINE||'chromium',b=await pw[eng].launch();
+try{for(const width of [390,834]){
+ const p=await b.newPage({viewport:{width,height:width===834?1112:844},hasTouch:true,reducedMotion:'reduce'}),errors=[];
+ p.on('pageerror',x=>errors.push(x.message));
+ await p.goto(pathToFileURL(join(__dirname,'restore.html')).href);
+ const e=id=>p.locator('#'+id),tap=id=>e(id).tap(),paper=e('bookWet7'),box=e('bookCase7');
+ A.equal(await paper.isVisible(),false);A.equal(await box.getAttribute('data-paper'),'dry');
+ await tap('mouth7');await tap('sluice7');await paper.waitFor({timeout:4500});
+ A.match(await box.getAttribute('aria-label'),/インクがにじんでいる/);
+ A.equal(await e('leak7').isVisible(),true);A.equal(await e('caseSpray7').isVisible(),true);
+ A.match(await e('note7').textContent(),/インクがにじんだ/);
+ if(process.env.ULTRA_SHOTS)await box.screenshot({path:join(process.env.ULTRA_SHOTS,'wet-paper-'+width+'.png')});
+ await tap('bookCase7');A.equal(await paper.isVisible(),true);
+ A.equal(await e('leak7').isVisible(),false);A.equal(await e('lidDeflect7').isVisible(),true);
+ await tap('sluice7');await p.reload();A.equal(await paper.isVisible(),true);
+ A.match(await e('cityTapCue').textContent(),/ぬれた紙は元に戻らない/);A.equal(await box.getAttribute('aria-pressed'),'true');
+ await tap('resetWater7');A.equal(await paper.isVisible(),false);A.equal(await box.getAttribute('aria-pressed'),'true');
+ await tap('sluice7');await e('lidDeflect7').waitFor({timeout:4500});A.equal(await paper.isVisible(),false);
+ A.equal(await e('leak7').isVisible(),false);A.equal(await e('caseSpray7').isVisible(),true);
+ if(process.env.ULTRA_SHOTS)await box.screenshot({path:join(process.env.ULTRA_SHOTS,'dry-paper-'+width+'.png')});
+ A.deepEqual(errors,[]);console.log(eng,width,'actual splash spreads ink, closing keeps damage, retry protects from same splash');await p.close();
+}}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});
