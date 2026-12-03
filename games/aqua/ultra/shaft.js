@@ -113,6 +113,18 @@ function render(){
   label.textContent=(s.material==='air'?'水':'空気')+'を押した力：'+Math.round(witness*100);
  }
  const pair=M.comparison(s.readings);
+ const meter=$('liftCalibrator3'),pick=medium=>s.readings.slice().reverse().find(r=>r.medium===medium&&Number.isFinite(r.force)&&r.force>=.5);
+ const a=pair?.air??pick('air'),w=pair?.water??pick('water');
+ meter.dataset.calibration=pair?'coupled':a&&w?'different':a||w?'one':'empty';
+ meter.setAttribute('aria-label',pair?'扉の横の目もり。空気と水にかけた力がそろい、金具がつながった。':'扉の横の目もり。空気と水にかけた力をそろえよう。');
+ const range=q=>-Math.round(34*M.clamp(q.force,0,1)*10)/10;
+ for(const [id,q] of [['airPressureFlag3',a],['waterPressureFlag3',w]]){
+  const mark=$(id);mark.toggleAttribute('hidden',!q);
+  if(q)mark.setAttribute('transform',`translate(0 ${range(q)})`);
+ }
+ for(const id of ['matchedBolt3','calibrationLink3'])$(id).toggleAttribute('hidden',!pair);
+ if(pair)$('matchedBolt3').setAttribute('transform',`translate(0 ${range(pair.air)})`);
+
  $('sameForce').hidden=!pair;
  if(pair){
   $('sameDetent').textContent='力の目盛り '+Math.round(pair.force*100)+' でくらべた';
@@ -159,7 +171,7 @@ function sample(){
    if(q.gate){window.AquaSound?.('metal');say('軽いかごは上に届いた！ 上の扉を開けるには、受け台まで石箱を届けよう。');}
    else say(q.out>0?'軽いかごも、今の押し方では上まで届かない。':'かごが動かない。');
   }else if(q.gate&&M.paired(s.readings)){add('relay');s.won=true;stage.classList.toggle('shaftUnloadPlay3',true);window.AquaSound?.('win');say('石箱が上の受け台を押し下げて、奥の扉が開いた！');}
-  else if(q.gate)say('上まで動いた！ 止め金をもう一度かけ、同じ力で空気と水をくらべよう。');
+  else if(q.gate)say('石箱は上まで届いた。でも扉の横の目もりがそろっていない。止め金をかけ、空気と水を同じ力で押そう。');
   else say(q.out>0?'かごは動いたけれど、上の階には届かない。':'かごが動かない。押し棒の中をよく見てみよう。');
  }
  save();

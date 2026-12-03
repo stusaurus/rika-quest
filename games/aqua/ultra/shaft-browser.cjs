@@ -191,11 +191,24 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.ok(await separation()<0);
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'shaft-pipe-reconnected-'+width+'.png'),animations:'disabled'});
   await p.locator('#shaftPin').tap();A.equal(await witness.isVisible(),true);
+  A.equal(await p.locator('#liftCalibrator3').getAttribute('data-calibration'),'one');
+  A.equal(await p.locator('#airPressureFlag3').isVisible(),true);
+  A.equal(await p.locator('#waterPressureFlag3').isVisible(),false);
+  A.equal(await p.locator('#calibrationLink3').isVisible(),false);
+  if(process.env.ULTRA_SHOTS)await svg.screenshot({path:join(process.env.ULTRA_SHOTS,'shaft-calibrator-open-'+width+'.png')});
+
   A.match(await label.textContent(),/空気を押した力：100/);
   A.equal(await witness.getAttribute('data-matched'),'false');
   await shot('shaft-opposite-force-witness');
   await press();A.equal(await witness.getAttribute('data-matched'),'true');A.ok(+await gel.getAttribute('height')>115);A.match(await notes.textContent(),/同じ力/);
   A.match(await p.locator('#sameDetent').textContent(),/100/);
+  const cal=p.locator('#liftCalibrator3');
+  A.equal(await cal.getAttribute('data-calibration'),'coupled');
+  A.equal(await p.locator('#airPressureFlag3').getAttribute('transform'),await p.locator('#waterPressureFlag3').getAttribute('transform'));
+  A.equal(await p.locator('#matchedBolt3').evaluate(n=>!n.hasAttribute('hidden')&&getComputedStyle(n).display!=='none'&&n.getTotalLength()>10),true);
+  A.equal(await p.locator('#calibrationLink3').isVisible(),true);
+  if(process.env.ULTRA_SHOTS)await svg.screenshot({path:join(process.env.ULTRA_SHOTS,'shaft-calibrator-coupled-'+width+'.png')});
+
   A.ok(+await p.locator('#airRemaining').getAttribute('data-ratio')<.4);
   A.ok(+await p.locator('#waterRemaining').getAttribute('data-ratio')>.96);
   A.equal(await spacing.getAttribute('d'),'');

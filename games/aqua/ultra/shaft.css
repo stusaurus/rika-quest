@@ -204,3 +204,5 @@ html[data-shaft-open=true] .shaftActor{visibility:hidden}
 #cargoDock3[data-carrying=true]{cursor:grabbing}
 #cargoTransfer3[hidden]{display:none!important}
 #cargoTransfer3[data-near=true] #cargoLanding3{stroke:#f8f3bf;filter:drop-shadow(0 0 4px #efd980)}
+
+#liftCalibrator3 [hidden]{display:none!important}
