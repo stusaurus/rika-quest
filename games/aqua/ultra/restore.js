@@ -41,6 +41,34 @@ const districts={
  terrace:['石段','水車に水を送り続けると、灯りが石段の上の家まで広がった。'],
  crown:['丘の塔','町がよみがえり、古文書の地図に描かれていた塔まで明るくなった。']
 };
+const lensOpen=$('cityLensOpen7'),lens=$('cityLens7'),lensTown=$('lensTown7');
+const lensTargets={
+ bank:{x:249,y:211,zoom:2.26,title:'川べり',detail:'家の灯りが水路にも映っている。'},
+ terrace:{x:542,y:158,zoom:2.32,title:'石段',detail:'水辺から続く石段の上にも、小さな窓が見える。'},
+ crown:{x:704,y:86,zoom:2.26,title:'丘の塔',detail:'古文書に描かれていた、町でいちばん高い塔。'}
+};
+let lensTarget='bank';
+const lensButtons={bank:$('lensBank7'),terrace:$('lensTerrace7'),crown:$('lensCrown7')};
+function aimLens(id){
+ if(!Object.hasOwn(lensTargets,id))return;
+ lensTarget=id;
+ const t=lensTargets[id],phase=Number(room.dataset.lampPhase);
+ const lit=phase>=({bank:1,terrace:2,crown:3}[id]);
+ lens.dataset.target=id;lens.dataset.lit=String(lit);
+ for(const [i,tier] of ['Near','Terrace','Crown'].entries())$(`lensLights${tier}7`).setAttribute('visibility',phase>i?'visible':'hidden');
+ lensTown.setAttribute('transform',`translate(272 145) scale(${t.zoom}) translate(${-t.x} ${-t.y})`);
+ $('cityLensTitle7').textContent=t.title;
+ $('cityLensDetail7').textContent=lit?t.detail:'この記録では、ここにはまだ灯りがともっていない。';
+ for(const [k,btn] of Object.entries(lensButtons))btn.setAttribute('aria-pressed',String(k===id));
+}
+for(const [k,btn] of Object.entries(lensButtons))btn.onclick=()=>{
+ if(k!==lensTarget){window.AquaSound?.('contact');aimLens(k);}
+};
+lensOpen.onclick=()=>{
+ if(!overlook||!s.city||lens.open)return;
+ aimLens(lookStop||lensTarget);lens.showModal();
+};
+lens.addEventListener('close',()=>{if(overlook&&s.city)lensOpen.focus({preventScroll:true});});
 const spots={bank:$('lookBank7'),terrace:$('lookTerrace7'),crown:$('lookCrown7')};
 // This lens replays the lamp sequence in the overview only. It never rewinds
 // the water ledger, changes the town's restored state, or writes a new save.
@@ -63,7 +91,8 @@ replayDial.onclick=turnReplay;
 replayDial.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();if(!e.repeat)turnReplay();}};
 function paintOverlook(){
  if(!s.city)overlook=false;
- if(!overlook){lookStop='';mapRaised=false;replayFrame=-1;}
+ if(!overlook){lookStop='';mapRaised=false;replayFrame=-1;lensTarget='bank';if(lens.open)lens.close();}
+ lensOpen.hidden=!overlook;
  room.dataset.cityReplay=String(replayFrame);
  replayDial.toggleAttribute('hidden',!overlook);
  replayDial.setAttribute('tabindex',overlook?'0':'-1');

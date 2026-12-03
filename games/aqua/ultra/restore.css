@@ -224,3 +224,24 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 #catchBowlGrip7[data-gesture=offer] #catchBowlArt7{filter:drop-shadow(0 0 4px #ffdc947a)}
 .returnWater7{stroke-dasharray:7 4;animation:stream7 .45s linear infinite}
 @media(prefers-reduced-motion:reduce){.returnWater7{animation:none}}
+
+#cityLensOpen7{position:absolute;left:12px;bottom:12px;z-index:4;min-height:44px;padding:5px 10px;
+ color:#ffefbc;border:1px solid #d5ab71;border-radius:8px;background:linear-gradient(#594437f5,#293337);
+ touch-action:manipulation;font-size:.82rem;display:flex;gap:.38rem;align-items:center}
+#cityLensOpen7 span{width:17px;height:12px;border:2px solid #e7c184;border-radius:43% 35% 36% 42%;box-shadow:inset -4px 0 #bd784e;transform:rotate(-23deg)}
+#cityLensOpen7[hidden]{display:none!important}
+.cityLens7{box-sizing:border-box;width:min(560px,calc(100vw - 20px));max-height:calc(100dvh - 16px);
+ color:#fff0ca;background:linear-gradient(157deg,#282532,#182f36);border:1px solid #bf9862;padding:clamp(8px,2vw,16px);border-radius:13px;box-shadow:0 18px 70px #000b}
+.cityLens7::backdrop{background:#07101ac9}
+.cityLens7 header{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:0}
+.cityLens7 header p,.cityLens7 h2{margin:0}
+.cityLens7 header p{font-size:.72rem;color:#e8c487;letter-spacing:.08em}
+.cityLens7 h2{font-size:1.2rem}
+.cityLens7 svg{display:block;width:100%;height:auto;max-height:52dvh}
+.cityLens7 p#cityLensDetail7{margin:.1em 0 .55em;color:#e0eee2;font-size:.85rem;line-height:1.45}
+.cityLens7 button{min-height:44px}
+.lensStops7{display:flex;gap:6px}
+.lensStops7 button{flex:1;padding-inline:5px;min-width:0}
+.lensStops7 button[aria-pressed=true]{background:#f0cf93;border-color:#fbe8b6;color:#2e3032}
+@media(max-width:420px){#cityLensOpen7{bottom:8px;left:8px;padding-inline:7px}}
+@media(orientation:landscape) and (max-height:450px){.cityLens7 svg{max-height:43dvh}}
