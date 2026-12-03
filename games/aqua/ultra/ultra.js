@@ -657,6 +657,10 @@ function priorWaterWitness(){
  const height=M.TOP-34+Math.min(...pair.wet.view.inside.map(p=>p[1]));
  return height>=M.TOP&&height<=r.y+61?height:null;
 }
+// Preserve every input/physics sample. Only skip redundant status and
+// accessibility writes (identical announcements need not be reinserted).
+function setLabAttr(el,key,value){value=String(value);if(el.getAttribute(key)!==value)el.setAttribute(key,value);}
+function setLabText(id,value){const el=$(id);if(el.textContent!==value)el.textContent=value;}
 function lab(record=true,settle=false,observed=undefined){
  const lost=r.lost||0,blocked=r.blocked,contact=r.contact;
  r=M.sim(r,effectiveFit());r.blocked=blocked;r.contact=contact;r.lost=Math.max(lost,r.lost);
@@ -669,11 +673,11 @@ function lab(record=true,settle=false,observed=undefined){
  $('craneCarriage').setAttribute('transform',`translate(${hookX} 0)`);
  $('craneCable').setAttribute('d',cable);$('craneCableShadow').setAttribute('d',cable);
  $('craneClamp').setAttribute('transform',`translate(${r.x} ${r.y}) rotate(${r.a}) translate(0 -61)`);
- $('crankMotion').setAttribute('opacity',drag?'1':'0');$('tank').dataset.operating=String(!!drag);
+ setLabAttr($('crankMotion'),'opacity',drag?'1':'0');setLabAttr(svg,'data-operating',!!drag);
  const dialX=r.x>565?r.x-95:r.x+95;
  tilt.setAttribute('transform',`translate(${dialX} ${Math.max(60,r.y-28)})`);
- tilt.setAttribute('aria-valuenow',String(Math.round(r.a)));
- tilt.setAttribute('aria-valuetext',Math.abs(r.a)<4?'まっすぐ':Math.round(Math.abs(r.a))+'度、'+(r.a>0?'右':'左'));
+ setLabAttr(tilt,'aria-valuenow',Math.round(r.a));
+ setLabAttr(tilt,'aria-valuetext',Math.abs(r.a)<4?'まっすぐ':Math.round(Math.abs(r.a))+'度、'+(r.a>0?'右':'左'));
  // Sectional view: mask the exterior water only where the cup contains air.
  const section=M.world(r.x,r.y,r.a,[[-42,-56],[42,-56],[50,61],[-50,61]]);
  const airLine=r.wetPoly.length?Math.min(...r.wetPoly.map(p=>p[1])):Math.max(...section.map(p=>p[1]));
@@ -683,7 +687,7 @@ function lab(record=true,settle=false,observed=undefined){
  const ln=$('boundary');
  if(r.water>8&&r.intersections.length===2){ln.removeAttribute('hidden');for(const [i,[x,y]] of r.intersections.entries()){ln.setAttribute('x'+(i+1),x);ln.setAttribute('y'+(i+1),y)}}
  else ln.setAttribute('hidden','');
- $('paper').dataset.wet=String(r.wet);$('paper').firstElementChild.setAttribute('fill',r.wet?'url(#scrollWet)':'url(#scrollDry)');
+ setLabAttr($('paper'),'data-wet',r.wet);setLabAttr($('paper').firstElementChild,'fill',r.wet?'url(#scrollWet)':'url(#scrollDry)');
  const touch=M.paperContact(r);
  if(!r.wet)paperStain=null;
  else if(touch){
@@ -692,7 +696,7 @@ function lab(record=true,settle=false,observed=undefined){
  }
  const stain=$('paperStain'),showStain=r.wet&&!touch&&!!paperStain;
  stain.toggleAttribute('hidden',!showStain);
- $('paper').dataset.previousContact=String(showStain);
+ setLabAttr($('paper'),'data-previous-contact',showStain);
  if(showStain){
   const toPoints=p=>p.map(x=>x.map(n=>n.toFixed(2)).join(',')).join(' ');
   $('paperStainFill').setAttribute('points',toPoints(paperStain.wet));
@@ -715,13 +719,13 @@ function lab(record=true,settle=false,observed=undefined){
  }
 
  $('ventVisual').toggleAttribute('hidden',st.fit!=='open');
- $('plugVisual').toggleAttribute('hidden',!['plug','tape'].includes(st.fit));$('plugVisual').setAttribute('fill',st.fit==='tape'?'#dbb575':'#bb895b');
+ $('plugVisual').toggleAttribute('hidden',!['plug','tape'].includes(st.fit));setLabAttr($('plugVisual'),'fill',st.fit==='tape'?'#dbb575':'#bb895b');
  const useTube=st.fit==='tube',canFeed=useTube&&!fed&&M.canConnectFeed(r);
  $('tubeVisual').toggleAttribute('hidden',!useTube||fed);
  $('airFeed').hidden=!useTube;$('feedRead').hidden=!useTube;
  $('airHose').toggleAttribute('hidden',!useTube);
  $('hoseConnector').toggleAttribute('hidden',!useTube||fed);
- $('hoseConnector').setAttribute('aria-disabled',String(!canFeed));
+ setLabAttr($('hoseConnector'),'aria-disabled',!canFeed);
  $('hoseGuide').toggleAttribute('hidden',!(canFeed&&hoseDrag));
  const [vx,vy]=r.vent;
  const tip=fed?[vx,vy]:hoseDrag?.at??[132,75];
@@ -735,10 +739,10 @@ function lab(record=true,settle=false,observed=undefined){
  $('pumpNeedle').setAttribute('transform',`rotate(${fed?Math.min(133,130*r.gas/M.full):0} 0 5)`);
  $('feedConnect').disabled=fed||!M.canConnectFeed(r);
  $('feedStroke').disabled=!fed||r.edge<=M.TOP+1||r.water<M.full*.018;
- $('feedPump').setAttribute('aria-disabled',String($('feedStroke').disabled));
- $('feedRead').textContent=fed?'空気を送ると、水の高さはどう変わる？':'コップの口だけ水につけて、空気の管をつなごう。';$('handleVisual').toggleAttribute('hidden',!st.handle);
+ setLabAttr($('feedPump'),'aria-disabled',$('feedStroke').disabled);
+ setLabText('feedRead',fed?'空気を送ると、水の高さはどう変わる？':'コップの口だけ水につけて、空気の管をつなごう。');$('handleVisual').toggleAttribute('hidden',!st.handle);
  const shallow=r.edge>M.TOP+10;
- $('tank').dataset.wet=String(r.wet);
+ setLabAttr(svg,'data-wet',r.wet);
  if(record){
   const remember=k=>{if(drag)drag.seen.add(k);else st=M.add(st,k);};
   if(r.wet){if(drag)drag.wet=true;else{wetReaction=true;st.introWet=true;}}
@@ -785,17 +789,17 @@ function lab(record=true,settle=false,observed=undefined){
  lastLabWet=r.wet;lastLabWon=st.won;
  lastLabAngle=(r.x-80)*1.2+(r.y-107)*2.4+r.a;
  $('labWheel').setAttribute('transform',`rotate(${lastLabAngle})`);
- $('labSignal').setAttribute('opacity',labSprite.dataset.pose==='surprise'||labSprite.dataset.pose==='delight'?'1':'0');
- $('tank').dataset.matched=String(!!st.matched);
+ setLabAttr($('labSignal'),'opacity',labSprite.dataset.pose==='surprise'||labSprite.dataset.pose==='delight'?'1':'0');
+ setLabAttr(svg,'data-matched',!!st.matched);
  const formerDepth=fed?null:M.comparisonDepth(st);
  const recheck=returningComparison&&!movedCup&&!drag&&formerDepth!==null&&!st.won;
- $('observation').dataset.recheck=String(recheck);
+ setLabAttr($('observation'),'data-recheck',recheck);
  const mark=$('depthMemory');
  mark.toggleAttribute('hidden',formerDepth===null);
  $('depthGuide').toggleAttribute('hidden',formerDepth!==null);
  if(formerDepth!==null){
   mark.setAttribute('transform',`translate(0 ${formerDepth})`);
-  mark.dataset.aligned=String(M.gaugeDepth(r,formerDepth)!==null&&Math.abs(r.y-formerDepth)<=.5);
+  setLabAttr(mark,'data-aligned',M.gaugeDepth(r,formerDepth)!==null&&Math.abs(r.y-formerDepth)<=.5);
  }
  const oldWater=priorWaterWitness(),older=$('priorWaterWitness');
  older.toggleAttribute('hidden',oldWater===null);
@@ -825,17 +829,17 @@ function lab(record=true,settle=false,observed=undefined){
  $('retry').hidden=st.won||!r.wet||!!drag||!!tide;
  const choices=$('failureChoices');
  choices.hidden=$('retry').hidden&&$('findTools').hidden;
- choices.dataset.single=String($('retry').hidden||$('findTools').hidden);
- $('failureChoiceTitle').textContent=$('retry').hidden?'神殿で道具をさがせるよ。':$('findTools').hidden?'古文書を新しくして、もう一度。':'入れ直して試す？ それとも、道具をさがす？';
+ setLabAttr(choices,'data-single',$('retry').hidden||$('findTools').hidden);
+ setLabText('failureChoiceTitle',$('retry').hidden?'神殿で道具をさがせるよ。':$('findTools').hidden?'古文書を新しくして、もう一度。':'入れ直して試す？ それとも、道具をさがす？');
  $('tideTrial').hidden=!routeChoiceSeen||!canTryTide()||!!drag;
  if(drag||tide)$('turnRead').hidden=true;
  else if(!record)display();
  const coach=st.won?'光った水門から、次の神殿へ。':r.wet?(haveTools()?'工房に戻るか、入れ直してもう一度。':'ぬれてしまった。神殿に使える道具はないかな？'):recheck?'前のしるしまで、同じ深さにしずめて見くらべよう。':!movedCup?'コップを指でつかんで、水まで動かそう。':shallow?'ぬらさず、右の台へ運ぼう。':'コップはつかんで動かせる。丸いつまみで回せるよ。';
  if($('labCoachText').textContent!==coach)$('labCoachText').textContent=coach;
- svg.dataset.dockReady=String(!!drag&&!st.won&&M.canDeliver(r));
- svg.dataset.dockSeat=String(st.won&&M.canDeliver(r));
- $('dockLight').setAttribute('fill',st.won?'#e8f7b2':'#cfa95b');
- $('observation').textContent=st.won?'古文書が台に届いた。水門が開いた！':r.wet?(turnJustObserved?'同じコップなのに、向きだけで結果が変わった。気づいたことをノートに記録したよ。':showStain?'水から上げても、古文書にぬれたしみが残った。':ventAround?'古文書がぬれた。空気が出た場所はどこだった？':'古文書がぬれた。何がコップの中に入った？'):oldWater!==null?'前は金色の線の高さまで水が入っていた。今はどうかな？':shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':recheck?'前のしるしまで、もう一度。結果は変わるかな？':'コップをつかんで水へ。';
+ setLabAttr(svg,'data-dock-ready',!!drag&&!st.won&&M.canDeliver(r));
+ setLabAttr(svg,'data-dock-seat',st.won&&M.canDeliver(r));
+ setLabAttr($('dockLight'),'fill',st.won?'#e8f7b2':'#cfa95b');
+ setLabText('observation',st.won?'古文書が台に届いた。水門が開いた！':r.wet?(turnJustObserved?'同じコップなのに、向きだけで結果が変わった。気づいたことをノートに記録したよ。':showStain?'水から上げても、古文書にぬれたしみが残った。':ventAround?'古文書がぬれた。空気が出た場所はどこだった？':'古文書がぬれた。何がコップの中に入った？'):oldWater!==null?'前は金色の線の高さまで水が入っていた。今はどうかな？':shallow?'コップの中を見ながら、古文書をぬらさず奥の台へ。':recheck?'前のしるしまで、もう一度。結果は変わるかな？':'コップをつかんで水へ。');
 }
 function move(x,y,a=r.a,preview=false){
  if(tide&&!preview)return;
