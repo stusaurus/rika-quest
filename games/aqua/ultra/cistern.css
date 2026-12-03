@@ -228,3 +228,8 @@ html[data-open=true] #shaftGlimpse2{opacity:1}
  .rimWitness2 svg{width:min(100%,128px)}
  .rimWitness2 figcaption{justify-self:stretch}
 }
+
+#bellProof2{display:flex;justify-content:center;gap:7px;max-width:360px;margin:9px auto 0}
+#bellProof2 span{width:48%;padding:6px 8px;border:1px solid #8a74564d;border-radius:8px;background:#193035;color:#e8ddbd;text-align:center}
+#bellProof2 small{display:block;font-size:.78rem;margin-block-start:1px}
+#bellProof2 [data-seen=true]{border-color:#bfa16e;background:#244240;color:#ffedbd}

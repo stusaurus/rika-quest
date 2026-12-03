@@ -24,20 +24,30 @@ function resizeTouch(){
  paintTouch();
 }
 const BELL_KEY=KEY+'.bell1',bellRoom=$('bellAlcove2'),bellEntry=$('bellEntry2');
-let bell=M.bellInitial(),bellRAF=0,bellLast=0,sawMiss=false,floatDrag=null;
+let bell=M.bellInitial(),bellRAF=0,bellLast=0,sawMiss=false,bellEarned=false,bellRoutes=0,floatDrag=null;
 try{
  const saved=JSON.parse(localStorage.getItem(BELL_KEY));
  sawMiss=saved?.miss===true;bell=M.bellInitial(saved?.dock);
+ bellEarned=saved?.earned===true||saved?.rung===true;
+ bellRoutes=bellEarned&&Number.isInteger(saved?.routes)&&saved.routes>=0&&saved.routes<=3?saved.routes:0;
  if(saved?.rung===true){
   bell=M.bellTilt(bell,bell.dock);
   while(bell.bubbles.length)bell=M.bellTick(bell,.12);
  }
 }catch{}
-function bellSave(){try{localStorage.setItem(BELL_KEY,JSON.stringify({rung:bell.caught===M.BELL_AIR,miss:sawMiss,dock:bell.dock}));}catch{}}
+function bellSave(){try{localStorage.setItem(BELL_KEY,JSON.stringify({rung:bell.caught===M.BELL_AIR,earned:bellEarned,routes:bellRoutes,miss:sawMiss,dock:bell.dock}));}catch{}}
 function paintBell(){
  const rung=bell.caught===M.BELL_AIR;
- bellRoom.dataset.rung=bellEntry.dataset.rung=String(rung);
- bellEntry.setAttribute('aria-label',rung?'鳴らした古い鐘をもう一度見る':'水門の脇の古い鐘を調べる');
+ bellRoom.dataset.rung=String(rung);
+ bellEntry.dataset.rung=String(bellEarned);
+ const proof=$('bellProof2');
+ proof.hidden=!bellEarned;
+ proof.dataset.routes=String(bellRoutes);
+ for(const [id,flag] of [['bellSeenLeft2',1],['bellSeenRight2',2]]){
+  const row=$(id),seen=!!(bellRoutes&flag);
+  row.dataset.seen=String(seen);row.lastElementChild.textContent=seen?'浮きに入った':'観察の記録なし';
+ }
+ bellEntry.setAttribute('aria-label',bellEarned?'鳴らした古い鐘をもう一度見る':'水門の脇の古い鐘を調べる');
  bellRoom.dataset.caught=String(bell.caught);
  bellRoom.dataset.lost=String(bell.lost);
  $('bellLight2').toggleAttribute('hidden',!rung);
@@ -67,15 +77,16 @@ function paintBell(){
   $(id).setAttribute('aria-hidden',String(!bell.air));$(id).setAttribute('tabindex',bell.air?'0':'-1');
  }
  $('bellLeft2').disabled=$('bellRight2').disabled=!bell.air;
- $('bellRetry2').hidden=!!bell.air||!!bell.bubbles.length||rung;
+ $('bellRetry2').hidden=!!bell.air||!!bell.bubbles.length;
 }
 function noteBell(t){$('bellMessage2').textContent=t;}
 function frameBell(time){
  const before=bell;
  bell=M.bellTick(bell,Math.max(0,(time-bellLast)/1000));bellLast=time;
  if(bell.caught===M.BELL_AIR&&before.caught!==bell.caught){
+  bellEarned=true;bellRoutes|=bell.dock===-1?1:2;
   window.AquaSound?.('bell');
-  noteBell(sawMiss?'今度のあわは浮きに入った。浮きが持ち上がって、鐘が鳴った！':'あわが浮きに入った。浮きが持ち上がって、鐘が鳴った！');
+  noteBell(bellRoutes===3?'左右どちらでも鐘が鳴った。浮きのある側にあわを送ればいいんだ。':sawMiss?'今度のあわは浮きに入った。浮きが持ち上がって、鐘が鳴った！':'あわが浮きに入った。浮きが持ち上がって、鐘が鳴った！');
  }
  paintBell();
  if(bell.bubbles.length)bellRAF=requestAnimationFrame(frameBell);
@@ -192,7 +203,8 @@ for(const [id,side] of [['bellDockLeft2',-1],['bellDockRight2',1]]){
  e.onkeydown=k=>{if(['Enter',' '].includes(k.key)){k.preventDefault();shiftFloat(side);}};
 }
 $('bellRetry2').onclick=()=>{
- bell=M.bellInitial(bell.dock);noteBell('空気が入ったガラスに戻した。次はどっちからあわが出るかな？');paintBell();
+ if(bell.air||bell.bubbles.length||bellRAF)return;
+ bell=M.bellInitial(bell.dock);noteBell(bellEarned?'鐘を鳴らした記録はそのまま。浮きを反対側に移しても鳴るかな？':'空気が入ったガラスに戻した。次はどっちからあわが出るかな？');paintBell();bellSave();
  $('bellLeft2').focus();
 };
 if(bell.caught===M.BELL_AIR)noteBell('浮きに集まった空気で、鐘が鳴った。');
@@ -461,7 +473,7 @@ nozzle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();step(e.key
 for(const b of document.querySelectorAll('[data-move]'))b.onclick=()=>step(b.dataset.move);
 window.AquaReplay.bind($('stageReset'),()=>{if(raf)cancelAnimationFrame(raf);
  clearSurface();clearAirTrace();clearExchange();showPumpAir('rest');raf=0;bleedAt=0;trial=null;observed=[];showComparison();
- discardBellGestures();if(bellRAF)cancelAnimationFrame(bellRAF);bellRAF=0;bell=M.bellInitial();sawMiss=false;bellRoom.open=false;
+ discardBellGestures();if(bellRAF)cancelAnimationFrame(bellRAF);bellRAF=0;bell=M.bellInitial();sawMiss=false;bellEarned=false;bellRoutes=0;bellRoom.open=false;
  noteBell('ポンプを使わずに、ガラスにたまった空気で鐘を鳴らせるかな？');
  paintBell();bellSave();state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();});
 if(state.won)msg('コップが浮いて、つないだ縄が水門を引いた！');
