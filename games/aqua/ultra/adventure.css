@@ -423,26 +423,32 @@ main[data-journey=water] #world #launch,main[data-journey=workshop] #world #work
 #notebook #comparePrompt{margin:.45rem 0 .55rem;font-size:.95rem;font-weight:650;color:#453018}
 #notebook #closeNotebook{min-height:44px}
 
-/* The first item is a physical prop on the landing, not a modal-like badge.
-   The captured item's old compact pin is retained, away from the doorway. */
-#world[data-first-tool=true] #findCup{
+/* Inspect the actual cup in place until the first water trial, not a second floating marker. */
+#world[data-cup-on-pedestal=true] #findCup{
  left:27%;top:60%;width:clamp(65px,11vw,101px);height:clamp(64px,10vw,104px);
  min-width:52px;min-height:52px;overflow:visible;align-content:center;
- isolation:isolate;background:transparent;box-shadow:none;border-color:transparent;padding:0
+ isolation:isolate;transform:translate(-50%,-50%);z-index:6;
+ background:transparent;box-shadow:none;border-color:transparent;padding:0
 }
-#world[data-first-tool=true] #findCup::before{
+#world[data-cup-on-pedestal=true] #findCup[data-found=false]::before{
  content:'';position:absolute;inset:8% 6% 12%;z-index:-1;pointer-events:none;
  background:radial-gradient(ellipse at 50% 61%,#ffdc8b5f,transparent 67%)
 }
-#world[data-first-tool=true] #findCup .firstVessel{width:100%;height:100%;filter:drop-shadow(0 3px 5px #112821bd)}
-#world[data-first-tool=true] #findCup b{
- position:absolute;transform:translateX(-50%);left:50%;bottom:-1px;
+#world[data-cup-on-pedestal=true] #findCup .firstVessel{width:100%;height:100%;filter:drop-shadow(0 3px 5px #112821bd)}
+#world[data-cup-on-pedestal=true] #findCup b{
+ display:block;opacity:1;position:absolute;transform:translateX(-50%);left:50%;bottom:-1px;
  padding:2px 6px;border:1px solid #ad8256;border-radius:4px;background:#263b33eb;
  color:#fff0c1;box-shadow:0 2px 4px #1529299a;
 }
+#world[data-cup-on-pedestal=true] #findCup[data-found=true] .firstVessel{opacity:1}
+#world[data-cup-on-pedestal=true] #findCup[data-found=true] .toolTick{inset:11% 15% auto auto;width:13px;height:13px;font-size:10px}
+#world[data-cup-on-pedestal=true] #findCup[data-found=true] .cupFlare{opacity:.4}
 #world[data-first-tool=true] #findCup .cupFlare{animation:foundVesselGlow 2.05s ease-in-out infinite alternate}
 @keyframes foundVesselGlow{from{opacity:.42}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){#world[data-first-tool=true] #findCup .cupFlare{animation:none}}
+@media(prefers-reduced-motion:reduce){#world[data-cup-on-pedestal=true] #findCup[data-found=true] .firstVessel{opacity:1}
+#world[data-cup-on-pedestal=true] #findCup[data-found=true] .toolTick{inset:11% 15% auto auto;width:13px;height:13px;font-size:10px}
+#world[data-cup-on-pedestal=true] #findCup[data-found=true] .cupFlare{opacity:.4}
+#world[data-first-tool=true] #findCup .cupFlare{animation:none}}
 
 /* Pick up the object itself. The tray label and button stay on the bench. */
 #bench #benchCarryProp{

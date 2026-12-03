@@ -71,6 +71,7 @@ function display(){
  $('workshop').hidden=!haveTools();$('workshop').disabled=!hasCup||!haveTools();
  $('backWorkshop').hidden=!haveTools();
  $('world').dataset.firstTool=String(!st.parts.includes('cup'));
+ $('world').dataset.cupOnPedestal=String(!canSearch());
  $('task').textContent=st.won?'水門が開いた！':!hasCup?'台の上のコップを調べよう。':
    !canSearch()?'古文書をぬらさず、向こう岸の台に運ぼう。':!haveTools()?'神殿の中で、光っている道具を調べよう。':'見つけた道具を、コップにどう使えるかな？';
  $('count').textContent=st.seen.length;
@@ -171,6 +172,7 @@ function spot(id,n){
 }
 const shelfCup=$('findCup'),carryGhost=$('cupCarryGhost');
 let carryGesture=null,carryClickAt=-Infinity;
+const cupApproach=()=>spot('findCup',27)-(!canSearch()?8.5:0);
 function clearCarry(){
  carryGesture=null;carryGhost.toggleAttribute('hidden',true);
  delete $('world').dataset.carrying;
@@ -197,17 +199,17 @@ shelfCup.onpointerup=e=>{
  shelfCarryMotion(e);clearCarry();carryClickAt=performance.now();
  if(!shelfOptionsActive())return;
  if(g.moved){
-  if(g.over)discover(spot('findCup',16),['cup'],()=>goWater());
+  if(g.over)discover(cupApproach(),['cup'],()=>goWater());
  }else{
   const b=shelfCup.getBoundingClientRect();
-  if(e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom)discover(spot('findCup',16),['cup']);
+  if(e.clientX>=b.left&&e.clientX<=b.right&&e.clientY>=b.top&&e.clientY<=b.bottom)discover(cupApproach(),['cup']);
  }
 };
 function cancelCarry(e){if(e.pointerId===carryGesture?.id){clearCarry();carryClickAt=performance.now();}}
 shelfCup.onpointercancel=shelfCup.onlostpointercapture=cancelCarry;
 shelfCup.onclick=e=>{
  if((e.detail||e.pointerType||e.clientX||e.clientY)&&performance.now()-carryClickAt<650)return;
- discover(spot('findCup',16),['cup']);
+ discover(cupApproach(),['cup']);
 };$('findPlug').onclick=()=>discover(spot('findPlug',28),['plug','tape']);$('findTube').onclick=()=>discover(spot('findTube',42),['tube']);
 $('walkSurface').onclick=e=>{const box=$('world').getBoundingClientRect();walk((e.clientX-box.left)/box.width*100);say('')};
 $('left').onclick=()=>walk(st.actor-12);$('right').onclick=()=>walk(st.actor+12);
