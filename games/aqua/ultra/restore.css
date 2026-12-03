@@ -32,7 +32,7 @@ button.primary{background:#efd092;border-color:#ffe0a7;color:#1e352f;min-width:1
 body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);min-height:100dvh}
 #cityRoom{isolation:isolate;background:#20365e url("assets/city.webp") center/cover}
 #cityScene{display:block;width:100%;height:auto;touch-action:manipulation}
-#cityScene [role=button]{cursor:pointer}#cityScene [role=button]:focus-visible{outline:none;filter:drop-shadow(0 0 4px #fff2b1)}
+#cityScene [role=button]{cursor:pointer;outline:none}#cityScene [role=button]:focus-visible{outline:none;filter:drop-shadow(0 0 4px #fff2b1)}
 #cityScene [hidden]{display:none}
 #cityLights7{opacity:1}
 #canals7,.lamps7{opacity:0;transition:opacity .7s ease}
@@ -209,3 +209,12 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 #cityReplayDial7 .replayHit7{fill:transparent;stroke:transparent;stroke-width:3}
 #cityReplayDial7:is(:hover,:focus-visible) .replayHit7{stroke:#ffedaf;stroke-dasharray:5 4}
 #cityReplayMarks7 .currentReplay7{fill:#fff0a9;stroke:#fff5c8;filter:drop-shadow(0 0 3px #ffdf8c)}
+
+#catchBowlGrip7[aria-disabled=false],#catchBowlGrip7[aria-disabled=false] .cityTap{cursor:grab;touch-action:none}
+#catchBowlGrip7[data-gesture=carry],#catchBowlGrip7[data-gesture=carry] .cityTap{cursor:grabbing}
+#catchBowlGrip7[data-gesture=offer],#catchBowlGrip7[data-gesture=offer] .cityTap{cursor:grabbing}
+#catchBowlGrip7[aria-disabled=true] .cityTap{pointer-events:none}
+#catchBowlGrip7[aria-disabled=false] .cityTap{pointer-events:all}
+#catchBowlGrip7[data-gesture=offer] #catchBowlArt7{filter:drop-shadow(0 0 4px #ffdc947a)}
+.returnWater7{stroke-dasharray:7 4;animation:stream7 .45s linear infinite}
+@media(prefers-reduced-motion:reduce){.returnWater7{animation:none}}

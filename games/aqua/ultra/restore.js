@@ -103,6 +103,72 @@ for(const [id,spot] of Object.entries(spots)){
  spot.onclick=visit;
  spot.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();visit();}};
 }
+const bowl=$('catchBowlGrip7'),bowlArt=$('catchBowlArt7'),funnelRim=$('returnRim7'),pour=$('returnPour7'),svg=$('cityScene');
+let bowlDrag=null,bowlAnimation=0;
+const canCarry=()=>!s.city&&!s.flow&&s.catchWater>0;
+function showBowl(){
+ const can=canCarry(),d=can?bowlDrag:null;
+ const shown=d?.moved===true,close=shown&&d.arrived;
+ bowl.setAttribute('aria-disabled',String(!can));
+ bowl.setAttribute('tabindex',can?'0':'-1');
+ bowl.setAttribute('aria-label',can?'水受け皿。ドラッグで水そうの金色のじょうごへ。決定キーでも戻せる。':'水受け皿');
+ bowl.dataset.gesture=close?'offer':shown?'carry':bowlAnimation?'poured':'docked';
+ $('catchReady7').toggleAttribute('hidden',!can||shown);
+ funnelRim.toggleAttribute('hidden',!shown);
+ funnelRim.setAttribute('stroke-opacity',close?'1':'.50');
+ if(shown)bowlArt.setAttribute('transform',close?'translate(-175 -144) rotate(-27 556 380)':`translate(${d.p.x-557} ${d.p.y-382})`);
+ else if(bowlAnimation)bowlArt.setAttribute('transform','translate(-175 -144) rotate(-27 556 380)');
+ else bowlArt.removeAttribute('transform');
+}
+function pointBowl(e){
+ const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+ return p.matrixTransform(svg.getScreenCTM().inverse());
+}
+function moveBowl(e){
+ if(e.pointerId!==bowlDrag?.id)return;
+ const pos=pointBowl(e),d=bowlDrag;
+ d.p={x:Math.max(55,Math.min(825,pos.x)),y:Math.max(55,Math.min(416,pos.y))};
+ if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>=8)d.moved=true;
+ d.arrived=pos.x>=316&&pos.x<=390&&pos.y>=213&&pos.y<=299;
+ showBowl();
+}
+function stopBowl(){
+ bowlDrag=null;
+ clearTimeout(bowlAnimation);bowlAnimation=0;
+ pour.toggleAttribute('hidden',true);showBowl();
+}
+function returnWater(){
+ if(!canCarry())return;
+ bowlDrag=null;
+ clearTimeout(bowlAnimation);
+ bowlAnimation=setTimeout(()=>{bowlAnimation=0;pour.toggleAttribute('hidden',true);showBowl();},540);
+ pour.toggleAttribute('hidden',false);
+ act('recover');
+ window.AquaSound?.('water');
+}
+bowl.addEventListener('touchstart',e=>{if(canCarry()&&e.touches.length===1&&e.cancelable)e.preventDefault();},{passive:false});
+bowl.onpointerdown=e=>{
+ if(!canCarry()||bowlDrag||!e.isPrimary||e.button!==0)return;
+ e.preventDefault();
+ bowlDrag={id:e.pointerId,x:e.clientX,y:e.clientY,p:null,moved:false,arrived:false};
+ bowl.setPointerCapture(e.pointerId);
+};
+bowl.onpointermove=moveBowl;
+bowl.onpointerup=e=>{
+ if(e.pointerId!==bowlDrag?.id)return;
+ moveBowl(e);
+ const commit=bowlDrag.moved&&bowlDrag.arrived;
+ bowlDrag=null;
+ if(commit)returnWater();
+ else showBowl();
+};
+bowl.onpointercancel=bowl.onlostpointercapture=e=>{if(e.pointerId===bowlDrag?.id){bowlDrag=null;showBowl();}};
+bowl.onclick=e=>{if(e.detail===0&&!e.pointerType&&canCarry()){returnWater();$('branch7').focus({preventScroll:true});}};
+bowl.onkeydown=e=>{
+ if(e.key!=='Enter'&&e.key!==' ')return;
+ e.preventDefault();
+ if(!e.repeat&&canCarry()){returnWater();$('branch7').focus({preventScroll:true});}
+};
 function paint(){
  paintOverlook();
  room.dataset.ready='true';room.dataset.city=String(s.city);room.dataset.water=String(s.reservoir);room.dataset.status=s.status;
@@ -150,7 +216,9 @@ function paint(){
  $('catchFull7').toggleAttribute('hidden',s.catchWater<M.CATCH);
  $('catchOverflow7').toggleAttribute('hidden',v.route!=='none'||s.catchWater<M.CATCH);
  $('recover7').disabled=s.flow||!hasCatch;
- const catchNote=s.catchWater+' / '+M.CATCH+'　'+(s.flow?'出口を閉じると戻せる':'たまった分だけ戻せる');
+ if(bowlDrag&&!canCarry())bowlDrag=null;
+ showBowl();
+ const catchNote=s.catchWater+' / '+M.CATCH+'　'+(s.flow?'出口を閉じると戻せる':'水そうのじょうごに運べる');
  if($('catchNote7').textContent!==catchNote)$('catchNote7').textContent=catchNote;
  const mustReset=!s.city&&(!s.libraryDry||(!s.reservoir&&!s.catchWater));
  $('resetWater7').classList.toggle('primary',mustReset);
@@ -227,10 +295,10 @@ branch.onkeydown=e=>{
 $('hose7').onclick=()=>selectBranch(nextHose());
 $('recover7').onclick=()=>{
  const hadFocus=document.activeElement===$('recover7');
- act('recover');
+ returnWater();
  if(hadFocus&&$('catchControls7').hidden)$('branch7').focus({preventScroll:true});
 };
-$('resetWater7').onclick=()=>act('newWater');
-window.AquaReplay.bind($('reset7'),()=>{s={...M.INITIAL};evidence.clear();paint();save();syncClock();});
+$('resetWater7').onclick=()=>{stopBowl();act('newWater');};
+window.AquaReplay.bind($('reset7'),()=>{stopBowl();s={...M.INITIAL};evidence.clear();paint();save();syncClock();});
 paint();syncClock();
 })();

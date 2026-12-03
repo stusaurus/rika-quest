@@ -319,7 +319,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await e('catchControls7').isVisible(),false);
   await tap('bookCase7');await tap('mouth7');await tap('sluice7');
   await p.waitForFunction(()=>+document.getElementById('cityRoom').dataset.catchWater===2);
-  A.equal(await e('recover7').isDisabled(),true);A.equal(await e('catchOverflow7').isVisible(),true);
+  A.equal(await e('recover7').isDisabled(),true);A.equal(await e('catchBowlGrip7').getAttribute('aria-disabled'),'true');A.equal(await e('catchOverflow7').isVisible(),true);
   await p.waitForFunction(()=>+document.getElementById('cityRoom').dataset.water<=6);
   await tap('sluice7');
   const retained=+(await room.getAttribute('data-water'));
@@ -330,10 +330,44 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await p.reload();
   A.equal(await room.getAttribute('data-catch-water'),'2');
   const reuse=await e('recover7').boundingBox();A.ok(reuse.width>=44&&reuse.height>=44);
-  if(width===1280){await e('recover7').focus();await p.keyboard.press('Enter');A.equal(await p.evaluate(()=>document.activeElement.id),'branch7');}
-  else await tap('recover7');
+  const bowl=e('catchBowlGrip7'),bowlHit=bowl.locator('.cityTap'),rim=e('returnRim7'),pour=e('returnPour7');
+  A.equal(await bowl.getAttribute('aria-disabled'),'false');
+  const sz=await bowlHit.boundingBox();A.ok(sz.width>=44&&sz.height>=44,JSON.stringify({width,sz}));
+  const initialSave=await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra7.v1'));
+  const coords=async(x,y)=>e('cityScene').evaluate((n,[x,y])=>{const q=n.createSVGPoint();q.x=x;q.y=y;const r=q.matrixTransform(n.getScreenCTM());return [r.x,r.y];},[x,y]);
+  async function carryTo(x,y,end){
+   await e('cityScene').scrollIntoViewIfNeeded();
+   const [a,b]=await coords(556,380),[c,d]=await coords(x,y);
+   const touch=eng==='chromium'&&width<1280?await p.context().newCDPSession(p):null;
+   if(touch){
+    await touch.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:a,y:b}]});
+    for(let i=1;i<=8;i++)await touch.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:a+(c-a)*i/8,y:b+(d-b)*i/8}]});
+   }else{await p.mouse.move(a,b);await p.mouse.down();await p.mouse.move(c,d,{steps:8});}
+   A.equal(await room.getAttribute('data-catch-water'),'2');
+   A.equal(await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.ultra7.v1')),initialSave);
+   A.equal(await rim.isVisible(),true);
+   A.equal(await bowl.getAttribute('data-gesture'),x===360?'offer':'carry');
+   if(end==='pour')await shot('city-water-bowl-held');
+   if(touch){await touch.send('Input.dispatchTouchEvent',{type:end==='cancel'?'touchCancel':'touchEnd',touchPoints:[]});await touch.detach();}
+   else await p.mouse.up();
+  }
+  await carryTo(408,260,'miss');
+  A.equal(await room.getAttribute('data-catch-water'),'2');
+  A.equal(await bowl.getAttribute('data-gesture'),'docked');
+  A.equal(await rim.isVisible(),false);
+  if(eng==='chromium'&&width<1280){
+   await carryTo(360,227,'cancel');
+   A.equal(await room.getAttribute('data-catch-water'),'2');
+   A.equal(await bowl.getAttribute('data-gesture'),'docked');
+  }
+  if(width===1280){await bowl.focus();await p.keyboard.press('Enter');A.equal(await p.evaluate(()=>document.activeElement.id),'branch7');}
+  else await carryTo(360,227,'pour');
+  A.equal(await pour.isVisible(),true);
+  await shot('city-water-bowl-poured');
   A.equal(+(await room.getAttribute('data-water')),retained+2);
   A.equal(await room.getAttribute('data-catch-water'),'0');
+  A.equal(await bowl.getAttribute('tabindex'),'-1');
+  await pour.waitFor({state:'hidden'});
   A.equal(await e('catchControls7').isVisible(),false);
   A.equal(await e('catchSurface7').isVisible(),false);
   A.equal(await e('meter7').textContent(),'0 / 5');A.equal(await e('gardenMeter7').textContent(),'0 / 2');
