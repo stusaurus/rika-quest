@@ -224,13 +224,36 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  if(process.env.ULTRA_SHOTS)await alcove.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-air-bell-missed-'+width+'.png'),animations:'disabled'});
  await p.locator('#bellRetry2').tap();
  A.equal(await alcove.getAttribute('data-lost'),'0');
- const dock=p.locator('#bellDockLeft2');
- if(width===834){await rim(win,{holdShot:true});}
- else{
+ const dock=p.locator('#bellDockLeft2'),float=p.locator('#bellFloat2'),tank=p.locator('#bellTank2');
+ async function slideFloat(dir,{cancel=false,short=false,shot=false}={}){
+  const grip=p.locator('#bellFloatGrip2 rect');await grip.scrollIntoViewIfNeeded();
+  const hit=await grip.boundingBox(),x=hit.x+hit.width/2,y=hit.y+hit.height/2;
+  const unit=await tank.evaluate(e=>e.getScreenCTM().a),dx=dir*(short?38:156)*unit;
+  A.ok(hit.width>=44&&hit.height>=44,JSON.stringify(hit));
+  A.equal(await p.evaluate(([x,y])=>document.elementFromPoint(x,y)?.parentElement?.id,[x,y]),'bellFloatGrip2');
+  const initial=await alcove.getAttribute('data-dock'),old=await float.getAttribute('transform');
+  function touch(type,touchPoints=[]){return session.send('Input.dispatchTouchEvent',{type,touchPoints});}
+  const session=engine==='chromium'?await p.context().newCDPSession(p):null;
+  if(session){await touch('touchStart',[{x,y}]);for(let k=1;k<=6;k++)await touch('touchMove',[{x:x+dx*k/6,y}]);}
+  else {await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+dx,y,{steps:6});}
+  await p.waitForFunction(v=>document.getElementById('bellFloat2').getAttribute('transform')!==v,old);
+  A.equal(await alcove.getAttribute('data-dock'),initial,'preview must not commit the new dock');
+  A.equal(await p.locator('#bellBubbles2 circle').count(),0);
+  A.equal(await p.locator('#bellLink2').evaluate(e=>getComputedStyle(e).fill),'none');
+  if(shot&&process.env.ULTRA_SHOTS)await alcove.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-float-slide-'+width+'.png'),animations:'disabled'});
+  if(session){await touch(cancel?'touchCancel':'touchEnd');await session.detach();}else await p.mouse.up();
+  A.equal(await float.getAttribute('data-drag'),null);
+  if(cancel||short){A.equal(await alcove.getAttribute('data-dock'),initial);A.equal(await float.getAttribute('transform'),old);}
+  else A.equal(await alcove.getAttribute('data-dock'),dir<0?'left':'right');
+ }
+ await slideFloat(-1,{short:true});
+ if(engine==='chromium')await slideFloat(-1,{cancel:true});
+ await slideFloat(-1,{shot:true});
+ A.equal(await dock.getAttribute('aria-pressed'),'true');
+ A.match(await p.locator('#bellMessage2').textContent(),/左の金具/);
+ if(width===834){await slideFloat(1);await rim(win,{holdShot:true});}
+ else {
   const b=await dock.boundingBox();A.ok(b.width>=44&&b.height>=44,JSON.stringify(b));
-  await dock.tap();
-  A.equal(await alcove.getAttribute('data-dock'),'left');A.equal(await dock.getAttribute('aria-pressed'),'true');
-  A.match(await p.locator('#bellMessage2').textContent(),/左の金具/);
   await lose.focus();await lose.press('Enter');
  }
 

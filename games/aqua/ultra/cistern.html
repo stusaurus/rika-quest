@@ -222,16 +222,24 @@
     <linearGradient id="bellMetal2"><stop stop-color="#936643"/><stop offset=".52" stop-color="#f4d595"/><stop offset="1" stop-color="#5a4536"/></linearGradient>
     <linearGradient id="bellGlass2"><stop stop-color="#8aede1" stop-opacity=".59"/><stop offset=".22" stop-color="#a8d6c4" stop-opacity=".10"/><stop offset=".78" stop-color="#c7eee2" stop-opacity=".14"/><stop offset="1" stop-color="#8bdfcb" stop-opacity=".58"/></linearGradient>
     <radialGradient id="bellGlow2"><stop stop-color="#ffe8a7" stop-opacity=".64"/><stop offset="1" stop-color="#f5d979" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bellStone2" x2="0" y2="1"><stop stop-color="#847464"/><stop offset=".46" stop-color="#4c5351"/><stop offset="1" stop-color="#273d3c"/></linearGradient><radialGradient id="bellNiche2" cx=".60" cy=".16" r=".82"><stop stop-color="#4b5548"/><stop offset="1" stop-color="#12272a"/></radialGradient>
     <clipPath id="bellFloatClip2"><path d="M231 218v-48q0-21 22-21h48q22 0 22 21v48Z"/></clipPath>
     <clipPath id="bellSourceClip2"><path d="M86 254v-42q0-38 30-38h107q30 0 30 38v42Z"/></clipPath>
    </defs>
-   <path d="M20 308V91Q20 35 75 16H345q55 19 55 75v217Z" fill="#243e43" stroke="#7b9279" stroke-width="4"/>
+   <path d="M10 315V88Q10 31 71 12q139-27 278 0 61 19 61 76v227Z" fill="url(#bellStone2)" stroke="#182621" stroke-width="4"/>
+   <path d="M25 310V91Q25 40 77 24q133-27 266 0 52 16 52 67v219Z" fill="url(#bellNiche2)" stroke="#a29172" stroke-width="2"/>
+   <g fill="none" stroke-linecap="round" aria-hidden="true">
+    <path d="M15 87l11 3m-6-37 14 7m12-29 10 12m35-37 4 16m50-21 2 12m62-12v10m63-10-2 12m52-6-4 15m44 10-10 11m41 11-14 7m17 27-11 3" stroke="#293b37" stroke-width="3"/>
+    <path d="M14 126h15m-15 45h15m-15 45h15m-15 44h15m362-134h15m-15 45h15m-15 45h15m-15 44h15" stroke="#718674" stroke-width="2" opacity=".50"/>
+    <path d="M50 73c35-27 83-32 130-34m-124 16c22-10 45-16 68-19m191 4 31 9m-302 39c17-11 35-15 60-19" stroke="#bccc9d" stroke-width="1.4" opacity=".22"/>
+   </g>
    <path d="M30 295V100H390V295Z" fill="url(#bellWater2)" stroke="#8bc6bc" stroke-width="3"/>
    <path d="M33 100q29-4 57 0t59 0 61 0 60 0 61 0 56 0" fill="none" stroke="#c1f0d8" stroke-opacity=".7" stroke-width="2"/>
    <path d="M36 135q77-13 129 0t112 0 106 0M37 242q77-13 129 0t112 0 106 0M44 269h71m97-5h41m74 3h36" fill="none" stroke="#a3d6cd" stroke-width="2" stroke-opacity=".22" stroke-linecap="round"/>
    <path d="M28 299h366v16H28ZM55 299v16m55-16v16m197-16v16m55-16v16" fill="#42645d" stroke="#a3a781" stroke-width="2.3"/>
    <path d="M36 49h343m-320 236V113m299 170V113" stroke="#aca782" stroke-opacity=".2" fill="none" stroke-width="4"/>
    <circle id="bellLight2" cx="277" cy="62" r="70" fill="url(#bellGlow2)" hidden/>
+   <g id="bellEcho2" aria-hidden="true" pointer-events="none"><path d="M245 42q-12 14 0 28m64-28q12 14 0 28M235 35q-18 21 0 42m84-42q18 21 0 42" fill="none" stroke="#ffe9ad" stroke-width="1.8" stroke-linecap="round"/></g>
    <g id="strikeBell2">
     <path d="M270 42V30h14v12M277 77v9" stroke="#e6c58b" stroke-width="4" fill="none"/><circle cx="277" cy="86" r="5" fill="#ad794b" stroke="#ddbb76" stroke-width="2"/>
     <path d="M249 73q8-7 9-22 3-15 19-15t19 15q1 15 9 22l-2 5h-52Z" fill="url(#bellMetal2)" stroke="#ffe3a4" stroke-width="2.5"/>
@@ -239,7 +247,7 @@
    </g>
    <path d="M69 88H296" stroke="#493d2f" stroke-width="6" stroke-linecap="round"/>
    <path d="M69 88H296" stroke="url(#bellMetal2)" stroke-width="3" stroke-linecap="round"/>
-   <path d="M277 88v22" id="bellLink2" stroke="#e6c089" stroke-width="2.5" stroke-dasharray="5 3"/>
+   <path d="M277 88v22" id="bellLink2" fill="none" stroke="#e6c089" stroke-width="2.5" stroke-dasharray="5 3"/>
    <g id="bellFloat2" transform="translate(0 -32)">
     <path d="M231 218v-48q0-21 22-21h48q22 0 22 21v48Z" fill="url(#bellGlass2)"/>
     <path id="bellAir2" d="M231 149H323V149H231Z" clip-path="url(#bellFloatClip2)" fill="#d9f8e2" fill-opacity=".52"/>
@@ -261,12 +269,13 @@
    <g id="bellDockRight2" class="bellDock2" role="button" tabindex="0" aria-label="浮きを右の金具へ移す" aria-pressed="true">
     <rect x="237" y="94" width="82" height="62" rx="9"/><circle cx="277" cy="105" r="7"/><path d="M271 105h12m-4-3 4 3-4 3" fill="none"/>
    </g>
+   <g id="bellFloatGrip2" aria-hidden="true"><rect x="226" y="133" width="102" height="72" rx="12"/></g>
    <g id="bellTapLeft2" class="bellTap2" role="button" tabindex="0" aria-label="ガラスの左のふちを上げる"><rect x="42" y="211" width="82" height="73" rx="16"/><path d="M62 257v-24m-5 7 5-7 5 7" fill="none"/></g>
    <g id="bellTapRight2" class="bellTap2" role="button" tabindex="0" aria-label="ガラスの右のふちを上げる"><rect x="219" y="211" width="82" height="73" rx="16"/><path d="M283 257v-24m-5 7 5-7 5 7" fill="none"/></g>
   </svg>
   <div class="bellControls2" aria-label="ガラスを傾ける方向"><button id="bellLeft2" type="button">左のふちを上げる</button><button id="bellRight2" type="button">右のふちを上げる</button><button id="bellRetry2" type="button" hidden>空気の入ったガラスに戻す</button></div>
   <div class="bellReturnLine2"><button id="bellReturn2" type="button">水門にもどる ↑</button></div>
-  <p id="bellMessage2" aria-live="polite">ガラスのふちを持ち上げて、あわを浮きに届けよう。浮きは左右の金具に移せるよ。</p>
+  <p id="bellMessage2" aria-live="polite">ガラスのふちを持ち上げて、あわを浮きに届けよう。浮きは持って左右に動かせるよ。</p>
  </div>
 </details>
 </main></body></html>

@@ -181,3 +181,14 @@ html[data-open=true] .canalGlints{animation:cistern-current 2s linear infinite;}
 .bellDock2[aria-pressed=true] circle{fill:#ad8755;stroke:#fff4ca}
 .bellDock2:is(:focus-visible,:hover) rect{stroke:#ffeab0;stroke-dasharray:4 3}
 .bellDock2[aria-disabled=true]{pointer-events:none;cursor:default}
+
+/* Working alcove: the glass float slides along the brass rail, not a menu. */
+#bellFloatGrip2,#bellFloatGrip2 rect{touch-action:none;cursor:grab}
+#bellFloatGrip2:active{cursor:grabbing}
+#bellFloatGrip2 rect{fill:transparent}
+#bellFloatGrip2[data-disabled=true]{pointer-events:none}
+#bellFloat2[data-drag=true]{transition:none}
+#bellEcho2{opacity:0}
+.bellAlcove2[data-rung=true] #bellEcho2{transform-origin:277px 58px;animation:bellEcho2 .92s ease-out 1}
+@keyframes bellEcho2{8%{opacity:.8} to{opacity:0;transform:scale(1.8)}}
+@media(prefers-reduced-motion:reduce){.bellAlcove2[data-rung=true] #bellEcho2{animation:none}}

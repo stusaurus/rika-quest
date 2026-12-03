@@ -24,7 +24,7 @@ function resizeTouch(){
  paintTouch();
 }
 const BELL_KEY=KEY+'.bell1',bellRoom=$('bellAlcove2'),bellEntry=$('bellEntry2');
-let bell=M.bellInitial(),bellRAF=0,bellLast=0,sawMiss=false;
+let bell=M.bellInitial(),bellRAF=0,bellLast=0,sawMiss=false,floatDrag=null;
 try{
  const saved=JSON.parse(localStorage.getItem(BELL_KEY));
  sawMiss=saved?.miss===true;bell=M.bellInitial(saved?.dock);
@@ -50,11 +50,14 @@ function paintBell(){
   const g=$(id);g.setAttribute('aria-pressed',String(bell.dock===side));
   g.setAttribute('aria-disabled',String(!bell.air));g.setAttribute('tabindex',bell.air?'0':'-1');
  }
- $('bellFloat2').setAttribute('transform',`translate(${x} ${-32-raise})`);
+ const floatX=floatDrag?.offset??x;
+ $('bellFloatGrip2').dataset.disabled=String(!bell.air);
+ $('bellFloatGrip2').setAttribute('transform',`translate(${floatX} 0)`);
+ $('bellFloat2').setAttribute('transform',`translate(${floatX} ${-32-raise})`);
  $('bellAir2').setAttribute('d',`M231 149H323V${water}H231Z`);
  $('bellAirLine2').setAttribute('d',`M232 ${water}h90`);
  $('bellAirLine2').setAttribute('opacity',bell.caught>0?'1':'0');
- $('bellLink2').setAttribute('d',`M277 88H${277+x}V${110-raise}`);
+ $('bellLink2').setAttribute('d',`M277 88H${277+floatX}V${110-raise}`);
  $('bellBubbles2').replaceChildren(...bell.bubbles.map((b,i)=>{
   const c=document.createElementNS(NS,'circle');
   for(const [k,v] of Object.entries({cx:b.x,cy:b.y,r:3+i*.65,fill:'#dffff02b',stroke:'#c5fff1','stroke-width':'1.7'}))c.setAttribute(k,v);
@@ -89,7 +92,10 @@ function showBellRoom(){
  $('bellAlcoveTitle2').focus({preventScroll:true});
  bellRoom.scrollIntoView({block:'start',behavior:'instant'});
 }
-bellRoom.addEventListener('toggle',()=>bellEntry.setAttribute('aria-expanded',String(bellRoom.open)));
+bellRoom.addEventListener('toggle',()=>{
+ bellEntry.setAttribute('aria-expanded',String(bellRoom.open));
+ if(!bellRoom.open)discardBellGestures();
+});
 bellEntry.onclick=showBellRoom;
 bellEntry.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();showBellRoom();}};
 $('bellReturn2').onclick=()=>{
@@ -99,7 +105,7 @@ $('bellReturn2').onclick=()=>{
  stage.scrollIntoView({block:'start',behavior:'instant'});
 };
 function chooseBell(direction){
- if(!state.won)return;
+ if(!state.won||floatDrag)return;
  const tilted=M.bellTilt(bell,direction);
  if(tilted===bell)return;
  bell=tilted;
@@ -124,7 +130,7 @@ function trackRim(q,event){
 for(const [id,direction] of [['bellTapLeft2',-1],['bellTapRight2',1]]){
  const rim=$(id);
  rim.addEventListener('pointerdown',event=>{
-  if(rimDrag||!state.won||!bellRoom.open||!bell.air||!event.isPrimary||(event.pointerType==='mouse'&&event.button!==0))return;
+  if(rimDrag||floatDrag||!state.won||!bellRoom.open||!bell.air||!event.isPrimary||(event.pointerType==='mouse'&&event.button!==0))return;
   const k=Math.abs($('bellTank2').getScreenCTM()?.d)||1;
   rimDrag={id:event.pointerId,y:event.clientY,x:event.clientX,k,direction,progress:0,moved:false};
   try{rim.setPointerCapture(event.pointerId)}catch{}
@@ -149,11 +155,38 @@ for(const [id,direction] of [['bellTapLeft2',-1],['bellTapRight2',1]]){
 $('bellLeft2').onclick=()=>chooseBell(-1);
 $('bellRight2').onclick=()=>chooseBell(1);
 function shiftFloat(side){
- if(!state.won||!bellRoom.open)return;
+ if(!state.won||!bellRoom.open||floatDrag)return;
  const q=M.bellDock(bell,side);if(q===bell)return;
  bell=q;bellSave();paintBell();window.AquaSound?.('metal');
  noteBell((side===-1?'左':'右')+'の金具へ浮きを移した。どっちのふちを上げる？');
 }
+const grip=$('bellFloatGrip2'),floatGlass=$('bellFloat2');
+grip.addEventListener('pointerdown',e=>{
+ if(floatDrag||rimDrag||!state.won||!bellRoom.open||!bell.air||!e.isPrimary||(e.pointerType==='mouse'&&e.button!==0))return;
+ const k=Math.abs($('bellTank2').getScreenCTM()?.a)||1;
+ const start=bell.dock===-1?-188:0;
+ floatDrag={id:e.pointerId,x:e.clientX,start,k,offset:start};
+ floatGlass.dataset.drag='true';
+ try{grip.setPointerCapture(e.pointerId)}catch{}
+});
+function discardBellGestures(){
+ if(!floatDrag&&!rimDrag)return;
+ floatDrag=null;rimDrag=null;
+ delete floatGlass.dataset.drag;delete bellGlass.dataset.preview;
+ bellAirFill.removeAttribute('transform');paintBell();
+}
+function trackFloat(q,e){
+ q.offset=M.clamp(q.start+(e.clientX-q.x)/q.k,-188,0);
+ paintBell();
+}
+grip.addEventListener('pointermove',e=>{if(floatDrag?.id===e.pointerId)trackFloat(floatDrag,e)});
+for(const t of ['pointerup','pointercancel','lostpointercapture'])grip.addEventListener(t,e=>{
+ const q=floatDrag;if(q?.id!==e.pointerId)return;
+ if(t==='pointerup')trackFloat(q,e);
+ floatDrag=null;delete floatGlass.dataset.drag;
+ if(t==='pointerup')shiftFloat(q.offset<=-94?-1:1);
+ paintBell();
+});
 for(const [id,side] of [['bellDockLeft2',-1],['bellDockRight2',1]]){
  const e=$(id);e.onclick=()=>shiftFloat(side);
  e.onkeydown=k=>{if(['Enter',' '].includes(k.key)){k.preventDefault();shiftFloat(side);}};
@@ -367,7 +400,7 @@ nozzle.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();step(e.key
 for(const b of document.querySelectorAll('[data-move]'))b.onclick=()=>step(b.dataset.move);
 window.AquaReplay.bind($('stageReset'),()=>{if(raf)cancelAnimationFrame(raf);
  clearSurface();clearAirTrace();raf=0;bleedAt=0;trial=null;observed=[];showComparison();
- if(bellRAF)cancelAnimationFrame(bellRAF);bellRAF=0;bell=M.bellInitial();sawMiss=false;bellRoom.open=false;
+ discardBellGestures();if(bellRAF)cancelAnimationFrame(bellRAF);bellRAF=0;bell=M.bellInitial();sawMiss=false;bellRoom.open=false;
  noteBell('ポンプを使わずに、ガラスにたまった空気で鐘を鳴らせるかな？');
  paintBell();bellSave();state=M.initial();handle={...M.HANDLE};tip={x:433,y:285,linked:false};msg('ポンプとホースを調べよう。');film();save();});
 film();showComparison();resizeTouch();
