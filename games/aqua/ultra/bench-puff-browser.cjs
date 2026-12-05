@@ -19,6 +19,20 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    if(id.startsWith('find'))await p.waitForFunction(id=>document.getElementById(id).dataset.found==='true',id);
   }
   await click('workshopDoor');await e('benchPuff').waitFor();
+  const images=e('benchBellowsArt').locator('image');
+  A.equal(await images.count(),3);
+  for(const [part,w,h] of [['base',65,15],['lid',65,22],['pleats',65,30]]){
+   const im=e('workshop-bellows-'+part);
+   const decoded=await im.evaluate(async n=>{
+    const image=new Image();
+    image.src=n.href.baseVal;
+    await image.decode();
+    const rect=n.getBoundingClientRect();
+    return [image.naturalWidth,image.naturalHeight,Number(n.getAttribute('width')),Number(n.getAttribute('height')),rect.width,rect.height,getComputedStyle(n).pointerEvents];
+   });
+   A.ok(decoded[0]>w&&decoded[1]>h&&decoded[2]===w&&decoded[3]===h&&decoded[4]>0&&decoded[5]>0&&decoded[6]==='none',JSON.stringify({part,decoded}));
+  }
+
   const hit=await e('benchPuff').evaluate(btn=>{
    const r=btn.getBoundingClientRect(),x=r.x+r.width/2,y=r.y+r.height/2;
    return {width:r.width,height:r.height,hit:document.elementFromPoint(x,y)?.closest('button')===btn,bg:getComputedStyle(btn).backgroundImage,viewport:y>=0&&y<innerHeight};
