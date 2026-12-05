@@ -2,14 +2,19 @@ const A=require('node:assert/strict'),{join}=require('node:path'),{pathToFileURL
 const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
 // Read actual rendered socket centres, not a serialized CSS custom property.
 async function readCharge(bank,p){
- const png=await bank.screenshot({animations:'disabled'});
+ const png=await bank.screenshot({timeout:5000});
  return p.evaluate(async data=>{
   const im=new Image();im.src='data:image/png;base64,'+data;await im.decode();
   const c=document.createElement('canvas');c.width=im.width;c.height=im.height;
   const paint=c.getContext('2d');paint.drawImage(im,0,0);
   return Array.from({length:5},(_,i)=>{
-   const x=Math.round((9+i*20)*im.width/98-.5),y=Math.round(.43*im.height-.5);
-   return [...paint.getImageData(x,y,1,1).data].slice(0,3);
+   // Use the opaque glass interior, rather than one antialiased sample of a painted reflection.
+   const samples=[];
+   for(const dx of [-1.5,0,1.5])for(const dy of [-.07,0,.07]){
+    const x=Math.round((9+i*20+dx)*im.width/98-.5),y=Math.round((.445+dy)*im.height-.5);
+    samples.push([...paint.getImageData(x,y,1,1).data].slice(0,3));
+   }
+   return [0,1,2].map(k=>samples.map(px=>px[k]).sort((a,b)=>a-b)[4]);
   });
  },png.toString('base64'));
 }
@@ -187,12 +192,12 @@ async function readCharge(bank,p){
   for(const id of ['noAir','bookWet','garden'])A.equal(await e('witness-'+id).isVisible(),true);
   A.equal(await e('witness-spill').isVisible(),false);
   await tap('resetWater7');await tap('branch7');await tap('bookCase7');await tap('sluice7');await state('bookWet');
-  await p.waitForFunction(()=>+document.getElementById('cityRoom').dataset.wheelCharge>=2);
+  await p.waitForFunction(()=>+document.getElementById('cityRoom').dataset.wheelCharge>=3);
   const witness=await p.evaluate(()=>{
    const room=document.getElementById('cityRoom');
    return {power:+room.dataset.wheelCharge,marks:document.querySelectorAll('#chargeBars7 .chargeOn7').length,lamps:room.dataset.lampPhase};
   });
-  A.ok(witness.power>=2);A.equal(witness.marks,witness.power);A.equal(witness.lamps,'0');
+  A.ok(witness.power>=3);A.equal(witness.marks,witness.power);A.equal(witness.lamps,'0');
   await tap('sluice7'); // Freeze the already observed charge before the image proof.
   const bank=e('chargeBars7'),n=await bank.locator('.chargeOn7').count();
   A.ok(n>=2&&n<=5);
@@ -202,9 +207,19 @@ async function readCharge(bank,p){
    return {on:Number(getComputedStyle(e).opacity),size:[art.naturalWidth,art.naturalHeight]};
   })));
   A.deepEqual(cells,Array.from({length:5},(_,i)=>({on:+(i<n),size:[90,125]})));
-  const wetPixels=await readCharge(bank,p);
-  for(let i=0;i<n;i++)A.ok(wetPixels[i][0]-wetPixels[i][2]>=24&&wetPixels[i][1]-wetPixels[i][2]>=20&&wetPixels[i][0]-darkPixels[i][0]>75,JSON.stringify({n,i,wetPixels,darkPixels}));
-  for(let i=n;i<5;i++)A.ok(wetPixels[i].every((x,k)=>Math.abs(x-darkPixels[i][k])<=4),JSON.stringify({i,wetPixels,darkPixels}));
+  // Computed opacity can be current while the screenshot still reads the prior SVG raster.
+  // Require every charged and uncharged socket to match on two presented frames.
+  const match=(pixels,i)=>i<n
+   ?pixels[i][0]-pixels[i][2]>=24&&pixels[i][1]-pixels[i][2]>=20&&pixels[i][0]-darkPixels[i][0]>75
+   :pixels[i].every((x,k)=>Math.abs(x-darkPixels[i][k])<=4);
+  let wetPixels,stable=0;
+  for(let frame=0;frame<5&&stable<2;frame++){
+   await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
+   wetPixels=await readCharge(bank,p);
+   stable=wetPixels.every((_,i)=>match(wetPixels,i))?stable+1:0;
+  }
+  A.equal(stable,2,JSON.stringify({n,wetPixels,darkPixels,condition:'all painted cells on two presented captures'}));
+  A.equal(await bank.locator('.chargeOn7').count(),n,'capturing may not advance the charge after the gate is shut');
   A.equal(await e('wheelRig7').evaluate(n=>getComputedStyle(n).pointerEvents),'none');
   A.equal(await e('bookWet7').isVisible(),true);A.equal(await won.isVisible(),false);await shot('city-wet-wheel');
   A.equal(await e('openManuscript7').isVisible(),false,'water charge cannot reveal a wet manuscript');
