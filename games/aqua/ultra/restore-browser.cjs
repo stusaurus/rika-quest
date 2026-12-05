@@ -1,5 +1,18 @@
 const A=require('node:assert/strict'),{join}=require('node:path'),{pathToFileURL}=require('node:url'),{mkdirSync}=require('node:fs');
 const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
+// Read actual rendered socket centres, not a serialized CSS custom property.
+async function readCharge(bank,p){
+ const png=await bank.screenshot({animations:'disabled'});
+ return p.evaluate(async data=>{
+  const im=new Image();im.src='data:image/png;base64,'+data;await im.decode();
+  const c=document.createElement('canvas');c.width=im.width;c.height=im.height;
+  const paint=c.getContext('2d');paint.drawImage(im,0,0);
+  return Array.from({length:5},(_,i)=>{
+   const x=Math.round((9+i*20)*im.width/98-.5),y=Math.round(.43*im.height-.5);
+   return [...paint.getImageData(x,y,1,1).data].slice(0,3);
+  });
+ },png.toString('base64'));
+}
 (async()=>{
  const eng=process.env.ENGINE||'chromium',b=await pw[eng].launch();
  try{
@@ -165,6 +178,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   await state('gardenReady');A.equal(await e('gardenBloom7').isVisible(),true);A.equal(await e('gardenMeter7').textContent(),'2 / 2');
   A.equal(await e('wheelFeedSpark7').evaluate(n=>getComputedStyle(n).opacity),'0');
   A.equal(await e('chargeBars7').locator('.chargeOn7').count(),0);
+  const darkPixels=await readCharge(e('chargeBars7'),p);
   A.equal(await e('wheelCog7').evaluate((n,reduced)=>{const c=getComputedStyle(n);return reduced?c.animationName:c.animationPlayState;},width===390),width===390?'none':'paused');
   A.equal(await e('gardenSprout7').isVisible(),false);
   A.equal(await e('gardenBloom7').evaluate(n=>getComputedStyle(n).animationName),width===390?'none':'gardenUnfurl7');
@@ -179,8 +193,18 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
    return {power:+room.dataset.wheelCharge,marks:document.querySelectorAll('#chargeBars7 .chargeOn7').length,lamps:room.dataset.lampPhase};
   });
   A.ok(witness.power>=2);A.equal(witness.marks,witness.power);A.equal(witness.lamps,'0');
-  const powerLamps=await e('chargeBars7').evaluate(n=>[...n.children].map(g=>({on:g.classList.contains('chargeOn7'),core:getComputedStyle(g.firstElementChild).getPropertyValue('--charge-core7').trim()})));
-  A.ok(powerLamps.every(k=>k.on?k.core==='url(#cellLit7)':k.core===''));
+  await tap('sluice7'); // Freeze the already observed charge before the image proof.
+  const bank=e('chargeBars7'),n=await bank.locator('.chargeOn7').count();
+  A.ok(n>=2&&n<=5);
+  A.equal(await room.getAttribute('data-lamp-phase'),'0');
+  const cells=await bank.locator('[data-charge-cell=lit]').evaluateAll(es=>Promise.all(es.map(async e=>{
+   const art=new Image();art.src=e.getAttribute('href');await art.decode();
+   return {on:Number(getComputedStyle(e).opacity),size:[art.naturalWidth,art.naturalHeight]};
+  })));
+  A.deepEqual(cells,Array.from({length:5},(_,i)=>({on:+(i<n),size:[90,125]})));
+  const wetPixels=await readCharge(bank,p);
+  for(let i=0;i<n;i++)A.ok(wetPixels[i][0]-wetPixels[i][2]>=24&&wetPixels[i][1]-wetPixels[i][2]>=20&&wetPixels[i][0]-darkPixels[i][0]>75,JSON.stringify({n,i,wetPixels,darkPixels}));
+  for(let i=n;i<5;i++)A.ok(wetPixels[i].every((x,k)=>Math.abs(x-darkPixels[i][k])<=4),JSON.stringify({i,wetPixels,darkPixels}));
   A.equal(await e('wheelRig7').evaluate(n=>getComputedStyle(n).pointerEvents),'none');
   A.equal(await e('bookWet7').isVisible(),true);A.equal(await won.isVisible(),false);await shot('city-wet-wheel');
   A.equal(await e('openManuscript7').isVisible(),false,'water charge cannot reveal a wet manuscript');

@@ -53,8 +53,8 @@ body{background:radial-gradient(ellipse at 52% 4%,#334873,#122237 65%,#101e2d);m
 #cityRoom[data-running-wheel="true"] #wheelCog7{animation-play-state:running}
 #wheelFeedSpark7{opacity:0;animation:wheelFeed7 .51s linear infinite paused}
 #cityRoom[data-running-wheel="true"] #wheelFeedSpark7{opacity:1;animation-play-state:running}
-#chargeBars7 .chargeOn7 use{filter:drop-shadow(0 0 4px #fcc47f);--charge-core7:url(#cellLit7)}
-.lampChargeCore7{fill:var(--charge-core7,#2b4548)}
+#chargeBars7 [data-charge-cell=lit]{opacity:0}
+#chargeBars7 .chargeOn7 [data-charge-cell=lit]{opacity:1}
 @keyframes wheelGear7{to{transform:rotate(-360deg)}}
 @keyframes wheelFeed7{to{stroke-dashoffset:-20}}
 @media(prefers-reduced-motion:reduce){#wheelCog7,#wheelFeedSpark7{animation:none!important}}
