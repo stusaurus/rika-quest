@@ -13,6 +13,10 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
   A.equal(await e('outletRecord5').isVisible(),false);A.equal(await e('sameRun5').isVisible(),false);
   A.equal(await e('outletLens5').isVisible(),false);
   const lens=e('outletLens5');
+  for(const [id,width] of [['outletLensCasePaint5',546],['outletLensCutawayPaint5',390]]){
+   const art=e(id);A.equal(await art.getAttribute('pointer-events'),'none');
+   A.equal(await art.evaluate(async node=>{const i=new Image();i.src=node.getAttribute('href');await i.decode();return i.naturalWidth;}),width);
+  }
   const glass=()=>lens.evaluate(q=>({
    mode:q.dataset.reading,steady:q.dataset.steady,closed:q.hasAttribute('hidden'),
    air:!q.querySelector('#lensAir5').hasAttribute('hidden'),water:!q.querySelector('#lensWater5').hasAttribute('hidden'),
