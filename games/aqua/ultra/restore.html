@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>水の文明を復活させろ｜AQUA QUEST ULTRA</title><link rel="stylesheet" href="restore.css"><link rel="stylesheet" href="companion.css"><script src="sound.js" defer></script><script src="replay-dialog.js" defer></script><script src="companion.js" defer></script><script src="restore-model.js" defer></script><script src="restore.js" defer></script><link rel="stylesheet" href="polish.css"></head><body><main>
+<header><a class="brand" href="mix.html" aria-label="第6の神殿へ戻る"><b aria-hidden="true">◇</b><span>AQUA QUEST<small>アクアクエスト　失われた水の文明</small></span></a><div class="sceneTools"><button id="sceneSound" type="button" aria-label="効果音をつける" aria-pressed="false">音：切</button><span class="chapter">最後の神殿</span></div></header>
+<section class="mission"><div><p class="kicker">水の文明を復活させろ</p><h1>町に、もう一度あかりを</h1><p>持ってきた古文書をぬらさず、庭と水車の両方に水を届けよう。</p></div><span class="seal">Ⅶ</span></section>
+<section class="visual" id="cityRoom" data-lamp-phase="0">
+<svg id="cityScene" width="880" height="440" viewBox="0 0 880 440" role="group" aria-label="古文書の保護ケース、水そう、分かれ道のある水路と水車">
+<defs>
+<linearGradient id="brass7" x2=".98" y2=".92"><stop stop-color="#ffdc8c"/><stop offset=".4" stop-color="#b78b45"/><stop offset=".7" stop-color="#533b34"/><stop offset="1" stop-color="#c69651"/></linearGradient>
+<linearGradient id="water7" x2=".1" y2="1"><stop stop-color="#a9e7e1" stop-opacity=".9"/><stop offset="1" stop-color="#16688e" stop-opacity=".9"/></linearGradient>
+<linearGradient id="glass7" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d3fff3" stop-opacity=".63"/><stop offset=".06" stop-color="#effff7" stop-opacity=".76"/><stop offset=".16" stop-color="#71bdce" stop-opacity=".28"/><stop offset=".35" stop-color="#e7ffff" stop-opacity=".06"/><stop offset=".72" stop-color="#e7ffff" stop-opacity=".04"/><stop offset=".88" stop-color="#79b7c8" stop-opacity=".23"/><stop offset=".96" stop-color="#e5fff7" stop-opacity=".63"/><stop offset="1" stop-color="#9dd8df" stop-opacity=".40"/></linearGradient>
+<linearGradient id="wheelWood7" x2="1" y2=".3"><stop stop-color="#c19b67"/><stop offset=".28" stop-color="#916444"/><stop offset=".69" stop-color="#624536"/><stop offset="1" stop-color="#3c302b"/></linearGradient>
+<linearGradient id="wheelIron7" x2=".65" y2="1"><stop stop-color="#ddbe85"/><stop offset=".27" stop-color="#917c55"/><stop offset=".68" stop-color="#464940"/><stop offset="1" stop-color="#253931"/></linearGradient>
+<path id="wheelBucketArt7" d="M-11-47h22l-3 11H-8Z" fill="url(#wheelWood7)" stroke="#342922" stroke-width="1.45"/>
+<path id="wheelBucketLip7" d="M-10-47h20m-15 8h10" fill="none" stroke="#e1b173" stroke-width="1.3" stroke-opacity=".8"/>
+<radialGradient id="lamp7"><stop stop-color="#fff2af" stop-opacity="1"/><stop offset=".22" stop-color="#ffdb83"/><stop offset="1" stop-color="#ffba41" stop-opacity="0"/></radialGradient>
+<linearGradient id="restoredWaterGlow7" x2="0" y2="1">
+ <stop stop-color="#ffdc83" stop-opacity=".81"/><stop offset=".47" stop-color="#ffbb58" stop-opacity=".35"/><stop offset="1" stop-color="#f1ad68" stop-opacity="0"/>
+</linearGradient>
+</defs>
+<g id="cityLights7" aria-hidden="true" pointer-events="none">
+ <g class="lamps7 lampNear7"><g id="lampShapeNear7"><g id="lampGlowNear7">
+  <circle fill="url(#lamp7)" opacity=".78" cx="645" cy="218" r="20"/><circle fill="url(#lamp7)" opacity=".78" cx="701" cy="210" r="23"/><circle fill="url(#lamp7)" opacity=".78" cx="751" cy="206" r="18"/><circle fill="url(#lamp7)" opacity=".78" cx="247" cy="208" r="19"/>
+  </g><path fill="#ffe0a4" stroke="#ffda8a" stroke-width=".8" d="M642 220v-9q4-8 9-2v11Z M685 212v-8q5-8 10-2v9Z M714 208v-8q4-8 8-2v9Z M247 210v-8q4-6 8 0v8Z M274 210v-8q3-7 7 0v8Z"/>
+ </g></g>
+ <g class="lamps7 lampTerrace7"><g id="lampShapeTerrace7"><g id="lampGlowTerrace7">
+  <circle fill="url(#lamp7)" opacity=".78" cx="472" cy="169" r="17"/><circle fill="url(#lamp7)" opacity=".78" cx="540" cy="157" r="24"/><circle fill="url(#lamp7)" opacity=".78" cx="585" cy="147" r="20"/><circle fill="url(#lamp7)" opacity=".78" cx="742" cy="131" r="22"/><circle fill="url(#lamp7)" opacity=".78" cx="767" cy="124" r="24"/>
+  </g><path fill="#ffe0a4" stroke="#ffda8a" stroke-width=".8" d="M466 168v-7q3-6 7 0v7Z M480 170v-7q3-6 7 0v7Z M535 156v-9q4-7 9-1v9Z M579 147v-11q5-9 10-1v11Z M739 134v-12q4-9 11-1v10Z M757 130v-11q5-9 10 0v10Z M779 122v-8q4-6 8 0v8Z"/>
+ </g></g>
+ <g class="lamps7 lampCrown7"><g id="lampShapeCrown7"><g id="lampGlowCrown7">
+  <circle fill="url(#lamp7)" opacity=".78" cx="571" cy="102" r="22"/><circle fill="url(#lamp7)" opacity=".78" cx="599" cy="105" r="24"/><circle fill="url(#lamp7)" opacity=".78" cx="645" cy="95" r="19"/><circle fill="url(#lamp7)" opacity=".78" cx="677" cy="87" r="22"/><circle fill="url(#lamp7)" opacity=".78" cx="703" cy="83" r="27"/><circle fill="url(#lamp7)" opacity=".78" cx="728" cy="84" r="23"/>
+  </g><path fill="#ffe0a4" stroke="#ffda8a" stroke-width=".8" d="M570 109v-11q4-7 8 0v11Z M588 106v-12q6-10 11-1v12Z M606 109v-11q5-7 9-1v10Z M646 95v-14q4-10 8-2v11Z M665 91v-15q4-9 9-1v13Z M680 88v-15q5-11 10-1v14Z M698 86v-12q6-11 12-2v12Z M719 82v-15q5-10 11-1v14Z M740 80v-15q5-9 9-2v14Z"/>
+ </g></g>
+</g>
+<g id="canals7" fill="none" stroke="#ffd390" stroke-linecap="round" aria-hidden="true" pointer-events="none">
+ <path d="M629 233h37m-30 4h19m34 8h20m-24-7h41m-470-9h26m-16 5h19m280 10h27m-20 5h17" opacity=".63" stroke-width="1.7"/>
+ <path d="M552 223h23m-8 6h24m167-4h28m-20 6h17m-530 3h19" opacity=".38" stroke-width="1.2"/>
+</g>
+<g id="districtReflections7" fill="url(#restoredWaterGlow7)" aria-hidden="true" pointer-events="none">
+ <g class="districtReflection7 reflectionBank7"><g id="reflectionShapeNear7" fill="url(#restoredWaterGlow7)">
+  <path d="M237 222h31l-7 5h11l-9 5h-33l9-3-3-4Z M633 229h47l-10 6h17l-12 5h-39l4-5-10-2Z M695 231h34l-7 4h13l-15 8h-42Z"/>
+ </g></g>
+ <g class="districtReflection7 reflectionTerrace7"><g id="reflectionShapeTerrace7" fill="url(#restoredWaterGlow7)">
+  <path d="M463 213h25l-6 3h10l-6 5h-22l5-4Z M533 219h28l-5 3 12 3-13 6h-26l10-5Z M739 225h29l-5 3h14l-9 6h-29l2-4Z"/>
+ </g></g>
+ <g class="districtReflection7 reflectionCrown7"><g id="reflectionShapeCrown7" fill="url(#restoredWaterGlow7)">
+  <path d="M540 234h59l-10 4 15 2-18 7h-57l11-4-10-4Z M632 244h56l-7 3h14l-14 5h-56l10-5Z M709 236h49l-7 4h11l-16 7h-45l10-4Z"/>
+ </g></g>
+</g>
+<g id="cityMachine7">
+<g stroke="#49382c" stroke-width="4" fill="url(#brass7)" aria-hidden="true"><path d="M173 389h617l27 16H150Z"/><path d="M166 402h648v17H166z"/><ellipse cx="707" cy="380" rx="93" ry="12" fill="#25323a" opacity=".6"/></g>
+<g id="bookCase7" role="button" tabindex="0" aria-label="古文書のケースのふた"><rect x="183" y="302" width="116" height="83" rx="13" fill="url(#glass7)" stroke="#e5d9ae" stroke-width="4"/>
+ <defs>
+  <linearGradient id="manuscriptPaper7" x2=".18" y2="1"><stop stop-color="#fff1b2"/><stop offset=".55" stop-color="#d5a468"/><stop offset="1" stop-color="#99623d"/></linearGradient>
+  <radialGradient id="manuscriptSeal7"><stop stop-color="#ee8066"/><stop offset=".48" stop-color="#ac3c37"/><stop offset="1" stop-color="#652930"/></radialGradient>
+ </defs>
+ <g aria-hidden="true" pointer-events="none">
+  <ellipse cx="241" cy="365" rx="40" ry="9" fill="#1d2b34" opacity=".7"/>
+  <path d="M198 365h85l-8 10h-70Z" fill="#7b6547" stroke="#c9a879" stroke-width="1.3"/>
+  <g id="closedManuscript7" transform="translate(241 393) scale(1.24)">
+   <path d="M-28-42Q-18-45-10-42L23-42Q30-41 29-31Q29-23 22-23H-25Q-31-25-31-32Q-31-38-28-42Z" fill="url(#manuscriptPaper7)" stroke="#a47b4d" stroke-width="1.7"/>
+   <path d="M-28-42q-6 9 0 19h6q-5-9 0-19Zm51 0q7 9 0 19h5q6-9 0-19Z" fill="url(#brass7)" stroke="#81572c" stroke-width=".65"/>
+   <path d="M-24-40q-5 3-3 12M-16-38h26m-26 5h24m-22 5h16" fill="none" stroke="#875637" stroke-width=".9" opacity=".8"/>
+   <path d="m18-31-1 8 3-2 3 2 1-8" fill="#863e39"/>
+   <circle cx="21" cy="-33" r="5.5" fill="url(#manuscriptSeal7)" stroke="#713437"/>
+   <g id="returnRiverSeal7" transform="translate(21 -33)"><path class="riverImprint" d="M-3-2q1-1 2 0t2 0m-4 2q1-1 2 0t2 0m-4 2q1-1 2 0t2 0" fill="none" stroke="#f9cf91" stroke-width=".7" stroke-linecap="round"/></g>
+  </g>
+  <g id="openManuscript7" hidden>
+   <path d="M196 331q13-5 30-2 26-4 60 1l-5 34q-20-6-35-4l-44 5Z" fill="url(#manuscriptPaper7)" stroke="#eeda9b" stroke-width="2.1"/>
+   <path d="M200 331q-5 11 3 34m79-35q6 9-1 34" fill="none" stroke="#614331" stroke-width="3"/>
+   <path d="M206 347q9 0 14-5t12 2q5 4 10 2t7-6m-10 7q6 3 11 7h8q7 0 11-6m-25-2q13-1 22-6" fill="none" stroke="#2d6972" stroke-width="2" stroke-linecap="round"/>
+   <path id="manuscriptInk7" d="M207 347q9 0 14-5t12 2q5 4 10 2t7-6m-10 7q6 3 11 7h8q7 0 11-6m-25-2q13-1 22-6" fill="none" stroke="#fff3bb" stroke-width="1" stroke-linecap="round"/>
+   <g fill="#62502f" stroke="#ebce92" stroke-width=".8"><circle cx="219" cy="340" r="3"/><circle cx="270" cy="339" r="4"/><circle cx="269" cy="351" r="3"/></g>
+   <circle cx="285" cy="357" r="6.3" fill="url(#manuscriptSeal7)" stroke="#754032"/>
+   <g transform="translate(285 357)"><path class="riverImprint" d="M-3-2q1-1 2 0t2 0m-4 2q1-1 2 0t2 0m-4 2q1-1 2 0t2 0" fill="none" stroke="#f9cf91" stroke-width=".7" stroke-linecap="round"/></g>
+  </g>
+ </g><g id="bookWet7" aria-hidden="true" pointer-events="none" hidden>
+  <ellipse cx="240" cy="375" rx="37" ry="3.8" fill="#72c7cd" opacity=".58"/>
+  <path d="M223 350q9-9 20-9t17 7q5 4 2 9t-13 4q-4 3-13 1t-13-4q-4-3 0-8Z" fill="#756b56" stroke="#887951" stroke-width="1.3" opacity=".89"/>
+  <path d="M222 348q10-5 14 0m-10 4q10-4 18 0m-12 4q13-2 20 1m-12 3q9 0 14-2" fill="none" stroke="#3c5460" stroke-width="1.8" stroke-linecap="round" opacity=".9"/>
+  <path d="M249 342q4-2 9 2t7 3m-23 16q5-1 10-3" fill="none" stroke="#c9dfce" stroke-width="1.05" opacity=".8"/>
+  <path d="M254 325q-5 8-3 11t5 1q3-2-2-12Z" fill="#85d5d6" stroke="#daefdb" stroke-width=".85" opacity=".8"/>
+ </g><rect id="lid7" x="177" y="292" width="128" height="15" rx="7" fill="url(#brass7)" stroke="#eed494"/><path id="lidMark7" stroke="#fff1c5" fill="none" d="M191 297h99"/><rect class="cityTap" x="171" y="267" width="143" height="122" rx="12" fill="transparent" pointer-events="all"/></g>
+<g aria-hidden="true"><rect x="333" y="285" width="121" height="102" rx="12" fill="#233d4b" stroke="#e0bf7f" stroke-width="5"/><rect id="tank7" x="340" y="300" width="107" height="80" rx="6" fill="url(#water7)"/><path d="M343 294v75m99-52v57m-97-14h10m-10-18h10m-10-18h10m-10-18h10" fill="none" stroke="#f8e8be" stroke-opacity=".75" stroke-width="3"/></g>
+<g id="mouth7" role="button" tabindex="0" aria-label="水そうの上の空気口">
+ <g aria-hidden="true" pointer-events="none">
+  <path d="M394 286v-21h29v21" fill="url(#brass7)" stroke="#60482f" stroke-width="4"/>
+  <path d="M398 281v-14m21 0v14" fill="none" stroke="#eacb81" stroke-width="2" stroke-linecap="round"/>
+  <ellipse cx="408" cy="264" rx="23" ry="9" fill="#614b35" stroke="#e6c684" stroke-width="3"/>
+  <ellipse id="intakeOpening7" cx="408" cy="264" rx="17" ry="5.5" fill="#172d34" stroke="#89b0a4" stroke-width="1.7" hidden/>
+  <g id="shutter7">
+   <path d="M384 257q2-7 14-7h22q9 0 12 7l-2 7q-24 5-45-1Z" fill="url(#brass7)" stroke="#513c2e" stroke-width="2.6"/>
+   <path d="M388 255q9-2 20-2h17" fill="none" stroke="#ffdda1" stroke-width="2" stroke-linecap="round"/>
+   <path d="M391 253v-7q0-3 4-3h9q3 0 3 3v6" fill="none" stroke="#7c593d" stroke-width="4" stroke-linecap="round"/>
+   <path d="M391 253v-6q0-2 4-2h9q3 0 3 2v3" fill="none" stroke="#eec384" stroke-width="1.55" stroke-linecap="round"/>
+  </g>
+  <ellipse cx="432" cy="258.5" rx="5" ry="6" fill="#aa794b" stroke="#e4bc7d" stroke-width="1.9"/>
+  <path id="breath7" d="M407 234v24m-6-7 6 7 6-7" fill="none" stroke="#def4e4" stroke-width="3.5" hidden/>
+ </g>
+ <rect class="cityTap" x="354" y="190" width="112" height="110" rx="11" fill="transparent" pointer-events="all"/>
+</g>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<path d="M454 333h70q30 0 58 9h117m-117 0q20 1 40 23l13 12h27" stroke="#634a38" stroke-width="22"/>
+<path d="M454 331h70q30 0 58 9h117m-117 0q20 1 40 23l13 12h27" stroke="#bd9b54" stroke-width="14"/>
+<path id="routeBed7" d="" stroke="#5ab7c5" stroke-opacity=".65" stroke-width="10"/>
+<path id="routePreview7" d="" stroke="#ffedb1" stroke-width="3" stroke-dasharray="5 5" pointer-events="none"/>
+<path id="routeStream7" d="" stroke="#82e0e8" stroke-width="8"/>
+</g>
+<g id="branch7" role="button" tabindex="0" aria-label="分かれ道のつぎ手を動かす">
+ <g aria-hidden="true" pointer-events="none">
+  <path d="M585 338h41m-35-3 29 29" fill="none" stroke="#3e352e" stroke-width="13" stroke-linecap="round"/>
+  <path d="M585 338h41m-35-3 29 29" fill="none" stroke="url(#brass7)" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="593" cy="337" r="23" fill="#333830" stroke="#493627" stroke-width="5"/>
+  <circle cx="593" cy="337" r="19" fill="url(#brass7)" stroke="#e7ca88" stroke-width="2.2"/>
+  <circle cx="593" cy="337" r="14" fill="#534839" stroke="#887352" stroke-width="2"/>
+  <image id="branchSeatWheelPaint7" href="assets/city-branch-wheel-cast-seat-painted-v1.webp" x="614" y="329" width="16" height="16" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
+  <circle id="branchPortWheel7" class="junctionStop7" cx="622" cy="337" r="3.2" stroke-width="0.8"/>
+  <image id="branchSeatGardenPaint7" href="assets/city-branch-garden-cast-seat-painted-v1.webp" x="606" y="349" width="16" height="16" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
+  <circle id="branchPortGarden7" class="junctionStop7" cx="614" cy="357" r="3.2" stroke-width="0.8"/>
+  <path d="M587 307q6-7 12 0" fill="none" stroke="#c3a879" stroke-width="2.3" stroke-linecap="round"/>
+  <g id="selector7" transform="rotate(-90 593 337)">
+   <path d="M593 337h25" stroke="#3a2d26" stroke-width="10" stroke-linecap="round"/>
+   <path d="M593 337h25" stroke="url(#brass7)" stroke-width="6" stroke-linecap="round"/>
+   <rect x="612" y="332" width="16" height="10" rx="4" fill="#f1d287" stroke="#6f502d" stroke-width="2"/>
+   <path d="M615 334h10" fill="none" stroke="#fff0b0" stroke-width="1.4" stroke-linecap="round"/>
+  </g>
+  <circle cx="593" cy="337" r="5.5" fill="#584633" stroke="#e3c385" stroke-width="1.9"/>
+ </g>
+ <rect class="cityTap" x="566" y="286" width="127" height="110" rx="11" fill="transparent" pointer-events="all"/>
+</g>
+<g id="sluice7" role="button" tabindex="0" aria-label="水の出口を開ける">
+ <g aria-hidden="true" pointer-events="none">
+  <path d="M501 336v-24h14v24" fill="url(#brass7)" stroke="#4d3d32" stroke-width="3.4"/>
+  <path d="M504 329v-14" stroke="#dec389" fill="none" stroke-width="1.7"/>
+  <path d="M491 326h35v10h-35z" fill="url(#brass7)" stroke="#48372d" stroke-width="2.3"/>
+  <circle cx="508" cy="308" r="17" fill="#3e3d34" stroke="url(#brass7)" stroke-width="5"/>
+  <path d="M491 304q0-10 7-16m26 15q-1-10-8-16" stroke="#debb76" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+  <g id="lever7">
+   <path d="M508 308v-25" stroke="#362921" fill="none" stroke-width="12" stroke-linecap="round"/>
+   <path d="M508 308v-25" stroke="url(#brass7)" fill="none" stroke-width="7" stroke-linecap="round"/>
+   <path d="M503 287q-6-10-2-17q6-6 14 0q4 7-3 17Z" fill="#963f35" stroke="#562e27" stroke-width="2.5"/>
+   <path d="M504 272q4-3 8 0m-8 4 7 0" fill="none" stroke="#efaa70" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <circle cx="508" cy="308" r="6" fill="#dbb975" stroke="#5a4130" stroke-width="2"/>
+ </g>
+ <rect class="cityTap" x="457" y="255" width="108" height="110" rx="11" fill="transparent" pointer-events="all"/>
+</g>
+<g id="gardenBed7" aria-hidden="true" pointer-events="none">
+ <defs>
+  <linearGradient id="gardenClay7" x2=".23" y2="1"><stop stop-color="#d79f6a"/><stop offset=".34" stop-color="#965941"/><stop offset=".79" stop-color="#573e35"/><stop offset="1" stop-color="#44342c"/></linearGradient>
+  <linearGradient id="gardenSoil7" x2=".18" y2="1"><stop stop-color="#584437"/><stop offset="1" stop-color="#302d28"/></linearGradient>
+  <linearGradient id="gardenLeaf7" x2=".33" y2="1"><stop stop-color="#d9ed9b"/><stop offset="1" stop-color="#4d8558"/></linearGradient>
+  <path id="cityPetals7" d="M0-2C-9-3-9-11-4-12C-.5-13 2-10 2-7C5-13 12-10 12-5C12-1 7 1 4 1C10 3 9 10 5 11C1 12-1 9-2 6C-4 11-11 9-12 4C-13 0-8-3-4-2Z" stroke="#ffe4b1" stroke-width=".95" stroke-linejoin="round"/>
+ </defs>
+ <ellipse cx="638" cy="403" rx="34" ry="5.2" fill="#382b28" opacity=".66"/>
+ <path d="M610 380h55l-6 18-7 3h-29l-8-4Z" fill="url(#gardenClay7)" stroke="#4c352d" stroke-width="2.5"/>
+ <path d="M618 388h38m-34 8 5 2h23l4-2" stroke="#e4b886" stroke-opacity=".68" fill="none" stroke-width="1.2" stroke-linecap="round"/>
+ <path d="M610 380q2-6 9-7h39q5 1 8 7l-5 5h-46Z" fill="#ad825f" stroke="#4a3a32" stroke-width="2"/>
+ <path d="M614 379q16-4 45-2l3 3-4 2h-41Z" fill="url(#gardenSoil7)" stroke="#e4ba86" stroke-width="1.65"/>
+ <path d="M610 382q8 4 17 3h34m-39 8h31" fill="none" stroke="#412e28" stroke-width="1.25" stroke-linecap="round" opacity=".75"/>
+ <path d="M614 388h47l-1 5h-45Z" fill="#8e5f48" stroke="#ddac79" stroke-width=".65"/>
+ <path d="M619 390l3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2 3 2 3-2" fill="none" stroke="#e0b17e" stroke-width=".83" stroke-linecap="round"/>
+ <path id="gardenWet7" d="M619 379q9-3 20 0t20-1l-2 3h-38Z" fill="#67b5a1" stroke="#c1ecd0" stroke-width=".8" hidden/>
+ <path id="gardenDry7" d="M625 378q1-7-4-13l-5-3m20 15q2-8-3-16l-3-2m19 18q-1-5 5-12l4-2M620 380l3-2 4 1m10 1 3-2 4 2" fill="none" stroke="#c3a27a" stroke-width="2" stroke-linecap="round"/>
+ <g id="gardenSprout7" hidden>
+  <path d="M624 379q0-12 4-19m8 19q5-17 2-24m11 24q-2-8 7-16" fill="none" stroke="#8fb783" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M628 369q-9-1-10-9 8 0 10 7m11-4q6-9 12-8 0 6-11 11m11 2q3-5 8-4-1 5-9 7" fill="url(#gardenLeaf7)" stroke="#557457" stroke-width=".85"/>
+  <circle cx="638.5" cy="355" r="2.2" fill="#f5e7ad" stroke="#838060" stroke-width=".76"/>
+ </g>
+ <g id="gardenBloom7" hidden>
+  <path d="M624 379q-1-13 3-24m9 24q5-16 3-31m10 31q-3-10 6-19" fill="none" stroke="#91bd79" stroke-width="2.55" stroke-linecap="round"/>
+  <path d="M625 368q-9-1-12-8 9-1 13 5m13 0q7-6 14-5-1 6-14 8m11 1q6-7 13-5-2 6-12 8" fill="url(#gardenLeaf7)" stroke="#59865f" stroke-width=".8"/>
+  <path d="m618 363 7 3m17-2 7-2m4 7 7-2" fill="none" stroke="#e3ebaf" stroke-opacity=".65" stroke-width=".75"/>
+  <g transform="translate(625 354)"><g class="gardenFlower7" style="--delay:30ms"><use href="#cityPetals7" transform="scale(.67)" fill="#dc896b"/><circle r="2.3" fill="#f8e09c"/><path d="M-3-1 1-3" stroke="#fff0c2" stroke-width=".8" stroke-linecap="round"/></g></g>
+  <g transform="translate(639 347)"><g class="gardenFlower7" style="--delay:100ms"><use href="#cityPetals7" transform="scale(.8)" fill="#edb75f"/><circle r="2.7" fill="#fff0b4"/><path d="M-3-1 1-3" stroke="#fffbe0" stroke-width=".9" stroke-linecap="round"/></g></g>
+  <g transform="translate(655 358)"><g class="gardenFlower7" style="--delay:165ms"><use href="#cityPetals7" transform="scale(.61)" fill="#d98a9f"/><circle r="2" fill="#ffdf9d"/><path d="M-3-1 1-3" stroke="#fff0c2" stroke-width=".8" stroke-linecap="round"/></g></g>
+ </g>
+</g>
+<g id="wheelRig7" aria-hidden="true" pointer-events="none">
+ <path d="M734 351h55l21 33-4 12h-59l-14-16Z" fill="#081d25" opacity=".75"/>
+ <path d="M754 337h31l12 26v27h-52v-27Z" fill="url(#wheelIron7)" stroke="#40372d" stroke-width="3.6"/>
+ <path d="M756 345h25l8 21v18h-37v-18Z" fill="#253937" stroke="#9b9165" stroke-width="1.6"/>
+ <path d="M785 352v31h-29m23-27 3 8v14" stroke="#d1b27a" opacity=".6" fill="none" stroke-width="1.5"/>
+ <path d="M755 357h-5v-11h-7m35 1h12v-28h23v-20" stroke="#503b2d" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <path d="M755 357h-5v-11h-7m35 1h12v-28h23v-20" stroke="#bb9b62" stroke-width="2.7" fill="none" stroke-linecap="round"/>
+ <path id="wheelFeedSpark7" d="M779 347h11v-28h23v-20" fill="none" stroke="#ffdd97" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 7"/>
+ <path d="M746 388h52v8h-49Z" fill="url(#wheelWood7)" stroke="#3d3027" stroke-width="2"/>
+ <circle cx="766" cy="343" r="19" fill="#1c2930" stroke="#4a3b2d" stroke-width="3.6"/>
+ <g id="wheelCog7">
+  <circle cx="766" cy="343" r="13" fill="url(#wheelIron7)" stroke="#b99c63" stroke-width="4" stroke-dasharray="4.9 5.3"/>
+  <path d="M757 343h18m-9-9v18" stroke="#675b45" stroke-width="3"/>
+  <circle cx="766" cy="343" r="4" fill="#d9b375" stroke="#594532" stroke-width="1.6"/>
+ </g>
+</g>
+<g id="wheel7" aria-hidden="true" pointer-events="none">
+ <circle cx="703" cy="343" r="47" fill="#102d36" fill-opacity=".84" stroke="#32271f" stroke-width="8"/>
+ <circle cx="703" cy="343" r="46" fill="none" stroke="url(#wheelWood7)" stroke-width="6.5"/>
+ <circle cx="703" cy="343" r="49.2" fill="none" stroke="url(#wheelIron7)" stroke-width="3.8" stroke-dasharray="7 5"/>
+ <circle cx="703" cy="343" r="40" fill="none" stroke="#8e7752" stroke-width="3"/>
+ <g fill="url(#wheelWood7)" stroke="#392b22" stroke-width="1.8"><path d="M699 305h8v76h-8Z"/><path d="M665 339h76v8h-76Z"/><path d="m678 312 54 54-5 5-54-54Z"/><path d="m727 312 5 5-54 54-5-5Z"/></g>
+ <g fill="none" stroke="#cb9e62" stroke-opacity=".69" stroke-width="1.1"><path d="M701 308v66m-31-33h66m-60-22 46 46m0-46-46 46"/></g>
+ <g transform="translate(703 343)"><g transform="rotate(0)"><use href="#wheelBucketArt7"/><use href="#wheelBucketLip7"/></g><g transform="rotate(45)"><use href="#wheelBucketArt7"/><use href="#wheelBucketLip7"/></g><g transform="rotate(90)"><use href="#wheelBucketArt7"/><use href="#wheelBucketLip7"/></g><g transform="rotate(135)"><use href="#wheelBucketArt7"/><use href="#wheelBucketLip7"/></g><g transform="rotate(180)"><use href="#wheelBucketArt7"/><use href="#wheelBucketLip7"/></g><g transform="rotate(225)"><use href="#wheelBucketArt7"/><use href="#wheelBucketLip7"/></g><g transform="rotate(270)"><use href="#wheelBucketArt7"/><use href="#wheelBucketLip7"/></g><g transform="rotate(315)"><use href="#wheelBucketArt7"/><use href="#wheelBucketLip7"/></g></g>
+ <circle cx="703" cy="343" r="12" fill="url(#wheelIron7)" stroke="#483b2c" stroke-width="2.4"/>
+ <circle cx="703" cy="343" r="6" fill="#87a799" stroke="#e0c28c" stroke-width="2"/>
+ <circle cx="703" cy="343" r="2.3" fill="#54452f"/>
+</g>
+<g pointer-events="none" aria-hidden="true">
+ <path d="M335 300h-12l-4 6h-10" stroke="#654e39" stroke-width="9" fill="none" stroke-linecap="round"/>
+ <path d="M335 299h-12l-4 5h-10" stroke="#d4ad66" stroke-width="4" fill="none" stroke-linecap="round"/>
+ <g id="caseSpray7" hidden>
+  <path d="M311 305Q288 268 270 293" fill="none" stroke="#63bfc4" stroke-opacity=".6" stroke-width="4"/>
+  <path class="caseMotion7" d="M311 305Q288 268 270 293" fill="none" stroke="#bbf6ec" stroke-width="3.3"/>
+ </g>
+ <path id="leak7" d="M270 293Q264 306 257 323L251 347" stroke="#a4efea" stroke-width="3.7" fill="none" hidden/>
+ <g id="lidDeflect7" hidden fill="none" stroke-linecap="round">
+  <path d="M269 293Q255 282 239 290q-17 9-24 15m53-13q21-14 31-4 8 9 11 23" stroke="#a4efea" stroke-opacity=".86" stroke-width="2.7"/>
+  <path d="M208 306l-3 4m108 6 2 4M267 288l2-5" stroke="#e5ffed" stroke-width="2.6"/>
+ </g>
+</g>
+<g id="catchBasin7" aria-hidden="true" pointer-events="none">
+ <g id="catchOverflow7" hidden>
+  <ellipse cx="584" cy="402" rx="17" ry="3" fill="#77c9d5" opacity=".68"/>
+  <path d="M578 380q9 3 8 13l-2 9" fill="none" stroke="#86dce0" stroke-width="3" stroke-linecap="round"/>
+ </g>
+ <ellipse cx="557" cy="399" rx="36" ry="9" fill="#24353b" opacity=".78"/>
+ <path d="M533 399h46m-38 0-5 10m36-10 5 10" fill="none" stroke="#846342" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g id="returnFunnel7" aria-hidden="true" pointer-events="none">
+ <path d="M339 271h42l-11 17v8h-20v-8Z" stroke="#49382c" stroke-width="2.4" fill="url(#brass7)"/>
+ <ellipse cx="360" cy="271" rx="21" ry="5.8" fill="#25383c" stroke="#c4a374" stroke-width="2"/>
+ <path d="M344 271q15 5 32 0m-24 16h15" fill="none" stroke="#d8b77a" stroke-width="1.6" stroke-linecap="round"/>
+ <ellipse id="returnRim7" cx="360" cy="271" rx="27" ry="10" fill="none" stroke="#fff0a6" stroke-width="3.5" hidden/>
+</g>
+<g id="returnPour7" aria-hidden="true" pointer-events="none" hidden>
+ <path d="M367 236q11 4 2 16l-9 18" fill="none" stroke="#133a4c" stroke-width="12" stroke-linecap="round"/>
+ <path class="returnWater7" d="M367 236q11 4 2 16l-9 18" fill="none" stroke="#aff6f1" stroke-width="7" stroke-linecap="round"/>
+ <ellipse cx="360" cy="271" rx="14" ry="3.8" stroke="#e3fff7" stroke-width="2" fill="none"/>
+</g>
+<g id="catchBowlGrip7" role="button" tabindex="-1" aria-disabled="true" aria-label="水受け皿">
+ <rect class="cityTap" x="502" y="335" width="108" height="105" rx="13" fill="transparent"/>
+ <g id="catchBowlArt7" aria-hidden="true" pointer-events="none">
+  <path d="M528 379h57l-7 14q-19 7-43 0Z" fill="url(#brass7)" stroke="#563d30" stroke-width="2.6"/>
+  <ellipse cx="556.5" cy="378" rx="30" ry="9" fill="#2c3738" stroke="#e7c785" stroke-width="3"/>
+  <path d="M525 378q-12-4-13 4t20 4m52-9 12-4-8 11" fill="none" stroke="#e4bd78" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse id="catchSurface7" cx="556.5" cy="379" rx="22" ry="3.7" fill="url(#water7)" stroke="#b2e9de" stroke-width="1.7" hidden/>
+  <path d="M537 390q16 4 36 0" fill="none" stroke="#edc876" opacity=".72" stroke-width="1.7"/>
+  <path id="catchFull7" d="M537 379q10 3 23 1t15-1" fill="none" stroke="#e2f7e7" stroke-width="1.5" hidden/>
+  <path id="catchReady7" d="M516 375l-3-7m24-1-1-5m61 10 6-4" fill="none" stroke="#ffe1a4" stroke-width="2.4" stroke-linecap="round" hidden/>
+ </g>
+</g>
+<g id="wheelGauge7" aria-hidden="true" pointer-events="none">
+ <image id="wheelMeterHousingPaint7" href="assets/city-wheel-meter-bronze-painted-v1.webp" x="636" y="361" width="139" height="68" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
+ <g id="chargeBars7"><g transform="translate(661 409)"><image data-charge-cell="dark" href="assets/temple-wheel-charge-dark-painted-v1.webp" x="-9" y="-13" width="18" height="25" preserveAspectRatio="none" pointer-events="none"/><image data-charge-cell="lit" href="assets/temple-wheel-charge-lit-painted-v1.webp" x="-9" y="-13" width="18" height="25" preserveAspectRatio="none" pointer-events="none"/></g><g transform="translate(681 409)"><image data-charge-cell="dark" href="assets/temple-wheel-charge-dark-painted-v1.webp" x="-9" y="-13" width="18" height="25" preserveAspectRatio="none" pointer-events="none"/><image data-charge-cell="lit" href="assets/temple-wheel-charge-lit-painted-v1.webp" x="-9" y="-13" width="18" height="25" preserveAspectRatio="none" pointer-events="none"/></g><g transform="translate(701 409)"><image data-charge-cell="dark" href="assets/temple-wheel-charge-dark-painted-v1.webp" x="-9" y="-13" width="18" height="25" preserveAspectRatio="none" pointer-events="none"/><image data-charge-cell="lit" href="assets/temple-wheel-charge-lit-painted-v1.webp" x="-9" y="-13" width="18" height="25" preserveAspectRatio="none" pointer-events="none"/></g><g transform="translate(721 409)"><image data-charge-cell="dark" href="assets/temple-wheel-charge-dark-painted-v1.webp" x="-9" y="-13" width="18" height="25" preserveAspectRatio="none" pointer-events="none"/><image data-charge-cell="lit" href="assets/temple-wheel-charge-lit-painted-v1.webp" x="-9" y="-13" width="18" height="25" preserveAspectRatio="none" pointer-events="none"/></g><g transform="translate(741 409)"><image data-charge-cell="dark" href="assets/temple-wheel-charge-dark-painted-v1.webp" x="-9" y="-13" width="18" height="25" preserveAspectRatio="none" pointer-events="none"/><image data-charge-cell="lit" href="assets/temple-wheel-charge-lit-painted-v1.webp" x="-9" y="-13" width="18" height="25" preserveAspectRatio="none" pointer-events="none"/></g></g>
+</g>
+</g>
+<g id="manuscriptOverlay7" aria-hidden="true" pointer-events="none" hidden>
+ <defs><linearGradient id="mapPaper7" x2="0" y2="1"><stop stop-color="#f4d6a5" stop-opacity=".19"/><stop offset="1" stop-color="#f6d3a2" stop-opacity=".07"/></linearGradient></defs>
+ <path d="M154 55Q210 63 262 55T418 48Q445 50 454 55Q466 48 482 49Q624 63 798 46L791 267Q617 258 483 274Q466 276 454 284Q441 277 420 278Q286 260 149 273Z" fill="url(#mapPaper7)" stroke="#ffd6a1" stroke-width="1.5" stroke-opacity=".72"/>
+ <path d="M454 57v220M162 68q65 7 135-3m366-5q52-2 128-8m-632 210q64-5 132-3m372 0q60-6 122 0" fill="none" stroke="#ffdaa7" stroke-opacity=".4" stroke-width="1.5"/>
+ <g fill="none" stroke="#ffe7bb" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">
+  <path d="M222 213v-9l11-8 11 8v9m4 2v-11l12-9 12 9v8m-61 10q38-9 73 0m-67 8h15m6 4h18m8-7h21"/>
+  <path d="M511 174h48v-6h-37v-6h30v-6h-22v-6h14m-18 31h39m-52-37h11v-7l9-6 9 6v8h13"/>
+  <path d="M681 99h44m-34-2V70h6v-7h5v-6l5 6h5v7h6v27m-22-19h17m-17 8h17m-12 10v-5h5v5"/>
+ </g>
+</g>
+<g id="cityTour7" role="group" aria-label="町の灯りをたどる" hidden>
+ <g id="districtRoute7" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" pointer-events="none">
+  <path data-stop="bank" d="M246 211q33 28 104 35t145 13q93 5 150-43" pathLength="100"/>
+  <path data-stop="terrace" d="M540 154C524 169 563 181 535 190s-95 38-146 44-106 1-143-23" pathLength="100"/>
+  <path data-stop="crown" d="M703 82c-41 21-37 43-61 52-38 14-71 9-102 22" pathLength="100"/>
+ </g>
+ <g class="cityLookStop7" id="lookBank7" data-stop="bank" role="button" tabindex="-1" aria-pressed="false" aria-label="川べりの灯りを調べる">
+  <rect x="192" y="154" width="108" height="108" rx="18" fill="transparent" pointer-events="all"/>
+  <circle cx="246" cy="208" r="18"/><path d="M246 199v18m-9-9h18" class="cross7"/>
+ </g>
+ <g class="cityLookStop7" id="lookTerrace7" data-stop="terrace" role="button" tabindex="-1" aria-pressed="false" aria-label="石段の灯りを調べる">
+  <rect x="486" y="103" width="108" height="108" rx="18" fill="transparent" pointer-events="all"/>
+  <circle cx="540" cy="157" r="18"/><path d="M540 148v18m-9-9h18" class="cross7"/>
+ </g>
+ <g class="cityLookStop7" id="lookCrown7" data-stop="crown" role="button" tabindex="-1" aria-pressed="false" aria-label="丘の塔の灯りを調べる">
+  <rect x="649" y="29" width="108" height="108" rx="18" fill="transparent" pointer-events="all"/>
+  <circle cx="703" cy="83" r="18"/><path d="M703 74v18m-9-9h18" class="cross7"/>
+ </g>
+</g>
+<g id="cityReplayDial7" transform="translate(-388 0)" role="button" tabindex="-1" aria-label="灯りがともる順を見直す" hidden>
+ <rect class="replayHit7" x="765" y="314" width="108" height="108" rx="18"/>
+ <image id="cityReplayConsolePaint7" href="assets/city-lamp-history-console-painted-v1.webp" x="770" y="316" width="96" height="98" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/>
+ <g id="cityReplayNeedle7"><image id="cityReplayNeedlePaint7" href="assets/city-lamp-history-needle-painted-v1.webp" x="806.5" y="328" width="23" height="32" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
+ <g id="cityReplayMarks7" fill="#564a3e" stroke="#d2aa71"><circle cx="791" cy="388" r="3.5"/><circle cx="809" cy="388" r="3.5"/><circle cx="827" cy="388" r="3.5"/><circle cx="845" cy="388" r="3.5"/></g>
+</g>
+</svg><figure class="cityActor companion" data-companion="idle"><img src="assets/tyranon-idle.webp" alt=""><span class="pose" aria-hidden="true"></span></figure><button type="button" id="cityView7" aria-controls="cityMachine7" hidden><span aria-hidden="true"></span><b>町を見渡す</b></button><button type="button" id="cityMap7" aria-controls="manuscriptOverlay7" aria-pressed="false" hidden><span aria-hidden="true"></span><b>古文書をかざす</b></button><button type="button" id="cityLensOpen7" aria-haspopup="dialog" aria-controls="cityLens7" hidden><span aria-hidden="true"></span>望遠鏡をのぞく</button></section>
+<dialog id="cityLens7" class="cityLens7" aria-labelledby="cityLensTitle7">
+ <header><div><p>見晴らし台の望遠鏡</p><h2 id="cityLensTitle7">川べり</h2></div><form method="dialog"><button id="cityLensClose7" autofocus>閉じる</button></form></header>
+ <svg id="cityLensArt7" viewBox="0 0 544 290" aria-hidden="true" focusable="false">
+  <defs><clipPath id="scopeGlass7"><ellipse cx="272" cy="145" rx="245" ry="123"/></clipPath>
+   <radialGradient id="scopeShade7"><stop offset=".65" stop-color="#061121" stop-opacity="0"/><stop offset="1" stop-color="#061121" stop-opacity=".86"/></radialGradient>
+   <linearGradient id="scopeBrass7" x2=".82" y2="1"><stop stop-color="#856344"/><stop offset=".22" stop-color="#ffe0a2"/><stop offset=".63" stop-color="#987448"/><stop offset=".87" stop-color="#e9c785"/><stop offset="1" stop-color="#4a3931"/></linearGradient>
+  </defs>
+  <ellipse cx="272" cy="145" rx="258" ry="137" fill="#152225" stroke="url(#scopeBrass7)" stroke-width="9"/>
+  <g clip-path="url(#scopeGlass7)">
+   <g id="lensTown7">
+    <image width="880" height="440" href="assets/city.webp"/>
+    <g id="lensLightsNear7"><use href="#lampGlowNear7" opacity=".57"/><use href="#reflectionShapeNear7" opacity=".76"/></g>
+    <g id="lensLightsTerrace7"><use href="#lampGlowTerrace7" opacity=".57"/><use href="#reflectionShapeTerrace7" opacity=".76"/></g>
+    <g id="lensLightsCrown7"><use href="#lampGlowCrown7" opacity=".57"/><use href="#reflectionShapeCrown7" opacity=".76"/></g>
+   </g>
+   <ellipse cx="272" cy="145" rx="247" ry="125" fill="url(#scopeShade7)"/>
+  </g>
+  <ellipse cx="272" cy="145" rx="247" ry="125" fill="none" stroke="#c69b68" stroke-width="2"/>
+  <path d="M266 145h12m-6-6v12M26 145h12m468 0h12M272 22v8m0 230v8" fill="none" stroke="#fce4b3" stroke-opacity=".8" stroke-width="1.5"/>
+ </svg>
+ <p id="cityLensDetail7" aria-live="polite"></p>
+ <div class="lensStops7" role="group" aria-label="望遠鏡を向ける先">
+  <button type="button" id="lensBank7" aria-pressed="true">川べり</button>
+  <button type="button" id="lensTerrace7" aria-pressed="false">石段</button>
+  <button type="button" id="lensCrown7" aria-pressed="false">丘の塔</button>
+ </div>
+</dialog>
+<div class="cityTourNote7" id="cityTourNote7" role="status" aria-atomic="true" hidden>
+ <strong id="cityTourTitle7">夜の見晴らし台</strong>
+ <p id="cityTourText7">光っている目印に触れて、町を見てみよう。</p>
+</div>
+<div class="cityNow7" id="cityNow7" data-flow="idle" role="status" aria-atomic="true"><span>いまの水路</span><strong id="cityNowText7">水の出口は閉じている。</strong></div>
+<section class="controls cityControls" aria-label="装置">
+ <p id="cityTapCue">画面のふた・空気口・つぎ手・レバーに触れて動かす。</p>
+ <button id="resetWater7">水を入れ直す</button><button id="reset7">やり直す</button>
+ <div id="catchControls7" hidden>
+  <span><strong>水受け皿</strong><small id="catchNote7"></small></span>
+  <button id="recover7" type="button">水そうに戻す</button>
+ </div>
+ <details id="cityAssist"><summary id="cityAssistToggle">ボタンで操作する</summary>
+ <div class="cityFallback"><button id="plug7" aria-pressed="false">文書のふた</button><button id="vent7" aria-pressed="false">上の空気口</button><button id="hose7">つぎ手：なし</button><button id="gate7" aria-pressed="false">水の出口を開ける</button></div>
+ </details>
+</section>
+<section class="discover"><article><h2>水車に届いた水</h2><p id="meter7">0 / 5</p><h2>庭に届いた水</h2><p id="gardenMeter7">0 / 2</p></article><article><h2>はっけんノート</h2><p id="cityLastLabel7" hidden>直前の結果</p><p id="note7" role="status" aria-atomic="true">まだ水を流していない。</p>
+ <ul id="cityReadings7" hidden aria-label="これまでに見た結果"><li id="witness-noAir" hidden>空気口が閉じていると、水が流れなかった。</li><li id="witness-bookWet" hidden>古文書のふたが開いていると、古文書がぬれた。</li><li id="witness-garden" hidden>つぎ手が庭を向くと、庭にだけ水が届いた。</li><li id="witness-spill" hidden>つぎ手がないと水がこぼれ、受け皿に入った分だけ回収できる。</li></ul></article></section>
+<section id="lidCompare7" class="lidCompare7" hidden aria-labelledby="lidCompareTitle7">
+ <header><h2 id="lidCompareTitle7">古文書のふたをくらべた</h2><p id="lidCompareContext7"></p></header>
+ <div class="lidCards7">
+  <figure>
+   <svg viewBox="0 0 152 81" aria-hidden="true"><path class="lidPlate7" d="M18 42h116v31H18Z"/><path class="lidPaper7" d="M48 52h52v12H44Z"/><path class="lidInk7 wetInk7" d="M54 56h28m-22 2h28m-12 1 9 3m-29-4 4 4"/><path class="lidRail7" d="m20 44 78-34 11 2-84 37"/><path class="lidDrop7" d="M108 19q-23 10-30 28m5-26Q71 29 70 47"/><circle class="lidWater7" cx="78" cy="46" r="3"/></svg>
+   <figcaption><strong>開けたまま</strong><span>水が中に入って、インクがにじんだ。</span></figcaption>
+  </figure>
+  <figure>
+   <svg viewBox="0 0 152 81" aria-hidden="true"><path class="lidPlate7" d="M18 42h116v31H18Z"/><path class="lidPaper7" d="M48 52h52v12H44Z"/><path class="lidInk7" d="M54 56h28m-28 3h28"/><path class="lidRail7" d="M15 40h122v6H15Z"/><path class="lidDrop7" d="M108 19q-23 10-27 21m1-1q-7-11-21-8m53 9q12-4 21-13"/><circle class="lidWater7" cx="58" cy="32" r="3"/></svg>
+   <figcaption><strong>しっかり閉じた</strong><span>水はふたではねて、紙はぬれなかった。</span></figcaption>
+  </figure>
+ </div>
+</section>
+<section class="arrival" id="cityWon" hidden><p class="kicker">AQUA QUEST　さいごのはっけん</p><h2>水の文明が、よみがえった！</h2><p>空気が入る道をつくり、水を庭と水車に分けた。町にあかりがともり、庭と古文書も守れた！</p><p id="gardenLegacy7" hidden>以前のクリア記録。庭への給水は、この記録には含まれていない。</p><p id="manuscriptFinal7">守った古文書には、町の絵が残っていた。「町を見渡す」で、目の前の景色にかざしてみよう。</p><p class="citySummary7">古文書のふたは水を防ぐため。水そうの空気口は水を流し続けるため。ふたと空気口で、役目がちがった。</p><a class="primaryLink" href="index.html">最初の神殿へ</a> <a href="mix.html">調合室にもどる</a></section>
+</main></body></html>

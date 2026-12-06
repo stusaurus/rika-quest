@@ -1,0 +1,15 @@
+/* Open shoreline art pass: keep model, hit targets and all SVG coordinates unchanged. */
+#experiment .labScene{border:0;box-shadow:none;border-radius:5px;isolation:isolate;background-position:center 55%}
+#experiment #tank{background:none;border-radius:0;max-height:none}
+#tank #tankWater{stroke:none;opacity:.75;pointer-events:none}
+#tank #insideAir{fill:#12343e;fill-opacity:.94}
+#tank #insideWater{fill:#2fa9c2;opacity:.82}
+#tank .lab-caustics{opacity:.38}
+.shoreRipples{animation:shore-glint 3.4s ease-in-out infinite alternate}
+.shoreRays{animation:shore-light 5.2s ease-in-out infinite alternate}
+@keyframes shore-glint{to{transform:translateX(12px);opacity:.45}}
+@keyframes shore-light{to{opacity:.4}}
+#tank #dockLight{filter:drop-shadow(0 0 5px #ffe59d)}
+#tank .depthGauge text{stroke:#123541;stroke-width:3px;stroke-linejoin:round}
+@media(max-width:650px){#experiment .labScene{background-position:45% center}#experiment #tank{max-height:none}}
+@media(prefers-reduced-motion:reduce){.shoreRipples,.shoreRays{animation:none}}
