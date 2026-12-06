@@ -109,3 +109,15 @@ test('a split records only complete packets at the same rim, not a full stroke, 
  for(const changed of [{escaped:undefined},{escaped:0},{after:8,escaped:0},{after:0,caught:false,escaped:8},{x:590},{y:285},{after:3,escaped:5},{before:12,after:16}])
   A.equal(M.splitAtRim({...edge,...changed}),null);
 });
+
+test('the float rail is painted separately from the controls and keeps both dock hit rectangles',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const source=fs.readFileSync(path.join(__dirname,'cistern.html'),'utf8');
+ const art=source.match(/<image id="bellCastRailPaint2"[^>]+>/)?.[0];
+ A.ok(art?.includes('pointer-events="none"')&&art.includes('aria-hidden="true"'));
+ A.match(art,/x="50" y="65" width="270" height="56"/);
+ const file=fs.readFileSync(path.join(__dirname,art.match(/href="([^"]+)"/)[1]));
+ A.equal(file.subarray(8,12).toString(),'WEBP');
+ A.match(source,/<g id="bellDockLeft2" class="bellDock2" role="button"[^>]+>\s*<rect x="49" y="94" width="82" height="62"/);
+ A.match(source,/<g id="bellDockRight2" class="bellDock2" role="button"[^>]+>\s*<rect x="237" y="94" width="82" height="62"/);
+});
