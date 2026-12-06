@@ -74,13 +74,7 @@
     <path d="M4 30h45l4 4-3 6H5l-3-5Z" fill="url(#salvageWood)" stroke="#382721" stroke-width="1.5"/>
     <path d="M4 31h45l3 3H3Z" fill="#b88e57" stroke="#ead49c" stroke-width=".8"/>
     <ellipse class="salvageImprint" cx="18" cy="32" rx="9" ry="1.8" fill="#624b33"/>
-    <g class="salvageContents" data-object="tube">
-     <path d="M17 30V20Q17 9 27 9h9" fill="none" stroke="#241d20" stroke-width="10" stroke-linecap="round"/>
-     <path d="M17 30V20Q17 9 27 9h9" fill="none" stroke="url(#foundPipe)" stroke-width="7" stroke-linecap="round"/>
-     <path d="M16 29v-8q0-9 10-9h9" fill="none" stroke="#fff2b5" stroke-width="1.5" stroke-linecap="round"/>
-     <path d="M12 29h10v5H12Zm23-25h5v11h-5Z" fill="#c28f59" stroke="#fbd591" stroke-width="1"/>
-     <ellipse cx="40" cy="9" rx="2.6" ry="4.4" fill="#41372d" stroke="#f1bf82" stroke-width="1.15"/>
-    </g>
+    <g class="salvageContents" data-object="tube"><image id="found-painted-tube" href="assets/temple-vent-tube-found-painted-v1.webp" x="8" y="1" width="38" height="35" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
    </svg><i class="toolTick" aria-hidden="true">✓</i><b>チューブ</b>
   </button>
   <div class="workshopLamplight" aria-hidden="true"></div>
@@ -216,7 +210,7 @@
    <symbol id="prop-open" viewBox="0 0 60 42"><path d="m10 35 8-14L38 4q4-2 9 4l-1 6L23 34Z" fill="url(#propCopper)" stroke="#3b261d" stroke-width="1.5"/><path d="m10 35-6 4 4-10 12-11 6 7Z" fill="url(#propSteel)" stroke="#405050"/><path d="m21 19 5 7m3-15 7 8m-3-9 7 7m-3-10 6 6" stroke="#51342a"/><path d="m27 16 12-9" stroke="#f5cf82" stroke-width="1.2" stroke-linecap="round"/></symbol>
    <symbol id="prop-plug" viewBox="0 0 60 42"><path d="M13 13q16-8 34 0l-7 22q-10 5-20 0Z" fill="url(#propCork)" stroke="#623e28" stroke-width="1.6"/><ellipse cx="30" cy="13" rx="17" ry="6.4" fill="#d5a567" stroke="#f4d397" stroke-width="1.2"/><path d="M17 12q13-6 26 0M21 17l2 2m7-2 2 2m5-9 2 1M22 24l3 2m4 3h3m6-8 1 2m-4 9 2-1m-14 0 1 1" fill="none" stroke="#785038" opacity=".85" stroke-linecap="round"/><path d="M20 21l4 12" stroke="#e8ba77" opacity=".65"/></symbol>
    <symbol id="prop-tape" viewBox="0 0 60 42"><path d="M13 15q13-12 28-5l8 9-6 14q-21 12-32-1Z" fill="url(#propCloth)" stroke="#76563d" stroke-width="1.4"/><ellipse cx="29" cy="17" rx="17" ry="10" fill="#e8cd96" stroke="#fff1bd"/><ellipse cx="29" cy="17" rx="8" ry="4.5" fill="#4c4332" stroke="#a27b4d"/><path d="m40 29 15-5-3 9-17 5" fill="url(#propCloth)" stroke="#936c43"/><path d="m17 29 12 4m-14-7q12 5 19 3m-18-14q10-6 26 0" fill="none" stroke="#826746" stroke-opacity=".65" stroke-width=".7"/></symbol>
-   <symbol id="prop-tube" viewBox="0 0 60 42"><path d="M11 33V20Q10 9 20 8q8-2 14 8t15 0" fill="none" stroke="#4b3429" stroke-width="9" stroke-linecap="round"/><path d="M11 32V20Q10 9 20 8q8-2 14 8t15 0" fill="none" stroke="#9bc2b2" stroke-opacity=".68" stroke-width="6"/><path d="M12 23v-4q0-12 11-9 5 1 10 9t14 0" stroke="#ddf0d2" stroke-width="1.4" fill="none" opacity=".82"/><path d="M5 29h12v8H5Zm40-18 10 3-3 9-9-3Z" fill="url(#propCopper)" stroke="#5c422f"/><path d="M7 31v4m8-4v4m33-20 4 1" stroke="#f3ce88" stroke-width="1"/></symbol>
+   <symbol id="prop-tube" viewBox="0 0 60 42"><image id="part-painted-tube" href="assets/temple-vent-tube-carry-painted-v1.webp" x="0" y="0" width="60" height="42" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></symbol>
    <symbol id="prop-handle" viewBox="0 0 60 42"><path d="M12 33V20q0-12 11-13h14q11 1 11 13v13h-8V20q0-5-5-5H24q-4 0-4 5v13Z" fill="url(#propCopper)" stroke="#59392b" stroke-width="1.6"/><path d="M17 26v-6q0-9 8-9h11q8 0 8 9v6" fill="none" stroke="#ffe9ae" stroke-opacity=".83" stroke-width="1.4" stroke-linecap="round"/><path d="M8 30h15v7H8Zm29 0h15v7H37Z" fill="url(#propCopper)" stroke="#60452d"/><circle cx="12" cy="33" r="1.1" fill="#473831"/><circle cx="48" cy="33" r="1.1" fill="#473831"/></symbol>
   </defs></svg>
   <div class="inventory benchTray" id="parts" aria-label="工房の部品"></div>
@@ -264,7 +258,7 @@
     <ellipse id="benchVent" cx="140" cy="58" rx="8" ry="4" fill="#10262b" stroke="#e5d5a2" stroke-width="2" hidden=""/>
     <g id="benchPlug" hidden=""><path d="M130 48h20l-3 13h-14z" fill="#b27b45" stroke="#754a2c" stroke-width="1.5"/><ellipse cx="140" cy="48" rx="10" ry="4" fill="#e4bf83" stroke="#976c43"/><path d="M133 52l2 5m10-5-1 5" stroke="#8b5c37"/></g>
     <g id="benchTape" hidden=""><path d="M125 55q15-5 30 0l-1 7q-14-4-28 0Z" fill="#e5c58b" stroke="#96703d"/></g>
-    <g id="benchTube" hidden=""><path d="M140 58v-13q0-14 15-14h35q20 0 20 18v31" fill="none" stroke="#342c24" stroke-width="11"/><path d="M140 58v-13q0-14 15-14h35q20 0 20 18v31" fill="none" stroke="#d5c092" stroke-width="7"/><path d="M140 56v-12q0-12 15-12h35q18 0 18 18v27" fill="none" stroke="#f9e2b0" stroke-width="1.5"/></g>
+    <g id="benchTube" hidden=""><image id="bench-painted-tube" href="assets/temple-vent-tube-mounted-painted-v1.webp" x="133" y="24" width="84" height="63" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
     <g id="benchHandle" hidden=""><path d="M157 57v-19q17-19 34 0v22" fill="none" stroke="#6d472a" stroke-width="10"/><path d="M157 57v-19q17-19 34 0v22" fill="none" stroke="#d8ac65" stroke-width="6"/></g>
    </g>
    <g id="benchPuffArt" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -479,7 +473,7 @@
    </g>
    <g id="ventVisual" hidden aria-hidden="true"><ellipse cy="-59" rx="7.2" ry="3.5" fill="#183b4d" stroke="#fff0ae" stroke-width="1.7"/><path d="M-4-60Q0-62 4-60" fill="none" stroke="#d7f3d8"/></g>
    <g id="plugVisual" fill="#b98d59" hidden aria-hidden="true"><path d="M-11-64H11l-4 9H-7Z" stroke="#f1d1a1" stroke-width="1.5"/><ellipse cy="-64" rx="11" ry="3" fill="#edc78c" stroke="#fff0bc" stroke-width="1.4"/><path d="M-8-61l3 3m5-3 1 2m3-1 2 1" stroke="#916a4e" stroke-width="1.1"/></g>
-   <path id="tubeVisual" d="M0-62v-20q30-46 62-24v-18" fill="none" stroke="#d9ad64" stroke-width="6" hidden/>
+   <g id="tubeVisual" hidden aria-hidden="true"><image id="tank-painted-tube" href="assets/temple-vent-tube-test-painted-v1.webp" x="-7" y="-132" width="76" height="77" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
    <path id="handleVisual" d="M-22-63v-11q22-18 44 0v11" fill="none" stroke="#e9c17c" stroke-width="5" hidden/>
    <rect class="cup-hit" x="-55" y="-65" width="110" height="132" rx="8" fill="transparent" pointer-events="all"/>
   </g>
