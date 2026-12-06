@@ -282,6 +282,12 @@ async function readCharge(bank,p){
   A.equal(await room.getAttribute('data-lamp-phase'),'3');A.equal(await e('meter7').textContent(),'5 / 5');A.equal(await clocks(),0);
   if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'city-overlook-'+width+'.png'),animations:'disabled'});
   A.equal(await dial.isVisible(),true);
+  const painted=dial.locator('image');
+  A.equal(await painted.count(),2);
+  for(const im of await painted.all())A.equal(await im.evaluate(async el=>{
+   const pic=new Image();pic.src=el.href.baseVal;await pic.decode();
+   return pic.naturalWidth>70&&getComputedStyle(el).pointerEvents==='none';
+  }),true);
   const hit=await dial.locator('.replayHit7').boundingBox();
   A.ok(hit.width>=44&&hit.height>=44,JSON.stringify({width,hit}));
   const pageButton=await map.boundingBox();
