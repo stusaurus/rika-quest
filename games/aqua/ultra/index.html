@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>アクアクエスト｜ぬらしてはいけない古文書</title><link rel="stylesheet" href="ultra.css"><script src="sound.js" defer></script><script src="replay-dialog.js" defer></script><script src="quest-model.js" defer></script><script src="ultra.js" defer></script><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="immersive.css"><link rel="stylesheet" href="mechanism.css"><link rel="stylesheet" href="shore.css"><link rel="stylesheet" href="adventure.css"></head>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>アクアクエスト｜ぬらしてはいけない古文書</title><link rel="stylesheet" href="ultra.css"><script src="sound.js" defer></script><script src="replay-dialog.js" defer></script><script src="quest-model.js" defer></script><script src="ultra.js" defer></script><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="immersive.css"><link rel="stylesheet" href="mechanism.css"><link rel="stylesheet" href="shore.css"><link rel="stylesheet" href="adventure.css"><style>#plugVisual[fill="#dbb575"] #cup-painted-cork,#plugVisual:not([fill="#dbb575"]) #cup-painted-tape{display:none}</style></head>
 <body><main>
  <header><div><span class="rune" aria-hidden="true">◇</span><span>AQUA QUEST<small>アクアクエスト</small></span></div><div class="headerControls"><button id="reset" type="button" aria-label="やり直す" title="やり直す">↶</button><button id="sound" type="button" aria-pressed="false" aria-label="効果音をつける" title="効果音をつける">音：切</button><button id="noteBtn" aria-expanded="false" aria-controls="notebook">はっけんノート <span id="count">0</span></button></div></header>
  <section class="mission"><p>第一の神殿</p><h1>ぬらしてはいけない古文書</h1><p id="task">古文書を運んで、神殿の水門を開こう。</p></section>
@@ -59,13 +59,7 @@
      <ellipse cx="14.5" cy="14" rx="7.5" ry="3.75" fill="#e5b574" stroke="#ffe2a6" stroke-width="1.1"/>
      <path d="m10 20 1 2m2 3 1-1m4-5 1 2m-3-9 1 1m-4 1 1-1" stroke="#815637" stroke-width=".9" stroke-linecap="round"/>
     </g>
-    <g class="salvageContents" data-object="tape">
-     <path d="M24 21h20v5q-1 6-10 6-9 0-10-6Z" fill="url(#foundCloth)" stroke="#867450" stroke-width="1.2"/>
-     <ellipse cx="34" cy="21" rx="10" ry="6.3" fill="#e6d2a5" stroke="#fff0c6" stroke-width="1.1"/>
-     <ellipse cx="34" cy="21" rx="4.25" ry="2.5" fill="#4c4036" stroke="#b39468" stroke-width=".9"/>
-     <path d="M42 24l9 2-1.2 4-9-2Z" fill="#ead9ae" stroke="#b7a27b" stroke-width=".8"/>
-     <path d="M27 26q8 4 14 0" fill="none" stroke="#fff3c9" stroke-opacity=".8" stroke-width=".85"/>
-    </g>
+    <g class="salvageContents" data-object="tape"><image id="found-painted-tape" href="assets/temple-linen-tape-found-painted-v1.webp" x="21" y="12" width="32" height="22" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
    </svg><i class="toolTick" aria-hidden="true">✓</i><b>修理セット</b>
   </button>
   <button id="findTube" hidden class="discovery toolDiscovery salvageTray" style="--x:42%;--y:55%" aria-label="曲がったチューブをしらべる">
@@ -209,7 +203,7 @@
    <linearGradient id="propCloth" x2=".7" y2="1"><stop stop-color="#f3e8b9"/><stop offset=".42" stop-color="#bf9c65"/><stop offset="1" stop-color="#7a5c3d"/></linearGradient>
    <symbol id="prop-open" viewBox="0 0 60 42"><path d="m10 35 8-14L38 4q4-2 9 4l-1 6L23 34Z" fill="url(#propCopper)" stroke="#3b261d" stroke-width="1.5"/><path d="m10 35-6 4 4-10 12-11 6 7Z" fill="url(#propSteel)" stroke="#405050"/><path d="m21 19 5 7m3-15 7 8m-3-9 7 7m-3-10 6 6" stroke="#51342a"/><path d="m27 16 12-9" stroke="#f5cf82" stroke-width="1.2" stroke-linecap="round"/></symbol>
    <symbol id="prop-plug" viewBox="0 0 60 42"><path d="M13 13q16-8 34 0l-7 22q-10 5-20 0Z" fill="url(#propCork)" stroke="#623e28" stroke-width="1.6"/><ellipse cx="30" cy="13" rx="17" ry="6.4" fill="#d5a567" stroke="#f4d397" stroke-width="1.2"/><path d="M17 12q13-6 26 0M21 17l2 2m7-2 2 2m5-9 2 1M22 24l3 2m4 3h3m6-8 1 2m-4 9 2-1m-14 0 1 1" fill="none" stroke="#785038" opacity=".85" stroke-linecap="round"/><path d="M20 21l4 12" stroke="#e8ba77" opacity=".65"/></symbol>
-   <symbol id="prop-tape" viewBox="0 0 60 42"><path d="M13 15q13-12 28-5l8 9-6 14q-21 12-32-1Z" fill="url(#propCloth)" stroke="#76563d" stroke-width="1.4"/><ellipse cx="29" cy="17" rx="17" ry="10" fill="#e8cd96" stroke="#fff1bd"/><ellipse cx="29" cy="17" rx="8" ry="4.5" fill="#4c4332" stroke="#a27b4d"/><path d="m40 29 15-5-3 9-17 5" fill="url(#propCloth)" stroke="#936c43"/><path d="m17 29 12 4m-14-7q12 5 19 3m-18-14q10-6 26 0" fill="none" stroke="#826746" stroke-opacity=".65" stroke-width=".7"/></symbol>
+   <symbol id="prop-tape" viewBox="0 0 60 42"><image id="part-painted-tape" href="assets/temple-linen-tape-carry-painted-v1.webp" x="0" y="0" width="60" height="42" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></symbol>
    <symbol id="prop-tube" viewBox="0 0 60 42"><image id="part-painted-tube" href="assets/temple-vent-tube-carry-painted-v1.webp" x="0" y="0" width="60" height="42" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></symbol>
    <symbol id="prop-handle" viewBox="0 0 60 42"><path d="M12 33V20q0-12 11-13h14q11 1 11 13v13h-8V20q0-5-5-5H24q-4 0-4 5v13Z" fill="url(#propCopper)" stroke="#59392b" stroke-width="1.6"/><path d="M17 26v-6q0-9 8-9h11q8 0 8 9v6" fill="none" stroke="#ffe9ae" stroke-opacity=".83" stroke-width="1.4" stroke-linecap="round"/><path d="M8 30h15v7H8Zm29 0h15v7H37Z" fill="url(#propCopper)" stroke="#60452d"/><circle cx="12" cy="33" r="1.1" fill="#473831"/><circle cx="48" cy="33" r="1.1" fill="#473831"/></symbol>
   </defs></svg>
@@ -257,7 +251,7 @@
    <g id="benchAttached" pointer-events="none">
     <ellipse id="benchVent" cx="140" cy="58" rx="8" ry="4" fill="#10262b" stroke="#e5d5a2" stroke-width="2" hidden=""/>
     <g id="benchPlug" hidden=""><path d="M130 48h20l-3 13h-14z" fill="#b27b45" stroke="#754a2c" stroke-width="1.5"/><ellipse cx="140" cy="48" rx="10" ry="4" fill="#e4bf83" stroke="#976c43"/><path d="M133 52l2 5m10-5-1 5" stroke="#8b5c37"/></g>
-    <g id="benchTape" hidden=""><path d="M125 55q15-5 30 0l-1 7q-14-4-28 0Z" fill="#e5c58b" stroke="#96703d"/></g>
+    <g id="benchTape" hidden=""><image id="bench-painted-tape" href="assets/temple-linen-tape-patch-painted-v1.webp" x="122" y="50" width="36" height="15" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
     <g id="benchTube" hidden=""><image id="bench-painted-tube" href="assets/temple-vent-tube-mounted-painted-v1.webp" x="133" y="24" width="84" height="63" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
     <g id="benchHandle" hidden=""><path d="M157 57v-19q17-19 34 0v22" fill="none" stroke="#6d472a" stroke-width="10"/><path d="M157 57v-19q17-19 34 0v22" fill="none" stroke="#d8ac65" stroke-width="6"/></g>
    </g>
@@ -472,7 +466,7 @@
     <image id="scrollPaintedWax" href="assets/temple-scroll-wax-and-ribbon-painted-v1.webp" x="13.9" y="-39.25" width="14.2" height="17.7" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/><g id="scrollRiverSeal" transform="translate(21 -33)"><path class="riverImprint" d="M-3-2q1-1 2 0t2 0m-4 2q1-1 2 0t2 0m-4 2q1-1 2 0t2 0" fill="none" stroke="#f9cf91" stroke-width=".7" stroke-linecap="round"/></g>
    </g>
    <g id="ventVisual" hidden aria-hidden="true"><ellipse cy="-59" rx="7.2" ry="3.5" fill="#183b4d" stroke="#fff0ae" stroke-width="1.7"/><path d="M-4-60Q0-62 4-60" fill="none" stroke="#d7f3d8"/></g>
-   <g id="plugVisual" fill="#b98d59" hidden aria-hidden="true"><path d="M-11-64H11l-4 9H-7Z" stroke="#f1d1a1" stroke-width="1.5"/><ellipse cy="-64" rx="11" ry="3" fill="#edc78c" stroke="#fff0bc" stroke-width="1.4"/><path d="M-8-61l3 3m5-3 1 2m3-1 2 1" stroke="#916a4e" stroke-width="1.1"/></g>
+   <g id="plugVisual" fill="#b98d59" hidden aria-hidden="true"><g id="cup-painted-cork"><path d="M-11-64H11l-4 9H-7Z" stroke="#f1d1a1" stroke-width="1.5"/><ellipse cy="-64" rx="11" ry="3" fill="#edc78c" stroke="#fff0bc" stroke-width="1.4"/><path d="M-8-61l3 3m5-3 1 2m3-1 2 1" stroke="#916a4e" stroke-width="1.1"/></g><image id="cup-painted-tape" href="assets/temple-linen-tape-patch-painted-v1.webp" x="-17.5" y="-65" width="35" height="12" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
    <g id="tubeVisual" hidden aria-hidden="true"><image id="tank-painted-tube" href="assets/temple-vent-tube-test-painted-v1.webp" x="-7" y="-132" width="76" height="77" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
    <path id="handleVisual" d="M-22-63v-11q22-18 44 0v11" fill="none" stroke="#e9c17c" stroke-width="5" hidden/>
    <rect class="cup-hit" x="-55" y="-65" width="110" height="132" rx="8" fill="transparent" pointer-events="all"/>
