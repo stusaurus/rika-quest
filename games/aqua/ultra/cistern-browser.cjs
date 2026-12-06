@@ -52,6 +52,7 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-weight-before-'+width+'.png'),animations:'disabled'});
  A.equal(await entry.isVisible(),false);
  const glimpse=p.locator('#shaftGlimpse2');
+ await p.waitForFunction(()=>getComputedStyle(document.getElementById('shaftGlimpse2')).opacity==='0');
  A.equal(await glimpse.evaluate(n=>getComputedStyle(n).opacity),'0');
  A.equal(await glimpse.evaluate(n=>getComputedStyle(n).pointerEvents),'none');
  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-direct-first.png'),animations:'disabled'});}
@@ -139,6 +140,10 @@ const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
  A.equal(await wake.isVisible(),false);A.equal(await depth.isVisible(),false);A.equal(await p.locator('#liftCup').getAttribute('data-lift'),'0');A.equal(await p.locator('#passed').isVisible(),false);
  if(width===834&&process.env.ULTRA_SHOTS){mkdirSync(process.env.ULTRA_SHOTS,{recursive:true});await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-half.png'),animations:'disabled'});}
  const valve=p.locator('#cupVent2'),knob=p.locator('#cupVentHandle2');
+ for(const [id,w,h] of [['cupVentPipePaint2',376,216],['cupVentHandlePaint2',312,232]]){
+  const art=p.locator('#'+id);A.deepEqual(await art.evaluate(async n=>{const im=new Image;im.src=n.href.baseVal;await im.decode();return [im.naturalWidth,im.naturalHeight,getComputedStyle(n).pointerEvents];}),[w,h,'none']);
+ }
+ A.equal(await knob.locator('image').count(),1);
  A.equal(await valve.getAttribute('aria-disabled'),'false');
  const valveBox=await valve.locator('.cupVentHit2').boundingBox();A.ok(valveBox.width>=44&&valveBox.height>=44,JSON.stringify(valveBox));
  const snapVent=async k=>{if(process.env.ULTRA_SHOTS)await p.screenshot({path:join(process.env.ULTRA_SHOTS,'cistern-valve-'+k+'-'+width+'.png'),animations:'disabled'});};
