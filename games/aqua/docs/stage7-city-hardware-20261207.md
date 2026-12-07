@@ -1,0 +1,5 @@
+# Aqua Quest ULTRA — Stage 7 water-city hardware (2026-12-07)
+
+The existing stage has original painted assets for the shaft from the wooden wheel to the gear and for the feed elbow next to the archive case. Routes, controls, hit regions, model, saves and Stage 4 are unchanged. The separate archive puzzle design is not integrated.
+
+Chromium 390px (HTTP) and WPE WebKit 834px (offline): seven consecutive stages, ten existing extra routes and six revisits with real interaction and no initial save seeding. The Stage 7 test wets the unprotected manuscript, resets only this stage, then protects the case and restores the town. The wheel and gear spin while water is routed there and pause at completion. Reload and stable reduced-motion screenshots confirm the same saved state. Comparison changes stay inside the two hardware bounds (390px dry/restored 240/245 pixels, 834px 1042/1042). 547 served files matched the tested copy byte for byte. Two new assets total 7,584 bytes. No change to the current owner-only trial, no public release, no physical iPad or child-first-use testing.
