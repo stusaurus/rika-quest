@@ -124,3 +124,14 @@ test('putting back the reserved half recreates the true old amount, never more',
   const corrupt={...half,escaped:0,drawn:3};A.equal(M.valid(corrupt),false);A.equal(M.returnSplit(corrupt),corrupt);
  }
 });
+
+test('the painted rinse spout ends at the existing flow mouth and preserves the tap target',()=>{
+ const fs=require('node:fs'),path=require('node:path');
+ const s=fs.readFileSync(path.join(__dirname,'mix.html'),'utf8');
+ const im=s.match(/<image id="rinseSpoutPaint6"[^>]+>/)?.[0];
+ A.ok(im?.includes('pointer-events="none"')&&im.includes('aria-hidden="true"'));
+ A.match(im,/x="628" y="326" width="54" height="59"/);
+ A.equal(fs.readFileSync(path.join(__dirname,im.match(/href="([^"]+)"/)[1])).subarray(8,12).toString(),'WEBP');
+ A.match(s,/<rect id="flushHit6" x="613" y="334" width="112" height="106"/);
+ A.match(s,/<path id="flushStream6" d="M645 375q-3 5 0 9t0 6"/);
+});
