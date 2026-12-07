@@ -1,0 +1,5 @@
+# Aqua Quest ULTRA — Linked Vessels damp vault (2026-12-08 JST)
+
+Replaced the flat backdrop with an original damp-stone gallery: roof cut, recessed supports and flagstones with subtle wet reflections. The paint is behind the source and receiving vessels, colored fluid, gold markers, handles, and sliding stone. No new room, no hit region, simulation, saved key or Stage 4 change. The separate manuscript prototype is not integrated.
+
+Chromium 390px HTTP and WPE WebKit 834px offline completed seven contiguous main stages, ten existing extra routes and six historical checkpoints without initial state seeding. Compared the exact prior markup in closed, failed wide cistern, and narrow open conditions; every water surface/float, pipe, gate geometry and storage fingerprint was identical. Wide plus reserve also passes. The passage can be tapped to exit to the gallery and entered again without changing outcome. 548 served files matched actual test input byte-for-byte. No physical iPad or child-first-use verification. Saved as a private working version; the owner-only trial is unchanged.
