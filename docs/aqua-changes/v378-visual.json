@@ -1,0 +1,146 @@
+{
+  "chromium-320": {
+    "rest": {
+      "gripPixels": 273,
+      "nonBorderOutside": 0,
+      "borderAntialias": 0,
+      "box": [
+        58.001953125,
+        56.96559143066406,
+        35.34612274169922,
+        8.235977172851562
+      ]
+    },
+    "pressed": {
+      "gripPixels": 285,
+      "nonBorderOutside": 0,
+      "borderAntialias": 0,
+      "box": [
+        58.001953125,
+        62.833740234375,
+        35.34612274169922,
+        8.235992431640625
+      ]
+    }
+  },
+  "chromium-390": {
+    "rest": {
+      "gripPixels": 400,
+      "nonBorderOutside": 0,
+      "borderAntialias": 0,
+      "box": [
+        71.44852447509766,
+        70.16806030273438,
+        43.53801727294922,
+        10.144775390625
+      ]
+    },
+    "pressed": {
+      "gripPixels": 402,
+      "nonBorderOutside": 0,
+      "borderAntialias": 0,
+      "box": [
+        71.44852447509766,
+        77.39622497558594,
+        43.53801727294922,
+        10.144790649414062
+      ]
+    }
+  },
+  "chromium-834": {
+    "rest": {
+      "gripPixels": 1584,
+      "nonBorderOutside": 0,
+      "borderAntialias": 0,
+      "box": [
+        152.10000610351562,
+        149.39999389648438,
+        92.69998168945312,
+        21.600006103515625
+      ]
+    },
+    "pressed": {
+      "gripPixels": 1597,
+      "nonBorderOutside": 0,
+      "borderAntialias": 0,
+      "box": [
+        152.10000610351562,
+        164.79000854492188,
+        92.69998168945312,
+        21.600006103515625
+      ]
+    }
+  },
+  "webkit-320": {
+    "rest": {
+      "gripPixels": 203,
+      "nonBorderOutside": 0,
+      "borderAntialias": 0,
+      "box": [
+        58.00196075439453,
+        56.965576171875,
+        35.34611511230469,
+        8.235992431640625
+      ]
+    },
+    "pressed": {
+      "gripPixels": 206,
+      "nonBorderOutside": 0,
+      "borderAntialias": 0,
+      "box": [
+        58.00196075439453,
+        62.833740234375,
+        35.34611511230469,
+        8.235992431640625
+      ]
+    }
+  },
+  "webkit-390": {
+    "rest": {
+      "gripPixels": 326,
+      "nonBorderOutside": 0,
+      "borderAntialias": 0,
+      "box": [
+        71.44852447509766,
+        70.16806030273438,
+        43.53801727294922,
+        10.144775390625
+      ]
+    },
+    "pressed": {
+      "gripPixels": 331,
+      "nonBorderOutside": 0,
+      "borderAntialias": 0,
+      "box": [
+        71.44852447509766,
+        76.59307861328125,
+        43.53801727294922,
+        10.144805908203125
+      ]
+    }
+  },
+  "webkit-834": {
+    "rest": {
+      "gripPixels": 1493,
+      "nonBorderOutside": 0,
+      "borderAntialias": 0,
+      "box": [
+        152.10000610351562,
+        149.39999389648438,
+        92.69998168945312,
+        21.600006103515625
+      ]
+    },
+    "pressed": {
+      "gripPixels": 1464,
+      "nonBorderOutside": 0,
+      "borderAntialias": 0,
+      "box": [
+        152.10000610351562,
+        164.79000854492188,
+        92.69998168945312,
+        21.600006103515625
+      ]
+    }
+  }
+}

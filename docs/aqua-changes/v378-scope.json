@@ -1,0 +1,15 @@
+{
+  "file": "Aqua_Quest_v378_Matched_Offline_QA.zip",
+  "sha256": "2787c307641f19065cc360bdf56461ca029efd4363b9137f0f3f0e25da09f92a",
+  "bytes": 11890317,
+  "members": 619,
+  "unchangedPriorFiles": 617,
+  "onlyExistingDiff": [
+    "shaft.html"
+  ],
+  "newAssets": [
+    "assets/shaft-press-grip-walnut-original-v378.webp"
+  ],
+  "exactShaMapMatch": true,
+  "physicsInputSavesAndStage4Unchanged": true
+}
