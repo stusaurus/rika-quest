@@ -1,0 +1,77 @@
+--- a/cistern.html
++++ b/cistern.html
+@@ -289,7 +289,10 @@
+    <g id="bellSource2">
+     <g clip-path="url(#bellSourceClip2)"><path id="bellSourceAir2" d="M46 138H294V222H46Z" fill="#c6f3df" fill-opacity=".48" stroke="#cfecdc" stroke-opacity=".69"/></g>
+     <image id="bellPaintedSource2" href="assets/cistern-bell-wide-donor-glass-painted-v1.webp" x="82" y="171" width="176" height="86" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/>
+-    <path d="M84 245v11m171-11v11" stroke="#fae3a5" stroke-width="4" stroke-linecap="round"/>
++    <g class="bellRimFittings2" aria-hidden="true" pointer-events="none">
++     <image id="bellRimLeftPaint356" class="bellRimPaint356" href="assets/cistern-float-bronze-eyelet-painted-v1.webp" x="75" y="230" width="19" height="26" preserveAspectRatio="xMidYMid meet"/>
++     <image id="bellRimRightPaint356" class="bellRimPaint356" href="assets/cistern-float-bronze-eyelet-painted-v1.webp" x="246" y="230" width="19" height="26" preserveAspectRatio="xMidYMid meet"/>
++    </g>
+    </g>
+    <circle cx="170" cy="219" r="8" stroke="#e2b779" stroke-width="2" fill="url(#bellMetal2)"/><circle cx="170" cy="219" r="2.4" fill="#5d4835"/>
+    <g id="bellBubbles2" aria-hidden="true"></g>
+@@ -300,8 +303,8 @@
+     <rect x="237" y="94" width="82" height="62" rx="9"/><image id="bellDockRightPaint2" href="assets/cistern-bell-right-cast-dock-painted-v1.webp" x="255" y="91" width="44" height="29" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/><ellipse class="bellDockGlow2" cx="277" cy="106" rx="5.7" ry="4.05" aria-hidden="true" pointer-events="none"/>
+    </g>
+    <g id="bellFloatGrip2" aria-hidden="true"><rect x="226" y="133" width="102" height="72" rx="12"/></g>
+-   <g id="bellTapLeft2" class="bellTap2" role="button" tabindex="0" aria-label="ガラスの左のふちを上げる"><rect x="42" y="211" width="82" height="73" rx="16"/><path d="M62 257v-24m-5 7 5-7 5 7" fill="none"/></g>
+-   <g id="bellTapRight2" class="bellTap2" role="button" tabindex="0" aria-label="ガラスの右のふちを上げる"><rect x="219" y="211" width="82" height="73" rx="16"/><path d="M283 257v-24m-5 7 5-7 5 7" fill="none"/></g>
++   <g id="bellTapLeft2" class="bellTap2" role="button" tabindex="0" aria-label="ガラスの左のふちを上げる"><rect x="42" y="211" width="82" height="73" rx="16"/><path d="M84 225v-12m-4 4 4-4 4 4" fill="none" aria-hidden="true"/></g>
++   <g id="bellTapRight2" class="bellTap2" role="button" tabindex="0" aria-label="ガラスの右のふちを上げる"><rect x="219" y="211" width="82" height="73" rx="16"/><path d="M255 225v-12m-4 4 4-4 4 4" fill="none" aria-hidden="true"/></g>
+   </svg>
+   <div class="bellControls2" aria-label="ガラスを傾ける方向"><button id="bellLeft2" type="button">左のふちを上げる</button><button id="bellRight2" type="button">右のふちを上げる</button><button id="bellRetry2" type="button" hidden>空気の入ったガラスに戻す</button></div>
+   <section id="bellProof2" hidden aria-label="鐘を鳴らした場所の記録">
+@@ -309,7 +312,7 @@
+     <span id="bellSeenRight2"><strong>右の浮き</strong><small>観察の記録なし</small></span>
+   </section>
+   <div class="bellReturnLine2"><button id="bellReturn2" type="button">水門にもどる ↑</button></div>
+-  <p id="bellMessage2" aria-live="polite">ガラスのふちを持ち上げて、あわを浮きに届けよう。浮きは持って左右に動かせるよ。</p>
++  <p id="bellMessage2" aria-live="polite">ガラスのふちの取っ手を持ち上げて、あわを浮きに届けよう。浮きは持って左右に動かせるよ。</p>
+  </div>
+ </details>
+ </main><script src="wing-entry.js" defer></script>
+--- a/cistern.js
++++ b/cistern.js
+@@ -144,13 +144,14 @@
+   if(rimDrag||floatDrag||!state.won||!bellRoom.open||!bell.air||!event.isPrimary||(event.pointerType==='mouse'&&event.button!==0))return;
+   const k=Math.abs($('bellTank2').getScreenCTM()?.d)||1;
+   rimDrag={id:event.pointerId,y:event.clientY,x:event.clientX,k,direction,progress:0,moved:false};
++  bellGlass.dataset.rim=direction<0?'left':'right';
+   try{rim.setPointerCapture(event.pointerId)}catch{}
+  });
+  rim.addEventListener('pointermove',event=>{if(rimDrag?.id===event.pointerId)trackRim(rimDrag,event)});
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])rim.addEventListener(type,event=>{
+   const q=rimDrag;if(q?.id!==event.pointerId)return;
+   if(type==='pointerup')trackRim(q,event);
+-  rimDrag=null;delete bellGlass.dataset.preview;bellAirFill.removeAttribute('transform');
++  rimDrag=null;delete bellGlass.dataset.preview;delete bellGlass.dataset.rim;bellAirFill.removeAttribute('transform');
+   if(type==='pointerup'){
+    lastRimPointer=performance.now();
+    if(!q.moved||q.progress>=.62)chooseBell(direction);
+@@ -181,6 +182,7 @@
+  try{grip.setPointerCapture(e.pointerId)}catch{}
+ });
+ function discardBellGestures(){
++ delete bellGlass.dataset.rim;
+  if(!floatDrag&&!rimDrag)return;
+  floatDrag=null;rimDrag=null;
+  delete floatGlass.dataset.drag;delete bellGlass.dataset.preview;
+--- a/cistern.css
++++ b/cistern.css
+@@ -123,8 +123,12 @@
+ .bellTap2:active{cursor:grabbing}
+ #bellSource2[data-preview=true]{transition:none}
+ .bellTap2 rect{touch-action:none;fill:transparent;stroke:transparent;stroke-width:2.5}
+-.bellTap2 path{stroke:#f3dc9c;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+-.bellTap2:hover rect,.bellTap2:focus-visible rect{stroke:#ffdf94;stroke-dasharray:4 4}
++.bellTap2 path{stroke:#fff0b6;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:0}
++.bellTap2:focus-visible rect{stroke:#ffdf94;stroke-dasharray:4 4}
++.bellTap2:focus-visible path{opacity:1}
++@media(hover:hover) and (pointer:fine){.bellTap2:hover path{opacity:1}}
++.bellRimFittings2{pointer-events:none}
++#bellSource2[data-rim="left"] #bellRimLeftPaint356,#bellSource2[data-rim="right"] #bellRimRightPaint356{filter:brightness(1.17) drop-shadow(0 0 2px #fbd28b)}
+ .bellTap2[aria-hidden=true]{display:none}
+ #bellBubbles2{pointer-events:none}
+ 
