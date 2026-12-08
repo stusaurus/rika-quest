@@ -1,0 +1,14 @@
+{
+  "files": 620,
+  "bytes": 11906892,
+  "sha256": "7ff17638373336a712d3a63e1f5c15addfa6d10fef346f972d707218c31d6d25",
+  "unchanged": 617,
+  "changed": [
+    "canal.css",
+    "canal.js"
+  ],
+  "newAsset": [
+    "assets/canal-gallery-return-crank-forged-original-v379.webp"
+  ],
+  "existingPhysicsAndStage4Unchanged": true
+}
