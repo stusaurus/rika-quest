@@ -12,3 +12,8 @@ Chromium 390 and WPE WebKit 834 both completed the seven original stages and ten
 20b2e7e0384b25df6d137f60a369b5814f2e68b1d65ee9e7884fcf85fcc7be39  observation/webkit.log
 92ed7044576ffbcd4b752df87a5edd8ae9dfc24b1a937212ad15c7ff23e4e653  focused/chromium.log
 812f8a4287a65622d7b3198aaf5d6d59e1f1ac2ae4af26ada589b8480e0d950e  focused/webkit.log
+
+## WebKit open-gate recheck, 2026-12-08
+The earlier 3,969 outside pixels were confined to the celebrating Tyranon overlay. That HTML sprite is a sibling of the SVG; the original CSS freeze only targeted SVG descendants. A fresh unseeded WPE WebKit 834 test reached the same open gate via actual controls. For the two screenshots only, it froze the whole visual section, kept the celebration visible, asserted the same overlay pose, then restored animation. With the archived original beam substituted in that same panel, the closed/open pairs show 2,858/2,709 changed beam pixels and **zero** differing RGB pixels outside the beam. The previously archived full WebKit campaign's open pair independently gives the same 2,709 / zero. Chromium's prior stabilized open pair also has zero outside; its closed pair has only two sub-threshold pixels outside. The exact screenshots and hashes are indexed in the [companion proof JSON](aqua-changes/v352-cistern-overlay-proof.json).
+
+The game files were not modified. The replay checked unchanged rope geometry, hose hit area, save data and actual transition to Stage 3, using 586 byte-matched served files from the original candidate. This resolves the earlier comparison issue only: saved v352 remains undeployed; the owner-only trial remains v350. No hardware iPad, child first-use, offline WebKit or release assessment.

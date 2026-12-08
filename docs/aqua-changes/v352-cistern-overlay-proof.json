@@ -1,0 +1,102 @@
+{
+  "focused chromium idle": {
+    "dimensions": [
+      372,
+      177
+    ],
+    "old_sha256": "5e0b2a3ad85931a192782e0945f8e8da520a53d0f4d17350557862269f3e71cf",
+    "new_sha256": "a8a079742d64acadf77cd2e15cc7fd903bf91097389a95ce5e4a70259ea3be63",
+    "pixels_on_support": 644,
+    "outside_exact": 2,
+    "outside_gt7": 0,
+    "outside_exact_box": [
+      338,
+      58,
+      357,
+      69
+    ]
+  },
+  "focused chromium open": {
+    "dimensions": [
+      372,
+      177
+    ],
+    "old_sha256": "73dbadb85cbdb943a6fd467572c95423a79f10dcecf3fb9ca65aed447e75085c",
+    "new_sha256": "cac0624ded979ff4b63a64a4bcab4940d4e96d7ff0d5577aa721d02597a1bd41",
+    "pixels_on_support": 611,
+    "outside_exact": 0,
+    "outside_gt7": 0
+  },
+  "observation webkit idle": {
+    "dimensions": [
+      792,
+      376
+    ],
+    "old_sha256": "49d8ea00a924385c4d2511bdeff1741a4d24fefa55c20f3c290a8b4d4c193c6e",
+    "new_sha256": "f0f773b7f2c278523909a2891a021ce6f1699d7a5e68f2d5e8f0e830183e2a79",
+    "pixels_on_support": 2858,
+    "outside_exact": 0,
+    "outside_gt7": 0
+  },
+  "observation webkit open": {
+    "dimensions": [
+      792,
+      376
+    ],
+    "old_sha256": "88dc785d87bfdae2cc28080596b923bd311a7c6ec5ccf142d584c32a45e5e6b9",
+    "new_sha256": "b3dde1d9377fd37ea0cf0441c9f356efc7ba7a455c24969c230b585bebfe9158",
+    "pixels_on_support": 2709,
+    "outside_exact": 0,
+    "outside_gt7": 0
+  },
+  "focused webkit idle": {
+    "dimensions": [
+      792,
+      376
+    ],
+    "old_sha256": "49d8ea00a924385c4d2511bdeff1741a4d24fefa55c20f3c290a8b4d4c193c6e",
+    "new_sha256": "f0f773b7f2c278523909a2891a021ce6f1699d7a5e68f2d5e8f0e830183e2a79",
+    "pixels_on_support": 2858,
+    "outside_exact": 0,
+    "outside_gt7": 0
+  },
+  "focused webkit open": {
+    "dimensions": [
+      792,
+      376
+    ],
+    "old_sha256": "88dc785d87bfdae2cc28080596b923bd311a7c6ec5ccf142d584c32a45e5e6b9",
+    "new_sha256": "90e6932bc24c22d80e67be88bb3a2aa95148026c1249a73c7fbe249c6bea4a76",
+    "pixels_on_support": 2709,
+    "outside_exact": 8100,
+    "outside_gt7": 3969,
+    "outside_exact_box": [
+      88,
+      254,
+      187,
+      366
+    ]
+  },
+  "fixed webkit idle": {
+    "dimensions": [
+      792,
+      376
+    ],
+    "old_sha256": "49d8ea00a924385c4d2511bdeff1741a4d24fefa55c20f3c290a8b4d4c193c6e",
+    "new_sha256": "f0f773b7f2c278523909a2891a021ce6f1699d7a5e68f2d5e8f0e830183e2a79",
+    "pixels_on_support": 2858,
+    "outside_exact": 0,
+    "outside_gt7": 0
+  },
+  "fixed webkit open": {
+    "dimensions": [
+      792,
+      376
+    ],
+    "old_sha256": "23efbf839909da863b4fa40d9c9123de18fa168caef11b072e7c46db0acb13d6",
+    "new_sha256": "759fa03b0c32903e9f70d35b7a753fa74b77a76bfc72bf0cd5f0a67287f7859e",
+    "pixels_on_support": 2709,
+    "outside_exact": 0,
+    "outside_gt7": 0
+  }
+}
