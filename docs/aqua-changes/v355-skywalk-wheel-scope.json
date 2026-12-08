@@ -1,0 +1,14 @@
+{
+  "base": "v354 after exact f6732af2e4592dd0541736cf71548c4195dead2e Draft checkpoint patch on private v353",
+  "unchanged": 591,
+  "changed": {
+    "canal.css": {
+      "before": "699d854e21e1a5dbda1f30654373031a3df796f5baae162e60e23406b8020d44",
+      "after": "11b2da5de3415f0e6f43a10f4446ef52ec801da9119819b2f995a030f3ad99ae"
+    },
+    "canal.js": {
+      "before": "b59dd9747b517bf23a640a1d5a2003a459b8c68dba5b83e8f2895b4e4874558c",
+      "after": "ad6a40882ab74f41e7aa726bfe2fe311b8d7377821359bed28e87edd2b6e17f3"
+    }
+  }
+}

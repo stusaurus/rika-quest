@@ -1,0 +1,37 @@
+--- a/canal.css
++++ b/canal.css
+@@ -96,6 +96,13 @@
+ .sky-reflection{animation:sky-water-glow 3.2s ease-in-out infinite alternate}
+ @keyframes sky-water-glow{from{opacity:.24}to{opacity:.54}}
+ @media(prefers-reduced-motion:reduce){.sky-reflection{animation:none;opacity:.38}}
++#sky-wheel-runoff path{fill:none;stroke-linecap:round;stroke-linejoin:round}
++.sky-wheel-fall{stroke:#aeedee;stroke-width:3.1;opacity:.42}
++.sky-wheel-beads{stroke:#e2fbec;stroke-width:2.1;stroke-dasharray:9 15 3 25;opacity:.64;animation:sky-wheel-stream 1.85s linear infinite}
++.sky-wheel-catch{stroke:#b3f0e3;stroke-width:1.7;opacity:.4;animation:sky-wheel-catch 2.25s ease-in-out infinite alternate}
++@keyframes sky-wheel-stream{to{stroke-dashoffset:-52}}
++@keyframes sky-wheel-catch{to{opacity:.73}}
++@media(prefers-reduced-motion:reduce){.sky-wheel-beads,.sky-wheel-catch{animation:none}.sky-wheel-catch{opacity:.57}}
+ 
+ #canal-map-nodes .tower.lit circle{fill:#78583a;stroke:#ffd895}
+ #canal-map-nodes .tower .tower-star,.canal-map-tower-key{fill:#ffdda0;color:#ffdda0}
+--- a/canal.js
++++ b/canal.js
+@@ -93,8 +93,16 @@
+   const state=skyMemory?{wheel:false,bridge:false,clock:false,lantern:false}:M.skyline(s);
+   return `<defs><radialGradient id="sky-curtain"><stop stop-color="#0d2635" stop-opacity=".91"/><stop offset=".57" stop-color="#102b39" stop-opacity=".67"/><stop offset="1" stop-color="#102b39" stop-opacity="0"/></radialGradient></defs>
+    <g id="sky-view" aria-hidden="true" data-compare="${skyMemory?'previous':'live'}">${Object.entries(skyPlaces).map(([key,p])=>`<g data-sky-landmark="${key}" data-restored="${state[key]}">${state[key]?
+-   `<ellipse cx="${p.x}" cy="${p.y+5}" rx="${p.r}" ry="${p.r*.8}" fill="url(#canal-light)" class="sky-reflection" opacity=".36"/>`:
+-   `<ellipse cx="${p.x}" cy="${p.y}" rx="${p.r*1.64}" ry="${p.r*1.49}" fill="url(#sky-curtain)"/>`}
++   (key==='wheel'?`<g id="sky-wheel-runoff" pointer-events="none" aria-hidden="true">
++     <path class="sky-wheel-fall" d="M139 172q13 11 17 40 3 20 6 46m-17-85q10 16 13 41 3 20 8 47m26-38q-6 17-6 34 0 9-3 17m18-62q-7 15-10 32l-2 19"/>
++     <path class="sky-wheel-beads" d="M142 174q13 11 16 41l7 43m-19-82q11 18 14 44l6 37m28-36q-5 15-6 34l-3 17m15-60q-6 17-8 29l-2 23"/>
++     <path class="sky-wheel-catch" d="M152 272q20 5 37 5m-46 6q22 4 57 1m-43 8q15 2 39-1"/>
++   </g>`:`<ellipse cx="${p.x}" cy="${p.y+5}" rx="${p.r}" ry="${p.r*.8}" fill="url(#canal-light)" class="sky-reflection" opacity=".36"/>`):
++   (key==='wheel'?`<g id="sky-wheel-rest" pointer-events="none" aria-hidden="true">
++    <defs><linearGradient id="sky-wheel-rest-tone" x1=".12" y1="0" x2=".7" y2="1"><stop stop-color="#18343e" stop-opacity=".66"/><stop offset=".57" stop-color="#213c41" stop-opacity=".72"/><stop offset="1" stop-color="#2c5154" stop-opacity=".34"/></linearGradient></defs>
++    <ellipse cx="${p.x}" cy="${p.y}" rx="${p.r*1.64}" ry="${p.r*1.49}" fill="url(#sky-curtain)"/>
++    <path d="M135 168Q156 165 162 202Q168 238 170 257Q175 269 190 278L185 285Q157 282 148 265Q148 237 139 207Z" fill="url(#sky-wheel-rest-tone)"/>
++   </g>`:`<ellipse cx="${p.x}" cy="${p.y}" rx="${p.r*1.64}" ry="${p.r*1.49}" fill="url(#sky-curtain)"/>`)}
+    ${skyFocus===key?`<circle cx="${p.x}" cy="${p.y}" r="${p.r*.83}" stroke="#ffe7a5" stroke-width="2.2" fill="none" stroke-dasharray="3 6"/><path d="M${p.x} ${p.y+p.r*.83}v14" stroke="#ffe7a5" stroke-width="2"/>`:''}</g>`).join('')}
+     ${Object.values(M.skyline(s)).some(Boolean)?`<g id="sky-mosaic-medallion" transform="translate(432 369)" data-memory="${skyMemory?'previous':'live'}" pointer-events="none"><image href="assets/canal-skywalk-mosaic-inlaid-painted-v1.webp" x="-65" y="-27" width="130" height="54" opacity=".64" pointer-events="none"/><image href="assets/canal-skywalk-mosaic-lit-painted-v1.webp" x="-65" y="-27" width="130" height="54" opacity="${skyMemory?1:.38}" pointer-events="none"/></g>`:''}</g>`;
+  },
