@@ -30,14 +30,19 @@
   if(lastBubble){$('escape').setAttribute('cx',lastBubble.x);$('escape').setAttribute('cy',lastBubble.y);}
   $('angle').value=String(p.a);$('value').value=p.a+'°';
  }
- function drawRelease(h,gate,flow,air){
+ function drawRelease(h,gate,flow,air,progress=0){
   displayed=h;
   const rise=h*.90;
   $('level').setAttribute('y',265-rise);$('level').setAttribute('height',rise);
   $('lift').style.transform='translateY('+(-rise)+'px)';
   $('wire').setAttribute('d','M287 '+(243-rise)+'V109H577v'+(25-21*gate));
   $('gateFace').style.transform='translateY('+(-102*gate)+'px)';
-  $('feedGlow').setAttribute('opacity',String(flow));
+  const gripMove=Math.min(1,progress*5);
+  const gripReturn=Math.max(0,(progress-.73)/.27);
+  const turn=47*(1-(1-gripMove)**3)*(1-gripReturn**2);
+  $('feedWheel').setAttribute('transform','rotate('+turn.toFixed(2)+' 87 277)');
+  $('feedGlow').setAttribute('stroke-dashoffset',String(27-progress*225));
+  $('feedGlow').setAttribute('opacity',String(.53*flow));
   $('outflow').setAttribute('visibility',air&&flow>.08?'visible':'hidden');
   dom.dataset.flow=String(flow>.08);
  }
@@ -59,7 +64,7 @@
   function fill(now){
    if(id!==cycle)return;
    const frame=motion.sample(now-started,duration,initial,target,L.RISE_AT);
-   drawRelease(frame.height,frame.gate,frame.flow,fit==='open');
+   drawRelease(frame.height,frame.gate,frame.flow,fit==='open',Math.min(1,Math.max(0,(now-started)/duration)));
    if(frame.done)finish();else requestAnimationFrame(fill);
   }
   requestAnimationFrame(fill);

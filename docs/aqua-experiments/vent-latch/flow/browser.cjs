@@ -5,7 +5,7 @@ const server=createServer((q,res)=>{const p=new URL(q.url,'http://localhost').pa
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const base='http://127.0.0.1:'+server.address().port+'/vent-latch.html',eng=process.env.ENGINE;
 const browser=await pw[eng].launch(eng==='chromium'?{ignoreDefaultArgs:['--disable-dev-shm-usage']}:{});try{
- for(const width of (eng==='webkit'?[390,834]:[390,834])){
+ for(const width of [320,390,834]){
   const p=await browser.newPage({viewport:{width,height:width===834?1112:844},hasTouch:true});p.setDefaultTimeout(12000);
   const e=id=>p.locator('#'+id);const tap=id=>e(id).tap();let fails=[],errors=[];
   p.on('pageerror',x=>errors.push(x.message));p.on('response',x=>{if(x.status()>=400&&!x.url().endsWith('favicon.ico'))fails.push(x.url());});
@@ -14,7 +14,26 @@ const browser=await pw[eng].launch(eng==='chromium'?{ignoreDefaultArgs:['--disab
   A.equal(await e('pierce').isVisible(),false);A.equal(await e('remove').isVisible(),false);
   async function overlay(id,x,y){const box=await e(id).boundingBox();A.ok(box.width>=44&&box.height>=44);const pt=await e('panel').evaluate((s,[x,y])=>{const q=s.createSVGPoint();q.x=x;q.y=y;const r=q.matrixTransform(s.getScreenCTM());return [r.x,r.y];},[x,y]);A.ok(Math.abs(box.x+box.width/2-pt[0])<1&&Math.abs(box.y+box.height/2-pt[1])<1,{id,box,pt});}
   await overlay('inlet',87,277);
+  const sprite=await p.evaluate(async()=>{
+   const pipe=document.querySelector('#feedPipe'), wheel=document.querySelector('#feedWheel');
+   const dims=[];
+   for(const el of [pipe,wheel.querySelector('image')]){
+    const i=new Image();i.src=el.getAttribute('href');await i.decode();dims.push([i.naturalWidth,i.naturalHeight]);
+   }
+   const a=wheel.getBBox();const pos=pipe.getBBox();
+   return {dims,pivot:[a.x+a.width/2,a.y+a.height/2],elbow:pos.x+pos.width,pipeMatrix:[pipe.getCTM().a,pipe.getCTM().e,pipe.getCTM().f]};
+  });
+  A.deepEqual(sprite.dims,[[480,150],[200,200]]);A.deepEqual(sprite.pivot,[87,277]);A.ok(sprite.elbow>288);
+  await p.evaluate(()=>{
+   const wheel=document.getElementById('feedWheel'),pipe=document.getElementById('feedPipe');
+   window.peak=0;window.pipeMoved=false;const q=pipe.getCTM();
+   new MutationObserver(()=>{window.peak=Math.max(window.peak,+wheel.getAttribute('transform').match(/rotate\(([^ ]+)/)[1]);const k=pipe.getCTM();window.pipeMoved||=q.e!==k.e||q.f!==k.f||q.a!==k.a;}).observe(wheel,{attributes:true,attributeFilter:['transform']});
+  });
+
   await tap('inlet');await stat('filling',true);await stat('filling',false);await stat('latched',false);A.ok(Number(await e('level').getAttribute('height'))<5);
+  const turn=await p.evaluate(()=>({peak:window.peak,pipeMoved:window.pipeMoved,angle:document.querySelector('#feedWheel').getAttribute('transform')}));
+  A.ok(turn.peak>=40&&turn.peak<=47&&!turn.pipeMoved,JSON.stringify(turn));
+  A.equal(turn.angle,'rotate(0.00 87 277)');
   if(width===390)await e('panel').screenshot({path:join(__dirname,eng+'-390-closed.jpg'),type:'jpeg',quality:73});
   await overlay('pierce',288,121);await e('pierce').focus();await e('pierce').press('Enter');A.equal(await p.evaluate(()=>document.activeElement.id),'inlet');await stat('fit','open');await stat('latched',false);await p.evaluate(()=>{
    const gate=document.getElementById('gateFace'),level=document.getElementById('level');window.gateWitness=null;
@@ -58,10 +77,12 @@ const browser=await pw[eng].launch(eng==='chromium'?{ignoreDefaultArgs:['--disab
   await q.goto(base);await q.locator('#inlet').tap();await q.locator('#pierce').tap();await q.locator('#inlet').tap();
   A.equal(await q.locator('main').getAttribute('data-latched'),'true');
   A.equal(await q.locator('main').getAttribute('data-filling'),'false');
+  A.equal(await q.locator('#feedWheel').getAttribute('transform'),'rotate(0.00 87 277)');
   await q.close();
   await tap('inlet');await stat('filling',true);await tap('reset');await stat('filling',false);
   await p.waitForTimeout(620);A.equal(await e('pierce').isVisible(),false);A.equal(await e('level').getAttribute('height'),'0');
-  console.log(eng,width,'animated chamber, reduced-motion endpoint, reset cancels the stale frame');
+  A.equal(await e('feedWheel').getAttribute('transform'),'rotate(0.00 87 277)');
+  console.log(eng,width,'wheel feedback, fixed pipe, animated chamber, reduced-motion endpoint, reset cancels the stale frame');
   await p.close();
  }
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close());
