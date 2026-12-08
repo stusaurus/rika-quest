@@ -1,0 +1,11 @@
+--- campaign-v364.cjs
++++ campaign-v365.cjs
+@@ -118,7 +118,7 @@
+   // transient painted frame when browsers are busy compressing screenshots.
+   await p.waitForFunction(()=>document.getElementById('note5').textContent.includes('とぎれた'),null,{polling:25,timeout:4100});
+   A.equal(await e('nextFromReservoir').isVisible(),false);
+-  await click('ventHigh5');await vis('reservoirWon');await vis('flowCompare5');
++  await tapTouch('ventHigh5');await vis('reservoirWon');await vis('flowCompare5');
+   await shot('05');await e('gateExit5').press('Enter');await p.waitForURL(url('mix'));console.log(eng,width,'main stage 5 passed');
+   // Stage 6: direct drag into an immersed position, then release the soft bulb.
+   await ready('mixroom');A.equal(await e('nextFromMix').isVisible(),false);
