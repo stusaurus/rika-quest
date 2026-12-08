@@ -1,0 +1,32 @@
+{
+  "bundle": {
+    "files": 603,
+    "sha256": "aa95aa7237612c46d7d283105f008dab5b69a2ddc0a3befca56f287799cebd4a",
+    "bytes": 11607797
+  },
+  "tests": {
+    "chromium": {
+      "viewport": 390,
+      "log_sha256": "f4551c20ce85c9543af0767b46c317aa8c6efeeae6796badf727c8400adedde9",
+      "six_revisits": true,
+      "main_stages": 7,
+      "district": 10,
+      "mirror_roof_greenhouse_weir_reserve": true,
+      "file": true,
+      "no_injected_save": true
+    },
+    "webkit": {
+      "viewport": 834,
+      "log_sha256": "6c6696d6b14eaf135bbcb14deae8ac8f30b423dc7713e9d9e22ffba999af37bf",
+      "six_revisits": true,
+      "main_stages": 7,
+      "district": 10,
+      "mirror_roof_greenhouse_weir_reserve": true,
+      "file": true,
+      "no_injected_save": true
+    }
+  },
+  "physical_ipad": false,
+  "children": false,
+  "owner_trial": "v367 unchanged"
+}

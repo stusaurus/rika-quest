@@ -1,0 +1,370 @@
+{
+  "scope": {
+    "existing_exact": 599,
+    "old_files": 602,
+    "new_files": 603,
+    "changes": {
+      "assets/rooftop-cast-bronze-handwheel-original-v369.webp": "00e27f85eaae8e16588e7ca93ef38e3093c55258d198f9e9cfddd882c94e8f64",
+      "starlight.css": "c0541709f8e49888c8e5a614857e027ba69233dea7f88c81630049ab9d402e7c",
+      "starlight.html": "0ad0ec5a98dc1d2cfbb3b7a1b45bb3710daaeab749b32f03bf8f610ddc2bfac8",
+      "starlight.js": "6ee1218953fbb9138165356bca05078090ee89d2cd43887fe84994f694b2b59b"
+    },
+    "stage4_and_science_model_byte_identical": true
+  },
+  "comparison": {
+    "chromium": {
+      "closed": {
+        "l": 707,
+        "r": 708,
+        "outside_raw": 0,
+        "outside_max_channel_delta": 0,
+        "viewport": [
+          366,
+          219
+        ],
+        "exact_saved_pngs": [
+          "872f5c84246f9656776d88f0e649ba4a0e92b942f628b24b141820e4f7e5c358",
+          "cbb909bb76d7ca71a8f22230eb6afa8973a4cc2a41c77eb907e998af6257038b"
+        ]
+      },
+      "left": {
+        "l": 708,
+        "r": 708,
+        "outside_raw": 0,
+        "outside_max_channel_delta": 0,
+        "viewport": [
+          366,
+          219
+        ],
+        "exact_saved_pngs": [
+          "7e94798e2e9c599d8894d0bcb8c0dcebdd222cb3e5b4bde3e4b94b65593044e5",
+          "7553aaee0b3cb7ac2e25f8e50d390e9e3f4998b0c52dc6cf06a8ac77fd84ef3f"
+        ]
+      },
+      "balanced": {
+        "l": 708,
+        "r": 715,
+        "outside_raw": 1,
+        "outside_max_channel_delta": 1,
+        "viewport": [
+          366,
+          219
+        ],
+        "exact_saved_pngs": [
+          "66c546b7f9cf4a5047ca417a1b57e8169d4a7f0fb5fe52a66510e15d218c1dd2",
+          "003263c43507ccf9bebfc05384f89135e9e9a9f8ae76abe636e05bafbb2c3643"
+        ]
+      },
+      "solved": {
+        "l": 708,
+        "r": 715,
+        "outside_raw": 0,
+        "outside_max_channel_delta": 0,
+        "viewport": [
+          366,
+          218
+        ],
+        "exact_saved_pngs": [
+          "50f474e6478e6e26443123ce3df3125efc5d064490c2d8c269a53bb17a74e7cc",
+          "2e05f05c115e4edffd0cb555f9f51b15d5406deac227235b424fd7653a249ad0"
+        ]
+      }
+    },
+    "webkit": {
+      "closed": {
+        "l": 578,
+        "r": 572,
+        "outside_raw": 0,
+        "outside_max_channel_delta": 0,
+        "viewport": [
+          366,
+          218
+        ],
+        "exact_saved_pngs": [
+          "324835e23a3ab860f3a1d821f1567f85ba4152031da67ef01760c907322d7ca4",
+          "0d037c4ec532fa85b51edecbc1d78144519ddabaa2ff84a0b7fbca2fd325a457"
+        ]
+      },
+      "left": {
+        "l": 561,
+        "r": 572,
+        "outside_raw": 0,
+        "outside_max_channel_delta": 0,
+        "viewport": [
+          366,
+          218
+        ],
+        "exact_saved_pngs": [
+          "de54d79ce650794c457a632a61a1f200f3efef1da475526e0abde6203027a020",
+          "d40102779702782e2757577db1f1e5e2e8c02bd6a67e3ac7eadd7255a0a0dea5"
+        ]
+      },
+      "balanced": {
+        "l": 561,
+        "r": 560,
+        "outside_raw": 0,
+        "outside_max_channel_delta": 0,
+        "viewport": [
+          366,
+          218
+        ],
+        "exact_saved_pngs": [
+          "f686097bd9d703cfbe916da04fe4bd2b098d7e1c1a114957530da2e6762fe5a1",
+          "19a7112276034929da3df85fff328570bb4a2b88290029272bcd45782fa4766e"
+        ]
+      },
+      "solved": {
+        "l": 561,
+        "r": 560,
+        "outside_raw": 0,
+        "outside_max_channel_delta": 0,
+        "viewport": [
+          366,
+          218
+        ],
+        "exact_saved_pngs": [
+          "e5a0ec41266f513b0dffdb84015add6fc2e3ab684313ad47cc690153c86e1a6a",
+          "c34dc8c9e94a6638d03a970c5536a606f8fda554f29490c12b8960de5ba7edb9"
+        ]
+      }
+    }
+  },
+  "focus": {
+    "chromium": [
+      {
+        "engine": "chromium",
+        "mode": "old",
+        "width": 390,
+        "hits": [
+          {
+            "side": "left",
+            "w": 57.94975280761719,
+            "h": 57.94976806640625
+          },
+          {
+            "side": "right",
+            "w": 57.94976806640625,
+            "h": 57.94976806640625
+          }
+        ],
+        "rotationFrames": 0,
+        "leftPhysicalTap": true,
+        "leftOnlyStopsWithoutRight": true,
+        "invalidCheckAndNoEarlyLight": true,
+        "keyboardRight": true,
+        "bothBalance": [
+          2,
+          4,
+          2
+        ],
+        "reloadAndReset": true,
+        "solvedIgnoresWheel": false
+      },
+      {
+        "engine": "chromium",
+        "mode": "new",
+        "width": 320,
+        "hits": [
+          {
+            "side": "left",
+            "w": 48,
+            "h": 48
+          },
+          {
+            "side": "right",
+            "w": 48.00001525878906,
+            "h": 48
+          }
+        ],
+        "rotationFrames": 0,
+        "leftPhysicalTap": true,
+        "leftOnlyStopsWithoutRight": true,
+        "invalidCheckAndNoEarlyLight": true,
+        "keyboardRight": true,
+        "bothBalance": [
+          2,
+          4,
+          2
+        ],
+        "reloadAndReset": true,
+        "solvedIgnoresWheel": true
+      },
+      {
+        "engine": "chromium",
+        "mode": "new",
+        "width": 390,
+        "hits": [
+          {
+            "side": "left",
+            "w": 58.428680419921875,
+            "h": 58.428680419921875
+          },
+          {
+            "side": "right",
+            "w": 58.428680419921875,
+            "h": 58.428680419921875
+          }
+        ],
+        "rotationFrames": 11,
+        "leftPhysicalTap": true,
+        "leftOnlyStopsWithoutRight": true,
+        "invalidCheckAndNoEarlyLight": true,
+        "keyboardRight": true,
+        "bothBalance": [
+          2,
+          4,
+          2
+        ],
+        "reloadAndReset": true,
+        "solvedIgnoresWheel": true
+      },
+      {
+        "engine": "chromium",
+        "mode": "new",
+        "width": 834,
+        "hits": [
+          {
+            "side": "left",
+            "w": 129.70126342773438,
+            "h": 129.70123291015625
+          },
+          {
+            "side": "right",
+            "w": 129.70123291015625,
+            "h": 129.70123291015625
+          }
+        ],
+        "rotationFrames": 0,
+        "leftPhysicalTap": true,
+        "leftOnlyStopsWithoutRight": true,
+        "invalidCheckAndNoEarlyLight": true,
+        "keyboardRight": true,
+        "bothBalance": [
+          2,
+          4,
+          2
+        ],
+        "reloadAndReset": true,
+        "solvedIgnoresWheel": true
+      }
+    ],
+    "webkit": [
+      {
+        "engine": "webkit",
+        "mode": "old",
+        "width": 390,
+        "hits": [
+          {
+            "side": "left",
+            "w": 57.94975280761719,
+            "h": 57.94976806640625
+          },
+          {
+            "side": "right",
+            "w": 57.94976806640625,
+            "h": 57.94976806640625
+          }
+        ],
+        "rotationFrames": 0,
+        "leftPhysicalTap": true,
+        "leftOnlyStopsWithoutRight": true,
+        "invalidCheckAndNoEarlyLight": true,
+        "keyboardRight": true,
+        "bothBalance": [
+          2,
+          4,
+          2
+        ],
+        "reloadAndReset": true,
+        "solvedIgnoresWheel": false
+      },
+      {
+        "engine": "webkit",
+        "mode": "new",
+        "width": 320,
+        "hits": [
+          {
+            "side": "left",
+            "w": 48,
+            "h": 47.999969482421875
+          },
+          {
+            "side": "right",
+            "w": 48.00001525878906,
+            "h": 47.999969482421875
+          }
+        ],
+        "rotationFrames": 0,
+        "leftPhysicalTap": true,
+        "leftOnlyStopsWithoutRight": true,
+        "invalidCheckAndNoEarlyLight": true,
+        "keyboardRight": true,
+        "bothBalance": [
+          2,
+          4,
+          2
+        ],
+        "reloadAndReset": true,
+        "solvedIgnoresWheel": true
+      },
+      {
+        "engine": "webkit",
+        "mode": "new",
+        "width": 390,
+        "hits": [
+          {
+            "side": "left",
+            "w": 58.428680419921875,
+            "h": 58.428680419921875
+          },
+          {
+            "side": "right",
+            "w": 58.428680419921875,
+            "h": 58.428680419921875
+          }
+        ],
+        "rotationFrames": 10,
+        "leftPhysicalTap": true,
+        "leftOnlyStopsWithoutRight": true,
+        "invalidCheckAndNoEarlyLight": true,
+        "keyboardRight": true,
+        "bothBalance": [
+          2,
+          4,
+          2
+        ],
+        "reloadAndReset": true,
+        "solvedIgnoresWheel": true
+      },
+      {
+        "engine": "webkit",
+        "mode": "new",
+        "width": 834,
+        "hits": [
+          {
+            "side": "left",
+            "w": 129.70126342773438,
+            "h": 129.70123291015625
+          },
+          {
+            "side": "right",
+            "w": 129.70123291015625,
+            "h": 129.70123291015625
+          }
+        ],
+        "rotationFrames": 0,
+        "leftPhysicalTap": true,
+        "leftOnlyStopsWithoutRight": true,
+        "invalidCheckAndNoEarlyLight": true,
+        "keyboardRight": true,
+        "bothBalance": [
+          2,
+          4,
+          2
+        ],
+        "reloadAndReset": true,
+        "solvedIgnoresWheel": true
+      }
+    ]
+  }
+}
