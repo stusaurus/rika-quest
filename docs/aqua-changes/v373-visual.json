@@ -1,0 +1,34 @@
+{
+  "chromium-390-sealed": {
+    "insideFrame": 6266,
+    "other": 0,
+    "sceneSize": [
+      378,
+      164
+    ]
+  },
+  "chromium-390-vented": {
+    "insideFrame": 6265,
+    "other": 0,
+    "sceneSize": [
+      378,
+      164
+    ]
+  },
+  "webkit-390-sealed": {
+    "insideFrame": 6240,
+    "other": 0,
+    "sceneSize": [
+      378,
+      164
+    ]
+  },
+  "webkit-390-vented": {
+    "insideFrame": 6240,
+    "other": 0,
+    "sceneSize": [
+      378,
+      164
+    ]
+  }
+}
