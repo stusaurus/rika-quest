@@ -1,0 +1,142 @@
+{
+  "pairedScenes": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "state": "fresh",
+      "changed": 2080,
+      "outside": 0,
+      "rounding": 0
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "state": "wide-low",
+      "changed": 2075,
+      "outside": 0,
+      "rounding": 0
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "state": "wide-open",
+      "changed": 2054,
+      "outside": 0,
+      "rounding": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "state": "fresh",
+      "changed": 2064,
+      "outside": 0,
+      "rounding": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "state": "wide-low",
+      "changed": 2023,
+      "outside": 0,
+      "rounding": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "state": "wide-open",
+      "changed": 2023,
+      "outside": 0,
+      "rounding": 0
+    }
+  ],
+  "focus": [
+    {
+      "rows": [
+        {
+          "engine": "chromium",
+          "width": 320,
+          "hitSize": 44,
+          "realTouchOffset": 9,
+          "wideLowThenRefill": true,
+          "narrowDirectKeyboard": true,
+          "reload": true,
+          "sceneryStatic": true
+        },
+        {
+          "engine": "chromium",
+          "width": 390,
+          "hitSize": 44,
+          "realTouchOffset": 9,
+          "wideLowThenRefill": true,
+          "narrowDirectKeyboard": true,
+          "reload": true,
+          "sceneryStatic": true
+        },
+        {
+          "engine": "chromium",
+          "width": 834,
+          "hitSize": 44,
+          "realTouchOffset": 9,
+          "wideLowThenRefill": true,
+          "narrowDirectKeyboard": true,
+          "reload": true,
+          "sceneryStatic": true
+        }
+      ],
+      "motion": {
+        "engine": "chromium",
+        "intermediate": 13,
+        "final": 61.99998883328866,
+        "transitionEndSeconds": 0.28,
+        "initialDegrees": -90,
+        "finalDegrees": -28
+      },
+      "fixturePurpose": "focus repetition only; full campaign uses no seed"
+    },
+    {
+      "rows": [
+        {
+          "engine": "webkit",
+          "width": 320,
+          "hitSize": 44,
+          "realTouchOffset": 9,
+          "wideLowThenRefill": true,
+          "narrowDirectKeyboard": true,
+          "reload": true,
+          "sceneryStatic": true
+        },
+        {
+          "engine": "webkit",
+          "width": 390,
+          "hitSize": 44,
+          "realTouchOffset": 9,
+          "wideLowThenRefill": true,
+          "narrowDirectKeyboard": true,
+          "reload": true,
+          "sceneryStatic": true
+        },
+        {
+          "engine": "webkit",
+          "width": 834,
+          "hitSize": 44,
+          "realTouchOffset": 9,
+          "wideLowThenRefill": true,
+          "narrowDirectKeyboard": true,
+          "reload": true,
+          "sceneryStatic": true
+        }
+      ],
+      "motion": {
+        "engine": "webkit",
+        "intermediate": 1,
+        "final": 61.99998883328866,
+        "transitionEndSeconds": 0.28,
+        "initialDegrees": -90,
+        "finalDegrees": -28
+      },
+      "fixturePurpose": "focus repetition only; full campaign uses no seed"
+    }
+  ],
+  "iPadPhysical": false,
+  "children": false
+}
