@@ -1,0 +1,25 @@
+diff --git a/dist/cistern.html b/dist/cistern.html
+index 2930e83..b12bd8a 100644
+--- a/dist/cistern.html
++++ b/dist/cistern.html
+@@ -58,7 +58,19 @@
+   <path d="M853 353h49m-64 42 22 1m-70 19 26-4m63-22 18 1m-12 19 30 6m-100 10 41-5m26 8 35 7" fill="none" stroke="#bbfff0" stroke-opacity=".57" stroke-width="2" stroke-linecap="round"/>
+   <path class="canalGlints" d="M879 362l4 17m-2 16-25 26m-10 4-44 13m86-53 6 26m4 3 21 23" fill="none" stroke="#a0ffed" stroke-opacity=".61" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 11"/>
+  </g>
+- <path d="M647 197h179v14H647z" fill="url(#stone2)" stroke="#a58c64" stroke-width="2"/>
++ <g id="cistern-supported-beam352" pointer-events="none" aria-hidden="true">
++ <defs>
++  <clipPath id="cistern-beam-face352"><path d="M648 197L827 196l-3 15-177 1Z"/></clipPath>
++  <linearGradient id="cistern-beam-tone352" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7e7760" stop-opacity=".2"/><stop offset="1" stop-color="#283431" stop-opacity=".68"/></linearGradient>
++ </defs>
++ <path d="M646 211h180l-5 7-173-2Z" fill="#25342e" opacity=".68"/>
++ <path d="M647 197l6-4 173-1 2 4-4 15-177 1Z" fill="#4b635c" stroke="#263934" stroke-width="1"/>
++ <image id="cistern-beam-painted-face352" href="assets/rooftop-damp-ashlar-parapet-v343.webp" x="647" y="196" width="181" height="16" preserveAspectRatio="none" clip-path="url(#cistern-beam-face352)"/>
++ <path d="M648 197L827 196l-3 15-177 1Z" fill="url(#cistern-beam-tone352)"/>
++ <path d="M650 196l174-1m-175 16 173-1" fill="none" stroke="#b4a58b" stroke-width="1" opacity=".75"/>
++ <image id="cistern-beam-cleat-west352" href="assets/shaft-joinery-bolt-painted-v1.webp" x="651" y="195" width="13" height="7" preserveAspectRatio="none"/>
++ <image id="cistern-beam-cleat-east352" href="assets/shaft-joinery-bolt-painted-v1.webp" x="808" y="195" width="13" height="7" preserveAspectRatio="none"/>
++</g>
+  <g id="gateWeightGuide2" aria-hidden="true" pointer-events="none">
+   <rect x="786" y="222" width="42" height="69" rx="3" fill="#152d30" opacity=".55"/>
+   <image id="cisternPaintedMechanismGuide2" href="assets/cistern-weight-guide-painted-v1.webp" x="780" y="217" width="54" height="79" preserveAspectRatio="none" pointer-events="none"/>
