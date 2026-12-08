@@ -1,0 +1,7 @@
+# Aqua Quest v346: forged rail and storm lantern at the waterfall
+
+Replaced three flat SVG shapes around the existing waterfall viewpoint with original art: wet forged iron rails with fitted collars and anchor plates, and a storm lantern with glass panes and bronze framing. The previous lamp glow, bronze trail marker, and stairs keep their original positions and state changes. The new 992 × 444 WebP is 27,030 bytes. No change to the waterfall background, controls, saves, physics, or number of locations.
+
+- Site source `95eedd8f0021f82763884bb8486132b94708db72`, parent v345 `ea3670217e21c4273e88e0a6a6cfcbe7452dcd84`. Only `icewing.html` and the raster asset changed. Saved version `appgprj_6b0e87b56b588191a280198af4a87e27~appgver_f89ecc9435148191b31dd5058cf3289a`, 585 files. No deployment.
+- Actual Chromium 390px and WPE WebKit 834px on loopback: with a valid prior-progress fixture, the gate stayed closed before it was set; real taps on the rail and listening control revealed steps; saved state reopened and the stairs led to the canal. The art did not take input and the real rail target remained at least 44 CSS px.
+- Same-camera before/after: at a per-channel threshold of 7, changes were confined to the painted area in both the waiting and reopened states in both engines. Two-browser no-seeding campaign acceptance is separate. Local file path, physical iPad and child first-use are not verified for v346. The owner-only preview remains on v344.
