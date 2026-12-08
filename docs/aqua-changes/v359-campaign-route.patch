@@ -1,0 +1,19 @@
+--- campaign-v357.cjs
++++ campaign-v359.cjs
+@@ -139,6 +139,16 @@
+   if(process.env.EXTENSIONS==='1'){
+    await require('./district.cjs')({p,e,eng,width,log:console.log,root});
+    districtSaved=await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.canal-city.v1'));A.ok(districtSaved);
++   if(process.env.MIRROR==='1'){
++    await p.locator('#canal-actions [data-canal-action="clock-court"]').tap();
++    await p.waitForFunction(()=>document.documentElement.dataset.canalRoom==='clock-court');
++    await p.locator('#basin-outing a[href="basin.html"]').tap();
++    await p.waitForURL('**/basin.html');
++    await require('./mirror-v359-flow.cjs')(p,e,console.log,null);
++    await p.locator('#solved a[href="canal.html"]').tap();await p.waitForURL('**/canal.html');
++    districtSaved=await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.canal-city.v1'));
++   }
++
+    await p.locator('footer a[href="restore.html"]').click();await p.waitForURL(url('restore'));await vis('cityWon');
+   }
+   const checkpoints=[['mix','mixWon'],['reservoir','reservoirWon'],['relay','relayWon'],['shaft','shaftPassed'],['cistern','passed'],['index','nextCistern']];
