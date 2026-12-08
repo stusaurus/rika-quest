@@ -1,0 +1,16 @@
+{
+  "exact_base": "v356 Draft 370bb122a24ee5eb1a5d19685d4ac9d489a39907",
+  "unchanged": 591,
+  "changed": {
+    "shaft.html": {
+      "before": "80e2b645d4e8ebacc84523838b33f1c413f3e85de140686b0db07d886186c562",
+      "after": "325eed9a6444354e1a13aaeabb79d1370b2af88d9077c3139220d17a887b0148"
+    },
+    "shaft.css": {
+      "before": "fefcaeaffba7b4f2ef6a2b7a7f386ea65e863da797a93dec3176e4eef55e3053",
+      "after": "4d9e625e48df92abd8276e1ee3975c219fae1c1713628667b7be9d1f2b17222d"
+    }
+  },
+  "all_art_unchanged": true,
+  "save_model_and_input_untouched": true
+}
