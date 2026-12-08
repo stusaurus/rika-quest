@@ -1,0 +1,118 @@
+{
+  "visualDifferences": [
+    {
+      "engine": "chromium",
+      "width": 390,
+      "state": "joined",
+      "changedPixels": 167,
+      "outsideRegisteredSpriteBoundsPixels": 0,
+      "outsideMaxRgbRounding": 0
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "state": "apart",
+      "changedPixels": 183,
+      "outsideRegisteredSpriteBoundsPixels": 0,
+      "outsideMaxRgbRounding": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "state": "joined",
+      "changedPixels": 113,
+      "outsideRegisteredSpriteBoundsPixels": 0,
+      "outsideMaxRgbRounding": 0
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "state": "apart",
+      "changedPixels": 120,
+      "outsideRegisteredSpriteBoundsPixels": 0,
+      "outsideMaxRgbRounding": 0
+    }
+  ],
+  "touchAndKeyboard": [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "targetWidth": 45.297943115234375,
+      "targetHeight": 45.297943115234375,
+      "projectedSlide": 6.520160751342772,
+      "realTouchBothStates": true,
+      "stationarySocket": true,
+      "verticalInvalidGesture": true,
+      "horizontalDragBothStates": true,
+      "keyboardAndUnsolvedReload": true,
+      "preservedLockedGate": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "targetWidth": 55.796287536621094,
+      "targetHeight": 55.796295166015625,
+      "projectedSlide": 8.031287994384769,
+      "realTouchBothStates": true,
+      "stationarySocket": true,
+      "verticalInvalidGesture": true,
+      "horizontalDragBothStates": true,
+      "keyboardAndUnsolvedReload": true,
+      "preservedLockedGate": true
+    },
+    {
+      "engine": "chromium",
+      "width": 834,
+      "targetWidth": 118.80001831054688,
+      "targetHeight": 118.79998779296875,
+      "projectedSlide": 17.099991149902337,
+      "realTouchBothStates": true,
+      "stationarySocket": true,
+      "verticalInvalidGesture": true,
+      "horizontalDragBothStates": true,
+      "keyboardAndUnsolvedReload": true,
+      "preservedLockedGate": true
+    },
+    {
+      "engine": "webkit",
+      "width": 320,
+      "targetWidth": 45.297943115234375,
+      "targetHeight": 45.297943115234375,
+      "projectedSlide": 6.520160751342772,
+      "realTouchBothStates": true,
+      "stationarySocket": true,
+      "verticalInvalidGesture": true,
+      "horizontalDragBothStates": true,
+      "keyboardAndUnsolvedReload": true,
+      "preservedLockedGate": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "targetWidth": 55.796287536621094,
+      "targetHeight": 55.796295166015625,
+      "projectedSlide": 8.031287994384769,
+      "realTouchBothStates": true,
+      "stationarySocket": true,
+      "verticalInvalidGesture": true,
+      "horizontalDragBothStates": true,
+      "keyboardAndUnsolvedReload": true,
+      "preservedLockedGate": true
+    },
+    {
+      "engine": "webkit",
+      "width": 834,
+      "targetWidth": 118.80001831054688,
+      "targetHeight": 118.79998779296875,
+      "projectedSlide": 17.099991149902337,
+      "realTouchBothStates": true,
+      "stationarySocket": true,
+      "verticalInvalidGesture": true,
+      "horizontalDragBothStates": true,
+      "keyboardAndUnsolvedReload": true,
+      "preservedLockedGate": true
+    }
+  ],
+  "ipadPhysicalDevice": false,
+  "childFirstUse": false
+}
