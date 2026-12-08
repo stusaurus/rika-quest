@@ -1,0 +1,11 @@
+# Aqua Quest v349 candidate — visible reservoir exit at phone sizes
+
+Moves no hit area or game state. The v348 mark cleared the stair but was too subtle at 390 px; this follow-up lengthens the bright glyph from 13 to 23 scene units and adds a warm light and short strips on the visible stone treads, only after the existing correct water solution. The same tap still leads to Stage 6. Props are fixed to the scene, no canvas or physics work. No assets other than dist/reservoir.html changed; no new route, save migration, or Stage 4 change.
+
+- Candidate 30c865385047987288343c9a781dab8635ea4fb8; parent 6756a494ef6902fab4964ac94080ec8adf1a0d02. Verified 587 source blobs, 586 served files. Replayable GitHub patch in docs/aqua-changes/v349-sluice-threshold-light.patch.
+- Existing private draft v349 12,421,120 B / 587 files, SHA-256 cef88c12813147a520d90c8518b2b395d4a476de570bd5809164f8cb2cd17730, source exact, deployment null. Owner-only custom revision 1 unchanged. Current owner playtest remains v347; keep this change alongside the next group, not a standalone update.
+- Real solved-state resize to 320 px: glyph width 7.8926 px without stroke, in the viewport without horizontal overflow, and the stair remains unobstructed. Child first play and real iPad remain unverified. The mark is a native SVG interface detail, not a completed painted-prop pass.
+
+## Actual verification
+
+An unseeded local HTTP run passed in Chromium 390 and WPE WebKit 834: all seven main stages, ten post-ending routes, six advances and six revisits, save/reopen/reset and existing error routes. During actual solved Stage 5, resizing the same state to 320 px preserved the larger glyph and the screen's width. Closed state shows neither the lamp nor the arrow. Correct water still opens the same anchor and an actual tap proceeds to Stage 6. Fixed-eye in-place comparison was restricted to the old center marker, new jamb badge and new stair light (Chromium 327 / 256 / 336, WebKit 1402 / 1100 / 1328, exterior 0 in both). Both 320 and tablet images reviewed. Proof ZIP CRC passed, size 1,429,025 bytes, SHA-256 bad9cbfb88a7d7dacbb48f912e919c2410e276390c14389be764635a777339e8. Raw-file offline WebKit and physical iPad are not claimed.
