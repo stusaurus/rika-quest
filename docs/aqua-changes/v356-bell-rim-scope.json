@@ -1,0 +1,19 @@
+{
+  "base": "v355 exact Draft #41 checkpoint 1a42051706a81956d9af515e5022a6eff48c693d",
+  "unchanged": 590,
+  "changed": {
+    "cistern.css": {
+      "before": "79136cdf7f2d35ab96548d3f406fd070a9d2efe406bde50bf1d67e0b085f1ad2",
+      "after": "a1162704d2165c1318b07b75efb57cd74cc25631f9c801495c54b63fac6f46e6"
+    },
+    "cistern.html": {
+      "before": "38644dd585b7e7ccba3c9219f46504a734df486ed23a865c0de2b9d71bfebb65",
+      "after": "fc80f483dfa4d1bbc872c739ea7d34c1f668158ef56140f30da47a909809882d"
+    },
+    "cistern.js": {
+      "before": "c04ef4e16343dedf388c2a166e553722209fee28dc2ce091dd38b2ca74a59ff8",
+      "after": "e322c916bec4254d25e1013a7a9b2484ed8c5209f20110e391c83799b2ba80cf"
+    }
+  },
+  "all_art_unchanged": true
+}

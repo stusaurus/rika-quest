@@ -1,0 +1,62 @@
+{
+  "chromium-390-closed-high": {
+    "screen": [
+      368,
+      180
+    ],
+    "insideLever": 524,
+    "outside": 0,
+    "oldVsNewPartPolygonSame": true,
+    "rasterGuardPx": 2
+  },
+  "chromium-390-closed-low": {
+    "screen": [
+      368,
+      180
+    ],
+    "insideLever": 468,
+    "outside": 0,
+    "oldVsNewPartPolygonSame": true,
+    "rasterGuardPx": 2
+  },
+  "chromium-390-garden-restored": {
+    "screen": [
+      368,
+      180
+    ],
+    "insideLever": 540,
+    "outside": 0,
+    "oldVsNewPartPolygonSame": true,
+    "rasterGuardPx": 2
+  },
+  "webkit-834-closed-high": {
+    "screen": [
+      812,
+      398
+    ],
+    "insideLever": 2512,
+    "outside": 0,
+    "oldVsNewPartPolygonSame": true,
+    "rasterGuardPx": 2
+  },
+  "webkit-834-closed-low": {
+    "screen": [
+      812,
+      398
+    ],
+    "insideLever": 2512,
+    "outside": 0,
+    "oldVsNewPartPolygonSame": true,
+    "rasterGuardPx": 2
+  },
+  "webkit-834-garden-restored": {
+    "screen": [
+      812,
+      398
+    ],
+    "insideLever": 2598,
+    "outside": 0,
+    "oldVsNewPartPolygonSame": true,
+    "rasterGuardPx": 2
+  }
+}

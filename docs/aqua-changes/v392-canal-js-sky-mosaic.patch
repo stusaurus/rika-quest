@@ -1,0 +1,32 @@
+--- a/canal.js
++++ b/canal.js
+@@ -110,7 +110,10 @@
+     <path d="M135 168Q156 165 162 202Q168 238 170 257Q175 269 190 278L185 285Q157 282 148 265Q148 237 139 207Z" fill="url(#sky-wheel-rest-tone)"/>
+    </g>`:`<ellipse cx="${p.x}" cy="${p.y}" rx="${p.r*1.64}" ry="${p.r*1.49}" fill="url(#sky-curtain)"/>`)}
+    ${skyFocus===key?`<circle cx="${p.x}" cy="${p.y}" r="${p.r*.83}" stroke="#ffe7a5" stroke-width="2.2" fill="none" stroke-dasharray="3 6"/><path d="M${p.x} ${p.y+p.r*.83}v14" stroke="#ffe7a5" stroke-width="2"/>`:''}</g>`).join('')}
+-    ${Object.values(M.skyline(s)).some(Boolean)?`<g id="sky-mosaic-medallion" transform="translate(432 369)" data-memory="${skyMemory?'previous':'live'}" pointer-events="none"><image href="assets/canal-skywalk-mosaic-inlaid-painted-v1.webp" x="-65" y="-27" width="130" height="54" opacity=".64" pointer-events="none"/><image href="assets/canal-skywalk-mosaic-lit-painted-v1.webp" x="-65" y="-27" width="130" height="54" opacity="${skyMemory?1:.38}" pointer-events="none"/></g>`:''}</g>`;
++    ${Object.values(M.skyline(s)).some(Boolean)?`<g id="sky-mosaic-medallion" transform="translate(432 369)" data-memory="${skyMemory?'previous':'live'}" pointer-events="none">
++      <image href="assets/canal-sky-mosaic-socket-original-v392.webp" x="-74" y="-31" width="148" height="62" pointer-events="none" data-sky-inlay-part="socket"/>
++      <image href="assets/canal-sky-mosaic-${skyMemory?'memory':'live'}-original-v392.webp" x="-74" y="-31" width="148" height="62" pointer-events="none" data-sky-inlay-part="map"/>
++    </g>`:''}</g>`;
+  },
+ 
+  'clock-court':()=>{
+@@ -681,7 +684,7 @@
+    for(const el of [hit,b]){
+     el.type='button';el.disabled=Boolean(disabled);el.setAttribute('aria-label',label);el.dataset.canalAction=k;
+     if(!M.rooms.includes(k))el.dataset.tool='';
+-    const select=()=>{if(el.disabled)return;const actorX=k==='nursery-fill'?55:(M.rooms.includes(k)?20:Math.max(12,Math.min(86,x)));actor.style.setProperty('--player-x',actorX+'%');act(...control(k));};
++    const select=()=>{if(el.disabled)return;const actorX=k==='sky-compare'?35:k==='nursery-fill'?55:(M.rooms.includes(k)?20:Math.max(12,Math.min(86,x)));actor.style.setProperty('--player-x',actorX+'%');act(...control(k));};
+     const galleryButton=!M.rooms.includes(k)&&(
+       (el===b&&['gallery','lift-yard','clock-court'].includes(s.room))||
+       (el===hit&&['lift-yard','clock-court'].includes(s.room)&&k!=='lift-scoop'&&k!=='lift-stone-grip')||
+@@ -749,7 +752,7 @@
+    if(k==='gallery-switch')installGalleryLever(hit);
+    if(k==='lift-scoop'||k==='lift-stone-grip')installLiftCarry(hit,k==='lift-stone-grip'?'stone':'water');
+    const nurseryLabels={'nursery-cotton':'綿','nursery-film':'つるつる','nursery-fill':'水をくむ','nursery-pour':'土にそそぐ','nursery-place':s.nursery.contact==='bath'?'帯を上げる':'水につける'};
+-   tag.textContent=s.room==='garden'?({waterworks:'断崖へ',terrace:'石段へ',fountain:'広場へ','fountain-feed':s.feed?'流れを止める':'水門を開く',nursery:'苗床へ'}[k]??label):s.room==='fountain'?({garden:'中庭へ','fountain-pour':'水がめ',terrace:'昇降橋',gallery:'回廊へ'}[k]??label):s.room==='terrace'?({skywalk:'星見の階段',workbench:'職人の小屋',inspect:'水路図を調べる',waterworks:'水路への門',fountain:'広場への橋',nursery:'苗床への小径'}[k]??label):s.room==='skywalk'?({'sky-wheel':'水車','sky-bridge':'広場','sky-clock':'水時計','sky-lantern':'ランタン','sky-compare':'モザイク','terrace':'石段へ','clock-court':'水時計へ'}[k]??label):s.room==='clock-court'?({'clock-start':'計測','clock-select':clockNames[wideHole(s.clock)?'wide':s.clock.setting],'clock-throttle':s.clock.setting==='throttled'?'輪をひらく':'絞り輪','clock-return':'水を戻す','lift-yard':'荷揚げ場','terrace':'石段へ'}[k]??label):s.room==='nursery'?(nurseryLabels[k]??label):s.room==='lift-yard'?({'lift-stone-left':'石を左へ','lift-stone-right':'石を右へ','lift-water-left':'左に水','lift-water-right':'右に水','lift-latch':'止め金','lift-scoop':'水さし','lift-stone-grip':'おもり','lift-return':'水を戻す','terrace':'石段へ','nursery':'苗床へ'}[k]??label):label;hit.append(tag);b.textContent=label;$('canal-hits').append(hit);if(k!=='lift-scoop'&&k!=='lift-stone-grip')$('canal-actions').append(b);
++   tag.textContent=s.room==='garden'?({waterworks:'断崖へ',terrace:'石段へ',fountain:'広場へ','fountain-feed':s.feed?'流れを止める':'水門を開く',nursery:'苗床へ'}[k]??label):s.room==='fountain'?({garden:'中庭へ','fountain-pour':'水がめ',terrace:'昇降橋',gallery:'回廊へ'}[k]??label):s.room==='terrace'?({skywalk:'星見の階段',workbench:'職人の小屋',inspect:'水路図を調べる',waterworks:'水路への門',fountain:'広場への橋',nursery:'苗床への小径'}[k]??label):s.room==='skywalk'?({'sky-wheel':'水車','sky-bridge':'広場','sky-clock':'水時計','sky-lantern':'ランタン','sky-compare':'見比べる','terrace':'石段へ','clock-court':'水時計へ'}[k]??label):s.room==='clock-court'?({'clock-start':'計測','clock-select':clockNames[wideHole(s.clock)?'wide':s.clock.setting],'clock-throttle':s.clock.setting==='throttled'?'輪をひらく':'絞り輪','clock-return':'水を戻す','lift-yard':'荷揚げ場','terrace':'石段へ'}[k]??label):s.room==='nursery'?(nurseryLabels[k]??label):s.room==='lift-yard'?({'lift-stone-left':'石を左へ','lift-stone-right':'石を右へ','lift-water-left':'左に水','lift-water-right':'右に水','lift-latch':'止め金','lift-scoop':'水さし','lift-stone-grip':'おもり','lift-return':'水を戻す','terrace':'石段へ','nursery':'苗床へ'}[k]??label):label;hit.append(tag);b.textContent=label;$('canal-hits').append(hit);if(k!=='lift-scoop'&&k!=='lift-stone-grip')$('canal-actions').append(b);
+   }
+   if(old&&!roomChange)$('canal-actions').querySelector(`[data-canal-action="${old}"]:not([disabled])`)?.focus({preventScroll:true});
+   stamp=state;

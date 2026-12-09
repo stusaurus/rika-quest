@@ -1,0 +1,278 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>動かないエレベーター｜AQUA QUEST ULTRA</title><link rel="stylesheet" href="shaft.css"><link rel="preload" as="image" href="assets/tyranon-react.webp"><script src="sound.js" defer></script><script src="replay-dialog.js" defer></script><script src="shaft-model.js" defer></script><script src="shaft.js" defer></script><link rel="stylesheet" href="polish.css"></head>
+<body><main>
+ <header><a href="cistern.html" class="brand" aria-label="第2の神殿へ戻る"><b aria-hidden="true">◇</b><span>AQUA QUEST<small>アクアクエスト　失われた水の文明</small></span></a><div class="sceneTools"><button id="sceneSound" type="button" aria-label="効果音をつける" aria-pressed="false">音：切</button><span class="chapter">第3の神殿</span></div></header>
+ <section class="mission"><div><p class="kicker">古い昇降塔</p><h1>動かないエレベーター</h1><p>石箱で、上の扉につながるばねを押し下げよう。まずは管の中身を押しくらべよう。</p></div><span class="seal" id="seal" aria-label="上の階の扉は閉じています">Ⅲ</span></section>
+ <section class="visual" aria-label="古い昇降塔と力を伝える装置"><svg id="shaft" width="880" height="455" viewBox="0 0 880 455" preserveAspectRatio="xMidYMid meet" role="group" aria-label="左の押し棒と水や空気の筒を使って、中央のかごを上げる">
+ <defs>
+  <linearGradient id="metal" x2="1" y2="0"><stop stop-color="#574239"/><stop offset=".25" stop-color="#9d7950"/><stop offset=".45" stop-color="#e7c081"/><stop offset=".63" stop-color="#866540"/><stop offset="1" stop-color="#57463d"/></linearGradient>
+  <linearGradient id="glass3" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d3fff3" stop-opacity=".63"/><stop offset=".06" stop-color="#effff7" stop-opacity=".76"/><stop offset=".16" stop-color="#71bdce" stop-opacity=".28"/><stop offset=".35" stop-color="#e7ffff" stop-opacity=".06"/><stop offset=".72" stop-color="#e7ffff" stop-opacity=".04"/><stop offset=".88" stop-color="#79b7c8" stop-opacity=".23"/><stop offset=".96" stop-color="#e5fff7" stop-opacity=".63"/><stop offset="1" stop-color="#9dd8df" stop-opacity=".40"/></linearGradient>
+  <linearGradient id="fluid3" x2="0" y2="1"><stop stop-color="#80e0dd" stop-opacity=".61"/><stop offset="1" stop-color="#237c97" stop-opacity=".83"/></linearGradient>
+  <linearGradient id="backLight3" x2="1" y2="1"><stop stop-color="#e8bd79" stop-opacity=".82"/><stop offset="1" stop-color="#48394a" stop-opacity=".38"/></linearGradient>
+  <linearGradient id="liftOak3" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a77759"/><stop offset=".45" stop-color="#7b4e39"/><stop offset="1" stop-color="#4e3031"/></linearGradient>
+  <linearGradient id="guideIron3"><stop stop-color="#3d3038"/><stop offset=".52" stop-color="#948072"/><stop offset="1" stop-color="#53474c"/></linearGradient>
+  <clipPath id="liftGateClip"><path d="M672 193V86Q707 45 742 86V193Z"/></clipPath>
+  <g id="stoneLoadArt3">
+  <path d="M-24-7-17-34l37-2 13 9-4 27h-53Z" fill="#64706b" stroke="#d0bc8f" stroke-width="2"/>
+  <path d="M-17-34-12-24h36l-4-12m4 12 9-3-4 27h-8l3-24" fill="#869083" stroke="#4a594f" stroke-width="1.2"/>
+  <path d="M-17-7h9l6-4h15l6-4m-29-2 8 2m5-4h7" fill="none" stroke="#b7b39a" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M-11-33v33m24-33v33" stroke="#574838" stroke-width="4.4"/><path d="M-11-33v33m24-33v33" stroke="#c1a173" stroke-width="1.8"/>
+ </g>
+ <g id="basketLoadArt3">
+  <path d="M-18-20v-5q0-14 17-14t17 14v6" fill="none" stroke="#e9c794" stroke-width="3.4"/>
+  <path d="M-27-23h54l-7 20q-19 9-40 0Z" fill="#a3764f" stroke="#edc88c" stroke-width="2"/>
+  <path d="M-26-19h51M-24-13h48M-22-8h44m-37-11 3 16m7-16 1 18m7-19-1 19m9-19-2 16m9-16-4 15" stroke="#d7aa72" stroke-width="1.1" fill="none"/>
+  <path d="M-12-25q6-5 11-1 3-3 10-2l-2 5h-19Z" fill="#d9c39e" stroke="#f8e3bd" stroke-width="1"/>
+ </g>
+</defs>
+ <g id="shaftMounting3" aria-hidden="true" pointer-events="none">
+  <!-- A stone loading sill, recessed cable slot and rail anchors belong to the room, not the hand controls. -->
+  <defs>
+   <linearGradient id="shaftStoneCap3" x2="0" y2="1"><stop stop-color="#70524e"/><stop offset=".28" stop-color="#9d7660"/><stop offset=".7" stop-color="#695052"/><stop offset="1" stop-color="#4c3942"/></linearGradient>
+   <linearGradient id="shaftStoneFace3" x2=".16" y2="1"><stop stop-color="#594047"/><stop offset=".44" stop-color="#392d37"/><stop offset="1" stop-color="#241e28"/></linearGradient>
+   <linearGradient id="shaftContact3"><stop stop-color="#1e171f" stop-opacity="0"/><stop offset=".24" stop-color="#15141e" stop-opacity=".62"/><stop offset=".78" stop-color="#14131c" stop-opacity=".7"/><stop offset="1" stop-color="#19151f" stop-opacity="0"/></linearGradient>
+   <g id="shaftRailSeat3">
+    <path d="M-17-11h30l7 6v27h-37Z" fill="#211c28" opacity=".7"/>
+    <path d="M-14-11h25l5 5v23h-30Z" fill="url(#guideIron3)" stroke="#493441" stroke-width="2"/>
+    <path d="M-11-7h20M-11 13H12" fill="none" stroke="#aa8772" stroke-opacity=".58" stroke-width="1.2"/>
+    <path d="m-11 4 2-2 2 2-2 2Zm21 0 2-2 2 2-2 2Z" fill="#d1a47c" stroke="#4d3c3f" stroke-width=".9"/>
+   </g>
+  </defs>
+  <path d="M149 422Q348 402 435 411t201 3l36 22q-153 13-331 5Z" fill="url(#shaftContact3)"/>
+  <path d="M178 392h111l32 15h280l28 19H152Z" fill="url(#shaftStoneCap3)" stroke="#382b34" stroke-width="2.7"/>
+  <path d="M152 426h477l-14 15H167Z" fill="url(#shaftStoneFace3)" stroke="#31242d" stroke-width="2.5"/>
+  <path d="M303 404h299l15 11H289Z" fill="#29232e" stroke="#ac7b61" stroke-opacity=".65" stroke-width="2"/>
+  <path d="M294 419h328M167 426h429M201 405l10-6m-30 20 10-5m70 14 8-8m88 9 4-7m141 10 7-6" fill="none" stroke="#b5856c" stroke-opacity=".34" stroke-width="1.5"/>
+  <path d="M368 67V389m208-322v322" stroke="#211924" stroke-width="24" stroke-opacity=".43" transform="translate(6 5)"/>
+  <use href="#shaftRailSeat3" x="371" y="94"/><use href="#shaftRailSeat3" x="371" y="192"/><use href="#shaftRailSeat3" x="371" y="301"/>
+  <use href="#shaftRailSeat3" x="581" y="94"/><use href="#shaftRailSeat3" x="581" y="192"/><use href="#shaftRailSeat3" x="581" y="301"/>
+  <path d="M176 343h15v38l-6 12h-12l-5-7Zm68 0h17v44l-6 7h-12l-5-6Z" fill="url(#metal)" stroke="#422d32" stroke-width="2"/>
+  <path d="M173 383h13m57 0h14m-81 6 3-2m71 2 3-3" stroke="#e0ad79" stroke-opacity=".7" stroke-width="1.6"/>
+  <path d="M584 199h27l-17 17h-11Zm155 0h19l-7 17h-11Z" fill="url(#guideIron3)" stroke="#503a40" stroke-width="2"/>
+  <path d="M589 207l8-5m145 6 8-5" stroke="#d7a574" stroke-opacity=".68" stroke-width="1.4"/>
+ </g>
+ <ellipse cx="469" cy="408" rx="120" ry="13" fill="#1c1720" opacity=".55" pointer-events="none"/>
+
+ <g id="chargeManifold3" aria-hidden="true" pointer-events="none">
+  <path d="M81 88v25q0 9 12 9h59m57-34v25q0 9-12 9h-45v210q0 10 19 10" fill="none" stroke="#2a2529" stroke-width="11" stroke-linejoin="round"/>
+  <path d="M81 88v25q0 9 12 9h59m57-34v25q0 9-12 9h-45v210q0 10 19 10" fill="none" stroke="url(#metal)" stroke-width="6" stroke-linejoin="round"/>
+  <path id="chargeAirPath3" class="chargeFeed3" d="M81 88v25q0 9 12 9h59v210q0 10 19 10" fill="none" stroke="#fbe3a8" stroke-width="2.3"/>
+  <path id="chargeWaterPath3" class="chargeFeed3" d="M209 88v25q0 9-12 9h-45v210q0 10 19 10" fill="none" stroke="#9cced4" stroke-width="2.7"/>
+  <circle cx="152" cy="123" r="8" fill="url(#metal)" stroke="#e7c890" stroke-width="1.5"/>
+  <circle cx="152" cy="123" r="2.5" fill="#392d2c"/>
+ </g>
+
+ <g id="chargeAir3" class="chargeBottle3" role="button" tabindex="0" aria-label="空気を管に入れる" aria-pressed="false" transform="translate(81 0)">
+  <rect class="chargeHit3" x="-55" y="7" width="110" height="111" rx="12" fill="transparent" pointer-events="all"/>
+  <g aria-hidden="true" pointer-events="none">
+   <path d="M-36 25h72l6 9v57l-6 9h-72l-6-9V34Z" fill="#262632" fill-opacity=".92" stroke="#a57e52" stroke-width="2.4"/>
+   <path class="chargeRing3" d="M-36 25h72l6 9v57l-6 9h-72l-6-9V34Z" fill="none" stroke="#ffe399" stroke-width="3"/>
+   <path d="M-23 41h46q4 0 4 6v32l-4 6h-46l-4-6V47q0-6 4-6Z" fill="url(#glass3)" stroke="#d8dbc2" stroke-width="2.2"/>
+
+   <path d="M-21 47v25m41-20v23" fill="none" stroke="#f5f3d8" stroke-opacity=".83" stroke-width="1.15" stroke-linecap="round"/>
+   <path d="M-18 37h36v5h-36zM-18 84h36v6h-36Z" fill="url(#metal)" stroke="#e3ba7b" stroke-width="1.25"/>
+   <circle class="chargeValve3" cy="90" r="4.6" fill="#584538" stroke="#f3d191" stroke-width="1.2"/>
+   <text x="0" y="35" text-anchor="middle" font-size="17" font-family="system-ui,sans-serif" font-weight="700" fill="#f9e4b4">空気</text>
+  </g>
+ </g>
+ <g id="chargeWater3" class="chargeBottle3" role="button" tabindex="0" aria-label="水を管に入れる" aria-pressed="false" transform="translate(209 0)">
+  <rect class="chargeHit3" x="-55" y="7" width="110" height="111" rx="12" fill="transparent" pointer-events="all"/>
+  <g aria-hidden="true" pointer-events="none">
+   <path d="M-36 25h72l6 9v57l-6 9h-72l-6-9V34Z" fill="#262632" fill-opacity=".92" stroke="#a57e52" stroke-width="2.4"/>
+   <path class="chargeRing3" d="M-36 25h72l6 9v57l-6 9h-72l-6-9V34Z" fill="none" stroke="#ffe399" stroke-width="3"/>
+   <path d="M-23 41h46q4 0 4 6v32l-4 6h-46l-4-6V47q0-6 4-6Z" fill="url(#glass3)" stroke="#d8dbc2" stroke-width="2.2"/>
+   <path d="M-26 61q13 4 28 0t24 0v21H-26Z" fill="url(#fluid3)"/><path d="M-24 61q13 4 26 0t22 0" fill="none" stroke="#9ae5e2" stroke-width="2"/>
+   <path d="M-21 47v25m41-20v23" fill="none" stroke="#f5f3d8" stroke-opacity=".83" stroke-width="1.15" stroke-linecap="round"/>
+   <path d="M-18 37h36v5h-36zM-18 84h36v6h-36Z" fill="url(#metal)" stroke="#e3ba7b" stroke-width="1.25"/>
+   <circle class="chargeValve3" cy="90" r="4.6" fill="#584538" stroke="#f3d191" stroke-width="1.2"/>
+   <text x="0" y="35" text-anchor="middle" font-size="17" font-family="system-ui,sans-serif" font-weight="700" fill="#f9e4b4">水</text>
+  </g>
+ </g> <g id="shaftGuideRails" aria-hidden="true" pointer-events="none">
+  <path d="M373 60v343m208-343v343" fill="none" stroke="#2a2434" stroke-width="17"/>
+  <path d="M373 60v343m208-343v343" fill="none" stroke="url(#guideIron3)" stroke-width="11"/>
+  <path d="M375 61v342m204-342v342" fill="none" stroke="#e0b989" stroke-width="2.3" stroke-opacity=".75"/>
+  <path d="M365 103h16m192 0h16m-224 86h16m192 0h16m-224 85h16m192 0h16m-224 84h16m192 0h16" stroke="#d7ac84" stroke-width="2.2" stroke-opacity=".54"/>
+ </g>
+ <path d="M379 377h193v27H379zM580 188h190v12H580z" fill="url(#metal)" stroke="#8f765d" stroke-width="2"/>
+ <g pointer-events="none"><path d="M380 399h191m14-206h183m-167 8 4 13m150-13-4 13" stroke="#3a3035" stroke-width="3"/><path d="M389 385h174m34-197h155" stroke="#dfba7d" stroke-opacity=".52" stroke-width="2"/><path d="M365 60h22m-22 82h22m-22 81h22m-22 81h22m186-244h22m-22 82h22m-22 81h22m-22 81h22" stroke="#7c6348" stroke-width="4" stroke-linecap="round"/></g>
+ <path d="M667 194V82Q707 38 747 82V194Z" fill="#1c3036" stroke="#a58859" stroke-width="5"/>
+ <g clip-path="url(#liftGateClip)">
+  <path d="M670 193V58h75v135Z" fill="url(#backLight3)"/>
+  <path d="M679 174l28-18 28 18m-56-12 28-18 28 18m-56-12 28-18 28 18" fill="none" stroke="#f5cf85" stroke-opacity=".55" stroke-width="2"/>
+  <g id="shaftGate"><path d="M674 193V87q34-43 67 0v106Z" fill="#32323d" stroke="#a48555" stroke-width="4"/><path d="M690 190V92m16 100V78m18 112V93" stroke="#9a7952" stroke-width="4"/></g>
+ </g>
+ <g id="liftCalibrator3" data-calibration="empty" role="img" aria-label="扉の横の空気と水の力の目もり" pointer-events="none">
+  <image id="shaftForceGaugePaint3" href="assets/shaft-force-gauge-painted-v1.webp" x="578" y="92" width="77" height="84" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
+  <path d="M617 111v42m-20-31h6m-6 12h6m28-12h6m-6 12h6m-6 12h6m-40 0h6" fill="none" stroke="#ba9c72" opacity=".64" stroke-width="1.5"/>
+  <path d="M608 114v35m18-35v35" stroke="#a37c52" stroke-width="2"/>
+  <g id="airPressureFlag3" class="pressureFlag3" hidden><path d="M600 147h13l-4 4h-9Z" fill="#f4e4a2" stroke="#655345" stroke-width="1.6"/></g>
+  <g id="waterPressureFlag3" class="pressureFlag3" hidden><path d="M621 147h13v4h-9Z" fill="#a9efe5" stroke="#50666c" stroke-width="1.6"/></g>
+  <path id="matchedBolt3" d="M611 148h13" fill="none" stroke="#fff0ad" stroke-width="3" stroke-linecap="round" hidden/>
+  <g fill="none" stroke-linecap="round" stroke-width="1.55">
+   <path d="M604 160h8m-9 3h10m-8 3h5" stroke="#f4e8b3"/>
+   <path d="M626 159q6 6 3 8t-6-2q0-2 3-6Z" stroke="#b2eee9"/>
+  </g>
+  <path d="M652 148h6q5 0 5 5v8q0 8 6 10l20 5" fill="none" stroke="#624b39" stroke-width="4"/>
+  <path id="calibrationLink3" d="M652 148h6q5 0 5 5v8q0 8 6 10l20 5" fill="none" stroke="#ffdf8e" stroke-width="2.2" hidden/>
+ </g>
+ <path id="circuit" d="M255 357H307Q335 357 335 382V413H471V374" fill="none" stroke="#45342d" stroke-width="14" stroke-linecap="round"/>
+ <path id="circuitCore" d="M255 357H307Q335 357 335 382V413H471V374" fill="none" stroke="#a77d51" stroke-width="6" stroke-linecap="round"/>
+ <path id="shaftForceTrace" d="" fill="none" stroke="#bbfaec" stroke-width="3" stroke-linecap="round" opacity="0" aria-hidden="true" pointer-events="none"/>
+ <g id="shaftCoupler" role="button" tabindex="0" aria-label="管をはずす" aria-pressed="true">
+ <circle cx="334" cy="379" r="57" class="shaftCoupleHit" fill="transparent" pointer-events="all"/>
+ <g aria-hidden="true" pointer-events="none">
+  <g id="shaftCouplerSocket" transform="rotate(28 329 360)"><image id="shaftSocketPaint3" href="assets/shaft-joinery-socket-painted-v1.webp" x="328" y="350" width="21" height="19" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
+  <g id="shaftCouplerSleeve" data-position="joined"><image id="shaftSleeveFittingPaint3" href="assets/shaft-joinery-sleeve-painted-v1.webp" x="300" y="347" width="37" height="21" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
+ </g>
+ </g>
+ <g aria-hidden="true">
+  <path d="M444 407v-46h54v46Z" fill="url(#metal)" stroke="#bb9968" stroke-width="3"/>
+  <line id="shaftRam" x1="471" y1="367" x2="471" y2="375" stroke="#b59268" stroke-width="20"/>
+  <line id="shaftRamGlint" x1="467" y1="367" x2="467" y2="375" stroke="#dec48a" stroke-width="2" opacity=".77"/>
+ </g>
+ <g id="shaftHeightRail3" aria-hidden="true" pointer-events="none">
+  <path d="M629 184h31v197h-31Z" fill="#29252e" stroke="#8a705c" stroke-width="2"/>
+  <path d="M634 196v177m20-177v177" fill="none" stroke="#947456" stroke-width="4"/>
+  <path d="M638 195h12m-11 45h10m-10 45h10m-10 45h10m-11 45h12" fill="none" stroke="#d9b58d" stroke-width="1.8"/>
+  <circle cx="644" cy="188" r="2.3" fill="#d3ad7d"/><circle cx="644" cy="378" r="2.3" fill="#d3ad7d"/>
+  <g id="stoneFlag3" hidden>
+   <path d="M608 0l7-8h22v16h-22Z" fill="#475d69" stroke="#b6e9eb" stroke-width="1.9"/>
+   <path d="M619-4h10v8h-10Zm0 0 2-2h10l-2 2m0 8 2-2v-8" fill="none" stroke="#e5ffff" stroke-width="1.25"/>
+  </g>
+  <g id="basketFlag3" hidden>
+   <path d="M665 0l-7-8h-17v16h17Z" fill="#81502c" stroke="#ffd18e" stroke-width="1.9"/>
+   <path d="m646-1 2 5h7l2-5Zm3 0q2-8 5 0m-6 3h7" fill="none" stroke="#fff1c5" stroke-width="1.25"/>
+  </g>
+ </g>
+ <g id="couplingMark3" aria-hidden="true" pointer-events="none" hidden>
+  <g id="couplingUp3">
+   <path d="M598 0h26" fill="none" stroke="#8be0df" stroke-width="2.4" stroke-dasharray="5 3"/>
+   <path d="M594 3v-7m0 0-4 4m4-4 4 4" fill="none" stroke="#d1ffed" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M598 375h26" fill="none" stroke="#e8ae73" stroke-width="2.5" stroke-dasharray="4 4"/>
+  <path d="M590 371l8 8m0-8-8 8" fill="none" stroke="#f9cb91" stroke-width="1.8" stroke-linecap="round"/>
+ </g>
+ <g id="shaftCage">
+  <g id="shaftGuideRollers" aria-hidden="true" pointer-events="none">
+   <path d="M376 322h25v12h-25Zm0 32h25v12h-25Zm175-32h29v12h-29Zm0 32h29v12h-29Z" fill="#4a3b42" stroke="#c8ac83" stroke-width="1.7"/>
+   <g fill="url(#guideIron3)" stroke="#dac18f" stroke-width="2.5"><circle cx="375" cy="328" r="7"/><circle cx="375" cy="360" r="7"/><circle cx="578" cy="328" r="7"/><circle cx="578" cy="360" r="7"/></g>
+   <g fill="#efd49a"><circle cx="375" cy="328" r="2"/><circle cx="375" cy="360" r="2"/><circle cx="578" cy="328" r="2"/><circle cx="578" cy="360" r="2"/></g>
+  </g>
+  <path d="M390 303H562L570 372H384Z" fill="#302737" fill-opacity=".64" stroke="#b58d63" stroke-width="2.2"/>
+  <path d="M389 344H563l4 23H386Z" fill="url(#liftOak3)" stroke="#c39868" stroke-width="2"/>
+  <path d="M395 349h162m-162 8h165m-168 7h169" stroke="#c18b68" stroke-width="1.35" stroke-opacity=".52"/>
+  <g id="liftCargo" transform="translate(476 347) scale(1.04)" pointer-events="none" aria-hidden="true">
+   <use id="liftStone3" href="#stoneLoadArt3"/><use id="liftBasket3" href="#basketLoadArt3" hidden/>
+  </g>
+  <path d="M402 306v59m24-59v59m24-59v59m50-59v59m24-59v59m24-59v59" stroke="url(#metal)" stroke-width="4"/>
+  <path d="M389 302h174v9H389Z" fill="url(#liftOak3)" stroke="#d4b082" stroke-width="2"/>
+  <path d="M388 366h180v14H388Z" fill="url(#liftOak3)" stroke="#d2ab7a" stroke-width="2.2"/>
+  <path d="M389 377h179m-174-8h168" stroke="#d4aa78" stroke-width="1.7" stroke-opacity=".85"/>
+  <path d="M403 368v9m20-9v9m20-9v9m18-9v9m20-9v9m20-9v9m20-9v9m20-9v9m20-9v9" stroke="#694938" stroke-width="1.35"/>
+  <path d="m476 340 13 12-13 12-13-12Z" fill="url(#metal)" stroke="#57404a" stroke-width="2"/>
+  <g id="shaftLatchEye" aria-hidden="true" pointer-events="none">
+   <path d="M556 341h19q8 0 9 7v5q-1 8-9 8h-19Z" fill="url(#guideIron3)" stroke="#382f36" stroke-width="2.8"/>
+   <path d="M559 343h15q6 0 7 5v5q-1 5-7 5h-15Z" fill="none" stroke="#e1bc87" stroke-width="1.55"/>
+   <ellipse cx="576" cy="351" rx="4" ry="6.3" fill="#272c32" stroke="#ad9975" stroke-width="1.3"/>
+  </g>
+ </g>
+ <g id="shaftPin" role="button" tabindex="0" aria-label="かごの止め金" aria-pressed="true">
+  <g id="shaftLatchMount" aria-hidden="true" pointer-events="none"><image id="shaftLatchBracketPaint3" href="assets/shaft-joinery-bracket-painted-v1.webp" x="585" y="337" width="54" height="41" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
+  <g id="shaftLatchBolt" aria-hidden="true" pointer-events="none"><image id="shaftLatchRingPaint3" href="assets/shaft-joinery-bolt-painted-v1.webp" x="570" y="336" width="57" height="29" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
+  <circle cx="607" cy="350" r="54" class="pinHit" fill="transparent" pointer-events="all"/>
+ </g>
+ <g id="cylinder">
+  <rect x="171" y="223" width="97" height="143" rx="13" fill="url(#glass3)" stroke="#e7e2cd" stroke-width="3"/>
+  <rect x="176" y="242" width="87" height="118" rx="6" id="mediumFill" fill="url(#fluid3)"/>
+  <path id="airSpacing" d="" fill="none" stroke="#c5f0e2" stroke-width="2" stroke-linecap="round" aria-hidden="true" pointer-events="none"/>
+  <path id="liveLevel" d="" fill="none" stroke="#e1f6df" stroke-width="2.4" aria-hidden="true" pointer-events="none"/>
+  <path id="shaftZero" d="M270 242h30" fill="none" stroke="#ffda88" stroke-width="2" stroke-dasharray="3 3" opacity=".75" aria-hidden="true" pointer-events="none"/>
+  <path id="strokeSpan" d="" fill="none" stroke="#f3bd6d" stroke-width="2" stroke-linecap="round" aria-hidden="true" pointer-events="none"/>
+  <path d="M180 241v107m78-106v92" stroke="#ecfff5" stroke-opacity=".43" stroke-width="3"/>
+  <path d="M169 233h102m-102 121h102" stroke="url(#metal)" stroke-width="9"/>
+  <path d="M276 248h14m-14 22h9m-9 22h14m-14 22h9m-9 22h14" stroke="#f7dc96" stroke-opacity=".63" stroke-width="2"/>
+ </g>
+ <g id="shaftPlunger" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="押し棒にかける力">
+  <path d="M221 183v51" stroke="url(#metal)" stroke-width="15"/>
+  <rect x="175" y="227" width="89" height="13" rx="3" fill="url(#metal)" stroke="#ecc08f" stroke-width="2"/>
+  <g id="shaftPalmGrip" aria-hidden="true" pointer-events="none">
+   <path d="M173 174q2-9 13-9h68q11 0 14 9l-7 14-22-2-7 7h-22l-8-7-21 2Z" fill="url(#liftOak3)" stroke="#efc48b" stroke-width="2.2" stroke-linejoin="round"/>
+   <path d="M181 173q8-4 19-3m44 1q11-2 17 4m-79 4q6-1 16-1m46 2q7-3 15 0" fill="none" stroke="#dba487" stroke-width="1.4" opacity=".8" stroke-linecap="round"/>
+   <path d="M209 170h24v15q-12 6-24 0Z" fill="url(#metal)" stroke="#63453b" stroke-width="1.4"/>
+   <circle cx="221" cy="174" r="2.7" fill="#f2cc90"/>
+  </g>
+  <rect x="165" y="121" width="112" height="114" rx="11" class="plungerHit" fill="transparent" pointer-events="all"/>
+ </g>
+ <g id="cargoDock3" role="button" tabindex="0" aria-label="荷台の軽いかごに入れ替える">
+  <g aria-hidden="true" pointer-events="none">
+   <path d="M742 352h106l-6 18H747ZM750 370v29m85-29v29m-81-15h78" fill="url(#liftOak3)" stroke="#c9a573" stroke-width="3.4" stroke-linecap="round"/>
+   <path d="M746 353q7-7 18-7h67q11 0 17 7Z" fill="#9d7556" stroke="#d2ae7b" stroke-width="2"/>
+   <use id="dockBasket3" href="#basketLoadArt3" transform="translate(794 348) scale(1.24)"/>
+   <use id="dockStone3" href="#stoneLoadArt3" transform="translate(794 348) scale(1.24)" hidden/>
+   <path class="cargoSwapMark3" d="M778 370h24m-6-4 6 4-6 4m8 6h-24m6-4-6 4 6 4" fill="none" stroke="#f2d6a2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <rect class="cargoHit3" x="734" y="291" width="121" height="112" rx="20" fill="transparent" pointer-events="all"/>
+ </g>
+ <g id="cargoTransfer3" aria-hidden="true" pointer-events="none" hidden>
+  <path id="cargoLanding3" d="M436 352h81m-81 0v-16m81 16v-16" fill="none" stroke="#f8dfa2" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <use id="cargoInHand3" href="#basketLoadArt3"/>
+ </g>
+ <g id="shaftReceiving3" aria-hidden="true" pointer-events="none">
+  <image id="receivingFoundationPaint3" href="assets/shaft-receiving-cast-foot-painted-v1.webp" x="586" y="215" width="79" height="23" preserveAspectRatio="none" pointer-events="none"/>
+  <g id="receivingSpring3" fill="none">
+   <image id="receivingCoilPaint3" href="assets/shaft-receiving-spring-coils-painted-v1.webp" x="595" y="198" width="59" height="24" preserveAspectRatio="none" pointer-events="none"/>
+  </g>
+  <path id="receivingRod3" d="M644 211h22l13-18V176h11" fill="none" stroke="#8d6b51" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle id="receivingLatch3" cx="690" cy="176" r="6" fill="#635140" stroke="#d3a879" stroke-width="2.3"/>
+  <g id="receivingPad3">
+   <path d="M582 188h75l5 10h-83Z" fill="url(#liftOak3)" stroke="#cfa875" stroke-width="2"/>
+   <path d="M586 191h67m-65 4h64M593 187v11m12-11v11m12-11v11m12-11v11m12-11v11" stroke="#735641" stroke-width="1.4"/>
+   <path d="M593 189h57" stroke="#e5c48d" stroke-width="1.6"/>
+  </g>
+  <g id="shaftBridge3">
+   <path d="M553 185h35l1 8h-36Z" fill="url(#metal)" stroke="#d4a978" stroke-width="1.75"/>
+   <path d="M556 187h28m-20 3h14" stroke="#ffe2a1" stroke-opacity=".7" stroke-width="1.5"/>
+  </g>
+  <circle cx="587" cy="191" r="3.9" fill="#dec08a" stroke="#553d37" stroke-width="1.4"/>
+  <g id="receivingTrialLoad3" hidden><use id="receivingTrialObject3" href="#basketLoadArt3"/></g>
+  <g id="unloadedStone3" hidden><use href="#stoneLoadArt3"/></g>
+ </g>
+<g id="cargoArrival3" aria-hidden="true" pointer-events="none">
+  <path d="M561 207h21m-8-8 8 8-8 8" fill="none" stroke="#fad896" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+ </g>
+ <a id="liftExit" href="relay.html" aria-hidden="true" tabindex="-1" aria-label="エレベーターの上の扉から空の連らく橋へ">
+  <rect x="652" y="55" width="111" height="143" rx="24" fill="transparent"/>
+  <path d="M695 175h22m-7-7 7 7-7 7" fill="none" stroke="#fff0b1" stroke-width="3" stroke-linecap="round" pointer-events="none"/>
+ </a>
+ </svg><div id="shaftTouchGrip" hidden aria-hidden="true"></div><img class="shaftActor" src="assets/tyranon-idle.webp" alt="ティラノン"><span class="shaftWinPose" aria-hidden="true"></span></section>
+ <div class="controls shaftControls">
+  <p id="shaftCue">左上のびんで中身を選び、押し棒を下へ。止め金・管の金具・荷台もタップ。</p>
+  <div class="mediumSet" role="group" aria-label="中につめるもの"><button id="air" type="button" aria-pressed="true">空気</button><button id="water" type="button" aria-pressed="false">水</button></div>
+  <button id="release" type="button">手をはなす</button><button id="shaftReset" type="button">やり直す</button>
+  <details id="shaftAssist"><summary id="shaftAssistToggle">ボタンで操作する</summary><div class="shaftFallback">
+  <button id="cargoSwap3" type="button">軽いかごに入れ替える</button><button id="pin" type="button" aria-pressed="true">止め金をはずす</button><button id="couple" type="button" aria-pressed="true">管をはずす</button><button id="press" type="button">押してためす</button>
+  </div></details>
+ </div>
+ <section class="discover" aria-label="観察メモ">
+  <article><h2 id="forceTitle">かけた力</h2><p id="force" aria-live="off">まだ押していない</p><div class="meter forceScale" aria-hidden="true"><i id="forceMeter"></i><b id="forceWitness" hidden></b></div><p id="forceWitnessLabel" hidden></p></article>
+  <article><h2>はっけんノート</h2><p id="observe" aria-live="polite">中身をえらび、押し棒を下へ動かそう。</p><ul id="readings" hidden></ul></article>
+ </section>
+ <section class="shaftCompare" id="sameForce" aria-label="同じ力でくらべた記録" hidden>
+  <div class="compareIntro"><strong>同じ力でくらべる</strong><span id="sameDetent"></span></div>
+  <p class="vialKey3">点線は、押す前の高さ。</p>
+  <div class="testVials">
+   <figure><div id="airRemaining" class="measure airVolume" aria-hidden="true"><i></i><b></b></div><figcaption>空気 <small>大きくちぢむ</small></figcaption></figure>
+   <figure><div id="waterRemaining" class="measure waterVolume" aria-hidden="true"><i></i><b></b></div><figcaption>水 <small>ほとんどちぢまない</small></figcaption></figure>
+  </div>
+ </section>
+ <section id="cargoCompare3" class="cargoCompare3" hidden aria-label="荷物を替えてくらべた記録">
+  <p><strong>荷物だけを替えた記録</strong> <span id="cargoCompareLabel3"></span></p>
+  <div><span>重い石箱</span><i><b id="stoneHeight3"></b></i><output id="stoneResult3"></output></div>
+  <div><span>軽いかご</span><i><b id="basketHeight3"></b></i><output id="basketResult3"></output></div>
+ </section>
+ <section id="couplingCompare3" class="cargoCompare3 couplingCompare3" hidden aria-label="管のつなぎ方だけを替えてくらべた記録">
+  <p><strong>管だけを替えた記録</strong> <span id="couplingCondition3"></span></p>
+  <div><span>つないだ</span><i aria-hidden="true"><b id="joinedCouplingBar3"></b></i><output id="joinedCouplingResult3"></output></div>
+  <div><span>はずした</span><i aria-hidden="true"><b id="apartCouplingBar3"></b></i><output id="apartCouplingResult3"></output></div>
+ </section>
+ <section class="arrival" id="shaftPassed" hidden><h2>上の階に着いた！</h2><p>水を入れた管が押す力を伝え、重い石箱を上の受け台まで運べた。</p><a href="relay.html" id="nextRelay">空の連らく橋へ →</a> <a href="cistern.html">地下水路にもどる</a></section>
+</main></body></html>

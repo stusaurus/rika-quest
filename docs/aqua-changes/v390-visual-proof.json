@@ -1,0 +1,74 @@
+[
+  {
+    "engine": "chromium",
+    "compared": [
+      {
+        "state": "closed",
+        "size": [
+          372,
+          191
+        ],
+        "changedPixels": 355,
+        "box": [
+          125,
+          114,
+          148,
+          133
+        ],
+        "noOutsideChanges": true
+      },
+      {
+        "state": "open",
+        "size": [
+          372,
+          191
+        ],
+        "changedPixels": 463,
+        "box": [
+          125,
+          110,
+          155,
+          133
+        ],
+        "noOutsideChanges": true
+      }
+    ],
+    "views": "390 real viewport, matched old/new open and closed"
+  },
+  {
+    "engine": "webkit",
+    "compared": [
+      {
+        "state": "closed",
+        "size": [
+          372,
+          191
+        ],
+        "changedPixels": 325,
+        "box": [
+          126,
+          114,
+          148,
+          133
+        ],
+        "noOutsideChanges": true
+      },
+      {
+        "state": "open",
+        "size": [
+          372,
+          191
+        ],
+        "changedPixels": 423,
+        "box": [
+          126,
+          110,
+          155,
+          133
+        ],
+        "noOutsideChanges": true
+      }
+    ],
+    "views": "390 real viewport, matched old/new open and closed"
+  }
+]

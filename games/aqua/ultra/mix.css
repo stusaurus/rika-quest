@@ -1,0 +1,214 @@
+*{box-sizing:border-box}:root{color-scheme:dark;--light:#e5f4ef;--gold:#efd393;--frame:#4f706a}
+body{margin:0;color:var(--light);background:radial-gradient(ellipse at 50% 0,#24494d,#12252d 62%);font:16px system-ui,-apple-system,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+main{max-width:1160px;margin:auto;padding:14px 20px 20px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#f2d499;font-size:1.15rem;font-weight:750;letter-spacing:.12em}
+.brand b{font-size:1.6rem;display:grid;place-items:center;width:40px;height:40px;border:1px solid #a58d61;border-radius:12px;background:#264447}
+.brand small{display:block;color:#afc5be;font-size:.62rem;letter-spacing:.07em;font-weight:400}
+.chapter{font-size:.8rem;color:#f2dbab;padding:6px 10px;border:1px solid var(--frame);border-radius:20px;white-space:nowrap}
+.mission{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;border:1px solid var(--frame);border-radius:12px 12px 0 0;background:#153039}
+h1,.mission p,.discover h2,.arrival h2,.discover p,.arrival p{margin:0}.mission p.kicker{color:#edce92;font-size:.73rem;letter-spacing:.1em}h1{font-size:1.35rem;color:#ffdf9c;margin:2px 0 3px}.mission p{font-size:.86rem}.seal{width:34px;height:34px;border-radius:50%;border:1px solid #9a865a;background:#2b524f;display:grid;place-items:center;color:#efd496;font-weight:800;flex-shrink:0}
+.visual{border-inline:1px solid var(--frame);background:#213640;position:relative;overflow:hidden}
+#stageScene{width:100%;height:auto;max-height:62vh;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+#pumpHandle,#hoseTip{cursor:grab;touch-action:none;outline:none}
+#pumpHandle:active,#hoseTip:active{cursor:grabbing}
+.focusRing{opacity:0;pointer-events:none}
+#pumpHandle:focus-visible .focusRing,#hoseTip:focus-visible .focusRing{opacity:1}
+#effects2{pointer-events:none}#gateLeaf,#gateCounter{transition:transform .45s ease;transform-box:fill-box;transform-origin:center}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;background:#16353b;border:1px solid var(--frame);border-radius:0 0 12px 12px}
+button,.arrival a{font:inherit;font-weight:650;color:inherit;background:#255052;border:1px solid #729590;border-radius:9px;padding:8px 12px;min-height:44px;cursor:pointer;touch-action:manipulation}
+button:hover,.arrival a:hover{background:#376866}button:focus-visible,a:focus-visible{outline:3px solid #f8d996;outline-offset:3px}
+button.primary{background:#efd092;border-color:#ffe0a7;color:#1e352f;min-width:126px}button.primary:hover{background:#ffe2a5}
+#stageReset{margin-left:auto}.movePad{display:flex;gap:6px}.movePad button{min-width:44px}
+.discover{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin:12px 0}.discover article,.arrival{min-width:0;padding:10px 13px;border:1px solid #436764;border-radius:10px;background:#142e36}
+.discover h2,.arrival h2{color:#f1d497;font-size:.83rem;margin-bottom:6px}.discover p,.arrival p{font-size:.9rem;line-height:1.55}
+.meter{height:6px;margin-top:8px;background:#2783a0;border-radius:5px;overflow:hidden}.meter i{display:block;width:0;height:100%;background:#d4efd5;transition:width .3s}
+.arrival{margin-top:10px;border-color:#9f9361;background:#234239}.arrival[hidden]{display:none}.arrival a{display:inline-flex;align-items:center;text-decoration:none;margin-top:8px}
+.arrival a.primaryLink{background:#ebcf91;color:#243b34;border-color:#f7dba4}.arrival a.primaryLink:hover{background:#ffe5ac}
+.tip{color:#adc5bf;text-align:center;font-size:.74rem;margin:8px 0}
+@media(max-width:690px){main{padding:8px}.brand{font-size:.97rem;gap:7px}.brand b{width:32px;height:32px}.mission{padding:8px 10px}h1{font-size:1.1rem}.mission p{font-size:.75rem}.discover{gap:5px}.discover article{padding:8px}.discover p{font-size:.78rem}.controls{padding:6px;gap:6px}.controls button{padding:7px;min-width:44px;font-size:.82rem}.movePad{gap:3px}button.primary{min-width:104px}}
+@media(prefers-reduced-motion:reduce){#gateLeaf,#gateCounter,.meter i{transition:none}}
+
+body{background:radial-gradient(ellipse at 40% 0,#25494e,#061b25 78%)}
+body{background:radial-gradient(ellipse at 47% 0,#584032,#172430 75%);min-height:100dvh}
+.visual{position:relative;isolation:isolate;background:#493a2d url("assets/mix.webp") center/cover}
+/* Leave the empty scene scrollable on short screens; only the pipette grip owns a drag. */
+#mixroom{display:block;width:100%;height:auto;touch-action:pan-y}
+/* Keep the three bottles and the whole bulb in view on short landscape screens. */
+@media (orientation:landscape) and (max-height:520px){
+ main{padding-top:8px;padding-bottom:12px}
+ header{margin-bottom:6px}
+ .mission{padding-block:6px}
+ #mixroom{max-height:clamp(182px,54vh,276px)}
+ .mixActor{max-width:21vh}
+}
+[hidden]{display:none!important}
+#grip6,#touchGrip6{cursor:grab;touch-action:none}
+#touchGrip6{position:absolute;z-index:3;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#touchGrip6:active{cursor:grabbing}
+#bulb6,#wellWater,#wellGold,#mixVessel{cursor:pointer}
+#mixroom [tabindex]{outline:none}
+#mixroom [tabindex]:focus-visible{outline:none;filter:drop-shadow(0 0 4px #fff2b1)}
+#bubbles6{fill:none;stroke:#e1f9ed;stroke-width:2}
+#mixGlow{transition:opacity .7s}
+html[data-mix-won=true] #mixGlow{opacity:.9}
+.mixActor{position:absolute;bottom:5%;left:4%;width:13%;pointer-events:none}
+#reset6{margin-left:auto}
+@media(max-width:530px){.controls button{font-size:.78rem;padding-inline:7px}}
+@media(prefers-reduced-motion:reduce){#mixGlow{transition:none}}
+
+.sceneTools{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.sceneTools button{min-inline-size:53px;min-block-size:44px;padding:4px 6px;font-size:.745rem}
+.sceneTools button[aria-pressed=true]{border-color:#e3c98a;color:#ffe4a2}
+@media(max-width:420px){.sceneTools{gap:4px}.sceneTools .chapter{font-size:.69rem;padding-inline:6px}.brand small{display:none}}
+
+#liquid6{transform-box:fill-box;transform-origin:center bottom}
+.meniscus6{fill:none;stroke-width:2;pointer-events:none}
+#drop6,#ripple6,#bubbles6{pointer-events:none;transform-box:view-box;transform-origin:0 0}
+#ripple6{opacity:0}
+
+.tabletLabel6{fill:#f8e5bc;font-size:11px;font-family:system-ui,sans-serif;letter-spacing:.055em}
+.dose6{fill:#292e31;stroke-width:2;stroke-linejoin:round;transition:fill .2s ease}
+.cold6{stroke:#9ed3cf}.warm6{stroke:#e5b980}
+.cold6.filled{fill:#76dce2}.warm6.filled{fill:#ffd887}
+.dose6.filled{filter:drop-shadow(0 0 3px currentColor)}
+#sealExit6{cursor:pointer;touch-action:manipulation}
+#sealExit6[hidden]{display:none}
+#sealExit6:focus-visible rect,#sealExit6:hover rect{stroke:#fff5bd;stroke-width:3;stroke-dasharray:5 4}
+#vaultCircuit6,#vaultStairs6{opacity:0}
+#vaultMechanism6[data-door=open] #vaultPassage6{fill:#708664}
+#vaultMechanism6[data-door=open] #vaultCircuit6,#vaultMechanism6[data-door=open] #vaultStairs6{opacity:1}
+#vaultMechanism6[data-door=open] #vaultLeft6{transform:translateX(-24px) scaleX(.87);transform-origin:341px 0}
+#vaultMechanism6[data-door=open] #vaultRight6{transform:translateX(24px) scaleX(.87);transform-origin:396px 0}
+#vaultMechanism6.unlock6[data-door=open] #vaultCircuit6{stroke-dasharray:100;animation:vaultCircuitPulse6 .52s ease-out both}
+#vaultMechanism6.unlock6[data-door=open] #vaultLeft6{animation:vaultLeft6 .56s .34s cubic-bezier(.28,.62,.42,1) both}
+#vaultMechanism6.unlock6[data-door=open] #vaultRight6{animation:vaultRight6 .56s .34s cubic-bezier(.28,.62,.42,1) both}
+#vaultMechanism6.unlock6[data-door=open] #vaultStairs6{animation:vaultStairLight6 .46s .63s ease-out both}
+@keyframes vaultCircuitPulse6{from{stroke-dashoffset:100;opacity:.3}to{stroke-dashoffset:0;opacity:1}}
+@keyframes vaultLeft6{from{transform:translateX(0)}to{transform:translateX(-24px) scaleX(.87)}}
+@keyframes vaultRight6{from{transform:translateX(0)}to{transform:translateX(24px) scaleX(.87)}}
+@keyframes vaultStairLight6{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.dose6{transition:none}#vaultMechanism6 *{animation:none!important}}
+
+#pipetteCompare6:not([hidden]){border-top:1px solid #8a6236;margin-top:8px;padding-top:6px;color:#422c1d;font-size:.83rem;line-height:1.5}
+#pipetteCompare6 ul{margin:3px 0 0;padding-left:1.1em}
+
+.mixControls #mixTouchCue{width:100%;margin:0 0 2px;font-size:.86rem;line-height:1.4;color:#fff1c7}
+#mixAssist{flex:1 0 100%;color:#ecddb7}
+#mixAssistToggle{width:max-content;max-width:100%;min-height:44px;cursor:pointer;padding:10px 5px 9px;font-weight:650;touch-action:manipulation}
+#mixAssistToggle:focus-visible{outline:3px solid #ffdf94;outline-offset:2px;border-radius:4px}
+.mixFallback{display:flex;gap:6px;flex-wrap:wrap;padding:3px 0 4px}
+#bulbShape6{transform-box:view-box;transform-origin:0 -104px;transition:transform .18s cubic-bezier(.21,.7,.23,1.25)}
+#bulb6[aria-pressed=true] #bulbShape6{transform:scale(1.11,.54)}
+#bulb6:hover #rubberShell6,#bulb6:focus-visible #rubberShell6{stroke:#fff5be;stroke-width:3.4}
+@media(prefers-reduced-motion:reduce){#bulbShape6{transition:none}}
+#grip6{cursor:grab}#grip6:active{cursor:grabbing}
+
+#airWitness6[hidden]{display:none!important}
+#ripple6.static6:not([hidden]){opacity:.86}
+
+/* Aligned to the actual source liquid surface, not to the bottle rim. */
+#wellContact6{color:#d4fcf4}
+#wellContact6[data-liquid=gold]{color:#fff0b8}
+
+#assay6{cursor:pointer;touch-action:manipulation}
+#assay6:hover #assayHit6,#assay6:focus-visible #assayHit6{stroke:#fee8b6;stroke-width:2;stroke-dasharray:7 5}
+#assay6[data-reading=retry] #assayLamp6{fill:#eaa86c;filter:drop-shadow(0 0 5px #f2a56e)}
+#assay6[data-reading=open] #assayLamp6{fill:#c1f5b7;filter:drop-shadow(0 0 6px #c5ffb7)}
+
+#doseCam6{cursor:pointer;outline:none;touch-action:manipulation}
+#doseCam6:focus-visible #doseCamHit6,#doseCam6:hover #doseCamHit6{stroke:#ffdd94;stroke-width:2;stroke-dasharray:4 4}
+#doseCam6[aria-disabled=true]{cursor:default}
+#doseCamLever6{transform-origin:486px 105px;transition:transform .20s ease-out}
+#doseCam6[aria-pressed=true] #doseCamLever6{transform:rotate(79deg)}
+#mixroom[data-dose="2"] #bulb6[aria-pressed=true] #bulbShape6{transform:scale(1.17,.33)}
+#dropExtra6{pointer-events:none}
+#dropExtra6[hidden]{display:none!important}
+#carriedDose6{font-size:.81rem;margin:.42em 0 0;color:#594429}
+@media(prefers-reduced-motion:reduce){#doseCamLever6{transition:none}}
+
+/* A saved sample sits in a brass sight glass with a matching etched fill mark. */
+:is(#assayWitness6,#overfillWitness6){margin:10px 0;padding:12px 14px;border:1px solid #af8255;border-radius:12px;color:#f6e4bc;background:radial-gradient(ellipse at 50% 0,#624536,#302529 76%);box-shadow:inset 0 1px #c49c7255}
+:is(#assayWitness6,#overfillWitness6) h2{margin:0;font-size:1rem;color:#ffedbf}
+:is(#assayWitness6,#overfillWitness6) p{margin:7px 0 0;font-size:.86rem}
+.assaySamples6{margin-top:9px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.assaySamples6 figure{display:flex;align-items:center;gap:8px;margin:0;min-width:0;padding:7px;background:#1e2329a6;border-radius:7px;border:1px solid #d6a77455}
+.assaySamples6 figure[hidden]{display:none}
+.assaySamples6 b,.sampleDose6{display:block;overflow-wrap:anywhere;font-size:.82rem;line-height:1.35}
+.sampleDose6{margin-top:4px;color:#eddaa7}
+.sampleGlass6{position:relative;overflow:hidden;height:52px;width:30px;flex:0 0 30px;border:2px solid #d2ae7d;border-width:4px 2px;border-radius:7px 7px 9px 9px;background:linear-gradient(110deg,#d4ffff33,transparent 37%,#e5ffff35 77%,transparent);box-shadow:inset 2px 0 #e7f6ee70,2px 3px 4px #0d0e15a0}
+.sampleLiquid6{position:absolute;inset:43% 0 0;border-top:1px solid #fff2cd}
+.sampleEtch6{position:absolute;top:43%;right:0;width:10px;border-top:2px solid #fff1c2;filter:drop-shadow(0 1px 1px #281b1b)}
+@media(max-width:420px){.assaySamples6 figure{gap:5px;padding:5px}.sampleGlass6{width:23px;flex-basis:23px}.assaySamples6 b,.sampleDose6{font-size:.73rem}}
+
+.recipeEtch6,.recipeLabel6{fill:#fff0c7;font:700 20px system-ui,sans-serif;paint-order:stroke;stroke:#382e30;stroke-width:1.3}
+.recipeLabel6{font-size:16px}
+.recipeAssist6{margin:3px 0 7px;font-size:.85rem;color:#ffe6ae}
+
+/* Keep the mission and first action in view while the real scene stays swipeable. */
+@media (orientation:landscape) and (max-height:470px) and (min-width:700px) {
+ main{display:grid;grid-template-columns:clamp(185px,25vw,234px) minmax(0,1fr);gap:6px 10px;align-items:start;padding:7px 10px 12px}
+ main>header{grid-column:1/-1;grid-row:1;margin:0;min-width:0}
+ main>.mission{grid-column:1;grid-row:2;min-width:0;margin:0;gap:3px;padding:7px 8px;border-radius:8px}
+ main>.mission .seal{display:none}
+ main>.mission h1{font-size:1.04rem;line-height:1.22;text-wrap:balance}
+ main>.mission p{font-size:.76rem;line-height:1.42}
+ main>.visual{grid-column:2;grid-row:2/4;min-width:0;margin:0;border:1px solid #8f8066;border-radius:9px}
+ main>.visual #mixroom{max-height:64vh}
+ main>.mixControls{grid-column:1;grid-row:3;align-content:start;gap:4px;padding:7px 6px;border-radius:8px;min-width:0}
+ .mixControls #mixTouchCue{width:100%;margin:0;font-size:.74rem;line-height:1.38}
+ .mixControls>button{flex:1 1 auto;margin:0;padding:4px 5px;min-height:44px;font-size:.73rem}
+ .mixControls summary{padding:9px 2px;font-size:.73rem}
+ main>.discover,main>.arrival,main>.tip,main>:is(#assayWitness6,#overfillWitness6){grid-column:1/-1;min-width:0;margin-top:4px}
+}
+
+#assayGlassMemory6[hidden],#memoryBridge6[hidden]{display:none!important}
+.memoryCaption6{fill:#fff0bf;font:700 13px system-ui,sans-serif}
+#assayGlassMemory6[data-match=true] #memoryLevel6{filter:drop-shadow(0 0 3px #ffe0a0)}
+
+#assayDials6[hidden]{display:none!important}
+.assayDial6[data-reading=match] .assayPointer6{stroke:#b9ffdd;filter:drop-shadow(0 0 2px #a3ffe0)}
+.assayDial6[data-reading=empty] .assayPointer6{opacity:.28}
+
+/* The rubber gives under a finger while its neck remains on the glass. */
+#bulb6,#bulbHit6,#touchBulb6{touch-action:none}
+#touchBulb6{position:absolute;z-index:3;cursor:ns-resize;border-radius:50%;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#bulb6{cursor:ns-resize}
+#bulb6[data-squeeze=true] #bulbShape6,#mixroom[data-dose="2"] #bulb6[aria-pressed=true][data-squeeze=true] #bulbShape6{
+ transition:none;transform:scale(var(--rubber-x,1),var(--rubber-y,1));
+}
+
+#assay6,#assayHit6{touch-action:none;cursor:grab;outline:none}
+#assay6[data-pulling=true],#assay6[data-pulling=true] #assayHit6{cursor:grabbing}
+#assay6[data-detent=true] #assayDetent6{opacity:1}
+
+#flushTap6{cursor:pointer;outline:none;touch-action:manipulation}
+#flushTap6[aria-disabled=true] #flushHit6{pointer-events:none}
+#flushTap6[aria-disabled=false] #flushWheel6{filter:drop-shadow(0 0 3px #ffd48d95)}
+#flushTap6[data-draining=true] #flushWheel6{transform:rotate(70deg);transform-origin:664px 357px}
+#flushStream6{stroke-dasharray:7 3;animation:flushStripe6 .38s linear infinite}
+@keyframes flushStripe6{to{stroke-dashoffset:-10}}
+@media(prefers-reduced-motion:reduce){#flushStream6{animation:none}}
+
+/* A thin brass light guide connects the flask to two framed glass samples. */
+#assayLightRay6[hidden]{display:none!important}
+#assayLightRay6:not([hidden]){filter:drop-shadow(0 0 3px #fff3ab);animation:assay-lens-light .56s ease-out both}
+#ratioDial6[data-reading=match] :is(#assayCurrentGlass6,#assayReferenceGlass6){stroke:#ecffb9;stroke-width:1.7}
+#ratioDial6[data-reading=empty] #assayCurrentGlass6{opacity:.65}
+@keyframes assay-lens-light{from{stroke-dasharray:10 230;stroke-dashoffset:0}to{stroke-dasharray:230 0;stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){#assayLightRay6:not([hidden]){animation:none}}
+
+#overfillWitness6 .sampleEtch6{top:var(--target-fill-6,59%);z-index:1}
+
+#splitTap6{cursor:pointer;outline:none;touch-action:manipulation}
+#splitTap6[aria-disabled=true] #splitHit6{pointer-events:none}
+#splitTap6[aria-disabled=false] #splitLever6{filter:drop-shadow(0 0 4px #ffee9c);stroke:#fff0a7}
+#splitTap6:focus-visible #splitHit6{stroke:#ffefaa;stroke-width:2}
+
+#splitTap6[data-mode=return] #splitLever6{stroke:#b8ead9;filter:drop-shadow(0 0 4px #8ae1ce)}
+#splitJar6.jarLifting6{visibility:hidden}
+#returnPour6:not([hidden]) #returnJarLift6{transform-origin:731px 213px;transform:translate(0,-36px) rotate(-60deg);animation:liftReturn6 .59s ease-in-out both}
+#returnPour6:not([hidden]) #returnStream6{animation:streamReturn6 .59s linear both}
+@keyframes liftReturn6{0%{transform:translate(25px,175px) rotate(0deg)}32%,76%{transform:translate(0,-36px) rotate(-60deg)}100%{transform:translate(25px,175px) rotate(0deg)}}
+@keyframes streamReturn6{0%,27%,80%,100%{opacity:0}37%,70%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#returnPour6:not([hidden]) #returnJarLift6,#returnPour6:not([hidden]) #returnStream6{animation:none}}

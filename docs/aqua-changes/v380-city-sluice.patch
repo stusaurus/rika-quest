@@ -1,0 +1,13 @@
+--- a/restore.html
++++ b/restore.html
+@@ -122,8 +122,8 @@
+ </g>
+ <g id="sluice7" role="button" tabindex="0" aria-label="水の出口を開ける">
+  <g aria-hidden="true" pointer-events="none">
+-  <image id="sluiceBodyPaint7" href="assets/city-outlet-body-painted.webp" x="486" y="287" width="44" height="52" preserveAspectRatio="none"/>
+-  <g id="lever7"><image id="sluiceLeverPaint7" href="assets/city-outlet-lever-painted.webp" x="499" y="268" width="18" height="49" preserveAspectRatio="none"/></g>
++  <image id="sluiceBodyPaint7" href="assets/city-sluice-seated-casting-original-v380.webp" x="481" y="283" width="54" height="58" preserveAspectRatio="none"/>
++  <g id="lever7"><image id="sluiceLeverPaint7" href="assets/city-sluice-turned-walnut-crank-original-v380.webp" x="489" y="260" width="38" height="65" preserveAspectRatio="none"/></g>
+  </g>
+  <rect class="cityTap" x="457" y="255" width="108" height="110" rx="11" fill="transparent" pointer-events="all"/>
+ </g>

@@ -1,0 +1,17 @@
+--- ice-to-reserve-v362.cjs
++++ ice-to-reserve-v362.cjs
+@@ -48,7 +48,13 @@
+  await tap('ir-thaw-warm');await tap('ir-thaw-flow');await wait('iceThaw','1');await tap('ir-thaw-flow');await wait('iceThaw','2');
+  await tap('ir-falls-ahead');await stage('falls');await tap('ir-rail');await wait('iceRail','true');await tap('ir-listen');await wait('iceSawPool','true');
+  await tap('ir-weir-ahead');await stage('weir');await tap('ir-weir-send');await wait('weirSent','false');
+- await e('weir-grip').focus();await e('weir-grip').press('ArrowRight');await wait('weirTilt','right');await wait('weirWet','true');
++ await e('weir-grip').scrollIntoViewIfNeeded();
++ const art=e('weir-grip-art-v366'),box=await art.boundingBox();A.ok(box&&box.width>=40);
++ const x=box.x+box.width*.5,y=box.y+box.height*.24;
++ A.equal(await p.evaluate(([x,y])=>document.elementFromPoint(x,y)?.id,[x,y]),'weir-grip');
++ await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+52,y,{steps:7});await p.mouse.up();
++ await wait('weirTilt','right');await wait('weirWet','true');
++ A.equal(await e('weir-bronze-mount-v366').getAttribute('transform'),'rotate(14 305 206)');
+  await tap('ir-weir-send');await wait('weirSent','true');await p.reload();await wait('weirSent','true');
+  await tap('weir-door-link');await p.waitForURL('**/linked-vessels.html');
+  A.ok(await safe());

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>空気を集めろ｜AQUA QUEST</title>
+<link rel="stylesheet" href="cistern.css">
+<script src="sound.js" defer></script><script src="replay-dialog.js" defer></script><script src="cistern-model.js" defer></script><script src="cistern.js" defer></script>
+<link rel="stylesheet" href="polish.css"></head>
+<body><main>
+<header><a href="index.html" class="brand" aria-label="アクアクエスト 第1の神殿へ"><b aria-hidden="true">◇</b><span>AQUA QUEST<small>アクアクエスト　失われた水の文明</small></span></a><div class="sceneTools"><button id="sceneSound" type="button" aria-label="効果音をつける" aria-pressed="false">音：切</button><span class="chapter">第2の神殿</span></div></header>
+<section class="mission"><div><p class="kicker">地下水路の工房</p><h1 id="goal">空気を集めろ</h1><p>地下の水門が止まっている。古いポンプを動かしてみよう。</p></div><span id="stageSeal" class="seal" aria-label="水門は閉まっています">Ⅱ</span></section>
+<section class="visual" aria-label="古代の水門と手押しポンプ">
+<svg id="stageScene" width="950" height="450" viewBox="0 0 950 450" role="group" aria-label="工房。左のポンプから伸びたホース、右の水そうにさかさのコップ。">
+<defs>
+ <linearGradient id="hall" x2="0" y2="1"><stop stop-color="#213640"/><stop offset=".55" stop-color="#304a46"/><stop offset="1" stop-color="#16272d"/></linearGradient>
+ <linearGradient id="stone2" x2="0" y2="1"><stop stop-color="#a59872"/><stop offset=".19" stop-color="#6e7662"/><stop offset=".79" stop-color="#4b5550"/><stop offset="1" stop-color="#394942"/></linearGradient>
+ <linearGradient id="pbronze"><stop stop-color="#633f2d"/><stop offset=".21" stop-color="#b88048"/><stop offset=".38" stop-color="#e5b676"/><stop offset=".59" stop-color="#927045"/><stop offset=".88" stop-color="#62513a"/><stop offset="1" stop-color="#433a2e"/></linearGradient>
+ <linearGradient id="tank" x2="0" y2="1"><stop stop-color="#3fc3ba" stop-opacity=".5"/><stop offset=".38" stop-color="#226e80" stop-opacity=".9"/><stop offset="1" stop-color="#153e65"/></linearGradient>
+ <linearGradient id="tunnelLight" x2="0" y2="1"><stop stop-color="#142b3e"/><stop offset=".56" stop-color="#255d61"/><stop offset="1" stop-color="#17323c"/></linearGradient>
+ <linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d3fff3" stop-opacity=".63"/><stop offset=".06" stop-color="#effff7" stop-opacity=".76"/><stop offset=".16" stop-color="#71bdce" stop-opacity=".28"/><stop offset=".35" stop-color="#e7ffff" stop-opacity=".06"/><stop offset=".72" stop-color="#e7ffff" stop-opacity=".04"/><stop offset=".88" stop-color="#79b7c8" stop-opacity=".23"/><stop offset=".96" stop-color="#e5fff7" stop-opacity=".63"/><stop offset="1" stop-color="#9dd8df" stop-opacity=".40"/></linearGradient>
+ <radialGradient id="beacon"><stop stop-color="#c7ffe3" stop-opacity=".7"/><stop offset="1" stop-color="#c7ffe3" stop-opacity="0"/></radialGradient>
+ <pattern id="stones" width="125" height="61" patternUnits="userSpaceOnUse"><path d="M0 0H125M0 31H125M58 0V31M11 31v30" fill="none" stroke="#d6cda0" stroke-opacity=".11" stroke-width="2"/></pattern>
+ <linearGradient id="gateCurrent" x2="0" y2="1"><stop stop-color="#2d98a6" stop-opacity=".12"/><stop offset=".45" stop-color="#3cd1d8" stop-opacity=".64"/><stop offset="1" stop-color="#75ddd5" stop-opacity=".16"/></linearGradient>
+ <clipPath id="gateOpening"><path d="M841 377V195q0-26 16-41l21-17 22 17q15 15 15 41v182Z"/></clipPath>
+ <linearGradient id="pumpGlass2" x2="1" y2="0"><stop stop-color="#0c181c"/><stop offset=".2" stop-color="#479391" stop-opacity=".62"/><stop offset=".51" stop-color="#10282b"/><stop offset=".85" stop-color="#397272" stop-opacity=".66"/><stop offset="1" stop-color="#152629"/></linearGradient>
+ <linearGradient id="pumpAirLight2" x2="0" y2="1"><stop stop-color="#aef7de" stop-opacity=".6"/><stop offset="1" stop-color="#5ad3bd" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="pumpPedestal2" x2="0" y2="1"><stop stop-color="#806142"/><stop offset=".24" stop-color="#493b30"/><stop offset="1" stop-color="#201d1d"/></linearGradient>
+ <clipPath id="pumpGlassClip2"><rect x="191" y="228" width="36" height="106" rx="11"/></clipPath>
+ <clipPath id="cupBody2"><path d="M542 337V244q0-20 20-20h71q22 0 22 20v93Z"/></clipPath>
+</defs>
+<g aria-hidden="true">
+ <path d="M89 382h284v18H81zM115 400v43h-17v-43m248 0v43h-18v-43" fill="#63513f" stroke="#aa8657" stroke-width="3"/>
+ <path d="M329 211H824V395H329Z" fill="url(#tank)" stroke="#70aaa4" stroke-width="4"/>
+ <path d="M330 211h490M331 220h488" stroke="#c9ffed" stroke-opacity=".49" stroke-width="3" fill="none"/>
+ <g opacity=".15" stroke="#d1fff4" fill="none" stroke-width="2"><path d="M344 259q34-10 69 0t72 0 72 0 72 0 72 0M499 359q43-10 76 0 38 10 72 0 38-10 68 0 42 10 72 0M343 337q55-12 90 0 41 12 92 0"/></g>
+ <path d="M326 388h506v17H326Z" fill="url(#stone2)" stroke="#968a63" stroke-width="2"/>
+ <path d="M334 390h491m-469 13v-9m436 9v-9" stroke="#cda980" stroke-width="1.5" stroke-opacity=".53"/>
+ <path d="M346 407h466l-12 7H358Z" fill="#172f33" opacity=".65"/>
+ <g fill="#d5b985" stroke="#4d493a" stroke-width="1"><circle cx="341" cy="396" r="3"/><circle cx="359" cy="396" r="3"/><circle cx="797" cy="396" r="3"/><circle cx="816" cy="396" r="3"/></g>
+ <path d="M825 388V191q0-30 18-46t35-31q15 15 33 31t19 46v197z" fill="url(#stone2)" stroke="#baa178" stroke-width="3"/>
+ <path d="M841 377V195q0-26 16-41l21-17 22 17q15 15 15 41v182Z" fill="#172932" stroke="#7f7454" stroke-width="3"/>
+ <g clip-path="url(#gateOpening)">
+  <path id="gateTunnel" d="M841 377V175H924V377Z" fill="url(#tunnelLight)"/>
+  <path class="farGlow" d="M846 374V243l32-41 29 42v130Z" fill="#65c8bc" opacity=".27"/>
+  <g id="shaftGlimpse2" aria-hidden="true" pointer-events="none">
+   <image id="cisternLiftPreviewPaint2" href="assets/cistern-lift-chamber-preview-painted-v1.webp" x="840" y="172" width="76" height="204" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/>
+   <path d="M906 231h5v14h-5Z" fill="#ffe3aa"/>
+   <ellipse cx="907" cy="239" rx="16" ry="24" fill="url(#beacon)" opacity=".62"/>
+  </g>
+  <g id="gateLeaf"><path d="M843 377V204q0-28 35-54 35 26 35 54v173Z" fill="#4a6f64" stroke="#c2ab79" stroke-width="3"/>
+  <path d="M854 370V209q0-21 24-42 24 21 24 42v161Z" stroke="#203b3b" stroke-width="3" fill="#345758"/>
+  <path d="M878 231l16 21-16 22-16-22z" fill="#ddcb88" opacity=".74"/><path d="M850 291h56m-56 35h56" stroke="#a0875c" stroke-width="3" opacity=".8"/></g></g>
+ <g id="restoredCanal" aria-hidden="true" pointer-events="none">
+  <path d="M853 353h49l10 33 32 64H684l93-29 63-27z" fill="url(#gateCurrent)"/>
+  <path d="M853 353h49m-64 42 22 1m-70 19 26-4m63-22 18 1m-12 19 30 6m-100 10 41-5m26 8 35 7" fill="none" stroke="#bbfff0" stroke-opacity=".57" stroke-width="2" stroke-linecap="round"/>
+  <path class="canalGlints" d="M879 362l4 17m-2 16-25 26m-10 4-44 13m86-53 6 26m4 3 21 23" fill="none" stroke="#a0ffed" stroke-opacity=".61" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 11"/>
+ </g>
+ <path d="M647 197h179v14H647z" fill="url(#stone2)" stroke="#a58c64" stroke-width="2"/>
+ <g id="gateWeightGuide2" aria-hidden="true" pointer-events="none">
+  <path d="M782 219h49v75h-49Z" fill="#243838" stroke="#503d34" stroke-width="3"/>
+  <path d="M785 218v77m43-77v77" stroke="#9f855b" stroke-width="4"/>
+  <path d="M787 222v70m39-70v70" stroke="#e5c285" stroke-opacity=".54" stroke-width="1.5"/>
+  <path d="M781 218h51v8h-51Zm0 67h51v9h-51Z" fill="url(#pbronze)" stroke="#745438" stroke-width="1.8"/>
+ </g>
+ <path id="gateRopeShadow" d="M599 225V199q0-12 13-12h178q17 0 17 16v28" fill="none" stroke="#423527" stroke-width="6"/>
+ <path id="gateRope" d="M599 225V199q0-12 13-12h178q17 0 17 16v28" fill="none" stroke="#c6a472" stroke-width="2.6" stroke-dasharray="3 1"/>
+ <g aria-hidden="true" pointer-events="none">
+  <g fill="url(#pbronze)" stroke="#e5bb7b" stroke-width="2.2"><circle cx="610" cy="198" r="11"/><circle cx="796" cy="198" r="11"/></g>
+  <g id="floatPulley" stroke="#6a4a35" stroke-width="2">
+   <path d="M602 198h16m-8-8v16"/><circle cx="610" cy="198" r="3.5" fill="#d9b077"/>
+  </g>
+  <g id="gatePulley2" stroke="#6a4a35" stroke-width="2">
+   <path d="M788 198h16m-8-8v16"/><circle cx="796" cy="198" r="3.5" fill="#d9b077"/>
+  </g>
+ </g>
+ <g id="gateCounter" aria-hidden="true" pointer-events="none">
+  <path d="M801 240v-5q0-4 6-4t6 4v5" fill="none" stroke="#e2be80" stroke-width="2.9"/>
+  <path d="M795 239h24l5 7v18l-5 5h-24l-5-5v-18Z" fill="url(#pbronze)" stroke="#513c30" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M796 244h21m-22 17h24m-20-15v14m15-14v14" fill="none" stroke="#dfb680" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M801 250h12v6h-12Z" fill="#634c39" stroke="#ac8755" stroke-width="1.3"/>
+ </g>
+</g>
+<g id="liftCup">
+<path d="M542 337V244q0-20 20-20h71q22 0 22 20v93Z" fill="#c7eddf" fill-opacity=".17"/>
+<g clip-path="url(#cupBody2)"><rect id="cupWater2" x="540" y="224" width="118" height="115" fill="#297eaa" fill-opacity=".92"/><path id="cupLevel2" d="M542 224h114" stroke="#d5fff1" stroke-width="3" fill="none"/><path d="M542 337V244q0-20 20-20h71q22 0 22 20v93Z" fill="url(#jarGlass)"/></g>
+<path d="M542 337V244q0-20 20-20h71q22 0 22 20v93M537 337h17m89 0h17" fill="none" stroke="#dcfff1" stroke-width="4" stroke-linecap="round"/>
+<path d="M552 315v-68q0-12 10-12h10m74 20v65" stroke="#e1ffe8" opacity=".52" stroke-width="2" fill="none"/>
+<g id="floatingMouthArt2" aria-hidden="true" pointer-events="none">
+ <!-- The lower lip really is open. The two arcs are the back and front of the same glass rim. -->
+ <ellipse cx="598.5" cy="337" rx="56.5" ry="8.3" fill="#214f64" fill-opacity=".33"/>
+ <path d="M542 337q1-8 56.5-8t56.5 8" stroke="#96d6d5" stroke-width="1.4" fill="none" opacity=".73"/>
+ <path d="M542 337q1 8 56.5 8t56.5-8" stroke="#d8ffea" stroke-width="3.4" fill="none"/>
+ <path d="M549 340q14 4 40 4m26 0q20-1 33-4" stroke="#fcfff2" stroke-width="1.2" stroke-linecap="round" fill="none" opacity=".78"/>
+ <path d="M559 316v13m78-13v13" stroke="#d4f8e9" stroke-width="1.1" stroke-opacity=".4"/>
+ <path d="M562 231q11-8 35-8 25 0 36 8" stroke="#e0fff3" stroke-width="1.8" stroke-opacity=".52" fill="none"/>
+</g>
+<path d="M590 225v-5q9-12 18 0v5" fill="none" stroke="#e1bf80" stroke-width="3"/></g>
+<path d="M218 380v-14m-41 11h83" stroke="#f0cb88" stroke-width="2" opacity=".4"/>
+<g id="brassPump2" data-stroke="rest" aria-hidden="true" pointer-events="none">
+ <ellipse cx="207" cy="389" rx="72" ry="10" fill="#071513" opacity=".68"/>
+ <path d="M164 357h87l24 19-11 13H145l-3-12Z" fill="#191d1b" stroke="#30342b" stroke-width="4"/>
+ <path d="M166 357h84l22 19-10 9H147l-2-8Z" fill="url(#pumpPedestal2)" stroke="#9b835b" stroke-width="2"/>
+ <path d="M151 377h114m-110 4h55m5 0h43" stroke="#d9b47e" stroke-opacity=".48" stroke-width="1.4"/>
+ <image id="cisternPumpIntakePaint2" href="assets/cistern-pump-intake-painted-v2.webp" x="135" y="309" width="45" height="25" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/>
+ <path id="pumpIntakeFlap2" d="M141.8 316.8v9.8" stroke="#dfba72" stroke-width="3.9" stroke-linecap="round"/>
+ <path d="M160 368V213q0-15 17-18h62q18 3 18 18v155z" fill="#574336" stroke="#3e352d" stroke-width="6"/>
+ <path d="M166 367V213q0-14 15-14h55q16 0 16 14v154Z" fill="url(#pbronze)" stroke="#d4b37b" stroke-width="3"/>
+ <path d="M169 218h80m-80 126h80M163 367h91" stroke="#4b3b2e" stroke-width="7"/>
+ <path d="M170 216h79m-79 125h79m-85 21h89" stroke="#f2ca83" stroke-opacity=".62" stroke-width="2"/>
+ <path d="M190 200v-7q0-7 19-7t19 7v7z" fill="url(#pbronze)" stroke="#c5a269" stroke-width="2.8"/>
+ <rect x="191" y="228" width="36" height="106" rx="11" fill="url(#pumpGlass2)" stroke="#725235" stroke-width="5"/>
+ <rect x="188.7" y="225.7" width="40.6" height="111.3" rx="13.5" fill="none" stroke="#201e1c" stroke-width="1.65"/>
+ <path d="M190 243v-5q0-11 12-12h13m11 82v15q0 13-10 13h-12" fill="none" stroke="#f3d2a1" stroke-opacity=".55" stroke-width="1.35"/>
+ <g clip-path="url(#pumpGlassClip2)">
+  <rect id="pumpAirVolume2" x="192" y="317" width="34" height="17" fill="url(#pumpAirLight2)" />
+  <path d="M194 236v87m28-87v87" stroke="#9feece" stroke-opacity=".32" stroke-width="1.6"/>
+ </g>
+ <path d="M171 226v108m73-101v17m0 8v74m-71-111h66" stroke="#49382a" stroke-opacity=".65" stroke-width="2"/>
+ <path d="M177 230v77m68-80v16m1 21v64m-72-105h19m33 0h14" stroke="#f7cc85" stroke-opacity=".32" stroke-width="1.25"/>
+ <g fill="#5a4636" stroke="#ddb881" stroke-width="1.1"><circle cx="176" cy="224" r="3.1"/><circle cx="241" cy="224" r="3.1"/><circle cx="176" cy="336" r="3.1"/><circle cx="241" cy="336" r="3.1"/></g>
+ <path d="M174 224h4m61 0h4m-69 112h4m61 0h4" stroke="#291e18" stroke-width="1.1"/>
+ <path d="M195 236v87m28-87v87" stroke="#7db3ab" stroke-opacity=".7" stroke-width="2.1"/>
+ <path id="pistonRodInside2" d="M209 228V300" fill="none" stroke="#b49a66" stroke-width="4.8"/>
+ <g id="pistonDisk2">
+  <path d="M195 0h28v7q-14 6-28 0z" fill="url(#pbronze)" stroke="#705237" stroke-width="1.6"/>
+  <ellipse cx="209" rx="14" ry="3.5" fill="#e0b774" stroke="#fff0b4" stroke-width="1.1"/>
+ </g>
+ <path d="M196 241v53m5-58v26" stroke="#c6f8ed" stroke-width="1.55" stroke-opacity=".43" stroke-linecap="round"/>
+ <path d="M174 243h9m-9 16h6m-6 16h9m-9 16h6m-6 16h9" stroke="#f9dfa6" stroke-opacity=".64" stroke-width="1.6"/>
+ <path d="M235 249v65" stroke="#ffeac1" stroke-opacity=".43" stroke-width="2" stroke-linecap="round"/>
+ <path d="M167 366h84l7 13H158z" fill="url(#pbronze)" stroke="#745b40" stroke-width="3"/>
+ <path d="M173 378v7m73-7v7" stroke="#d0ac71" stroke-width="5" stroke-linecap="round"/>
+ <path d="M183 356h49m-47 2h13m19 0h11" stroke="#f2c98e" stroke-opacity=".43" stroke-width="1.3" stroke-linecap="round"/>
+ <g id="pumpAirIntake2" class="pumpAirWitness2">
+  <path class="pumpAirTrack2" d="M98 321h41q13 0 28 0h37q5 0 5-6" pathLength="100"/>
+  <path d="M119 315l7 6-7 6m26-12 7 6-7 6"/>
+ </g>
+ <g id="pumpAirDischarge2" class="pumpAirWitness2">
+  <path class="pumpAirTrack2" d="M209 320v7h23q10 0 18-9h37" pathLength="100"/>
+  <path d="m222 321 7 6-7 6m27-15 7-5-8-2"/>
+ </g>
+</g>
+<g id="paintedPumpOutlet2" aria-hidden="true" pointer-events="none"><image id="cisternPumpOutletPaint2" href="assets/cistern-pump-outlet-painted-v2.webp" x="242" y="294" width="92" height="39" preserveAspectRatio="none" pointer-events="none"/></g>
+<path id="hoseBack" d="" fill="none" stroke="#533e2c" stroke-width="12"/>
+<g id="hoseDepthWitness2" aria-hidden="true" pointer-events="none" hidden>
+ <path class="depthStroke2" d="M343 0H806" fill="none" stroke="#ffe2a1" stroke-opacity=".85" stroke-width="2.8" stroke-dasharray="4 8"/>
+ <text x="796" y="-8" text-anchor="end" fill="#fff1c2" font-size="14">前に試した深さ</text>
+</g>
+<path id="hosePath" d="" fill="none" stroke="#c49765" stroke-width="6"/>
+<g id="airTrail2" data-outlet="none" aria-hidden="true" pointer-events="none" hidden>
+ <path id="airTrailPath2" d="" fill="none" stroke="#f0fff5" stroke-width="4.1" stroke-dasharray="4 6" stroke-linecap="round" pathLength="100"/>
+ <g id="airEscape2" hidden fill="none" stroke="#fff6d3" stroke-width="2.2" stroke-linecap="round">
+  <path d="M4-1q7-7 17-5M6 4q9-2 16 2M9-8l8-6"/>
+  <path d="m17-9 5 3-5 3" stroke-linejoin="round"/>
+ </g>
+</g>
+<g id="hoseCoupler" role="button" tabindex="0" aria-label="ポンプにホースをつなぐ" aria-pressed="false">
+ <rect class="couplerTarget" x="-58" y="-58" width="116" height="116" rx="14" fill="transparent" pointer-events="all"/>
+ <g aria-hidden="true" pointer-events="none">
+  <circle class="couplerRing" r="20" fill="#4b3b2a" fill-opacity=".72" stroke="#e6bd77" stroke-width="2" stroke-dasharray="4 4"/>
+  <path d="M-20-4h39v9h-39Z" fill="url(#pbronze)" stroke="#6e5338" stroke-width="1.6"/>
+  <path d="M-17-7h12v15h-12z" fill="#c9a677" stroke="#6f5033" stroke-width="1.6"/><path d="M-13-5v11m3-11v11m4-11v11" stroke="#ae7443" stroke-width="1.2"/>
+  <circle cx="9" cy="0" r="3" fill="#9fe2c4" opacity=".85" stroke="#694e31"/>
+ </g>
+</g>
+<g id="cupExchange2" aria-hidden="true" pointer-events="none" hidden>
+ <path class="exchangeShadow2" d="M574-3C574 12 556 25 520 22M624-3C624 12 642 25 678 22" fill="none" stroke="#155e67" stroke-width="8" stroke-linecap="round"/>
+ <path class="exchangeTrace2" d="M574-3C574 12 556 25 520 22M624-3C624 12 642 25 678 22" fill="none" stroke="#c8fff3" stroke-width="3.9" stroke-linecap="round" pathLength="100"/>
+ <g class="exchangeOut2" fill="none" stroke="#91eddf" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m525 17-6 5 7 4m147-9 6 5-7 4"/></g>
+ <g class="exchangeIn2" fill="none" stroke="#aeffe8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m569 3 5-7 5 7m40 0 5-7 5 7"/></g>
+</g>
+<g id="effects2" aria-hidden="true"></g>
+<g id="surfaceWake2" aria-hidden="true" pointer-events="none" hidden>
+ <path d="M-20 1Q0-7 20 1Q0 8-20 1Z" fill="none" stroke="#defff6" stroke-width="2.5"/>
+ <path d="M-30 3Q0 13 30 3" fill="none" stroke="#9dd3cb" stroke-width="2.3"/>
+</g>
+<g class="cisternMotes" fill="#bbe9dd" opacity=".25"><circle cx="372" cy="276" r="2"/><circle cx="435" cy="353" r="1.8"/><circle cx="697" cy="263" r="2"/><circle cx="769" cy="324" r="2"/></g>
+<g id="pumpHandle" role="button" tabindex="0" aria-label="ポンプの取っ手。矢印キーで引く、押す。">
+ <path id="shaftShadow2" d="M209 194V202" fill="none" stroke="#635039" stroke-width="10"/>
+ <path id="shaft" d="M209 194V202" fill="none" stroke="#e0c484" stroke-width="6"/>
+ <g id="piston">
+  <rect class="focusRing" x="155" y="-23" width="108" height="48" rx="11" fill="none" stroke="#f6d992" stroke-width="3"/>
+  <g id="pumpWood2" aria-hidden="true" pointer-events="none">
+   <path d="M163-5q2-10 14-11h64q12 1 14 11l-7 13-22-2-7 8h-20l-7-8-22 2Z" fill="#6c4835" stroke="#dab581" stroke-width="2.4" stroke-linejoin="round"/>
+   <path d="M171-8q8-5 23-4m-21 8q16-4 24-2m23-5q18 0 29 5m-24 2q9-3 21 2" fill="none" stroke="#d79564" stroke-opacity=".65" stroke-width="1.6" stroke-linecap="round"/>
+   <path d="M195-8q14 3 28 0v14q-14 9-28 0Z" fill="url(#pbronze)" stroke="#513d32" stroke-width="1.4"/>
+   <circle cx="209" cy="-3" r="3.2" fill="#ead18f" stroke="#8e633f" stroke-width="1.1"/>
+  </g>
+  <rect class="pumpHit" x="149" y="-58" width="120" height="118" rx="10" fill="transparent" pointer-events="all"/>
+ </g>
+</g>
+<g id="hoseTip" role="button" tabindex="0" aria-label="ホースの先。ドラッグか矢印キーで動かす。">
+ <circle class="focusRing" r="26" fill="none" stroke="#f9dfa6" stroke-width="3"/><path d="M-11 6Q-5-12 13-9" fill="none" stroke="#dfb780" stroke-width="11" stroke-linecap="round"/><circle cx="13" cy="-9" r="5" fill="#433b2c" stroke="#f5d69c" stroke-width="2"/><circle class="hoseHit" r="59" fill="transparent" pointer-events="all"/>
+</g>
+<g id="cupVent2" role="button" tabindex="-1" aria-label="コップの空気抜き。押すと空気が抜ける" aria-disabled="true">
+ <g aria-hidden="true" pointer-events="none">
+  <image id="cupVentPipePaint2" href="assets/cistern-cup-vent-pipe-painted-v1.webp" x="621" y="216" width="47" height="27" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/>
+  <g id="cupVentHandle2"><image id="cupVentHandlePaint2" href="assets/cistern-cup-vent-handle-painted-v1.webp" x="611" y="207" width="39" height="29" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
+ </g>
+ <rect class="cupVentHit2" x="575" y="148" width="125" height="116" rx="44" fill="transparent"/>
+</g>
+<g id="bellEntry2" role="button" tabindex="-1" aria-hidden="true" aria-controls="bellAlcove2" aria-expanded="false" aria-label="水門の脇の古い鐘を調べる">
+ <rect id="bellEntryHit2" x="688" y="36" width="118" height="118" rx="17" fill="transparent" pointer-events="all"/>
+ <g aria-hidden="true" pointer-events="none">
+  <path d="M701 116V71q0-27 46-39 46 12 46 39v45Z" fill="#1a2e2e" stroke="#8f8764" stroke-width="4"/>
+  <path d="M711 111V74q0-23 36-33 36 10 36 33v37Z" fill="#121d25" stroke="#3a4b43" stroke-width="2.2"/>
+  <path d="M702 116h90l-4 12h-81Z" fill="url(#stone2)" stroke="#a89a72" stroke-width="2.2"/>
+  <circle class="bellSealGlow2" cx="747" cy="80" r="49" fill="url(#beacon)"/>
+  <path d="M722 61h50m-25-3v13m0 25v9" fill="none" stroke="#c8a478" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M729 94q6-5 7-14 2-9 11-9t11 9q1 9 7 14l-3 4h-30Z" fill="url(#pbronze)" stroke="#e5c184" stroke-width="2.4"/>
+  <path d="M736 90q2-11 6-13m-9 17q14 4 28 0" fill="none" stroke="#fff1b9" stroke-opacity=".75" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="747" cy="103" r="3.8" fill="#c89357" stroke="#e5b577" stroke-width="1.6"/>
+  <rect x="727" y="126" width="40" height="24" rx="5" fill="#372f29" stroke="#bb935e" stroke-width="1.8"/>
+  <text x="747" y="143" font-size="16" text-anchor="middle" fill="#f4d99d">鐘</text>
+ </g>
+</g>
+<a id="gateExit" href="shaft.html" tabindex="-1" aria-label="開いた水門から昇降機の間へ" aria-hidden="true">
+ <rect x="820" y="190" width="116" height="194" rx="26" fill="transparent"/>
+ <path d="M868 338h22m-7-7 7 7-7 7" fill="none" stroke="#e7ffe2" stroke-width="3" stroke-linecap="round" pointer-events="none"/>
+</a>
+</svg><div id="pumpTouch2" class="cisternDrag2" aria-hidden="true" hidden></div><div id="hoseTouch2" class="cisternDrag2" aria-hidden="true" hidden></div><img class="cisternTyranon" id="stage2Tyranon" src="assets/tyranon-idle.webp" alt="ティラノン"><span class="cisternJoy" aria-hidden="true"></span></section>
+<div class="controls cisternControls">
+ <p id="cisternTouchCue">ホースの金具はタップ。ホースの先とポンプの取っ手はドラッグ。</p>
+ <button type="button" id="stageReset">やり直す</button>
+ <details id="cisternAssist"><summary id="cisternAssistToggle">ボタンで操作する</summary><div class="cisternFallback">
+ <button id="hoseConnect" aria-pressed="false" class="primary">ホースをつなぐ</button>
+ <div class="movePad" aria-label="ホースを動かす"><button data-move="left" aria-label="ホースを左へ">←</button><button data-move="up" aria-label="ホースを上へ">↑</button><button data-move="down" aria-label="ホースを下へ">↓</button><button data-move="right" aria-label="ホースを右へ">→</button></div>
+ <button id="pumpPress" class="primary">ポンプをひく</button>
+ <button id="cupVentFallback2" hidden>コップの空気をぬく</button>
+ </div></details>
+</div>
+<section class="discover" aria-label="観察メモ">
+ <article><h2>コップの中</h2><p id="vesselState" data-air="0">水でいっぱい</p><div class="meter" aria-hidden="true"><i id="airMeter"></i></div></article>
+ <article><h2>発見ノート</h2><p id="clue" aria-live="polite">ポンプとホースを調べよう。</p><p id="hoseComparison" hidden>ほぼ同じ深さで、ホースの先の場所を変えた。あわがコップの中に入ったときだけ、中の水面が下がった。</p>
+ <figure id="rimWitness2" class="rimWitness2" hidden>
+  <svg viewBox="0 0 160 107" aria-hidden="true" focusable="false">
+   <path d="M5 41H155V102H5Z" fill="#174359"/><path d="M5 41h150" fill="none" stroke="#9bcac4" stroke-width="2"/>
+   <path d="M62 86V33Q62 26 70 26H105Q112 26 112 33V86" fill="#253b42" fill-opacity=".8" stroke="#b4d6c5" stroke-width="2.5"/>
+   <path d="M64 69h46v16H64Z" fill="#307c94"/>
+   <g id="rimIn2" fill="#24505a" stroke="#dbfff1" stroke-width="2"/>
+   <g id="rimOut2" fill="#494037" stroke="#ffda9d" stroke-width="2"/>
+   <g id="rimNozzle2" fill="none" stroke="#d0ac75" stroke-linecap="round"><path d="M-15 101q3-7 15-8" stroke-width="4"/><circle cy="93" r="2.5"/></g>
+  </svg>
+  <figcaption><strong>ふちのそばで、あわが分かれた</strong><span id="rimOutcome2"></span></figcaption>
+ </figure>
+ <div id="hoseCards2" class="hoseCards2" hidden aria-label="自分で試したホースの場所をくらべる">
+  <figure><svg viewBox="340 193 476 194" aria-hidden="true">
+   <path class="hoseSketchPool2" d="M340 216H815V382H340Z"/><path class="hoseSketchSurface2" d="M343 216H812"/>
+   <path class="hoseSketchFill2"/><path class="hoseSketchCurrent2"/><path class="hoseSketchStart2"/><path class="hoseSketchCup2" d="M543 337V225Q543 220 550 220H649Q656 220 656 225V337"/>
+   <g class="hoseSketchTip2"><path d="M-34 18Q-25 0 0 0"/><circle r="6"/></g>
+  </svg><figcaption>コップに入らなかった</figcaption></figure>
+  <figure><svg viewBox="340 193 476 194" aria-hidden="true">
+   <path class="hoseSketchPool2" d="M340 216H815V382H340Z"/><path class="hoseSketchSurface2" d="M343 216H812"/>
+   <path class="hoseSketchFill2"/><path class="hoseSketchCurrent2"/><path class="hoseSketchStart2"/><path class="hoseSketchCup2" d="M543 337V225Q543 220 550 220H649Q656 220 656 225V337"/>
+   <g class="hoseSketchTip2"><path d="M-34 18Q-25 0 0 0"/><circle r="6"/></g>
+  </svg><figcaption>コップに入った</figcaption></figure>
+ </div><p id="hoseLineLegend2" hidden>点線は押す前、実線は押したあと。重なると、水面は変わらなかった。</p></article>
+</section>
+<section class="arrival" id="passed" hidden><h2>水門が開いた！</h2><p>空気が水を押し出し、浮き上がったコップがつないだ縄を引いた。水門の奥に、止まった昇降機のかごが見える。</p><a href="shaft.html" id="nextShaft">上の階へ →</a> <a href="index.html">第1の神殿へ戻る</a></section>
+<details id="bellAlcove2" class="bellAlcove2" hidden>
+ <summary id="bellAlcoveTitle2"><span>水門の脇の古い鐘</span><small>寄り道</small></summary>
+ <div class="bellScene2">
+  <svg id="bellTank2" viewBox="0 0 420 322" role="group" aria-label="下のガラスに空気がとじこめられている。鐘につながった小さな浮きは、左右の金具に移せる。">
+   <defs>
+    <linearGradient id="bellWater2" x2="0" y2="1"><stop stop-color="#316764"/><stop offset=".18" stop-color="#275c6a"/><stop offset="1" stop-color="#113545"/></linearGradient>
+    <linearGradient id="bellMetal2"><stop stop-color="#936643"/><stop offset=".52" stop-color="#f4d595"/><stop offset="1" stop-color="#5a4536"/></linearGradient>
+    <linearGradient id="bellGlass2"><stop stop-color="#8aede1" stop-opacity=".59"/><stop offset=".22" stop-color="#a8d6c4" stop-opacity=".10"/><stop offset=".78" stop-color="#c7eee2" stop-opacity=".14"/><stop offset="1" stop-color="#8bdfcb" stop-opacity=".58"/></linearGradient>
+    <radialGradient id="bellGlow2"><stop stop-color="#ffe8a7" stop-opacity=".64"/><stop offset="1" stop-color="#f5d979" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bellStone2" x2="0" y2="1"><stop stop-color="#847464"/><stop offset=".46" stop-color="#4c5351"/><stop offset="1" stop-color="#273d3c"/></linearGradient><radialGradient id="bellNiche2" cx=".60" cy=".16" r=".82"><stop stop-color="#4b5548"/><stop offset="1" stop-color="#12272a"/></radialGradient>
+    <clipPath id="bellFloatClip2"><path d="M231 218v-48q0-21 22-21h48q22 0 22 21v48Z"/></clipPath>
+    <clipPath id="bellSourceClip2"><path d="M86 254v-42q0-38 30-38h107q30 0 30 38v42Z"/></clipPath>
+   </defs>
+   <path d="M10 315V88Q10 31 71 12q139-27 278 0 61 19 61 76v227Z" fill="url(#bellStone2)" stroke="#182621" stroke-width="4"/>
+   <path d="M25 310V91Q25 40 77 24q133-27 266 0 52 16 52 67v219Z" fill="url(#bellNiche2)" stroke="#a29172" stroke-width="2"/>
+   <g fill="none" stroke-linecap="round" aria-hidden="true">
+    <path d="M15 87l11 3m-6-37 14 7m12-29 10 12m35-37 4 16m50-21 2 12m62-12v10m63-10-2 12m52-6-4 15m44 10-10 11m41 11-14 7m17 27-11 3" stroke="#293b37" stroke-width="3"/>
+    <path d="M14 126h15m-15 45h15m-15 45h15m-15 44h15m362-134h15m-15 45h15m-15 45h15m-15 44h15" stroke="#718674" stroke-width="2" opacity=".50"/>
+    <path d="M50 73c35-27 83-32 130-34m-124 16c22-10 45-16 68-19m191 4 31 9m-302 39c17-11 35-15 60-19" stroke="#bccc9d" stroke-width="1.4" opacity=".22"/>
+   </g>
+   <path d="M30 295V100H390V295Z" fill="url(#bellWater2)" stroke="#8bc6bc" stroke-width="3"/>
+   <path d="M33 100q29-4 57 0t59 0 61 0 60 0 61 0 56 0" fill="none" stroke="#c1f0d8" stroke-opacity=".7" stroke-width="2"/>
+   <path d="M36 135q77-13 129 0t112 0 106 0M37 242q77-13 129 0t112 0 106 0M44 269h71m97-5h41m74 3h36" fill="none" stroke="#a3d6cd" stroke-width="2" stroke-opacity=".22" stroke-linecap="round"/>
+   <path d="M28 299h366v16H28ZM55 299v16m55-16v16m197-16v16m55-16v16" fill="#42645d" stroke="#a3a781" stroke-width="2.3"/>
+   <path d="M36 49h343m-320 236V113m299 170V113" stroke="#aca782" stroke-opacity=".2" fill="none" stroke-width="4"/>
+   <circle id="bellLight2" cx="277" cy="62" r="70" fill="url(#bellGlow2)" hidden/>
+   <g id="bellEcho2" aria-hidden="true" pointer-events="none"><path d="M245 42q-12 14 0 28m64-28q12 14 0 28M235 35q-18 21 0 42m84-42q18 21 0 42" fill="none" stroke="#ffe9ad" stroke-width="1.8" stroke-linecap="round"/></g>
+   <g id="strikeBell2">
+    <path d="M270 42V30h14v12M277 77v9" stroke="#e6c58b" stroke-width="4" fill="none"/><circle cx="277" cy="86" r="5" fill="#ad794b" stroke="#ddbb76" stroke-width="2"/>
+    <path d="M249 73q8-7 9-22 3-15 19-15t19 15q1 15 9 22l-2 5h-52Z" fill="url(#bellMetal2)" stroke="#ffe3a4" stroke-width="2.5"/>
+    <path d="M251 72q26 6 52 0m-34-27q-6 4-6 16" fill="none" stroke="#fff0b8" stroke-opacity=".74" stroke-width="2.5" stroke-linecap="round"/>
+   </g>
+   <image id="bellCastRailPaint2" href="assets/cistern-bell-riveted-float-rail-painted-v1.webp" x="50" y="65" width="270" height="56" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/>
+   <path d="M277 88v22" id="bellLink2" fill="none" stroke="#e6c089" stroke-width="2.5" stroke-dasharray="5 3"/>
+   <g id="bellFloat2" transform="translate(0 -32)">
+    <path d="M231 218v-48q0-21 22-21h48q22 0 22 21v48Z" fill="url(#bellGlass2)"/>
+    <path id="bellAir2" d="M231 149H323V149H231Z" clip-path="url(#bellFloatClip2)" fill="#d9f8e2" fill-opacity=".52"/>
+    <path id="bellAirLine2" d="M232 150h90" stroke="#fff7ba" stroke-width="2" opacity="0"/>
+    <path d="M229 218h14m68 0h14m-94 0v-48q0-21 22-21h48q22 0 22 21v48M251 149v-7h52v7m-58 45v-28q0-8 8-8h8" fill="none" stroke="#a8e0cf" stroke-width="3" stroke-linecap="round"/>
+   </g>
+   <path d="M169 147v-14m-13 0h26m-12 133v10h-29m29 0h29" stroke="#bf9e6e" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <g id="bellSource2">
+    <path d="M84 256v-44q0-40 32-40h107q32 0 32 40v44Z" fill="url(#bellGlass2)"/>
+    <g clip-path="url(#bellSourceClip2)"><path id="bellSourceAir2" d="M46 138H294V222H46Z" fill="#c6f3df" fill-opacity=".48" stroke="#cfecdc" stroke-opacity=".69"/></g>
+    <path d="M82 256h18m139 0h18m-173 0v-44q0-40 32-40h107q32 0 32 40v44m-154-49q2-20 19-23h23" fill="none" stroke="#bdf5db" stroke-width="3" stroke-linecap="round"/>
+    <path d="M84 245v11m171-11v11" stroke="#fae3a5" stroke-width="4" stroke-linecap="round"/>
+   </g>
+   <circle cx="170" cy="219" r="8" stroke="#e2b779" stroke-width="2" fill="url(#bellMetal2)"/><circle cx="170" cy="219" r="2.4" fill="#5d4835"/>
+   <g id="bellBubbles2" aria-hidden="true"></g>
+   <g id="bellDockLeft2" class="bellDock2" role="button" tabindex="0" aria-label="浮きを左の金具へ移す" aria-pressed="false">
+    <rect x="49" y="94" width="82" height="62" rx="9"/><circle cx="89" cy="105" r="7"/><path d="M83 105h12m-8-3-4 3 4 3" fill="none"/>
+   </g>
+   <g id="bellDockRight2" class="bellDock2" role="button" tabindex="0" aria-label="浮きを右の金具へ移す" aria-pressed="true">
+    <rect x="237" y="94" width="82" height="62" rx="9"/><circle cx="277" cy="105" r="7"/><path d="M271 105h12m-4-3 4 3-4 3" fill="none"/>
+   </g>
+   <g id="bellFloatGrip2" aria-hidden="true"><rect x="226" y="133" width="102" height="72" rx="12"/></g>
+   <g id="bellTapLeft2" class="bellTap2" role="button" tabindex="0" aria-label="ガラスの左のふちを上げる"><rect x="42" y="211" width="82" height="73" rx="16"/><path d="M62 257v-24m-5 7 5-7 5 7" fill="none"/></g>
+   <g id="bellTapRight2" class="bellTap2" role="button" tabindex="0" aria-label="ガラスの右のふちを上げる"><rect x="219" y="211" width="82" height="73" rx="16"/><path d="M283 257v-24m-5 7 5-7 5 7" fill="none"/></g>
+  </svg>
+  <div class="bellControls2" aria-label="ガラスを傾ける方向"><button id="bellLeft2" type="button">左のふちを上げる</button><button id="bellRight2" type="button">右のふちを上げる</button><button id="bellRetry2" type="button" hidden>空気の入ったガラスに戻す</button></div>
+  <section id="bellProof2" hidden aria-label="鐘を鳴らした場所の記録">
+    <span id="bellSeenLeft2"><strong>左の浮き</strong><small>観察の記録なし</small></span>
+    <span id="bellSeenRight2"><strong>右の浮き</strong><small>観察の記録なし</small></span>
+  </section>
+  <div class="bellReturnLine2"><button id="bellReturn2" type="button">水門にもどる ↑</button></div>
+  <p id="bellMessage2" aria-live="polite">ガラスのふちを持ち上げて、あわを浮きに届けよう。浮きは持って左右に動かせるよ。</p>
+ </div>
+</details>
+</main></body></html>

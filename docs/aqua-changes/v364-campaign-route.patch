@@ -1,0 +1,21 @@
+--- campaign-v363.cjs
++++ campaign-v364.cjs
+@@ -64,7 +64,7 @@
+   const riverSeal=await e('scrollRiverSeal').locator('.riverImprint').getAttribute('d');A.ok(riverSeal?.startsWith('M-3-2'));
+   A.equal(await e('nextCistern').isVisible(),false);A.equal(await e('worldWaterGate').isVisible(),false);
+   await require('./archive-scroll-v354.cjs')({p,e,tapTouch,click,stat,eng,width});
+-  await drag('tank',[174,145],[343,278]);await stat('tank','wet',true);await click('findTools');
++  await drag('tank',[174,145],[343,278]);await stat('tank','wet',true);A.equal(await e('dockPaper').isVisible(),false);await click('findTools');
+   for(const id of ['findPlug','findTube']){await click(id);await stat(id,'found',true);}
+   await click('workshop');await f('[data-part=open]').click();await click('socket-port');await stat('socket-port','fit','open');
+   await f('[data-part=plug]').click();await click('socket-port');await stat('socket-port','fit','plug');await click('fromBench');
+@@ -73,6 +73,9 @@
+   await fit('plug');await stat('socket-port','fit','open');await drag('tank',[174,145],[343,301]);await stat('tank','matched',true);await stat('tank','wet',true);
+   await fit('tape');await stat('socket-port','fit','tape');await drag('tank',[174,145],[343,328]);await drag('tank',[343,328],[659,328]);await stat('tank','wet',false);
+   A.match(await e('task').textContent(),/水門が開いた/);
++  A.equal(await e('dockPaper').isVisible(),true);
++  const image=await e('dockScrollPaint364').evaluate(async n=>{const i=new Image();i.src=n.href.baseVal;await i.decode();return [i.naturalWidth,i.naturalHeight,n.getAttribute('pointer-events')];});
++  A.deepEqual(image,[340,88,'none']);
+   // Do not insert a rendering wait between return and first touch.
+   await shot('01');await click('returnTemple');
+   A.equal(await p.evaluate(()=>document.activeElement?.id),'worldWaterGate');

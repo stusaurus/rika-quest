@@ -1,0 +1,17 @@
+{
+  "baselineSha": "b5506d77d63858b3055e0ee9e01b5b788223b6cf262bdff732e1512694bdb562",
+  "candidateSha": "2a02cdc8d0fb69ca745f8351a7d3be2f9229c6fc8ac05cf044acbdfd623f2ffe",
+  "bytes": 12154400,
+  "files": 638,
+  "byteIdentical": 634,
+  "changed": {
+    "shaft.html": "bc2a113e912f8e20d409f4c076d9b29cfa9aff9c0307a069d73b5a6e32952a13"
+  },
+  "added": {
+    "assets/shaft-stone-bound-basalt-original-v388.webp": "3c717f0e42b107d1c68c62f784fa48738708e3cab874e551e05eadc8c923fefd",
+    "assets/shaft-basket-woven-willow-original-v388.webp": "4ff9e1ed8940a91ea08e015b65e6547ee168dcb3c9525c75053153c0f02713a9",
+    "assets/shaft-ballast-three-chipped-stones-original-v388.webp": "77ee4416388f507d83e2999e5002fd9241f819346c9d925b88ccd840f5171462"
+  },
+  "allZipIntegrityChecked": true,
+  "stateAndNavigationUnchanged": true
+}

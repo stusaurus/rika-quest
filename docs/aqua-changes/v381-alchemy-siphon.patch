@@ -1,0 +1,31 @@
+--- a/mix.html
++++ b/mix.html
+@@ -195,12 +195,13 @@
+ <g id="splitTap6" role="button" tabindex="-1" aria-disabled="true" aria-label="受けびんの横のレバー。上の目印から半分を分ける">
+  <rect id="splitHit6" x="725" y="334" width="114" height="106" rx="15" fill="transparent" pointer-events="all"/>
+  <g aria-hidden="true" pointer-events="none">
+-  <image id="splitSiphonPaint6" href="assets/alchemy-transfer-siphon-painted-v1.webp" x="676" y="327" width="92" height="54" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
++  <image id="splitSiphonPaint6" href="assets/alchemy-transfer-cast-siphon-original-v381.webp" x="676" y="327" width="92" height="54" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
+   <g id="splitJar6">
+   <image id="receiverRestPaint6" href="assets/alchemy-receiver-cut-glass-painted-v1.webp" x="732" y="372" width="48" height="51" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/>
+   <path id="splitSample6" d="M739 393h34v19q-17 5-34 0Z" fill="#82cec9" hidden/>
+   </g>
+-  <image id="splitLever6" href="assets/alchemy-transfer-valve-grip-painted-v1.webp" x="747" y="354" width="47" height="28" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
++  <image id="splitSeatPaint6" href="assets/alchemy-transfer-seated-pivot-original-v381.webp" x="745" y="356" width="24" height="24" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
++  <image id="splitLever6" href="assets/alchemy-transfer-walnut-grip-original-v381.webp" x="747" y="354" width="47" height="28" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
+   <path id="splitStream6" d="M756 378v15" fill="none" stroke-width="3.5" stroke-linecap="round" hidden/>
+   <path id="returnHint6" d="M789 391v-12m-5 5 5-5 5 5" fill="none" stroke="#c6ecdd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden/>
+   <text x="806" y="419" font-size="12" fill="#ffe9b9" text-anchor="middle">受けびん</text>
+--- a/mix.css
++++ b/mix.css
+@@ -215,3 +215,10 @@
+ 
+ .sampleReading6{flex:1 0 100%;margin:0;color:#e6cca7;font-size:.875rem}
+ .sampleReading6[hidden]{display:none}
++
++/* Separate fixed casting from the hand lever; the original admitted flow
++   and sample-lift states alone drive the painted movement. */
++#splitLever6{transform-box:view-box;transform-origin:757px 368px;transition:transform 110ms ease-out}
++#splitTap6:has(#splitStream6:not([hidden])) #splitLever6{transform:rotate(16deg)}
++#splitTap6:has(#splitJar6.jarLifting6) #splitLever6{transform:rotate(-12deg)}
++@media(prefers-reduced-motion:reduce){#splitLever6{transition:none}}

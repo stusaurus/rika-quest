@@ -1,0 +1,37 @@
+--- a/shaft.html
++++ b/shaft.html
+@@ -167,6 +167,7 @@
+    <use id="liftStone3" href="#stoneLoadArt3"/><use id="liftBasket3" href="#basketLoadArt3" hidden/>
+   </g>
+   <image id="shaftPlatformPaint3" href="assets/lift-platform-painted-v1.webp" x="373" y="300" width="208" height="79" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
++  <image id="shaftCargoSeatPaint357" href="assets/shaft-landing-shoe-painted-v1.webp" x="436" y="355" width="81" height="14" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/>
+   <g id="shaftLatchEye" aria-hidden="true" pointer-events="none">
+    <path d="M556 341h19q8 0 9 7v5q-1 8-9 8h-19Z" fill="url(#guideIron3)" stroke="#382f36" stroke-width="2.8"/>
+    <path d="M559 343h15q6 0 7 5v5q-1 5-7 5h-15Z" fill="none" stroke="#e1bc87" stroke-width="1.55"/>
+@@ -216,7 +217,11 @@
+   <rect class="cargoHit3" x="734" y="291" width="121" height="112" rx="20" fill="transparent" pointer-events="all"/>
+  </g>
+  <g id="cargoTransfer3" aria-hidden="true" pointer-events="none" hidden>
+-  <path id="cargoLanding3" d="M436 352h81m-81 0v-16m81 16v-16" fill="none" stroke="#f8dfa2" stroke-width="3" stroke-dasharray="5 4" stroke-linecap="round"/>
++  <g id="cargoLanding3" aria-hidden="true">
++   <ellipse cx="445" cy="360" rx="3.6" ry="2.9"/>
++   <ellipse cx="508" cy="360" rx="3.6" ry="2.9"/>
++   <path d="M447 357h59" fill="none" stroke-linecap="round"/>
++  </g>
+   <use id="cargoInHand3" href="#basketLoadArt3"/>
+  </g>
+  <g id="shaftReceiving3" aria-hidden="true" pointer-events="none">
+--- a/shaft.css
++++ b/shaft.css
+@@ -213,7 +213,10 @@
+ #cargoDock3,#cargoDock3 .cargoHit3{cursor:grab;touch-action:pan-y}
+ #cargoDock3[data-carrying=true]{cursor:grabbing}
+ #cargoTransfer3[hidden]{display:none!important}
+-#cargoTransfer3[data-near=true] #cargoLanding3{stroke:#f8f3bf;filter:drop-shadow(0 0 4px #efd980)}
++#cargoLanding3{opacity:.55;stroke:#edb56c;stroke-width:1.55;fill:#bc8043}
++#cargoLanding3 path{opacity:.6}
++#cargoTransfer3[data-near=true] #cargoLanding3{opacity:1;stroke:#fff0b0;fill:#ffce79;filter:drop-shadow(0 0 2px #e6a75e)}
++#cargoTransfer3[data-near=true] #cargoLanding3 path{opacity:1}
+ 
+ #liftCalibrator3 [hidden]{display:none!important}
+ 

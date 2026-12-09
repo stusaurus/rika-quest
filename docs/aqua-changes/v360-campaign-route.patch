@@ -1,0 +1,15 @@
+--- campaign-v359.cjs
++++ campaign-v360.cjs
+@@ -145,7 +145,11 @@
+     await p.locator('#basin-outing a[href="basin.html"]').tap();
+     await p.waitForURL('**/basin.html');
+     await require('./mirror-v359-flow.cjs')(p,e,console.log,null);
+-    await p.locator('#solved a[href="canal.html"]').tap();await p.waitForURL('**/canal.html');
++    await p.locator('#solved a[href="starlight.html"]').tap();await p.waitForURL('**/starlight.html');
++    await require('./roof-greenhouse-v360-flow.cjs')(p,e,console.log,null);
++    await p.locator('#glass-stair summary').tap();
++    await e('glass-to-gallery').tap();await p.waitForURL('**/canal.html?arrive=glasshouse');
++    await p.waitForFunction(()=>document.documentElement.dataset.canalRoom==='gallery');
+     districtSaved=await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.canal-city.v1'));
+    }
+ 

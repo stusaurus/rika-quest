@@ -1,0 +1,13 @@
+--- a/icewing.html
++++ b/icewing.html
+@@ -222,8 +222,8 @@
+ <image id="ir-thaw-painted-forged-manifold" href="assets/thaw-forged-manifold-painted-v1.webp" x="138" y="151" width="308" height="178" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
+ <path id="ir-cold-flow" class="flow-water" d="M153 269v-89q0-14 16-14h162q29 0 29 26v104q0 19 24 19h54" fill="none" stroke="#8ce2e8" stroke-width="5" visibility="hidden"/>
+ <path id="ir-warm-flow" class="flow-water" d="M277 269v-61q0-14 16-14h41q26 0 26 27v75q0 19 24 19h54" fill="none" stroke="#ffbe7f" stroke-width="5" visibility="hidden"/>
+-<image id="ir-thaw-painted-valve" href="assets/thaw-bronze-valve-painted-v1.webp" x="335" y="223" width="50" height="50" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
+-<g id="ir-valve-arm" aria-hidden="true" pointer-events="none"><image id="ir-thaw-selector-handle" href="assets/thaw-selector-bronze-lever-painted-v1.webp" x="345" y="223" width="30" height="33" preserveAspectRatio="none"/></g>
++<image id="ir-thaw-painted-valve" href="assets/thaw-selector-patinated-casting-original-v383.webp" x="330" y="218" width="60" height="60" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
++<g id="ir-valve-arm" aria-hidden="true" pointer-events="none"><image id="ir-thaw-selector-handle" href="assets/thaw-selector-walnut-handle-original-v383.webp" x="342" y="213" width="36" height="44" preserveAspectRatio="none"/></g>
+ <image id="ir-thaw-painted-stone-bench" href="assets/thaw-bench-stone-painted-v1.webp" x="98" y="325" width="236" height="20" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
+ <g id="ir-thaw-ice-block">
+ <image id="ir-thaw-painted-ice" href="assets/thaw-ice-painted-v1.webp" x="443" y="180" width="131" height="167" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>

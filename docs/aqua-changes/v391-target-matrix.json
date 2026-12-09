@@ -1,0 +1,170 @@
+[
+  {
+    "eng": "chromium",
+    "width": 320,
+    "tap": [
+      198.1892852783203,
+      325.12530517578125
+    ],
+    "target": [
+      44,
+      44
+    ],
+    "oldSaveBytes": 825,
+    "checks": [
+      "waiting/incorrect weight stays locked",
+      "registered original bracket + pivot",
+      "painted grip touch",
+      "same-origin state unchanged before/after",
+      "caught reload",
+      "clock-court exit"
+    ]
+  },
+  {
+    "eng": "chromium",
+    "width": 390,
+    "tap": [
+      242.22454833984375,
+      304.1754455566406
+    ],
+    "target": [
+      44,
+      44
+    ],
+    "oldSaveBytes": 825,
+    "checks": [
+      "waiting/incorrect weight stays locked",
+      "registered original bracket + pivot",
+      "painted grip touch",
+      "same-origin state unchanged before/after",
+      "caught reload",
+      "clock-court exit"
+    ]
+  },
+  {
+    "eng": "chromium",
+    "width": 834,
+    "tap": [
+      521.5332641601562,
+      367.9183044433594
+    ],
+    "target": [
+      81.1875,
+      75.140625
+    ],
+    "oldSaveBytes": 825,
+    "checks": [
+      "waiting/incorrect weight stays locked",
+      "registered original bracket + pivot",
+      "painted grip touch",
+      "same-origin state unchanged before/after",
+      "caught reload",
+      "clock-court exit"
+    ]
+  },
+  {
+    "eng": "chromium",
+    "width": 1440,
+    "tap": [
+      842.0875854492188,
+      335.6819152832031
+    ],
+    "target": [
+      94.796875,
+      87.765625
+    ],
+    "oldSaveBytes": 825,
+    "checks": [
+      "waiting/incorrect weight stays locked",
+      "registered original bracket + pivot",
+      "painted grip touch",
+      "same-origin state unchanged before/after",
+      "caught reload",
+      "clock-court exit"
+    ]
+  },
+  {
+    "eng": "webkit",
+    "width": 320,
+    "tap": [
+      198.46278381347656,
+      278.2127685546875
+    ],
+    "target": [
+      44,
+      44
+    ],
+    "oldSaveBytes": 825,
+    "checks": [
+      "waiting/incorrect weight stays locked",
+      "registered original bracket + pivot",
+      "painted grip touch",
+      "same-origin state unchanged before/after",
+      "caught reload",
+      "clock-court exit"
+    ]
+  },
+  {
+    "eng": "webkit",
+    "width": 390,
+    "tap": [
+      242.4976806640625,
+      279.8414306640625
+    ],
+    "target": [
+      44,
+      44
+    ],
+    "oldSaveBytes": 825,
+    "checks": [
+      "waiting/incorrect weight stays locked",
+      "registered original bracket + pivot",
+      "painted grip touch",
+      "same-origin state unchanged before/after",
+      "caught reload",
+      "clock-court exit"
+    ]
+  },
+  {
+    "eng": "webkit",
+    "width": 834,
+    "tap": [
+      521.8046264648438,
+      354.5702819824219
+    ],
+    "target": [
+      81.1875,
+      75.140625
+    ],
+    "oldSaveBytes": 825,
+    "checks": [
+      "waiting/incorrect weight stays locked",
+      "registered original bracket + pivot",
+      "painted grip touch",
+      "same-origin state unchanged before/after",
+      "caught reload",
+      "clock-court exit"
+    ]
+  },
+  {
+    "eng": "webkit",
+    "width": 1440,
+    "tap": [
+      842.358154296875,
+      357.3346862792969
+    ],
+    "target": [
+      94.796875,
+      87.765625
+    ],
+    "oldSaveBytes": 825,
+    "checks": [
+      "waiting/incorrect weight stays locked",
+      "registered original bracket + pivot",
+      "painted grip touch",
+      "same-origin state unchanged before/after",
+      "caught reload",
+      "clock-court exit"
+    ]
+  }
+]

@@ -1,0 +1,452 @@
+--- a/dist/index.html
++++ b/dist/index.html
+@@ -1,6 +1,6 @@
+ <!doctype html>
+ <html lang="ja">
+-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>アクアクエスト｜ぬらしてはいけない古文書</title><link rel="stylesheet" href="ultra.css"><script src="sound.js" defer></script><script src="replay-dialog.js" defer></script><script src="quest-model.js" defer></script><script src="ultra.js" defer></script><script src="journey-model.js" defer></script><script src="journey-link.js" defer></script><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="immersive.css"><link rel="stylesheet" href="mechanism.css"><link rel="stylesheet" href="shore.css"><link rel="stylesheet" href="adventure.css"><style>#plugVisual[fill="#dbb575"] #cup-painted-cork,#plugVisual:not([fill="#dbb575"]) #cup-painted-tape{display:none}</style></head>
++<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>アクアクエスト｜ぬらしてはいけない古文書</title><link rel="stylesheet" href="ultra.css"><script src="sound.js" defer></script><script src="replay-dialog.js" defer></script><script src="quest-model.js" defer></script><script src="vent-latch-model.js" defer></script><script src="vent-latch-save.js" defer></script><script src="vent-motion.js" defer></script><script src="vent-latch-entry.js" defer></script><link rel="stylesheet" href="vent-latch-entry.css"><script src="ultra.js" defer></script><script src="journey-model.js" defer></script><script src="journey-link.js" defer></script><link rel="stylesheet" href="polish.css"><link rel="stylesheet" href="immersive.css"><link rel="stylesheet" href="mechanism.css"><link rel="stylesheet" href="shore.css"><link rel="stylesheet" href="adventure.css"><style>#plugVisual[fill="#dbb575"] #cup-painted-cork,#plugVisual:not([fill="#dbb575"]) #cup-painted-tape{display:none}</style></head>
+ <body><main>
+  <header><div><span class="rune" aria-hidden="true">◇</span><span>AQUA QUEST<small>アクアクエスト</small></span></div><div class="headerControls"><button id="reset" type="button" aria-label="やり直す" title="やり直す">↶</button><button id="sound" type="button" aria-pressed="false" aria-label="効果音をつける" title="効果音をつける">音：切</button><button id="noteBtn" aria-expanded="false" aria-controls="notebook">はっけんノート <span id="count">0</span></button></div></header>
+  <section class="mission"><p>第一の神殿</p><h1>ぬらしてはいけない古文書</h1><p id="task">古文書を運んで、神殿の水門を開こう。</p><a id="journey-shortcut" href="journey.html" hidden>冒険のしおりを開く</a></section>
+@@ -26,9 +26,11 @@
+     <path d="M27 18q13-7 26 0l7 36q-20 9-40 0Z" fill="url(#foundGlass)" stroke="#d5fff0" stroke-width="1.65"/>
+     <path d="M29 23 25 49m25-26 6 27M22 54q18 7 36 0" fill="none" stroke="#ecffeb" stroke-opacity=".79" stroke-width="1.35" stroke-linecap="round"/>
+     <path d="M27 18q6-5 10-2l3-5 7 4 4 1 2 2" fill="none" stroke="#fae0ac" stroke-width="1.8" stroke-linecap="round"/>
++    <g class="al-found-paper">
+     <path d="M31 42q9-6 20-.4l-2 7q-10 3-18-1Z" fill="url(#foundPaper)" stroke="#60412b" stroke-width=".85"/><defs><clipPath id="foundPaperPaintClip"><path d="M31 42q9-6 20-.4l-2 7q-10 3-18-1Z"/></clipPath></defs><image id="foundPaintedParchment" href="assets/temple-river-parchment-original-v1.webp" x="30.5" y="38" width="21" height="14" preserveAspectRatio="none" clip-path="url(#foundPaperPaintClip)" pointer-events="none" aria-hidden="true"/><image id="foundPaintedWax" href="assets/temple-scroll-wax-and-ribbon-painted-v1.webp" x="43" y="41.8" width="8" height="9" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/><g transform="translate(47 45) scale(.68)"><path class="riverImprint" d="M-3-2q1-1 2 0t2 0m-4 2q1-1 2 0t2 0m-4 2q1-1 2 0t2 0" fill="none" stroke="#f9cf91" stroke-width=".7" stroke-linecap="round"/></g>
++    </g>
+     <ellipse cx="40" cy="18.5" rx="12.9" ry="4.3" fill="#30595a" fill-opacity=".55" stroke="#e2fff4" stroke-width="1.15"/>
+-    <path d="m51 18-9 12 5 3-9 8 2 7" fill="none" stroke="#f2d691" stroke-width="1.25" stroke-linecap="round"/>
++    <path class="al-found-hole" d="m51 18-9 12 5 3-9 8 2 7" fill="none" stroke="#f2d691" stroke-width="1.25" stroke-linecap="round"/>
+     <path class="cupFlare" d="M61 19v10m-5-5h10m-40 8-4 4m0-4 4 4" fill="none" stroke="#fff0b3" stroke-width="1.2" stroke-linecap="round"/>
+     <g class="cupInspectRim" aria-hidden="true" hidden>
+      <ellipse cx="40" cy="18.5" rx="16.5" ry="7.8" fill="none" stroke="#fff2ad" stroke-width="2.5"/>
+@@ -39,8 +41,8 @@
+   <svg id="cupCarryGhost" viewBox="0 0 62 58" aria-hidden="true" hidden>
+    <path d="M18 8q13-5 26 0l7 39q-20 8-40 0Z" fill="#89cec080" stroke="#defff0" stroke-width="2.8"/>
+    <path d="M20 13l-4 29m26-28 5 27M14 47q17 7 36 0" fill="none" stroke="#edffef" stroke-width="1.85" stroke-linecap="round"/>
+-   <path d="M17 35q14-6 29-.5l-2 8q-16 4-27-1Z" fill="#e0b373" stroke="#a37348" stroke-width="1.2"/>
+-   <circle cx="39" cy="37" r="3.8" fill="#a3453c" stroke="#e7b075" stroke-width=".8"/>
++   <path class="al-found-paper" d="M17 35q14-6 29-.5l-2 8q-16 4-27-1Z" fill="#e0b373" stroke="#a37348" stroke-width="1.2"/>
++   <circle class="al-found-paper" cx="39" cy="37" r="3.8" fill="#a3453c" stroke="#e7b075" stroke-width=".8"/>
+    <ellipse cx="31" cy="8" rx="13.1" ry="4.3" fill="#30595abd" stroke="#defff0" stroke-width="1.8"/>
+   </svg>
+   <button id="findPlug" hidden class="discovery toolDiscovery salvageTray" style="--x:28%;--y:51%" aria-label="せんと補修テープの修理セットをしらべる">
+@@ -86,7 +88,7 @@
+     <image id="landingPainted" href="assets/temple-water-landing-painted-v1.webp" x="0" y="0" width="94" height="57" preserveAspectRatio="none" pointer-events="none"/>
+     <path d="M30 25q10 2 19 1m5 3q9 0 15-2m13 15 8 1M6 50q8 2 20 0m41 2q16 1 23-3" class="landingRipples" fill="none" stroke="url(#landingWater)" stroke-width="1.55" stroke-linecap="round"/>
+     <circle class="landingPin" cx="20" cy="14.5" r="2.1" fill="#f3d484" stroke="#624830"/><circle class="landingPin" cx="75" cy="17.5" r="2.1" fill="#f3d484" stroke="#624830"/>
+-   </svg><b>水辺で試す</b>
++   </svg><b id="al-launch-label">水辺で試す</b>
+   </button>
+   <a id="worldWaterGate" href="cistern.html" hidden aria-label="開いた水門から地下の水路へ">
+    <svg viewBox="0 0 88 88" aria-hidden="true" class="worldGateArt">
+@@ -105,9 +107,9 @@
+      <clipPath id="carryScrollClip"><path d="M16 34q12-4 29 0l-1 12H18Z"/></clipPath>
+     </defs>
+     <path d="M18 9q13-6 26 0l7 37q-20 9-40 0Z" fill="url(#carryGlass)" stroke="#c3f3dc" stroke-width="2.4"/>
+-    <path d="M16 34q12-4 29 0l-1 12H18Z" stroke="#775239" stroke-width="1.5" fill="#ecd09a"/>
++    <path class="al-found-paper" d="M16 34q12-4 29 0l-1 12H18Z" stroke="#775239" stroke-width="1.5" fill="#ecd09a"/>
+     <polygon id="carryScrollStain" clip-path="url(#carryScrollClip)" fill="#514731" hidden/>
+-    <path d="M20 36h14m-14 3h10" stroke="#796044" stroke-width="1" stroke-linecap="round"/><circle cx="39" cy="39" r="3.6" fill="#a34e3f" stroke="#e1ab70" stroke-width=".8"/>
++    <path class="al-found-paper" d="M20 36h14m-14 3h10" stroke="#796044" stroke-width="1" stroke-linecap="round"/><circle class="al-found-paper" cx="39" cy="39" r="3.6" fill="#a34e3f" stroke="#e1ab70" stroke-width=".8"/>
+     <path d="M20 13l-4 29m26-28 5 26M13 46q18 8 36 0" fill="none" stroke="#f2fff0" stroke-width="1.75" stroke-opacity=".75" stroke-linecap="round"/>
+     <ellipse cx="31" cy="9" rx="13" ry="4.4" fill="#355c5bb5" stroke="#d9ffe9" stroke-width="1.5"/>
+     <path d="M33 49q11-9 19-6 5 1 3 6l-5 5-13 1-6-2Z" fill="#8db670" stroke="#43593e" stroke-width="1.2"/><path d="m43 47 4-2m0 4 5-2" stroke="#c6db90" stroke-linecap="round"/>
+@@ -173,6 +175,36 @@
+   <p class="diagramNote" id="turnExitCaption" hidden>金色の丸は、かたむけたコップの口。上が閉じていても、ここから空気が出たよ。</p>
+  </section>
+  <button id="closeNotebook" data-close="notebook">閉じる</button></aside>
++ <section class="panel archiveLatch" id="archiveLatch" hidden aria-labelledby="archiveLatchTitle">
++ <div class="archiveHead"><div><small>第一の神殿 · 資料庫の入口</small><h2 id="archiveLatchTitle">浮きで開く扉</h2></div><button type="button" class="archiveBack" id="al-back">神殿へ戻る</button></div>
++ <div class="archiveStage"><svg id="al-panel" viewBox="0 0 760 400" role="img" aria-label="左の給水栓がガラスのコップにつながり、コップの浮きから右の資料庫の扉へ線が伸びている">
++ <defs><linearGradient id="al-blue" x2="0" y2="1"><stop stop-color="#7cbdd0" stop-opacity=".64"/><stop offset="1" stop-color="#2c718f" stop-opacity=".89"/></linearGradient><linearGradient id="al-screenShade" x2="0" y2="1"><stop stop-color="#0d3537" stop-opacity=".05"/><stop offset="1" stop-color="#0b1f25" stop-opacity=".76"/></linearGradient>
++ <radialGradient id="al-footShadow"><stop stop-color="#081717" stop-opacity=".56"/><stop offset="1" stop-color="#081717" stop-opacity="0"/></radialGradient><clipPath id="al-floatMask"><path d="M234 266V140q0-12 14-12h77q14 0 14 12v126Z"/></clipPath><clipPath id="al-delivery"><path d="M458 60h254v278H458z"/></clipPath></defs>
++ <path d="M0 0h760v400H0z" fill="url(#al-screenShade)"/>
++ <g id="al-chamber">
++  <image x="444" y="48" width="274" height="303" href="assets/temple-archive-water-gate-arch-original-v1.webp" preserveAspectRatio="xMidYMid meet"/>
++  <path id="al-recess" d="M528 191q0-53 49-53t49 53v103h-98Z" fill="#111b1c" opacity=".82"/>
++  <g clip-path="url(#al-delivery)"><image id="al-gateFace" x="515" y="133" width="125" height="164" href="assets/cistern-gate-leaf-painted-v1.webp" preserveAspectRatio="none"/></g>
++  <ellipse cx="256" cy="313" rx="170" ry="16" fill="url(#al-footShadow)"/><image x="217" y="255" width="141" height="80" href="assets/temple-archive-pedestal-painted-v1.webp" preserveAspectRatio="none"/>
++  <image id="al-feedPipe" x="110" y="246" width="191" height="60" href="assets/painted-feed-pipe-v1.webp" preserveAspectRatio="none"/>
++  <path id="al-feedGlow" d="M122 277H271q14 0 14-28" fill="none" stroke="#a1e4de" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="27 188" pathLength="200" opacity="0" pointer-events="none"/>
++  <g id="al-feedWheel" transform="rotate(0 87 277)" aria-hidden="true"><image x="54" y="244" width="66" height="66" href="assets/painted-feed-handwheel-v1.webp" preserveAspectRatio="none" pointer-events="none"/></g>
++  <image x="226" y="112" width="124" height="156" href="assets/temple-blown-glass-back-painted-v1.webp" preserveAspectRatio="none"/>
++  <rect id="al-level" x="233" y="265" width="109" height="0" fill="url(#al-blue)" clip-path="url(#al-floatMask)"/>
++  <path id="al-targetDash" d="M219 191h136" stroke="#f0d191" stroke-width="2" opacity=".85" stroke-dasharray="4 5"/><path d="M225 185v12m124-12v12" stroke="#f8dd98" stroke-width="3"/>
++  <g id="al-lift"><image x="260" y="240" width="57" height="24" href="assets/linked-vessel-brass-float-painted-v1.webp" preserveAspectRatio="xMidYMid meet"/></g>
++  <path id="al-wire" d="M287 243V109H577v25" stroke="#dbbd80" stroke-width="4" fill="none"/>
++  <image x="226" y="112" width="124" height="156" href="assets/temple-blown-glass-front-painted-v1.webp" preserveAspectRatio="none"/>
++  <circle id="al-hole" cx="288" cy="121" r="6" fill="#0e2526" stroke="#ead09a" stroke-width="2" visibility="hidden"/>
++  <g id="al-outflow" visibility="hidden" fill="none" stroke="#e3f7e4" stroke-linecap="round" opacity=".78"><path d="M288 114q-10-8 1-19t1-10" stroke-width="3"/><path d="m286 87 3-7 6 4" stroke-width="2"/></g>
++ </g>
++
++ </svg>
++ <button class="al-target" type="button" id="al-inlet" aria-label="下の給水栓を回す" aria-describedby="al-status"></button>
++ <button class="al-target" type="button" id="al-pierce" aria-label="コップの上に小さな穴をあける" aria-describedby="al-status" hidden></button>
++ <button class="al-target" type="button" id="al-remove" aria-label="水を抜いて同じコップを外す" aria-describedby="al-status" hidden></button></div>
++ <div class="archiveStatus"><p id="al-status" role="status"></p><button type="button" id="al-carry" hidden>古文書を同じコップへ</button></div>
++</section>
+  <section class="panel" id="bench" hidden>
+  <div class="expHead"><h2>発明工房</h2><button data-close="bench">探索に戻る</button></div>
+  <p id="benchHint" role="status">部品を選ぶ。次に、コップの光った場所をタップ。</p>
+--- a/dist/ultra.js
++++ b/dist/ultra.js
+@@ -1,11 +1,12 @@
+ (() => {
+ 'use strict';
+ const M=window.AquaUltra,$=id=>document.getElementById(id),K='rika-quest.aqua.ultra1.v1',S='http://www.w3.org/2000/svg';
+-const reduced=matchMedia('(prefers-reduced-motion:reduce)'),stage=document.querySelector('main');
++const reduced=matchMedia('(prefers-reduced-motion:reduce)'),stage=document.querySelector('main'),ventSave=window.AquaVentSave;
+ const labels={cup:'コップ',plug:'せん',tape:'テープ',tube:'チューブ',handle:'取っ手'};
+ const observations={bell:'ガラスベルの上のせんを開けた。空気が泡になって出て、その分だけ水が入った。',tilt:'上の穴をふさいでいても、大きくかたむけると、コップの口から空気がにげた。',pocket:'コップをしずめても、空気がいる場所には水が入らなかった。',escape:'空気がにげた場所に、水が入ってきた。',delivery:'コップに空気を残したまま運ぶと、古文書を水の中でもぬらさずに届けられた。',pumped:'ポンプで空気を送ると、入っていた水がコップの口から押し出された。',repair:'穴をふさいで、古文書をぬらさずにしずめた記録がある。'};
+-let st=M.init(),r=M.fresh(),target=12,frame=0,callback=null,prev=0,drag=null,gateReadyAt=0,walkPace=45;
+-try{const q=JSON.parse(localStorage.getItem(K));if(M.safe(q))st=q;}catch{}
++let st=ventSave.start(M),r=M.fresh(),target=12,frame=0,callback=null,prev=0,drag=null,gateReadyAt=0,walkPace=45;
++try{st=ventSave.load(JSON.parse(localStorage.getItem(K)),M).stage;}catch{}
++const needsArchive=()=>!st.won&&!ventSave.mayCarry(st,M);
+ target=st.actor;
+ if(!st.turnComparison||!['plain','plug','tape'].includes(st.turnComparison.fit)||!Number.isFinite(st.turnComparison.angle)||Math.abs(st.turnComparison.angle)<55||Math.abs(st.turnComparison.angle)>84)delete st.turnComparison;
+ let turnBaseline=null,turnJustObserved=false,pairJustObserved=false,routeChoiceSeen=false,tide=null,tideFrame=0;
+@@ -63,18 +64,23 @@
+  carry.dataset.kind=tube?'tube':repair?'repair':'empty';
+  if(repair&&tube)carry.dataset.kind='all';
+  $('actor').setAttribute('aria-label',st.won||(!repair&&!tube)?'ティラノン':repair&&tube?'修理セットとチューブを持つティラノン':tube?'チューブを持つティラノン':'修理セットを持つティラノン');
+- const hasCup=st.parts.includes('cup');
+- for(const id of ['findPlug','findTube'])$(id).hidden=!canSearch();
+- $('scout').hidden=!hasCup||canSearch();
++ const hasCup=st.parts.includes('cup'),beforeArchive=needsArchive();
++ stage.dataset.archiveBefore=String(beforeArchive);
++ stage.dataset.archivePlain=String(beforeArchive&&st.fit==='plain');
++ $('launch').setAttribute('aria-label',beforeArchive?'資料庫の給水そうを調べる':'水そうを調べる');
++ $('al-launch-label').textContent=beforeArchive?'資料庫の入口':'水辺で試す';
++ $('findCup').setAttribute('aria-label',beforeArchive?'台の上のコップを調べる':'古文書が入ったコップを調べる');
++ for(const id of ['findPlug','findTube'])$(id).hidden=beforeArchive||!canSearch();
++ $('scout').hidden=beforeArchive||!hasCup||canSearch();
+  $('launch').disabled=!hasCup;$('launch').classList.toggle('introNext',hasCup&&!canSearch());
+- $('workshopDoor').hidden=!hasCup||!haveTools();
++ $('workshopDoor').hidden=beforeArchive||!hasCup||!haveTools();
+  $('world').dataset.workshopReady=String(hasCup&&haveTools());
+- $('workshop').hidden=!haveTools();$('workshop').disabled=!hasCup||!haveTools();
++ $('workshop').hidden=beforeArchive||!haveTools();$('workshop').disabled=beforeArchive||!hasCup||!haveTools();
+  $('backWorkshop').hidden=!haveTools();
+  $('world').dataset.firstTool=String(!st.parts.includes('cup'));
+  $('world').dataset.cupOnPedestal=String(!canSearch());
+  $('task').textContent=st.won?'水門が開いた！':!hasCup?'台の上のコップを調べよう。':
+-   !canSearch()?'古文書をぬらさず、向こう岸の台に運ぼう。':!haveTools()?'神殿の中で、光っている道具を調べよう。':'見つけた道具を、コップにどう使えるかな？';
++   beforeArchive?'古文書は資料庫にある。コップを入口の給水そうへ。':!canSearch()?'古文書をぬらさず、向こう岸の台に運ぼう。':!haveTools()?'神殿の中で、光っている道具を調べよう。':'見つけた道具を、コップにどう使えるかな？';
+  $('count').textContent=st.seen.length;
+  $('tank').dataset.target=String(!st.won);
+  $('dockRunes').toggleAttribute('hidden',!st.won);
+@@ -137,7 +143,7 @@
+ // Let the same vessel travel through the room instead of leaving a second
+ // copy on its plinth while Tyranon carries the parchment to the next station.
+ function paintTransit(journey=''){
+- const held=!st.won&&st.parts.includes('cup')&&['search','water','workshop'].includes(journey);
++ const held=!st.won&&st.parts.includes('cup')&&['search','water','workshop','archive'].includes(journey);
+  const vessel=$('actorCarryVessel'),stain=$('carryScrollStain'),world=$('world'),actor=$('actor');
+  vessel.toggleAttribute('hidden',!held);
+  if(!held){
+@@ -151,7 +157,7 @@
+  const wet=r.wet&&paperStain;
+  stain.toggleAttribute('hidden',!wet);
+  if(wet)stain.setAttribute('points',wet.wet.map(([x,y])=>[31+x*.51,60+y*.625].map(n=>n.toFixed(2)).join(',')).join(' '));
+- actor.setAttribute('aria-description',wet?'ぬれた古文書が入ったコップを運んでいる':'古文書が入ったコップを運んでいる');
++ actor.setAttribute('aria-description',needsArchive()?'資料庫へコップを運んでいる':wet?'ぬれた古文書が入ったコップを運んでいる':'古文書が入ったコップを運んでいる');
+ }
+ function walk(to,after=null,journey=''){
+  if(journey)stage.dataset.journey=journey;else delete stage.dataset.journey;
+@@ -169,11 +175,11 @@
+  walk(at,()=>{
+   const newParts=parts.filter(p=>!st.parts.includes(p)),firstTools=!haveTools()&&newParts.some(p=>p!=='cup');
+   for(const p of parts)st=M.take(st,p);
+-  if(newParts.includes('cup'))st.fit='open';
++  if(newParts.includes('cup'))st.fit=needsArchive()?'plain':'open';
+   actorState(newParts.length?'delight':'inspect');if(newParts.length)cue('item');
+   const studyingCup=!newParts.length&&parts.length===1&&parts[0]==='cup'&&st.fit==='open';
+   $('findCup').querySelector('.cupInspectRim').toggleAttribute('hidden',!studyingCup);
+-  say(newParts.includes('cup')?'コップに古文書が入っている。水辺へ運んでみよう。':
++  say(newParts.includes('cup')?(needsArchive()?'まだ空のコップだ。資料庫の入口へ運んでみよう。':'コップに古文書が入っている。水辺へ運んでみよう。'):
+     studyingCup?'よく見ると、コップの上に小さな穴がある。':
+     newParts.length?newParts.map(p=>labels[p]).join('、')+'を見つけた！':'ここはもう調べたよ。');
+   display();
+@@ -198,7 +204,7 @@
+  carryGesture=null;carryGhost.toggleAttribute('hidden',true);
+  delete $('world').dataset.carrying;
+ }
+-const shelfOptionsActive=()=>!st.won&&$('experiment').hidden&&$('bench').hidden&&!stage.dataset.journey;
++const shelfOptionsActive=()=>!st.won&&$('experiment').hidden&&$('bench').hidden&&$('archiveLatch').hidden&&!stage.dataset.journey;
+ shelfCup.addEventListener('touchstart',e=>{if(shelfOptionsActive()&&e.touches.length===1&&e.cancelable)e.preventDefault();},{passive:false});
+ shelfCup.onpointerdown=e=>{
+  if(!shelfOptionsActive()||carryGesture||!e.isPrimary||e.button!==0)return;
+@@ -235,15 +241,16 @@
+ $('walkSurface').onclick=e=>{const box=$('world').getBoundingClientRect();walk((e.clientX-box.left)/box.width*100);say('')};
+ $('left').onclick=()=>walk(st.actor-12);$('right').onclick=()=>walk(st.actor+12);
+ document.addEventListener('keydown',e=>{
+- if(e.target.closest('#cup,#feedPump,button,input')||!$('experiment').hidden||!$('bench').hidden)return;
++ if(e.target.closest('#cup,#feedPump,button,input')||!$('experiment').hidden||!$('bench').hidden||!$('archiveLatch').hidden)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();walk(st.actor+(e.key==='ArrowRight'?12:-12))}
+ });
+ function panel(n,show){
+  $(n).hidden=!show;
+  if(n==='experiment'&&!show){stopTide(true);closeBell(false);if($('notebook').dataset.compare){panel('notebook',false);notebookMode('');}}
+  if(n==='bench'&&!show){clearBenchPuff();partDrag=null;hideCarry();clearSwap();delete $('bench').dataset.drag;delete $('bench').dataset.seat;}
+- if(n==='experiment'||n==='bench'){
+-  const room=!$('experiment').hidden?'water':!$('bench').hidden?'workshop':'hall';
++ if(n==='archiveLatch'&&!show)archiveEntry.stop();
++ if(n==='experiment'||n==='bench'||n==='archiveLatch'){
++  const room=!$('archiveLatch').hidden?'archive':!$('experiment').hidden?'water':!$('bench').hidden?'workshop':'hall';
+   stage.classList.toggle('closeup',room!=='hall');stage.dataset.room=room;
+  }
+  if(show){
+@@ -529,7 +536,7 @@
+ }
+ $('assistToggle').onclick=()=>showAssist($('labControls').hidden);
+ let movedCup=false,returningComparison=false;
+-function startTank(fromWorkshop=false){returningComparison=fromWorkshop&&M.workshopRecheck(st)!==null;routeChoiceSeen=false;if(!st.parts.includes('cup'))return;showLabHelp(false);showAssist(false);panel('bench',false);panel('experiment',true);r=M.fresh();movedCup=false;fed=false;clearHoseDrag();lastLabWet=false;lastLabWon=st.won;resetEscapeClue();labPose('idle');lab(false);}
++function startTank(fromWorkshop=false){returningComparison=fromWorkshop&&M.workshopRecheck(st)!==null;routeChoiceSeen=false;if(needsArchive()||!st.parts.includes('cup'))return;showLabHelp(false);showAssist(false);panel('bench',false);panel('experiment',true);r=M.fresh();movedCup=false;fed=false;clearHoseDrag();lastLabWet=false;lastLabWon=st.won;resetEscapeClue();labPose('idle');lab(false);}
+ $('returnTemple').onclick=()=>{panel('experiment',false);panel('bench',false);say('水路に光がもどった！');actorState('delight');$('worldWaterGate').focus({preventScroll:true})};
+ // A touch just after closing the lab can finish without a compatibility click.
+ // Commit a complete tap on this same visible arch; keyboard and mouse keep the link.
+@@ -599,11 +606,35 @@
+  const destination=$(id);destination.focus({preventScroll:true});
+  walk(spot(id,to),enter,room);
+ }
+-const goWorkshop=()=>{if(haveTools())travel('workshop','workshopDoor',16,openBench);};
+-const goWater=(fromWorkshop=false)=>{if(st.parts.includes('cup'))travel('water','launch',73,()=>startTank(fromWorkshop));};
++const archiveEntry=window.AquaArchiveEntry.mount({
++ read:()=>st.ventLatch,
++ apply:event=>{
++  const next=ventSave.stepEntry(st,event,M);
++  if(next===st)return;
++  st=next;save();
++  if(event==='pierce')cue('metal');
++  if(event==='remove'){
++   panel('archiveLatch',false);
++   // Reveal the existing repair set without forcing the player to ruin the document.
++   // Old saves retain the original wet-observation path and recorded decisions.
++   st.searched=true;display();save();
++   $('task').textContent='古文書を同じコップに入れた。上の穴をどうしたら、水にぬれないかな？';
++   say('見つけた古文書を向こう岸へ。修理セットを使っても、水辺で試してもいいよ。');
++   $('findPlug').focus({preventScroll:true});
++  }
++ },
++ back:()=>{panel('archiveLatch',false);$('launch').focus({preventScroll:true});},
++});
++function openArchive(){if(!needsArchive())return;panel('archiveLatch',true);archiveEntry.show();archiveEntry.focus();}
++const goWorkshop=()=>{if(!needsArchive()&&haveTools())travel('workshop','workshopDoor',16,openBench);};
++const goWater=(fromWorkshop=false)=>{
++ if(!st.parts.includes('cup'))return;
++ if(needsArchive())travel('archive','launch',73,openArchive);
++ else travel('water','launch',73,()=>startTank(fromWorkshop));
++};
+ $('workshopDoor').onclick=goWorkshop;$('workshop').onclick=goWorkshop;$('fromBench').onclick=()=>goWater(true);$('launch').onclick=()=>goWater();
+-$('hint').onclick=()=>say(!st.parts.length?'台の上のコップをタップしてみよう。':!canSearch()?'そのまま水辺で試しても、神殿のものを調べてもいいよ。':!haveTools()?'神殿の台や水辺のそばを見てみよう。':$('experiment').hidden?'見つけた部品は工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
+-window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;clearCarry();stopTide(false);clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=M.init();r=M.fresh();paintTransit();returningComparison=false;$('findCup').querySelector('.cupInspectRim').setAttribute('hidden','');routeChoiceSeen=false;resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench'])panel(i,false);notebookMode('');display();try{localStorage.removeItem(K)}catch{}});
++$('hint').onclick=()=>say(!st.parts.length?'台の上のコップをタップしてみよう。':needsArchive()?'資料庫の入口で、コップと給水栓を調べよう。':!canSearch()?'そのまま水辺で試しても、神殿のものを調べてもいいよ。':!haveTools()?'神殿の台や水辺のそばを見てみよう。':$('experiment').hidden?'見つけた部品は工房で使えるよ。':'コップをまっすぐ入れたときと、かたむけたときを見くらべよう。');
++window.AquaReplay.bind($('reset'),()=>{cancelAnimationFrame(frame);frame=0;callback=null;drag=null;clearCarry();stopTide(false);clearHoseDrag();delete stage.dataset.journey;delete stage.dataset.arrival;st=ventSave.start(M);r=M.fresh();paintTransit();returningComparison=false;$('findCup').querySelector('.cupInspectRim').setAttribute('hidden','');routeChoiceSeen=false;resetEscapeClue();gateReadyAt=0;wetReaction=false;actorState('idle');say('');for(const i of ['notebook','experiment','bench','archiveLatch'])panel(i,false);notebookMode('');display();try{localStorage.removeItem(K)}catch{}});
+ const svg=$('tank'),cup=$('cup'),tilt=$('tiltWheel'),px=q=>{const a=svg.createSVGPoint();a.x=q.clientX;a.y=q.clientY;return a.matrixTransform(svg.getScreenCTM().inverse())};
+ let escapeTimer=0,lastPuff=-999,firstVent=null,paperStain=null;
+ function resetEscapeClue(){
+@@ -821,7 +852,7 @@
+    }
+    if(!r.wet&&!r.blocked&&Math.abs(r.a)<=4&&r.edge>M.TOP+12)turnBaseline=r;
+   }
+-  if(settle&&!st.won&&M.canDeliver(r)){
++  if(settle&&!st.won&&ventSave.mayDeliver(st,r,M)){
+    st=M.add(st,'delivery');
+    st.won=true;wetReaction=false;cue('win');
+    dockEffect?.cancel();
+--- /dev/null
++++ b/dist/vent-latch-entry.css
+@@ -0,0 +1,23 @@
++.archiveLatch[hidden],.archiveLatch [hidden]{display:none!important}
++main.closeup>.archiveLatch{padding:0;background:#122b30;border:1px solid #668579;overflow:hidden;color:#f4efd8;max-width:52rem;margin-inline:auto}
++.archiveHead,.archiveStatus{display:flex;gap:.55rem;align-items:center;justify-content:space-between;padding:.6rem clamp(.6rem,2vw,1.15rem);background:#153436}
++.archiveHead small{color:#e4cc97;letter-spacing:.09em}.archiveHead h2{font-size:clamp(1rem,3.8vw,1.5rem);margin:.08rem 0;color:#fbf1d0}
++.archiveHead button,.archiveStatus button{min-height:44px;font-size:.85rem;border:1px solid #c8aa77;background:#254844;color:#fff9e3;border-radius:6px;padding:.28rem .55rem;white-space:normal}
++.archiveStatus p{margin:0;line-height:1.55;min-height:2.9em}.archiveStatus button{flex:0 0 auto;color:#1d352e;background:#eed8a3}
++.archiveStage{position:relative;background:#163438 url(assets/lab-alcove.webp) center/cover}
++.archiveStage svg{display:block;width:100%;height:auto}
++.archiveStage .al-target{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:max(44px,8.4%);height:max(44px,16%);min-width:0;min-height:0;background:none;padding:0;border-radius:50%;border:0;box-shadow:none;touch-action:manipulation}
++.al-target::after{content:"";width:24px;height:24px;border:2px solid #ffe4a9;border-radius:50%;opacity:.66;box-shadow:0 0 0 2px #1e342b88;pointer-events:none}
++#al-inlet{left:11.45%;top:69.25%}#al-inlet::after{opacity:0}#al-inlet:focus-visible::after,#al-inlet:active::after{opacity:1}
++#al-pierce{left:37.9%;top:30.25%}#al-remove{left:37.9%;top:59.5%}
++#al-feedPipe,#al-feedWheel{filter:drop-shadow(0 2px 2px #071d1ab0)}
++.archiveLatch [aria-disabled="true"]::after{opacity:.25}
++.archiveLatch button:focus-visible{outline:2px solid #fff2b4;outline-offset:2px}
++main[data-archive-before="true"] .al-found-paper,main[data-archive-plain="true"] .al-found-hole{display:none}
++@media(max-width:460px){.archiveStatus{align-items:stretch;flex-direction:column}.archiveStatus p{min-height:2.95em}}
++/* Explicit SVG visibility also hides displaced clipped paper on legacy WebKit. */
++main[data-archive-before="true"] .al-found-paper,main[data-archive-before="true"] .al-found-paper *,
++main[data-archive-plain="true"] .al-found-hole{visibility:hidden}
++/* The campaign's high-specificity button polish must not paint over props. */
++#archiveLatch .archiveStage button.al-target{appearance:none;background:transparent;border:0;box-shadow:none;text-shadow:none;filter:none}
++#archiveLatch .archiveStatus button{background:#eed8a3;color:#1d352e;border-color:#f1d69d;text-shadow:none}
+--- /dev/null
++++ b/dist/vent-latch-entry.js
+@@ -0,0 +1,65 @@
++/* Stage 1 archive fixture: presentation never grants progress on its own. */
++window.AquaArchiveEntry=(()=>{
++ const L=window.AquaVentLatch,F=window.AquaVentMotion;
++ function mount({read,apply,back}){
++  const panel=document.getElementById('archiveLatch');
++  const el=id=>document.getElementById('al-'+id), reduce=matchMedia('(prefers-reduced-motion:reduce)');
++  let frame=0,generation=0,height=0,busy=false;
++  const stop=()=>{
++   generation++;cancelAnimationFrame(frame);frame=0;busy=false;
++   panel.dataset.filling='false';
++  };
++  function draw(h,gate,flow,air,t=0){
++   height=h;const rise=h*.9,a=Math.min(1,t*5),b=Math.max(0,(t-.73)/.27),turn=47*(1-(1-a)**3)*(1-b*b);
++   el('level').setAttribute('y',265-rise);el('level').setAttribute('height',rise);
++   el('lift').style.transform='translateY('+(-rise)+'px)';
++   el('wire').setAttribute('d','M287 '+(243-rise)+'V109H577v'+(25-21*gate));
++   el('gateFace').style.transform='translateY('+(-102*gate)+'px)';
++   el('feedWheel').setAttribute('transform','rotate('+turn.toFixed(2)+' 87 277)');
++   el('feedGlow').setAttribute('stroke-dashoffset',String(27-t*225));
++   el('feedGlow').setAttribute('opacity',String(.53*flow));
++   el('outflow').setAttribute('visibility',air&&flow>.08?'visible':'hidden');
++  }
++  function show(){
++   const s=read();if(!L.valid(s)||s.phase!=='release')return;
++   panel.dataset.latched=String(s.latched);
++   el('inlet').hidden=s.latched;
++   el('inlet').setAttribute('aria-disabled',String(busy));
++   el('pierce').hidden=busy||!s.attempted||s.fit!=='plain';
++   el('remove').hidden=el('carry').hidden=!s.latched;
++   el('hole').setAttribute('visibility',s.fit==='open'?'visible':'hidden');
++   if(busy)return;
++   draw(s.latched?L.HEAD:s.attempted&&s.fit==='plain'?L.inlet('plain'):0,s.latched?1:0,0,false);
++   el('status').textContent=s.latched?'扉が開いた。水を抜いて、同じコップに古文書を入れよう。':
++    s.fit==='open'?'小さな穴が開いた。もう一度、下の給水栓を回してみよう。':
++    s.attempted?'水を送っても浮きが目印に届かない。コップの上を調べてみよう。':
++    '古文書は扉の向こう。下の給水栓を回して、コップの浮きで扉を動かせるかな。';
++  }
++  function inlet(){
++   const s=read();if(busy||panel.hidden||!L.valid(s)||s.phase!=='release'||s.latched)return;
++   const base=height,end=L.inlet(s.fit),duration=s.fit==='open'?760:520,start=performance.now(),turn=++generation;
++   const finish=()=>{
++    if(turn!==generation||panel.hidden)return;
++    const key=document.activeElement===el('inlet');
++    stop();apply('inlet');show();
++    if(key) (read().latched?el('remove'):el('pierce')).focus({preventScroll:true});
++   };
++   if(reduce.matches){finish();return;}
++   busy=true;panel.dataset.filling='true';show();
++   el('status').textContent='水が下から入る。コップの中の浮きを見よう。';
++   frame=requestAnimationFrame(function tick(now){
++    if(turn!==generation||panel.hidden)return;
++    const p=F.sample(now-start,duration,base,end,L.RISE_AT);
++    draw(p.height,p.gate,p.flow,s.fit==='open',Math.min(1,Math.max(0,(now-start)/duration)));
++    if(p.done)finish();else frame=requestAnimationFrame(tick);
++   });
++  }
++  el('inlet').onclick=inlet;
++  el('pierce').onclick=()=>{if(panel.hidden||busy||el('pierce').hidden)return;apply('pierce');show();el('inlet').focus({preventScroll:true});};
++  const leave=()=>{if(!panel.hidden&&!busy&&read()?.latched){stop();apply('remove');}};
++  el('remove').onclick=el('carry').onclick=leave;
++  el('back').onclick=()=>{stop();back();};
++  return Object.freeze({show,stop,focus:()=> (read()?.latched?el('remove'):el('inlet')).focus({preventScroll:true})});
++ }
++ return Object.freeze({mount});
++})();
+--- /dev/null
++++ b/dist/vent-latch-model.js
+@@ -0,0 +1,37 @@
++'use strict';
++const AquaVentLatch=(()=>{
++ const HEIGHT=120, RISE_AT=82, HEAD=103, MM_PER_ATM=10332;
++ function inlet(fit,head=HEAD){
++  if(!['plain','open','plug','tape'].includes(fit)||!Number.isFinite(head)||head<0||head>HEAD)throw RangeError('inlet');
++  if(fit==='open')return Math.min(HEIGHT,head);
++  // Equal inlet pressures, with trapped air compressed isothermally:
++  // p_inside/p_atm = H/(H-h); water contributes h mm of head.
++  let lo=0,hi=HEIGHT-.001;
++  for(let i=0;i<32;i++){
++   const h=(lo+hi)/2, balance=MM_PER_ATM*(HEIGHT/(HEIGHT-h)-1)+h;
++   if(balance<head)lo=h;else hi=h;
++  }
++  return (lo+hi)/2;
++ }
++ const newState=()=>({v:1,fit:'plain',attempted:false,latched:false,phase:'release'});
++ function valid(s){
++  return s?.v===1&&['plain','open','plug','tape'].includes(s.fit)&&typeof s.attempted==='boolean'&&typeof s.latched==='boolean'&&['release','transport','done'].includes(s.phase)
++    &&(!s.latched||s.attempted&&s.fit!=='plain')&&(s.phase==='release'||s.latched)
++    &&(s.phase!=='done'||s.fit==='plug'||s.fit==='tape')&&(s.phase!=='release'||['plain','open'].includes(s.fit));
++ }
++ function step(s,event,vessel,M){
++  if(!valid(s))throw TypeError('state');
++  if(event==='reset')return newState();
++  switch(event){
++   case 'inlet':return s.phase==='release'?{...s,attempted:true,latched:s.latched||inlet(s.fit)>=RISE_AT}:s;
++   case 'pierce':return s.phase==='release'&&s.attempted&&s.fit==='plain'?{...s,fit:'open'}:s;
++   case 'remove':return s.phase==='release'&&s.latched?{...s,phase:'transport'}:s;
++   case 'plug': case 'tape': case 'open':
++    return s.phase==='transport'?{...s,fit:event}:s;
++   case 'dock':return s.phase==='transport'&&s.latched&&['plug','tape'].includes(s.fit)&&M.canDeliver(vessel)?{...s,phase:'done'}:s;
++   default:return s;
++  }
++ }
++ return {newState,valid,step,inlet,HEIGHT,RISE_AT,HEAD};
++})();
++if(typeof module!=='undefined')module.exports=AquaVentLatch;else window.AquaVentLatch=AquaVentLatch;
+--- /dev/null
++++ b/dist/vent-latch-save.js
+@@ -0,0 +1,39 @@
++((g,f)=>{if(typeof module==='object'&&module.exports)module.exports=f(require('./vent-latch-model'));else g.AquaVentSave=f(g.AquaVentLatch);})(globalThis,L=>{
++ 'use strict';
++ const FIELD='ventLatch';
++ const has=(x,k)=>Object.prototype.hasOwnProperty.call(x,k);
++ const start=M=>({...M.init(),[FIELD]:L.newState()});
++ // Reading an old stage must not add evidence, complete an objective or
++ // discard existing choices. A deliberate Stage 1 replay starts a new run.
++ function load(q,M){
++  if(!M.safe(q))return {kind:'new',stage:start(M)};
++  if(!has(q,FIELD))return {kind:'legacy',stage:q};
++  const l=q[FIELD],valid=L.valid(l)&&(!q.won||l.phase==='transport'||l.phase==='done')&&(l.phase!=='done'||q.won);
++  if(valid)return {kind:'vent',stage:q};
++  // Keep prior progress and journal separate from the damaged latch record.
++  // For unfinished saves, the player can retry the valve; do not grant it.
++  if(q.won)return {kind:'review',stage:q};
++  return {kind:'repair',stage:{...q,[FIELD]:L.newState()}};
++ }
++ function inspect(q,M){
++  if(!M.safe(q))return 0;
++  return q.won&&Array.isArray(q.trials)?2:1;
++ }
++ function stepEntry(q,event,M){
++  if(!M.safe(q)||!has(q,FIELD)||!L.valid(q[FIELD])||q.won||!q.parts.includes('cup'))return q;
++  if(!['inlet','pierce','remove'].includes(event))return q;
++  const l=L.step(q[FIELD],event,null,M);
++  return l===q[FIELD]?q:{...q,...(event==='pierce'?{fit:'open'}:{}),[FIELD]:l};
++ }
++ function mayCarry(q,M){
++  if(!M.safe(q))return false;
++  if(!has(q,FIELD))return true;
++  return L.valid(q[FIELD])&&['transport','done'].includes(q[FIELD].phase);
++ }
++ // The physical test remains authoritative. The transport fit in v352
++ // includes the tube experiment, so this layer adds no plug-only restriction.
++ function mayDeliver(q,immersed,M){
++  return !q?.won&&mayCarry(q,M)&&immersed!=null&&M.canDeliver(immersed);
++ }
++ return Object.freeze({FIELD,start,load,inspect,stepEntry,mayCarry,mayDeliver});
++});
+--- /dev/null
++++ b/dist/vent-motion.js
+@@ -0,0 +1,14 @@
++((g,f)=>{if(typeof module==='object'&&module.exports)module.exports=f();else g.AquaVentMotion=f();})(globalThis,()=>{
++ 'use strict';
++ const clip=x=>Math.max(0,Math.min(1,x));
++ const ease=t=>t*t*(3-2*t);
++ // An illustration between measured endpoints, not a time-resolved fluid model.
++ function sample(elapsed,duration,h0,target,trigger){
++  if(![elapsed,duration,h0,target,trigger].every(Number.isFinite)||duration<=0||h0<0||target<h0||trigger<=0)throw RangeError('invalid display interval');
++  const t=clip(elapsed/duration),h=h0+(target-h0)*ease(t);
++  // This makes the relation visible without letting presentation open the latch.
++  const progress=target>=trigger?ease(clip((h-trigger)/Math.max(.001,target-trigger))):0;
++  return {height:h,gate:progress,flow:t===1?0:Math.sin(Math.PI*t)*.88,done:t===1};
++ }
++ return Object.freeze({sample});
++});

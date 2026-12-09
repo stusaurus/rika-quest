@@ -1,0 +1,12 @@
+{
+  "old": 629,
+  "new": 630,
+  "byte_exact": 628,
+  "changed": {
+    "index.html": "538210387c3eb50cd66ab62d09b4dd0c1d6a4c0b8513c9b5db00a3d1a74bd632"
+  },
+  "added": {
+    "assets/archive-bell-handwheel-bronze-original-v384.webp": "81a7e5866955c10a46c6515bc25d7498b76abfc9ac5a29e015c04dc96626701a"
+  },
+  "mechanics_unchanged": true
+}

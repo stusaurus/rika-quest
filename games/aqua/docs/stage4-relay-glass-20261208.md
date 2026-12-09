@@ -1,0 +1,7 @@
+# Aqua Quest ULTRA — Stage 4 bridge signal plates (2026-12-08 JST)
+
+Two original cast-bronze housings replace the flat diagrams for the near and far signal marks. Each has separate dark and amber fired-glass art. The near dash and far chevron remain, and the matching plate lights with its existing cable only on a valid hit. The first paired views informed a wider glyph, brighter glass and stable metal texture for the handheld refinement.
+
+The owner-only working source changes only two display files and four WebP assets (21,962 bytes). Input targets, aim, timing, science, collision, navigation, and saved state are unchanged. The final same-state comparisons at 390 and 834 CSS px show a visual change only around the two plates: both off, near lit, and both lit. Both engines also passed independent unseeded failed venting, weak force, near hit, far miss, far hit, resume and reset sequences. A full clean campaign, ten existing extra routes, and six revisits passed in Chromium 390 HTTP and WPE WebKit 834 offline. The initial WebKit timeout in an unmodified stage did not recur on the sequential rerun. All 553 served files matched the tested copy.
+
+Physical iPad and child first-use were not tested. Saved working source only. The existing private trial was not updated; no private URLs or art are included in this PR.

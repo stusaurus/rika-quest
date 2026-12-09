@@ -1,0 +1,15 @@
+{
+  "baselineSha": "878252b517a772cee14fdf2768eeaab51e47da9b970a44c5cfab4d4e33fe75a4",
+  "candidateSha": "d746d1c94413e3a7bfca32f96c630f6e0c0ef9fb5e6a8690f44e1caba6088f06",
+  "bytes": 12078355,
+  "files": 631,
+  "byteIdentical": 629,
+  "changed": {
+    "linked-vessels.html": "70d4e770c2df63399fda68a51620636ae6b5e0822e02f7d4b96e670ef36f7e8f"
+  },
+  "added": {
+    "assets/linked-vessels-cedar-floats-original-v385.webp": "a1ed9c96d1bdcbe1ab45fb2e5fae31d052e3bd560a0e47bec48b161d3adf5fe6"
+  },
+  "allZipIntegrityChecked": true,
+  "stateAndNavigationUnchanged": true
+}

@@ -1,0 +1,156 @@
+{
+  "scope": {
+    "existing_exact": 601,
+    "old_files": 603,
+    "new_files": 604,
+    "changes": {
+      "assets/alchemy-pipette-moulded-rubber-bulb-original-v370.webp": "cdd8fb0d48e442cf66814fef63f0ff52dec2862faa38b02fc4d8856b158fbcf6",
+      "mix.html": "6e24fd864884a8b707dfa90ca6c2cc03e28f297fd0a01fb5533569dcfc5b1d54",
+      "mix.js": "b907638b2e61cba06dd45537ed00b200f6d1b6c031a3a012f33a8b5d2e15f62d"
+    },
+    "stage4_mixture_model_save_format_identical": true
+  },
+  "visual": {
+    "chromium": {
+      "relaxed": {
+        "prop_changed_pixels": 873,
+        "outside_pixels": 0,
+        "outside_max_channel_difference": 0,
+        "native_scene_box": [
+          372,
+          186
+        ],
+        "evidence_sha256": [
+          "3d7ae91bbc249a8c9a6492d6ad7940349f0ac167db020c925447489fab4d59b4",
+          "5d07b44b0ca85ccb80dccb660b36fb901a5d8c03564430021faa0faf9886ac7a"
+        ]
+      },
+      "squeezed": {
+        "prop_changed_pixels": 495,
+        "outside_pixels": 0,
+        "outside_max_channel_difference": 0,
+        "native_scene_box": [
+          372,
+          186
+        ],
+        "evidence_sha256": [
+          "af0e1cefbe7564acf70ce189631dadf08fcc5b449eb9fb9b2e77a880ebb8d6c7",
+          "b3b48fd442524c236fb7c8768f7ca80d75d00f31936771f88425cef1c1d04a93"
+        ]
+      }
+    },
+    "webkit": {
+      "relaxed": {
+        "prop_changed_pixels": 791,
+        "outside_pixels": 0,
+        "outside_max_channel_difference": 0,
+        "native_scene_box": [
+          372,
+          186
+        ],
+        "evidence_sha256": [
+          "882cd43079b7f2678686594b355f804a65320c30ff586e1ba02f72431ea0d67f",
+          "1e8a7f064144d3b6948ad11afb9b5c0792ae08e7384139f1d38486a987e31f74"
+        ]
+      },
+      "squeezed": {
+        "prop_changed_pixels": 476,
+        "outside_pixels": 0,
+        "outside_max_channel_difference": 0,
+        "native_scene_box": [
+          372,
+          186
+        ],
+        "evidence_sha256": [
+          "f368118a05e6f94b38cc5cdf5f0c468a6497d4414b53cceb1634f1ccfbce03ba",
+          "f0364ee73eecbce3bf5fcbbf7855cf621f0b3ab03490d9548fea3056302e26c9"
+        ]
+      }
+    }
+  },
+  "controls": {
+    "chromium": [
+      {
+        "engine": "chromium",
+        "width": 320,
+        "widthPhysicalTarget": 46,
+        "heightPhysicalTarget": 38.421875,
+        "realTap": true,
+        "shapeCompressed": 0.5400001502964598,
+        "neckStationary": true,
+        "invalidSideGesture": true,
+        "glassDragAndWaterHeld": true,
+        "reload": true,
+        "physicalKeyboard": true
+      },
+      {
+        "engine": "chromium",
+        "width": 390,
+        "widthPhysicalTarget": 47.34375,
+        "heightPhysicalTarget": 47.34375,
+        "realTap": true,
+        "shapeCompressed": 0.5400002948693245,
+        "neckStationary": true,
+        "invalidSideGesture": true,
+        "glassDragAndWaterHeld": true,
+        "reload": true,
+        "physicalKeyboard": true
+      },
+      {
+        "engine": "chromium",
+        "width": 834,
+        "widthPhysicalTarget": 100.796875,
+        "heightPhysicalTarget": 100.796875,
+        "realTap": true,
+        "shapeCompressed": 0.5400001098441621,
+        "neckStationary": true,
+        "invalidSideGesture": true,
+        "glassDragAndWaterHeld": true,
+        "reload": true,
+        "physicalKeyboard": true
+      }
+    ],
+    "webkit": [
+      {
+        "engine": "webkit",
+        "width": 320,
+        "widthPhysicalTarget": 46,
+        "heightPhysicalTarget": 38.421875,
+        "realTap": true,
+        "shapeCompressed": 0.539999812129543,
+        "neckStationary": true,
+        "invalidSideGesture": true,
+        "glassDragAndWaterHeld": true,
+        "reload": true,
+        "physicalKeyboard": true
+      },
+      {
+        "engine": "webkit",
+        "width": 390,
+        "widthPhysicalTarget": 47.34375,
+        "heightPhysicalTarget": 47.34375,
+        "realTap": true,
+        "shapeCompressed": 0.5399997864739373,
+        "neckStationary": true,
+        "invalidSideGesture": true,
+        "glassDragAndWaterHeld": true,
+        "reload": true,
+        "physicalKeyboard": true
+      },
+      {
+        "engine": "webkit",
+        "width": 834,
+        "widthPhysicalTarget": 100.796875,
+        "heightPhysicalTarget": 100.796875,
+        "realTap": true,
+        "shapeCompressed": 0.5400001098441621,
+        "neckStationary": true,
+        "invalidSideGesture": true,
+        "glassDragAndWaterHeld": true,
+        "reload": true,
+        "physicalKeyboard": true
+      }
+    ]
+  },
+  "not_physical_ipad": true
+}

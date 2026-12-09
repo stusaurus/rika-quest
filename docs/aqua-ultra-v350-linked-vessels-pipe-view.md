@@ -1,0 +1,13 @@
+# AQUA QUEST v350 candidate: identify the filled pipe in the connected-vessel grotto
+
+The low-contrast wall and existing forged pipe, valves, float markings, and stone arch are untouched. The cyan line is replaced by a 5-layer, still cross-section: dark seat, warm metal edging, a glass body, already-owned painted water reflections, and a slight upper glint. No directional motion is shown when the two water surfaces have settled. The currently connected branch alone shows water. No new room, image, dependency or interaction. The JS addressed path, its coordinates, all hits and state remain exactly the same.
+
+- Sites source 9605ef843579ddcb986c35671fbcb2f51fdece11, parent 30c865385047987288343c9a781dab8635ea4fb8. Exactly one deployed source path differs from v349: dist/linked-vessels.html. v349's reservoir arrow and illuminated stair remain. 587 matching Git source/archive files and 586 served files.
+- Saved v350 version appgprj_6b0e87b56b588191a280198af4a87e27~appgver_34649813e2f0819187b63782308ff69e, normalized 12,421,120 bytes, SHA-256 345b0b56913e7cf2a0e02f318993ed44d148348bf8657c0324c56763b1c8c33b. Saved before rollout; deployment initially null.
+- The wrong (wide with no reserve), rescue (wide plus reserve), narrow (no reserve), and idle cases compare same saved state and pointer geometry. The baseline screenshot temporarily recreates the exact preceding SVG path, not a gameplay bypass.
+- No physical iPad or first-time child testing. This is an integration improvement using existing illustration, not a newly painted standalone prop or final art acceptance.
+
+## Acceptance before release
+Unseeded Chromium 390 and WPE WebKit 834 crossed all seven base stages and ten additional locations, both processes exit 0. Actual input and reset/save/restart verified, including two valid water routes, one failed control case, and previous path/hits. For idle, no changed pixels. For wide (both ordinary and reserve) Chromium 921 / WebKit 5,035 route pixels changed, and narrow Chromium 477 / WebKit 2,777; all eight pairs had zero difference outside the active pipe at threshold >7 RGB. Reviewed real 390px pipe and 834px chamber; separately verified v349 arrow during real successful path at 320px (7.8926px without stroke). The initial Chromium harness ended because the prior marker snippet wasn't copied into the proof folder; it was copied unchanged, and the rerun completed all checks. No Stage 4 changes or adult-run evidence presented as child learning.
+
+- Chromium complete log SHA-256 98fb0f6f1057df1c499740b23b848fdcf9c6d0bb3367b689543a953e4cd99430; WebKit complete log SHA-256 09eae9b048eb202510326c5bc33e00ade698d4583d4ac11b10440ee4d4642e95.

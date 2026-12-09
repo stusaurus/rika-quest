@@ -1,0 +1,2 @@
+# v386: the upper reservoir vent is cast bronze, not a flat button
+Original Blender art replaces the upper bent casting and ring stopper in stage 5. The worn threaded seat has a dark open bore and a narrow brass contact surface. The stopper shows a bright grip, separate metal shoulder and dark cork taper. A green oxide rim and cooler upper light tie the device to the surrounding stone and glass. Placement, touch target, keyboard handler, pressed state, vent physics, timer, navigation and saves are unchanged. Original prior artwork remains in the offline archive. Draft only.

@@ -1,0 +1,30 @@
+{
+  "chromium": {
+    "size": [
+      372,
+      177
+    ],
+    "base": {
+      "pixels_in_prop_region": 163,
+      "outside": 0
+    },
+    "charged": {
+      "pixels_in_prop_region": 165,
+      "outside": 0
+    }
+  },
+  "webkit": {
+    "size": [
+      372,
+      177
+    ],
+    "base": {
+      "pixels_in_prop_region": 118,
+      "outside": 0
+    },
+    "charged": {
+      "pixels_in_prop_region": 118,
+      "outside": 0
+    }
+  }
+}

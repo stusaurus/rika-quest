@@ -1,0 +1,17 @@
+{
+  "unchangedPriorFiles": 613,
+  "onlyUpdatedExistingFiles": [
+    "canal-instrument-art.js"
+  ],
+  "newAssets": [
+    "assets/canal-cliff-lever-arm-original-v376.webp",
+    "assets/canal-cliff-lever-base-original-v376.webp",
+    "assets/canal-cliff-lever-knob-original-v376.webp"
+  ],
+  "onlyArtReferenceDiffs": true,
+  "exactMechanicsSavesAndStage4": true,
+  "sha": "2eb09b44b8821bfefc1896698300c4a0b0da1abf146ef9099de8108ca418190f",
+  "bytes": 11855281,
+  "members": 617,
+  "file": "Aqua_Quest_v376_Matched_Offline_QA.zip"
+}

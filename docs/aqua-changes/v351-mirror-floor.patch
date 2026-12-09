@@ -1,0 +1,26 @@
+diff --git a/dist/basin.html b/dist/basin.html
+index e494c8d..7065fdf 100644
+--- a/dist/basin.html
++++ b/dist/basin.html
+@@ -34,8 +34,19 @@
+ <path d="M3 124h54m-54 117h54m675-117h55m-55 117h55" stroke="#879186" stroke-width="4" opacity=".55"/>
+ <use href="#bnWindow" x="197"/><use href="#bnWindow" x="588"/>
+ <path d="M0 399h790v63H0z" fill="url(#bnFloor)"/>
+-<path d="M0 407h790m0 24H0m0 25h790m-704 6 136-63m-2 63 77-63m76 63 14-63m138 63-49-63m184 63-103-63m223 63-145-63" fill="none" stroke="#142a37" stroke-width="3" opacity=".84"/>
+-<path d="M28 446h102m35-4h53m94 8h78m131-16h111m-32 13h37m49-3h51" fill="none" stroke="#84a69d" stroke-width="2" opacity=".48"/>
++<g id="mirror-flagstone-ground351" clip-path="url(#mirror-floor-clip351)" aria-hidden="true" pointer-events="none">
++ <defs>
++  <clipPath id="mirror-floor-clip351"><rect x="0" y="399" width="790" height="63"/></clipPath>
++  <linearGradient id="mirror-floor-tone351" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1e3542" stop-opacity=".24"/><stop offset=".62" stop-color="#122f3a" stop-opacity=".48"/><stop offset="1" stop-color="#172833" stop-opacity=".68"/></linearGradient>
++  <radialGradient id="mirror-floor-shoe351"><stop stop-color="#0f1b1b" stop-opacity=".76"/><stop offset=".48" stop-color="#142724" stop-opacity=".55"/><stop offset="1" stop-color="#172a27" stop-opacity="0"/></radialGradient>
++ </defs>
++ <image id="mirror-painted-flagstone351" href="assets/rooftop-damp-slate-terrace-v343.webp" x="0" y="399" width="790" height="63" preserveAspectRatio="none" opacity=".93"/>
++ <path d="M0 399h790v63H0Z" fill="url(#mirror-floor-tone351)"/>
++ <path d="M0 399h790" stroke="#344e51" opacity=".78"/>
++ <ellipse cx="205" cy="419" rx="130" ry="14" fill="url(#mirror-floor-shoe351)"/>
++ <ellipse cx="592" cy="416" rx="130" ry="15" fill="url(#mirror-floor-shoe351)"/>
++ <ellipse cx="393" cy="402" rx="55" ry="6" fill="url(#mirror-floor-shoe351)"/>
++</g>
+ <image id="mirror-plinth-low" href="assets/mirror-tower-stone-plinth-low-painted-v1.webp" x="93" y="352" width="224" height="66" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
+ <image id="mirror-plinth-high" href="assets/mirror-tower-stone-plinth-high-painted-v1.webp" x="478" y="294" width="224" height="123" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
+ <image id="mirrorLanternCast" href="assets/mirror-tower-lantern-cast-body-painted-v2.webp" x="343" y="36" width="104" height="124" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/>

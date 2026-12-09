@@ -1,0 +1,71 @@
+{
+  "stone": {
+    "originalApproxRegistration": [
+      [
+        268,
+        188
+      ],
+      [
+        24,
+        24,
+        253,
+        185
+      ]
+    ],
+    "newAlphaBounds": [
+      24,
+      24,
+      253,
+      185
+    ],
+    "sha256": "3c717f0e42b107d1c68c62f784fa48738708e3cab874e551e05eadc8c923fefd",
+    "bytes": 9754,
+    "asset": "shaft-stone-bound-basalt-original-v388.webp"
+  },
+  "basket": {
+    "originalApproxRegistration": [
+      [
+        268,
+        196
+      ],
+      [
+        26,
+        7,
+        239,
+        177
+      ]
+    ],
+    "newAlphaBounds": [
+      26,
+      7,
+      239,
+      177
+    ],
+    "sha256": "4ff9e1ed8940a91ea08e015b65e6547ee168dcb3c9525c75053153c0f02713a9",
+    "bytes": 15638,
+    "asset": "shaft-basket-woven-willow-original-v388.webp"
+  },
+  "pebbles": {
+    "originalApproxRegistration": [
+      [
+        172,
+        104
+      ],
+      [
+        10,
+        19,
+        157,
+        93
+      ]
+    ],
+    "newAlphaBounds": [
+      10,
+      19,
+      157,
+      93
+    ],
+    "sha256": "77ee4416388f507d83e2999e5002fd9241f819346c9d925b88ccd840f5171462",
+    "bytes": 4856,
+    "asset": "shaft-ballast-three-chipped-stones-original-v388.webp"
+  }
+}

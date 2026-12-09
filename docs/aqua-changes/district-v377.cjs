@@ -1,0 +1,45 @@
+const A=require('node:assert/strict');
+const K='rika-quest.aqua.canal-city.v1';
+module.exports=async({p,e,eng,width,log})=>{
+ const keys=['terrace','workbench','waterworks','garden','fountain','gallery','nursery','lift-yard','clock-court','skywalk'];
+ const visited=new Set();
+ const item=k=>p.locator('#canal-actions [data-canal-action="'+k+'"]');
+ const action=async k=>{const a=item(k);await a.waitFor();A.ok(await a.isEnabled(),k);await a.tap();};
+ const inspect=()=>p.evaluate(k=>JSON.parse(localStorage.getItem(k)),K);
+ const room=async name=>{await p.waitForFunction(n=>document.documentElement.dataset.canalRoom===n,name,{timeout:6500});A.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);visited.add(name);};
+ const go=async n=>{await action(n);await room(n);};
+ const until=async (dot,value)=>p.waitForFunction(([k,path,v])=>{const q=JSON.parse(localStorage.getItem(k));return path.split('.').reduce((a,x)=>a?.[x],q)===v;},[K,dot,value],{timeout:8000});
+ await e('nextCanalCity').click();await p.waitForURL('**/canal.html');await room('terrace');
+ await go('skywalk');A.equal(await e('sky-wheel-runoff').count(),0);await go('terrace');
+ await action('inspect');await until('found',true);await go('workbench');
+ await action('take');await action('fill');await until('primed',true);
+ await go('waterworks');await action('place');await action('seal');await action('intake');
+ const cliff=await require('./cliff-lever-v376.cjs')({p,e,eng,width});
+ await action('outlet');await action('outlet');await cliff.play();
+ await until('garden',5);await cliff.done();
+ if(process.env.V376_ONLY==='1')return;
+ for(const name of ['tank','garden','catch','fountain','jug'])A.ok(Number.isInteger((await inspect())[name]));
+ await go('garden');await action('fountain-feed');await until('fountain',2);
+ await go('fountain');await go('gallery');
+ await action('gallery-release');await action('gallery-switch');await action('gallery-release');await action('gallery-release');
+ await until('gallery.east',2);
+ await go('fountain');await go('garden');await go('nursery');
+ if(process.env.V377_ROUTE==='pitcher'){await require('./nursery-pitcher-v377.cjs')({p,e,eng,width,inspect,until});if(process.env.V377_ONLY==='1')return;} else {
+ await action('nursery-film');await until('nursery.strip','film');await action('nursery-place');await until('nursery.contact','bath');A.equal((await inspect()).nursery.soil,0);
+ await action('nursery-cotton');await until('nursery.strip','cotton');await until('nursery.contact','above');await action('nursery-place');await until('nursery.contact','bath');await until('nursery.soil',2);
+ }
+ await go('lift-yard');
+ await action('lift-stone-left');await action('lift-water-left');await action('lift-latch');await until('lift.latched',true);
+ await go('clock-court');
+ await action('clock-start');await until('clock.beat',3);A.equal((await inspect()).clock.cup,3);A.equal((await inspect()).clock.gate,false);
+ await action('clock-return');await action('clock-select');await action('clock-start');await until('clock.gate',true);
+ await go('skywalk');A.equal(await e('sky-wheel-runoff').count(),1);
+ await action('sky-wheel');await action('sky-bridge');await action('sky-clock');await action('sky-lantern');
+ const after=await inspect();A.deepEqual(new Set(after.skyNotes),new Set(['wheel','bridge','clock','lantern']));
+ await action('sky-compare');A.equal(await e('sky-view').getAttribute('data-compare'),'previous');
+ A.deepEqual(await inspect(),after);
+ await action('sky-compare');A.equal(await e('sky-view').getAttribute('data-compare'),'live');
+ await p.reload();await room('skywalk');A.deepEqual(await inspect(),after);
+ A.deepEqual(new Set(keys),visited);
+ log(eng,width,'10 restored district locations visited, no save injection; canals, nursery, lift, clock, observation notes, reload passed');
+};

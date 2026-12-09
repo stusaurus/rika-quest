@@ -1,0 +1,24 @@
+const A=require('node:assert/strict'),{join}=require('node:path'),{pathToFileURL}=require('node:url');
+const pw=require(process.env.PLAYWRIGHT_PACKAGE||'playwright');
+(async()=>{const eng=process.env.ENGINE||'chromium',b=await pw[eng].launch();
+try{for(const width of [390,834]){
+ const p=await b.newPage({viewport:{width,height:width===834?1112:844},hasTouch:true,reducedMotion:'reduce'}),errors=[];
+ p.on('pageerror',e=>errors.push(e.message));await p.goto(pathToFileURL(join(__dirname,'reservoir.html')).href);
+ const e=id=>p.locator('#'+id),record=e('waterRecord5');
+ const measure=id=>e(id).locator('li').evaluateAll(ns=>ns.map(n=>Number(n.dataset.amount)));
+ A.equal(await record.isVisible(),false);
+ await e('valve5').locator('.largeTap').tap();
+ await p.locator('#reservoir[data-expired=true]').waitFor({timeout:10000});
+ A.equal(await e('gateExit5').isVisible(),false);A.deepEqual(await measure('waterBefore5'),[21,0,0,3]);
+ await e('supplyLever5').locator('.largeTap').tap();
+ A.equal(await record.isVisible(),true);A.equal(await e('waterAfter5').isVisible(),false);
+ await p.reload();A.deepEqual(await measure('waterBefore5'),[21,0,0,3]);
+ await e('chute5').locator('.largeTap').tap();await e('ventHigh5').locator('.largeTap').tap();await e('valve5').locator('.largeTap').tap();
+ await e('reservoirWon').waitFor({timeout:10000});
+ A.deepEqual(await measure('waterAfter5'),[3,21,0,0]);A.equal(await record.isVisible(),true);
+ await p.reload();A.deepEqual(await measure('waterBefore5'),[21,0,0,3]);A.deepEqual(await measure('waterAfter5'),[3,21,0,0]);
+ if(process.env.ULTRA_SHOTS)await record.screenshot({path:join(process.env.ULTRA_SHOTS,'water-record-'+width+'.png')});
+ await e('reservoirReset').tap();await e('aquaReplayYes').click();A.equal(await record.isVisible(),false);
+ A.deepEqual(errors,[]);console.log(eng,width,'actual missed chute and steady delivery compare after reload; reset clears');
+ await p.close();
+}}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -1,0 +1,18 @@
+{
+  "base_commit": "7ac95eeb484dadc3f9b5088f3c106d560a5c551d",
+  "unchanged": 590,
+  "changed": {
+    "index.html": {
+      "before": "32a1ad8a0a23f3d3cd09fee34f0f921d3376aa0ab69f24b597a47193340dd3ea",
+      "after": "050bf7ed594c241c4e8a90bd8140b34e2d76eb904486aa164835158f04f9a118"
+    },
+    "vent-latch-entry.css": {
+      "before": "bbec02558686cde48e98fb9a846a9b1640efdbe40f0dfec16eb83f6767c001b8",
+      "after": "a2d6da4b9847ed1842261d240ab1194a74c3dc48e52422100291487b94b7c964"
+    },
+    "vent-latch-entry.js": {
+      "before": "37d1106d3bb3fa034de64d5e2e41821b494005791fd267cab2de296f1ae7543c",
+      "after": "fd3f90122379093d268f9a220c67d595f65b0b7fe5747cb05eb1c98671c1e93f"
+    }
+  }
+}

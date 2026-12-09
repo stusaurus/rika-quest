@@ -1,0 +1,26 @@
+--- a/replay-campaign-v352.cjs
++++ b/replay-campaign-v353-archive.cjs
+@@ -11,7 +11,7 @@
+ (async()=>{
+  const eng=process.env.ENGINE||'chromium';
+  await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await pw[eng].launch(eng==='chromium'?{ignoreDefaultArgs:['--disable-dev-shm-usage']}: {});
+- try{for(const [width,offline] of (eng==='webkit'?[[834,false]]:[[390,false]])){
++ try{for(const [width,offline] of (process.env.ONLY_ARCHIVE==='1'?[[320,false],[390,false],[834,false]]:eng==='webkit'?[[834,false]]:[[390,false]])){
+   const p=await b.newPage({viewport:{width,height:width===834?1112:844},hasTouch:true});const errors=[],missing=[],cancelled=new Set(),timing=[];p.setDefaultTimeout(90000);p.setDefaultNavigationTimeout(90000);
+   p.on('pageerror',e=>errors.push(e.message));p.on('requestfailed',q=>{
+    const reason=q.failure()?.errorText||'unknown';
+@@ -86,7 +86,13 @@
+   await ready('findCup');
+   const riverSeal=await e('scrollRiverSeal').locator('.riverImprint').getAttribute('d');A.ok(riverSeal?.startsWith('M-3-2'));
+   A.equal(await e('nextCistern').isVisible(),false);A.equal(await e('worldWaterGate').isVisible(),false);
+-  await click('findCup');await stat('findCup','found',true);await click('launch');await vis('tank');
++  if(process.env.LEGACY_ARCHIVE_REPLAY==='1'){
++   await p.evaluate(()=>localStorage.setItem('rika-quest.aqua.ultra1.v1',JSON.stringify(window.AquaUltra.init())));
++   await p.reload();
++   await click('findCup');await stat('findCup','found',true);await click('launch');await vis('tank');
++   A.equal(await e('archiveLatch').isVisible(),false);
++  }else await require('./archive-v353.cjs')({p,e,tapTouch,click,stat,eng,width,proof:process.env.ARCHIVE_PROOF});
++  if(process.env.ONLY_ARCHIVE==='1'){A.deepEqual(errors,[]);A.deepEqual(missing,[]);await p.close();continue;}
+   if(process.env.TILT_PROOF){
+    const proof=process.env.TILT_PROOF;mkdirSync(proof,{recursive:true});
+    const tilt=e('tiltWheel'),initial=await tilt.getAttribute('aria-valuenow');

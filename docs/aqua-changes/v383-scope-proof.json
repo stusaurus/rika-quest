@@ -1,0 +1,14 @@
+{
+  "files": 629,
+  "bytes": 12034926,
+  "sha256": "f4a4d1b8b480ef6945ede39e8fbc342c1eeaac7b585e824cb72c03c48a19379c",
+  "unchanged": 626,
+  "changes": [
+    "icewing.html"
+  ],
+  "new": {
+    "assets/thaw-selector-patinated-casting-original-v383.webp": "4961fcd0e71f8f1308ea729a9b06d87d24fa4c8611907d56da8412ae5c752652",
+    "assets/thaw-selector-walnut-handle-original-v383.webp": "3440308d4b16e9420f9ce9618e230f7cb8d3d42ef0fd07bef44e56289fed2e08"
+  },
+  "rulesAndSaveByteExact": true
+}

@@ -1,0 +1,693 @@
+/* Objective and reward belong to the world, not an answer screen. */
+.missionTrail{display:flex;align-items:center;justify-content:center;gap:6px;padding:5px 0 9px;color:#b9c7bd;font-size:clamp(.68rem,1.4vw,.88rem)}
+.missionTrail span{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border:1px solid #637e7a;border-radius:24px;background:#12353b;white-space:nowrap}
+.missionTrail span i{font-style:normal;color:#d4b77d}.missionTrail [data-active=true]{border-color:#e7ce88;background:#31524d;color:#ffedbb}.missionTrail [data-done=true]{color:#e0f5cc;border-color:#8dbd91;background:#244b40}.missionTrail [data-done=true] i{font-size:0}.missionTrail [data-done=true] i::before{content:'✓';font-size:1rem;color:#e1f7b3}
+#dockBeacon{opacity:.4;transition:opacity .35s}#tank[data-target=true] #dockBeacon{opacity:1;animation:dock-glow 2.2s ease-in-out infinite alternate}.restored #dockBeacon{opacity:0;animation:none!important}
+@keyframes dock-glow{to{filter:drop-shadow(0 0 8px #ffeea6);opacity:.68}}
+#questFlow{opacity:0;transition:opacity .5s}.restored #questFlow{opacity:1}.restored .flowLine{animation:flow 1.1s linear infinite;filter:drop-shadow(0 0 6px #74fff0)}@keyframes flow{to{stroke-dashoffset:-38}}
+.questExit{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;text-decoration:none;border:1px solid #f4d18a;border-radius:10px;background:linear-gradient(#476950,#21493e);color:#fff0b4;font-weight:800;letter-spacing:0;box-shadow:0 0 18px #cde98d35}
+@media(max-width:480px){.missionTrail{gap:3px}.missionTrail span{padding:4px 5px;font-size:.69rem}}
+@media(prefers-reduced-motion:reduce){#dockBeacon,.flowLine{animation:none!important}}
+
+/* Collectible landmarks use their own scene objects, not generic diamonds. */
+#world .toolDiscovery{
+ display:grid;justify-items:center;align-content:center;gap:1px;min-width:52px;
+ padding:2px 4px 4px;border-radius:9px;border-color:#c39558aa;
+ background:linear-gradient(#173739dc,#0d252bdc);
+ box-shadow:0 2px 7px #0d191ba6,inset 0 1px #f0dca148
+}
+#world .toolDiscovery .toolIcon{width:38px;height:33px;display:block;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 2px #102b31cc)}
+#world .toolDiscovery b{font-size:.67rem;line-height:1.18;font-weight:650;pointer-events:none}
+#world .toolDiscovery .toolTick{
+ display:none;position:absolute;inset:1px 2px auto auto;font:700 11px system-ui,sans-serif;
+ color:#193a33;background:#beedbc;border-radius:50%;width:15px;height:15px;text-align:center;pointer-events:none
+}
+#world .toolDiscovery[data-found=true]:not(:focus-visible){min-width:44px;min-height:44px;background:#0d2a2cdb;border-color:#a3be94a2}
+#world .toolDiscovery[data-found=true] .toolIcon{opacity:.71}
+#world .toolDiscovery[data-found=true] .toolTick{display:inline}
+#world[data-first-tool=true] #findCup{border-color:#f9e0a6;box-shadow:0 0 0 2px #e7c99283,0 0 17px #e6cb79a6}
+#world .toolDiscovery:focus-visible{outline:2px solid #f8df9d;outline-offset:2px}
+
+.labCoach{display:flex;align-items:baseline;gap:8px;padding:5px 7px;border-left:3px solid #e6c385;margin:5px 0 8px;color:#fbecd2;background:#0d2935de;font-size:.82rem}
+.labCoach b{color:#e9c684;font-size:.69rem;white-space:nowrap}
+#firstDrag7[hidden]{display:none}
+.gestureGlow{animation:gestureDown 1.9s ease infinite}
+@keyframes gestureDown{0%,100%{opacity:.7}50%{opacity:1}}
+#bench .suggestTarget{border:2px solid #fff0b1;box-shadow:0 0 0 3px #eccc8d4a,0 0 14px #efce7c91}
+@media(prefers-reduced-motion:reduce){.gestureGlow{animation:none}}
+
+#world .introNext,#workshop.introNext{
+ background:linear-gradient(#f4dba1,#dfaf68);color:#26342d;border-color:#ffedba;
+ box-shadow:0 0 0 1px #2f4738,0 2px 9px #1019018f;
+}
+#world .introNext span{color:#524128}
+
+/* The route to the water is a small landing set against its actual shore. */
+#world #launch.waterLanding{
+ display:grid;place-items:center;width:clamp(79px,12%,104px);min-height:52px;aspect-ratio:1.53;
+ border:0;background:none;padding:0;box-shadow:none;color:#ffeab7;overflow:visible;
+ filter:drop-shadow(0 2px 2px #112526a8)
+}
+#launch .landingArt{width:100%;height:100%;pointer-events:none;position:absolute;inset:0}
+#launch b{position:absolute;top:73%;left:50%;transform:translateX(-50%);background:#253831ed;
+ border:1px solid #b08b56;border-radius:4px;padding:1px 4px;line-height:1.14;pointer-events:none}
+#world #launch.waterLanding:disabled{opacity:.59}
+#world #launch.waterLanding.introNext b{background:#efca85;color:#243c36;border-color:#fce5ae}
+#launch.introNext .landingRipples,#launch.introNext .landingPin{filter:drop-shadow(0 0 3px #bcf4d1)}
+#world #launch.waterLanding:focus-visible{outline:2px solid #fff2ae;outline-offset:2px}
+
+/* A completed hall hands the player from its real arch to the next chamber. */
+#worldWaterGate[hidden]{display:none}
+#worldWaterGate{
+ position:absolute;z-index:7;left:63.2%;top:41%;transform:translate(-50%,-50%);
+ display:grid;place-items:center;width:clamp(62px,10%,94px);min-width:44px;min-height:44px;aspect-ratio:1.12;
+ color:#fff0bf;text-decoration:none;text-shadow:0 1px 2px #102a32;white-space:nowrap;
+ filter:drop-shadow(0 1px 4px #23443d9c);touch-action:manipulation
+}
+#worldWaterGate svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
+#worldWaterGate span{position:absolute;bottom:0;background:#214640ed;padding:1px 4px;
+ border:1px solid #cba771;border-radius:4px;font-size:clamp(.64rem,1.4vw,.79rem);font-weight:750;pointer-events:none}
+#worldWaterGate:focus-visible{outline:2px solid #fff0b7;outline-offset:2px;border-radius:6px}
+#worldWaterGate:is(:hover,:focus-visible) .worldGateArrow{stroke:#fff9cb}
+@media(max-width:500px){#worldWaterGate{top:48%;width:59px}}
+
+/* The temple points to places to explore, not to a preferred solution. */
+#world .toolDiscovery.searchSpot{
+ border-color:#fff0ae;
+ box-shadow:0 0 0 2px #ead596ba,0 0 17px #ffe7a4a1,0 3px 6px #092327;
+ animation:temple-sign 1.65s ease-in-out 3;
+}
+/* Once a part is found, the other object stays discoverable without
+   competing with the newly lit workshop or suggesting a required route. */
+#world .toolDiscovery.optionalSpot:not(:focus-visible){
+ border-color:#d9bd7bc9;
+ box-shadow:0 0 0 1px #d9bd7b55,0 2px 8px #ccac6542,inset 0 1px #f0dca175
+}
+#world .workshopDoor{
+ display:grid;place-items:center;top:var(--y);width:clamp(48px,9.6%,77px);aspect-ratio:1.15;
+ min-height:44px;padding:0;border:0;background:none;box-shadow:none;color:#ffe5a6;
+ filter:drop-shadow(0 2px 2px #3b2718);font-size:clamp(.68rem,1.4vw,.83rem)
+}
+#world .workshopDoor .workshopSign{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+#world .workshopDoor b{position:absolute;top:72%;left:42%;transform:translateX(-50%);background:#273c38;color:#ffe6ad;border:1px solid #b88349;border-radius:3px;padding:0 5px;line-height:1.25;pointer-events:none}
+#world .workshopDoor:focus-visible{outline:2px solid #f9e0a6;outline-offset:1px}
+/* The sign is hung from the shop arch; only its small lantern swings.
+   Light pools on the workbench and the threshold, never on a solution choice. */
+.workshopLantern{transform-origin:63px 13px;transform-box:view-box}
+.workshopLanternGlass{filter:drop-shadow(0 0 3px #ffcf76)}
+.workshopLamplight{
+ position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;
+ background:
+  radial-gradient(ellipse at 18% 30%,#ffdc7d38 0%,#ffa25f21 10%,transparent 22%),
+  radial-gradient(ellipse at 15% 63%,#ffcc794d 0%,#efa35426 12%,transparent 25%);
+ transition:opacity .5s ease-out
+}
+#world[data-workshop-ready=true] .workshopLamplight{opacity:1}
+@media(max-width:500px){
+ #world .workshopDoor{top:13%}
+ .workshopLamplight{background:radial-gradient(ellipse at 18% 23%,#ffdd843a 0%,transparent 20%),radial-gradient(ellipse at 14% 60%,#ffbf684a 0%,#ffb76429 11%,transparent 25%)}
+}
+@media(prefers-reduced-motion:reduce){.workshopLamplight{transition:none}}
+
+@keyframes temple-sign{
+ 50%{box-shadow:0 0 0 3px #ffe9a5cb,0 0 22px #ffe4a0dc,0 3px 6px #092327}
+}
+
+/* Stage 1 close-ups are places in the world, not dashboard panels. */
+main.closeup #experiment,main.closeup #bench{padding:0;background:none;border:0;box-shadow:none}
+#experiment .expHead,#bench .expHead{padding:6px 0}
+#experiment .expHead h2,#bench .expHead h2{margin:0;font-size:clamp(.83rem,2vw,1.03rem);letter-spacing:.04em;color:#ead8a8}
+#experiment .expHead button,#bench .expHead button{border-color:#8b816a88;background:#0d252bab}
+.sceneSrOnly{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sceneRoutes{position:absolute;z-index:6;display:flex;align-items:center;gap:7px;pointer-events:none}
+.sceneRoutes>*{pointer-events:auto}
+.waterRoutes{inset:7px auto auto 7px}
+.scenePlaque{
+ display:inline-flex;align-items:center;gap:.25em;min-height:44px;padding:5px 9px;
+ border-radius:6px;border-color:#bd9868c9;background:linear-gradient(#3b332be6,#1c2b2ce8);
+ color:#f7e7be;font-size:clamp(.70rem,1.75vw,.86rem);box-shadow:0 2px 5px #14241ee6
+}
+.scenePlaque span{color:#eed094;font-size:1.15em}
+/* The return route is an engraved marker fixed to the arch, not a dialog CTA. */
+#experiment #findTools{
+ position:relative;display:grid;align-items:center;justify-items:start;width:clamp(144px,21vw,184px);
+ height:56px;padding:0 7px 0 clamp(38px,5.5vw,47px);color:#fff1c5;border:0;background:none;
+ box-shadow:none;isolation:isolate;text-align:left;text-shadow:0 1px 2px #152528;
+}
+#experiment #findTools[hidden]{display:none}
+#findTools .lanternPlaque{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;filter:drop-shadow(0 3px 3px #061b20b9);pointer-events:none}
+#findTools span{color:inherit;font-size:clamp(.89rem,1.9vw,1.04rem);font-weight:800;white-space:nowrap;pointer-events:none}
+#findTools .wayLampGlow{animation:wayfinding-light 1.65s ease-out 3}
+#findTools:hover .wayArrow,#findTools:focus-visible .wayArrow{stroke:#fff9db;stroke-width:3}
+#findTools:focus-visible{outline:2px solid #ffffd3;outline-offset:0}
+@keyframes wayfinding-light{0%,100%{opacity:.53}45%{opacity:1}}
+
+#bench .benchScene{height:clamp(334px,47vh,472px);margin:0;background-position:center}
+#bench .benchCup{height:calc(100% - 96px);margin-top:23px}
+#bench .benchTray{
+ position:absolute;top:6px;left:8px;right:8px;justify-content:center;margin:0;padding:5px 6px;gap:6px;
+ background:linear-gradient(0deg,#1b2627ef,#503620dc);border:1px solid #b78c57b3;border-radius:8px;
+ box-shadow:inset 0 -3px #c5935d45
+}
+#bench .benchTray button{font-size:clamp(.68rem,1.6vw,.88rem);gap:4px;padding:5px 8px;min-height:44px}
+#bench .benchRoutes{bottom:7px;left:7px;right:7px;justify-content:space-between}
+#bench .socket.port{top:33%}
+#bench .socket.grip{top:50%}
+#benchHint{font-size:.78rem;margin:3px 0 7px;color:#dacaa6}
+#experiment #observation{margin:4px 0;color:#d5e8dc}
+@media(max-width:430px){
+ #bench .benchTray{padding:4px;gap:4px;top:5px;left:5px;right:5px}
+ #bench .benchTray button{padding-inline:4px}
+ #bench .benchTray .partIcon{width:15px}
+}
+@media(max-width:350px){
+ #bench .benchCup{height:calc(100% - 118px);margin-top:41px}
+ #bench .socket.port{top:39%}
+}
+
+#bench .benchRoutes{justify-content:flex-end}
+#bench #benchRestore{
+ position:absolute;right:clamp(10px,11%,100px);bottom:clamp(47px,12%,71px);z-index:5;
+ display:grid;place-items:center;gap:0;min-width:58px;min-height:54px;padding:0 4px 1px;
+ border:0;background:transparent;box-shadow:none;color:#fae0ae;font-size:clamp(.69rem,1.65vw,.82rem);
+ touch-action:none;cursor:grab;user-select:none;text-shadow:0 1px 1px #21150c
+}
+#bench #benchRestore:focus-visible{outline:2px solid #fae3b1;outline-offset:1px}
+#bench .spareGlass{display:block;width:clamp(43px,8vw,62px);height:auto;filter:drop-shadow(0 3px 3px #2f1c168f);pointer-events:none}
+#bench #benchRestore span{
+ padding:2px 6px 1px;border:1px solid #ad7847;border-radius:4px;background:linear-gradient(#825630,#4d3123);
+ box-shadow:inset 0 1px #e4b87a77,0 2px 3px #2b1b13ac;pointer-events:none
+}
+#bench.swapping #benchRestore{cursor:grabbing}
+#bench.swapping .spareGlass{opacity:.22}
+#bench #spareCarryGlass{
+ position:absolute;z-index:12;left:var(--carry-x);top:var(--carry-y);width:var(--carry-w);height:auto;
+ transform:translate(-50%,-50%);overflow:visible;pointer-events:none;filter:drop-shadow(0 4px 5px #140e0988)
+}
+#bench #spareCarryGlass[hidden]{display:none}
+#bench[data-spare-fit=true] .benchCup{filter:drop-shadow(0 0 7px #f7dda579)}
+@media(max-width:440px){#bench #benchRestore{right:8px;bottom:54px}}
+
+/* Shared room axis: west lanterns belong to the workshop, east reflections to water. */
+main.closeup .mission{
+ padding:6px 2px 4px;margin:0;border:0;border-bottom:1px solid #aa885c69;border-radius:0;
+ background:transparent;box-shadow:none
+}
+main.closeup .mission h1{color:#edddb5;font-size:clamp(.8rem,2.1vw,1.04rem);margin:0}
+main.closeup .mission p{display:none}
+.world::after{
+ content:'';position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+ background:radial-gradient(ellipse at var(--entry-x,75%) 58%,var(--entry-glow,#99e8ed66),transparent 27%);
+ transition:opacity .24s ease;
+}
+main[data-journey=workshop] #world{--entry-x:16%;--entry-glow:#ffe0a47a}
+main[data-journey=search] #world{--entry-x:46%;--entry-glow:#ffe0a461}
+main[data-journey] #world::after{opacity:1}
+main[data-journey=water] #world #launch,main[data-journey=workshop] #world #workshopDoor{
+ outline:2px solid #f9e3a1;outline-offset:3px
+}
+
+/* Drag and rotate on the apparatus itself; keep alternate controls accessible on request. */
+#experiment #assistToggle{min-height:44px;color:#f8e4b1;border-color:#b19a68;white-space:nowrap}
+#assistToggle::before{content:'+ ';color:#ffd592}
+#assistToggle[aria-expanded=true]::before{content:'− '}
+#experiment .labAssist{margin:0 0 6px;color:#e8dcc2;border:1px solid #a88a56;border-radius:8px;background:#143539;padding:4px}
+.labAssist .experimentBar{padding:2px;display:flex;flex-wrap:wrap;gap:5px}
+.labAssist .experimentBar button{min-height:44px}
+#experiment .failureChoices{margin:6px 0 2px;padding:6px 9px 8px;border:1px solid #bb995e;border-radius:9px;background:linear-gradient(#2f453d,#1b3133)}
+#failureChoiceTitle{margin:0 0 3px;color:#f9e9c4;font-size:clamp(.85rem,2vw,1rem);font-weight:700}
+.failureActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:center}
+.failureChoices[data-single=true] .failureActions{grid-template-columns:minmax(0,1fr)}
+#experiment #retry{min-height:52px;justify-content:center;text-align:center;font-size:clamp(.86rem,2vw,1rem)}
+#retry svg{flex:none;color:#eed094}
+#experiment #findTools{height:56px;width:100%;max-width:235px;min-width:0;justify-items:center;padding:0 5px 0 22px}
+#findTools .lanternPlaque{overflow:visible}
+@media(max-width:430px){#experiment .failureChoices{padding-inline:5px}.failureActions{gap:3px}#experiment #retry{padding-inline:4px}}
+@media(max-width:400px){.sceneRoutes .scenePlaque{padding-inline:5px}}
+
+#hoseConnector{cursor:grab;touch-action:none;outline:none}
+#hoseConnector[aria-disabled=true]{cursor:default;opacity:.72}
+#hoseConnector:focus-visible .hoseConnectorHit{stroke:#ffe7a2;stroke-width:2}
+@media(max-width:500px){.waterRoutes{top:auto;bottom:7px}}
+#experiment .pumpClue{color:#ddcfb3;font-size:.78rem;margin:5px 0 2px}
+#feedPump:not([aria-disabled=true]){cursor:pointer}
+
+.headerControls #reset{min-width:44px;padding:4px;color:#f4dda1;font-size:1.35rem;line-height:1}
+@media(max-width:405px){.headerControls{gap:4px}.headerControls #noteBtn{font-size:.72rem;padding-inline:5px}.headerControls #sound{padding-inline:5px}}
+
+.depthMemory{color:#a4cfcb;opacity:.82}
+.depthMemory[data-aligned=true]{color:#ffd891;opacity:1}
+
+/* The drawn shell stays on the exact simulation outline; effects never move hit targets. */
+.paperSoak{opacity:0;transition:opacity .24s ease-out}
+#paper[data-wet=true] .paperSoak{opacity:1}
+#paper[data-wet=true] .paperGrain{opacity:.38}
+#dockHalo{opacity:0;transition:opacity .15s ease-out}
+#tank[data-dock-ready=true] #dockHalo,#tank[data-dock-seat=true] #dockHalo{opacity:1}
+#tank[data-dock-ready=true] #dockLight{filter:drop-shadow(0 0 7px #ffda80)}
+#tank[data-operating=true] #cup{cursor:grabbing}
+@media(prefers-reduced-motion:reduce){.paperSoak,#dockHalo{transition:none}}
+
+/* Workshop: the tools rest in one wall-mounted wooden rack, with carved
+   partitions and matching contact shadows, not separate glowing tiles. */
+#bench .benchPropDefs{position:absolute;pointer-events:none}
+#bench .benchTray{
+ display:grid;grid-template-columns:repeat(var(--pieces,1),minmax(0,1fr));z-index:4;isolation:isolate;
+ left:50%;right:auto;transform:translateX(-50%);width:min(calc(100% - 14px),500px);
+ padding:6px 9px 8px;gap:1px;border:1px solid #9d6b40;border-radius:9px 9px 11px 11px;
+ background:
+  radial-gradient(ellipse at 13% 0%,#d9954f38,transparent 68%),
+  repeating-linear-gradient(2deg,#ac6f3b1c 0 1px,transparent 1px 7px,#24160e30 8px 9px,transparent 9px 17px),
+  linear-gradient(180deg,#946039 0,#3e2519 9%,#34261a 18%,#4e3722 74%,#332219 86%,#bd8956 88%,#6a402b 93%,#301c18 99%);
+ box-shadow:inset 0 1px 0 #edc38c93,inset 0 -2px #271b15,0 5px 12px #1a120dac;
+}
+#bench .benchTray::before,#bench .benchTray::after{
+ content:'';position:absolute;top:30%;width:4px;height:5px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle at 34% 28%,#ecc98b 0 18%,#b88852 28%,#875333 53%,#382218 78%);
+ box-shadow:0 1px 2px #271912;
+}
+#bench .benchTray::before{left:2px}
+#bench .benchTray::after{right:2px}
+#bench .benchTray button[data-part]{
+ position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:center;
+ gap:1px;min-width:0;min-height:59px;padding:1px 1px 4px;border:0;border-radius:5px;
+ background:transparent;color:#f5ddae;box-shadow:none;text-shadow:0 1px 2px #1e150e,0 -1px #291a10;
+ cursor:grab;white-space:nowrap;font-size:clamp(.59rem,1.5vw,.78rem);
+}
+#bench .benchTray button[data-part]+button[data-part]::before{
+ content:'';position:absolute;width:2px;left:0;top:5px;bottom:7px;pointer-events:none;
+ background:linear-gradient(90deg,#21150ec9,#ae7545a1);border-radius:100%;
+}
+#bench .benchTray button[data-part]::after{
+ content:'';position:absolute;z-index:-1;left:13%;right:13%;top:23px;height:18px;
+ background:radial-gradient(ellipse,#22160dd6 9%,#24170d8f 36%,transparent 74%);
+ pointer-events:none;
+}
+#bench .benchTray button[data-part][aria-pressed=true]::after{height:31px;top:15px;background:radial-gradient(ellipse,#d0914b70,transparent 74%)}
+#bench .benchTray button[data-part][aria-pressed=true] .benchProp{filter:drop-shadow(0 0 4px #ffd68388) drop-shadow(0 3px 1px #21150c)}
+#bench .benchTray button[data-part]:focus-visible{outline:2px solid #fff0bd;outline-offset:-3px}
+#bench .benchProp{width:min(100%,51px);height:39px;display:block;pointer-events:none;filter:drop-shadow(0 3px 2px #22160d)}
+#bench[data-drag] .benchTray button:active{cursor:grabbing}
+#bench[data-seat=true][data-drag=handle] .socket.grip,#bench[data-seat=true]:not([data-drag=handle]) .socket.port{box-shadow:0 0 0 2px #ffe3a7,0 0 14px #ffd571a8}
+
+/* One unchanged sprite identity, room-specific contact and balance. */
+#world .oval{
+ left:13%;width:75%;bottom:8%;height:9%;background:
+ radial-gradient(ellipse at 48% 37%,#0a1918cb 0 12%,#14272299 29%,transparent 69%),
+ radial-gradient(ellipse at 57% 52%,#1b262064 0 35%,transparent 73%);
+ filter:none;transform:skewX(-15deg)
+}
+#world .actor[data-state=walk] .oval{opacity:.81;animation:step-contact .54s ease-in-out infinite}
+#world .actor[data-state=delight] .oval{animation:jump-contact .52s ease-out}
+#world .actor img,#world .walkSprite,#world .reactionSprite{filter:brightness(1.01) saturate(.96) drop-shadow(1px 2px 2px #13251cb0)}
+#bench .benchAlly::before,#bench .benchAlly::after{content:'';position:absolute;pointer-events:none;z-index:-1;border-radius:50%}
+#bench .benchAlly::before{left:11%;bottom:5%;width:76%;height:14%;background:radial-gradient(ellipse,#39271ab8 7%,#452d255e 45%,transparent 72%);transform:skewX(-24deg)}
+#bench .benchAlly::after{left:27%;bottom:9%;width:42%;height:6%;background:radial-gradient(ellipse,#211812ab 8%,#2e261e52 51%,transparent 72%)}
+#bench .benchAlly img,#bench .benchAlly span{filter:sepia(.12) saturate(.95) drop-shadow(1px 2px 2px #4b281a9c)}
+#labSprite .labReactFrame,#labSprite:not([data-pose=idle]) .labIdleFrame{display:none}
+#labSprite:not([data-pose=idle]) .labReactFrame{display:block}
+#labSprite[data-pose=surprise] .labReactFrame{transform:translateX(-126px)}
+#labSprite[data-pose=delight] .labReactFrame{transform:translateX(-252px)}
+#labTyrannonArt{transform-origin:61px 110px;filter:saturate(.90) drop-shadow(1px 2px 1.5px #18292dab)}
+#labSprite[data-pose=idle] #labTyrannonArt{animation:portrait-breath 3.2s ease-in-out infinite}
+#labSprite[data-pose=surprise] #labTyrannonArt{animation:portrait-recoil .42s ease-out}
+#labSprite[data-pose=delight] #labTyrannonArt{animation:portrait-cheer .53s ease-out}
+@keyframes step-contact{50%{opacity:.63;transform:skewX(-15deg) scaleX(.91)}}
+@keyframes jump-contact{42%{opacity:.5;transform:skewX(-15deg) scaleX(.76)}}
+@keyframes portrait-breath{50%{transform:scaleY(1.018)}}
+@keyframes portrait-recoil{30%{transform:rotate(-5deg) translateY(-3px)}}
+@keyframes portrait-cheer{42%{transform:translateY(-7px) rotate(3deg)}}
+@media(max-width:500px){#world #findPlug[data-found=true]{top:34.5%}}
+@media(prefers-reduced-motion:reduce){#world .actor .oval,#labSprite #labTyrannonArt{animation:none!important}}
+
+/* Bench controls live on the glass itself: broad invisible targets, small etched marks. */
+#bench .benchScene .socket{
+ left:var(--joint-x,50%);top:var(--joint-y,37%);transform:translate(-50%,-50%);
+ width:48px;height:48px;min-width:44px;min-height:44px;padding:0;
+ border:0;border-radius:50%;background:none;box-shadow:none;font-size:0;color:transparent;
+ -webkit-tap-highlight-color:transparent
+}
+#bench .benchScene .socket::before{
+ content:'';position:absolute;inset:12px;pointer-events:none;border:1px solid #f6d285a8;
+ border-radius:50%;box-shadow:0 0 0 1px #203838a3,0 0 7px #ffbf5b48;background:#423c252a
+}
+#bench .benchScene .socket::after{
+ content:'';position:absolute;left:calc(50% - 1.5px);top:calc(50% - 1.5px);width:3px;height:3px;
+ border:0;border-radius:50%;background:#efc980;pointer-events:none
+}
+#bench .benchScene .socket.grip::before{border-radius:4px;inset:16px;background:#2b363327}
+#bench .benchScene .socket.suggestTarget::before,#bench[data-seat=true][data-drag=handle] .socket.grip::before,
+#bench[data-seat=true]:not([data-drag=handle]) .socket.port::before{
+ border-color:#ffe2a2;box-shadow:0 0 0 2px #ffe3a7a6,0 0 12px #ffd571bc
+}
+#bench .benchScene .socket:is(:focus-visible,:hover)::before{outline:1px solid #fff0bd;outline-offset:3px}
+#bench[data-drag] .benchScene .socket{outline:none}
+#bench .benchScene .socket[data-fit]:not([data-fit=open]):not(.suggestTarget)::before{opacity:.55}
+
+/* The picture summarizes only a comparison that the player actually made. */
+#notebook .pairReview h3{color:#ffe4aa}
+#notebook .pairReview .traceArt{display:block;width:100%;height:clamp(104px,24vw,172px);background:#163640;border-bottom:1px solid #a980514a}
+#notebook .pairReview .tracePool{fill:#31738c;opacity:.66}
+#notebook .pairReview .traceOutside{fill:none;stroke:#d1fff4;stroke-width:1.5;stroke-dasharray:4 3;opacity:.72;pointer-events:none}
+#notebook .pairReview .sameGrip{margin:.32rem 0 .42rem;color:#f1d6a3;font-size:.74rem}
+#notebook .pairReview .traceGlass{fill:#d3f8ed24;stroke:#bcf4e8;stroke-width:2.6;stroke-linejoin:round}
+#notebook .pairReview .traceFill{fill:#63bed1;stroke:none;opacity:.83}
+#notebook .pairReview .traceSurface{fill:none;stroke:#d4fff4;stroke-width:2}
+#notebook .pairReview .tracePaper{fill:#e9c78a;stroke:#805432;stroke-width:1.3}
+#notebook .pairReview .wet .tracePaper{fill:#aa8964}
+#turnRead{margin:5px 0 3px;font-size:.85rem;min-height:44px}
+#notebook .pairReview .diagramNote{margin-top:4px;color:#c3d4c6;font-size:.68rem}
+
+/* Two equally presented physical moves, not a correct-answer menu. */
+#experiment .tideTrial{
+ position:absolute;z-index:5;bottom:9px;left:9px;display:flex;gap:4px;padding:4px;
+ border:1px solid #a78557;border-radius:6px;background:linear-gradient(#504336,#1d3030);
+ box-shadow:inset 0 0 0 1px #e6b57932,0 2px 6px #112024bb;
+}
+#experiment .tideTrial[hidden]{display:none}
+.tideTrial button{
+ color:#f4dba3;border:1px solid #886a49;min-height:44px;min-width:82px;
+ display:grid;align-items:center;justify-items:center;gap:0;
+ padding:1px 6px 3px;background:linear-gradient(#314745,#213738);
+ box-shadow:inset 0 0 0 1px #c9a46e24;border-radius:3px;
+ font-size:.68rem;line-height:1.1;touch-action:none;
+}
+.tideTrial button svg{width:23px;height:23px;pointer-events:none}
+.tideTrial button:active{background:#435450;transform:translateY(1px)}
+.tideTrial button:focus-visible{outline:2px solid #ffeeae;outline-offset:0}
+@media(max-width:500px){.tideTrial button{min-width:71px;padding-inline:3px}.tideTrial:not([hidden])~.waterRoutes{inset:4px 4px auto auto}}
+
+#experiment.bellOpen > :not(#bellTrial){display:none!important}
+#bellTrial{margin:4px 0 2px;color:#efd8ac}
+.bellHead{padding-bottom:3px}
+.bellHead nav{display:flex;gap:5px;flex-wrap:wrap}
+.bellHead :is(button,a){
+ display:inline-flex;align-items:center;min-height:44px;font-size:.77rem;padding:5px 9px;
+ border:1px solid #a98e63;border-radius:5px;background:#15343a;color:#f2dda6;text-decoration:none
+}
+/* The bell is investigable before the next chamber unlocks. */
+#bellTrial #bellNext[hidden]{display:none!important}
+.bellHead a:hover,.bellHead a:focus-visible{outline:1px solid #ebcd8a}
+.bellHead,.bellPredict{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.bellHead h3{font-size:.9rem;margin:0}
+.bellScene{position:relative;background:#153536;border:1px solid #947752;margin:5px 0 9px;overflow:hidden}
+.bellScene svg{display:block;width:100%;height:auto}
+/* Match only this apparatus, not the global themed chrome: its ID +
+   panel ID outrank the base button selector's :not(#walkSurface). */
+#bellTrial #bellValve{
+ position:absolute;box-sizing:border-box;appearance:none;left:50%;top:23.75%;transform:translate(-50%,-50%);
+ border-radius:50%;padding:0;width:clamp(46px,6.2%,68px);height:clamp(46px,14.5%,68px);
+ border:1px solid #ffe7a955;background-color:#efc5730b;background-image:none;box-shadow:0 0 12px #f2b9712d;touch-action:manipulation;
+}
+#bellTrial #bellValve:disabled{visibility:hidden}
+#bellTrial #bellValve:not(:disabled):is(:hover,:active){background:#ffe9a825;box-shadow:0 0 14px #ffe5a068}
+#bellSpokes{transition:transform .24s ease-out}
+[data-open=true] #bellSpokes{transform:rotate(39deg)}
+[data-phase]:not([data-phase=ready],[data-phase=venting],[data-phase=vented]) #bellSpokes{transition:none}
+.bellPredict,.bellPredict button,#bellOutcome{font-size:.82rem}
+.bellPredict>div{display:flex;flex-wrap:wrap;gap:4px}
+.bellPredict small{display:block;color:#c6d5c3;font-size:.73rem}
+.bellPredict button{min-height:44px;padding:5px 9px}
+.bellPredict button[aria-pressed=true]{border-color:#fdeaa8;background:#4c5544}
+#bellOutcome{margin:7px 0;color:#e5d5b3}
+#bellTrial #bellValve:focus-visible{outline:2px solid #ffefab;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){#bellWater,#bellLine,#bellSpokes{transition:none}}
+
+#notebook #pairEvidence[data-evidence="false"] .traceArt{display:none}
+
+/* In the water room, show just the experiment that was actually compared. */
+#notebook[data-compare] #findings,#notebook[data-compare] #turnNote,
+#notebook[data-compare="pairReview"] #turnReview,#notebook[data-compare="turnReview"] #pairReview{display:none}
+#notebook[data-compare]{border:1px solid #c5a271;border-radius:15px}
+#notebook[data-compare] .pairReview{margin:8px 0}
+#notebook #comparePrompt{margin:.45rem 0 .55rem;font-size:.95rem;font-weight:650;color:#453018}
+#notebook #closeNotebook{min-height:44px}
+
+/* Inspect the actual cup in place until the first water trial, not a second floating marker. */
+#world[data-cup-on-pedestal=true] #findCup{
+ left:27%;top:60%;width:clamp(65px,11vw,101px);height:clamp(64px,10vw,104px);
+ min-width:52px;min-height:52px;overflow:visible;align-content:center;
+ isolation:isolate;transform:translate(-50%,-50%);z-index:6;
+ background:transparent;box-shadow:none;border-color:transparent;padding:0
+}
+#world[data-cup-on-pedestal=true] #findCup[data-found=false]::before{
+ content:'';position:absolute;inset:8% 6% 12%;z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse at 50% 61%,#ffdc8b5f,transparent 67%)
+}
+#world[data-cup-on-pedestal=true] #findCup .firstVessel{width:100%;height:100%;filter:drop-shadow(0 3px 5px #112821bd)}
+#world[data-cup-on-pedestal=true] #findCup b{
+ display:block;opacity:1;position:absolute;transform:translateX(-50%);left:50%;bottom:-1px;
+ padding:2px 6px;border:1px solid #ad8256;border-radius:4px;background:#263b33eb;
+ color:#fff0c1;box-shadow:0 2px 4px #1529299a;
+}
+#world[data-cup-on-pedestal=true] #findCup[data-found=true] .firstVessel{opacity:1}
+#world[data-cup-on-pedestal=true] #findCup[data-found=true] .toolTick{inset:11% 15% auto auto;width:13px;height:13px;font-size:10px}
+#world[data-cup-on-pedestal=true] #findCup[data-found=true] .cupFlare{opacity:.4}
+#world[data-first-tool=true] #findCup .cupFlare{animation:foundVesselGlow 2.05s ease-in-out infinite alternate}
+@keyframes foundVesselGlow{from{opacity:.42}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#world[data-cup-on-pedestal=true] #findCup[data-found=true] .firstVessel{opacity:1}
+#world[data-cup-on-pedestal=true] #findCup[data-found=true] .toolTick{inset:11% 15% auto auto;width:13px;height:13px;font-size:10px}
+#world[data-cup-on-pedestal=true] #findCup[data-found=true] .cupFlare{opacity:.4}
+#world[data-first-tool=true] #findCup .cupFlare{animation:none}}
+
+/* Pick up the object itself. The tray label and button stay on the bench. */
+#bench #benchCarryProp{
+ position:absolute;z-index:12;left:var(--carry-x);top:var(--carry-y);width:var(--carry-w);height:auto;
+ transform:translate(-50%,-50%);overflow:visible;pointer-events:none;
+ filter:drop-shadow(0 4px 5px #140e0988)
+}
+#bench #benchCarryProp[hidden]{display:none}
+#bench[data-drag] .benchTray [data-carry-source] .benchProp{opacity:.24}
+#benchAttached > :not([hidden]){transform-box:fill-box;transform-origin:center}
+
+/* The optional transfer puzzle is a device within the restored waterway,
+   rather than one more menu choice. The next chamber remains a direct link. */
+.bellEntryDevice[hidden]{display:none!important}
+#experiment button.bellEntryDevice{
+ position:absolute;right:16.5%;top:19%;z-index:3;
+ display:grid;place-items:center;width:clamp(54px,8.8%,92px);min-width:48px;aspect-ratio:1 / 1.1;
+ min-height:48px;padding:0;border:0;border-radius:18%;background:transparent;
+ box-shadow:none;touch-action:manipulation;cursor:pointer;
+}
+.bellEntryDevice svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 3px 3px #0f2827);transform-origin:center 70%;transition:transform .22s ease-out,filter .22s ease-out}
+.bellEntryDevice:focus-visible{outline:2px solid #ffecac;outline-offset:2px}
+.bellEntryDevice:is(:hover,:focus-visible) svg{transform:translateY(-2px) scale(1.045);filter:drop-shadow(0 0 8px #deff9570)}
+#experiment .bellEntryDevice:not([hidden]) .bellEntryAureole{animation:bell-available 1.15s ease-in-out alternate 4 both}
+@keyframes bell-available{from{opacity:.32}to{opacity:1}}
+@media(max-width:650px){#experiment button.bellEntryDevice{top:20%;right:16%}}
+@media(prefers-reduced-motion:reduce){#experiment .bellEntryDevice:not([hidden]) .bellEntryAureole{animation:none}.bellEntryDevice svg{transition:none}}
+.bellEntryLabel{position:absolute;inset:auto 0 5%;font-size:clamp(9.5px,1.35vw,13px);font-weight:800;line-height:1;color:#fff1b9;letter-spacing:0;text-shadow:0 1px 2px #071e1f;white-space:nowrap;pointer-events:none}
+/* A distinct short leash behind the bell ties it to the visible beam,
+   not to the manuscript carriage at the dock. */
+.bellEntryDevice::before{content:"";position:absolute;left:calc(50% - 1px);bottom:91%;width:2px;height:clamp(11px,3.2vw,34px);background:repeating-linear-gradient(180deg,#d3a76d 0 2px,#674b35 2px 4px);pointer-events:none;filter:drop-shadow(1px 1px 1px #071e1d)}
+#findCup .cupInspectRim[hidden]{display:none!important}
+#findCup .cupInspectRim{filter:drop-shadow(0 0 4px #ffde8e);pointer-events:none}
+#bellFormerLevel[hidden],#bellRiseWitness[hidden]{display:none!important}
+#bellTrial .bellFormerCaption{margin:.25rem 0 .55rem;color:#f7dfac;font-size:.84rem;line-height:1.4}
+
+#turnMouthMark[hidden]{display:none!important}
+#turnExitProbe{min-height:44px;margin:.2rem 0 .25rem;font-size:.84rem}
+#turnExitCaption{font-weight:650}
+
+/* Chapter captions and the small control rail read as part of the same
+   temple frame. The parchment is reserved for a notebook being read. */
+main:not(.closeup) .mission{
+ padding:clamp(7px,1.25vw,13px) clamp(12px,2.2vw,26px);
+ border:1px solid #b4905baa;border-bottom-color:#ba915477;
+ border-radius:12px 12px 0 0;
+ background:radial-gradient(ellipse at 3% 15%,#315856a3,transparent 64%),
+            linear-gradient(113deg,#172e31,#10252b 73%);
+ box-shadow:inset 0 1px #e9c1843b,inset 0 -2px 17px #071b23a6;
+}
+main:not(.closeup) .mission p:first-child{
+ display:flex;align-items:center;gap:.55em;
+ font-size:.69rem;font-weight:750;color:#e3c286;letter-spacing:.15em;
+}
+main:not(.closeup) .mission p:first-child::before{
+ content:'';width:.48em;height:.48em;flex:none;transform:rotate(45deg);
+ border:1px solid #e9c674;background:radial-gradient(circle,#e7c788,#6e5633);
+ box-shadow:0 0 8px #e7c78865;
+}
+main:not(.closeup) .mission h1{
+ color:#fff1d0;line-height:1.23;text-shadow:0 1px 3px #101719;
+}
+main:not(.closeup) .mission #task{color:#d8ebdd;line-height:1.42}
+#world+.bar{
+ gap:clamp(5px,1.35vw,11px);
+ padding:5px clamp(6px,1.4vw,15px) 6px;
+ border-color:#b4905baa;background:radial-gradient(ellipse at 56% 0,#275353a1,transparent 76%),#10272d;
+ box-shadow:inset 0 1px #71978a5e;
+}
+#world+.bar button{
+ border-color:#b28c565c;background:linear-gradient(180deg,#335454,#173239 84%);
+ box-shadow:inset 0 1px #dbc18e36;
+}
+#world+.bar button:is(#scout,#workshop):not([hidden]){
+ border-color:#c49e62ab;
+ background:linear-gradient(180deg,#57543a,#293a33 95%);
+}
+#world+.bar #hint{margin-inline-start:auto}
+#world+.bar #nextCistern{margin-inline-start:auto}
+@media(max-width:500px){
+ main:not(.closeup) .mission h1{margin-block:3px 3px;font-size:clamp(1rem,4.65vw,1.18rem)}
+ main:not(.closeup) .mission #task{font-size:.8rem}
+ #world+.bar button{padding-inline:clamp(7px,2.1vw,14px)}
+}
+
+
+/* A delivered dry scroll wakes the engraving on the stone collector.
+   The same latch is visible after a save is resumed, with reduced motion. */
+#experiment.restored #dockRunes{
+ filter:drop-shadow(0 0 5px #81f7c988);
+ animation:dock-engraving .82s cubic-bezier(.22,.61,.34,1) both;
+}
+@keyframes dock-engraving{
+ 0%{opacity:0;filter:drop-shadow(0 0 0 #81f7c900)}
+ 35%{opacity:1;filter:drop-shadow(0 0 11px #a5fbd5e2)}
+ 100%{opacity:1;filter:drop-shadow(0 0 5px #81f7c988)}
+}
+@media(prefers-reduced-motion:reduce){#experiment.restored #dockRunes{animation:none}}
+
+/* The unlocked arch is an in-scene entrance. The text link below remains
+   usable when a player prefers navigation outside the illustration. */
+#experiment .sceneWaterGate[hidden]{display:none}
+#experiment .sceneWaterGate{
+ position:absolute;left:64.5%;top:34.5%;z-index:3;transform:translate(-50%,-50%);
+ display:grid;place-items:center;width:clamp(80px,12.5%,108px);
+ min-height:48px;aspect-ratio:112 / 78;isolation:isolate;border-radius:16%;
+ color:#ffefba;text-decoration:none;touch-action:manipulation;cursor:pointer;
+}
+.sceneWaterGate svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 2px 4px #0b262b)}
+.sceneWaterGate span{position:absolute;inset:auto 0 8%;line-height:1;white-space:nowrap;font-size:clamp(10px,1.28vw,13px);font-weight:800;text-align:center;letter-spacing:0;text-shadow:0 1px 2px #132728;pointer-events:none}
+.sceneWaterGate:focus-visible{outline:2px solid #ffecac;outline-offset:2px}
+.sceneWaterGate:is(:hover,:focus-visible) svg{filter:drop-shadow(0 0 8px #b9ffc680)}
+#experiment.restored .gateAureole{animation:gate-light .84s ease-in-out 4 alternate both}
+@keyframes gate-light{from{opacity:.46}to{opacity:1}}
+@media(max-width:650px){#experiment .sceneWaterGate{left:min(59.3%, calc(84% - 94px));top:41.2%;width:clamp(72px,12.7%,86px)}}
+@media(prefers-reduced-motion:reduce){#experiment.restored .gateAureole{animation:none}}
+#experiment #runeReward .questExit{
+ background:none;box-shadow:none;color:#ecf5ba;border-color:transparent;text-decoration:underline;
+ text-underline-offset:.2em;font-size:.85em;padding-inline:10px;
+}
+#experiment #runeReward .questExit:focus-visible{outline:2px solid #f9df94}
+
+
+/* One repair tray contains both objects the player actually receives. */
+#world .salvageTray{width:55px;padding-inline:2px}
+#world .salvageTray .toolIcon{width:45px;height:33px}
+#world .salvageTray b{font-size:.62rem}
+#world .salvageTray .salvageImprint{opacity:0}
+#world .salvageTray[data-found=true] .salvageContents{visibility:hidden}
+#world .salvageTray[data-found=true] .salvageImprint{opacity:.84}
+
+/* The tool bag is attached to the existing character pose, not a floating menu marker. */
+#actorToolSatchel[hidden],#actorToolSatchel [hidden]{display:none!important}
+#actorToolSatchel{position:absolute;inset:63% auto auto 24%;width:31%;height:auto;overflow:visible;transform:translateX(calc((1 - var(--face,1)) * 34%)) scaleX(var(--face,1)) rotate(-8deg);transform-box:border-box;transform-origin:50% 72%;filter:drop-shadow(0 1px 1px #20171899);pointer-events:none}
+#actorToolSatchel[data-kind=all] #carryToolsTube{transform:translate(-4px,-6px) scale(.89)}
+#actorToolSatchel[data-kind=all] #carryToolsRepair{transform:translate(7px,8px) scale(.8)}
+#world .actor[data-state=walk] #actorToolSatchel{animation:carriedToolsStep .54s ease-in-out infinite}
+#world .actor[data-state=delight] #actorToolSatchel{animation:carriedToolsStep .52s ease-out}
+@keyframes carriedToolsStep{0%,100%{translate:0 0}36%{translate:0 -2px}68%{translate:0 1px}}
+@media(prefers-reduced-motion:reduce){#world .actor #actorToolSatchel{animation:none}}
+
+/* Short landscape: give the entire temple to the left, with its actual
+   objective and movement checks beside it rather than below the fold. */
+@media (orientation:landscape) and (max-height:540px) and (min-width:665px){
+ main:not(.closeup){
+  display:grid;grid-template-columns:minmax(0,min(69vw,calc((100svh - 83px)*1.7778))) minmax(0,1fr);
+  grid-template-rows:auto auto 1fr;column-gap:10px;align-items:start;
+  padding:7px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));
+ }
+ main:not(.closeup)>header{grid-area:1/1/2/3;margin-bottom:7px}
+ main:not(.closeup)>.mission{grid-area:2/2/3/3;border-radius:9px 9px 0 0;padding:10px 12px}
+ main:not(.closeup)>.mission h1{font-size:clamp(.96rem,2vw,1.2rem)}
+ main:not(.closeup)>#world{
+  grid-area:2/1/4/2;width:100%;height:auto;aspect-ratio:16/9;
+  max-height:none;min-height:0;border:1px solid #b4905baa;border-radius:9px;
+ }
+ main:not(.closeup)>#world+.bar{grid-area:3/2/4/3;align-content:start;padding:7px}
+ main:not(.closeup)>#notebook{grid-area:4/1/5/3}
+}
+
+/* Keep the two real recovery choices beside the experiment in short
+   landscape. They stay in the normal reading order on portrait/tablet. */
+@media (orientation:landscape) and (max-height:540px) and (min-width:665px){
+ main.closeup:has(>#experiment:not([hidden])){
+  padding:7px max(8px,env(safe-area-inset-right)) 8px max(8px,env(safe-area-inset-left));
+ }
+ main.closeup:has(>#experiment:not([hidden]))>header{margin-bottom:7px}
+ main.closeup>#experiment:not([hidden]){
+  display:grid;grid-template-columns:minmax(0,min(64vw,calc((100svh - 118px)*1.7471))) minmax(0,1fr);
+  column-gap:10px;grid-template-rows:repeat(6,auto);align-items:start;
+ }
+ #experiment>.expHead{grid-area:1/2/2/3;align-items:start;flex-wrap:wrap;padding-block:3px;gap:6px}
+ #experiment>.labScene{grid-area:1/1/7/2}
+ #experiment>#observation{grid-area:2/2/3/3;margin:4px 0 2px;font-size:.88rem}
+ #experiment>#failureChoices{grid-area:3/2/4/3;margin-top:4px;padding-top:4px}
+ #experiment>#turnRead{grid-area:4/2/5/3}
+ #experiment>#feedRead{grid-area:5/2/6/3}
+ #experiment>#runeReward{grid-area:6/2/7/3}
+ #experiment>#labHelp{grid-area:7/1/8/3}
+ #experiment>#labControls{grid-area:8/1/9/3}
+ #experiment>#bellTrial{grid-area:9/1/10/3}
+ #experiment #retry{padding-inline:4px;font-size:.88rem}
+ #experiment #failureChoiceTitle{font-size:.9rem}
+}
+
+/* After the water leaves, keep its strongest actual mark on the parchment. */
+#paperStain[hidden]{display:none!important}
+#paper[data-previous-contact=true] .paperSurface{fill:url(#scrollDry)}
+#paper[data-previous-contact=true] .paperSoak{opacity:.12}
+
+#findCup{touch-action:none;cursor:grab}
+#findCup:active{cursor:grabbing}
+#cupCarryGhost{position:absolute;width:clamp(46px,8vw,80px);height:auto;transform:translate(-50%,-66%) rotate(-6deg);z-index:24;pointer-events:none;filter:drop-shadow(0 4px 7px #123c40)}
+#world[data-carrying] #launch:disabled{opacity:.87}
+#world[data-carrying=land] #launch .landingArt{filter:drop-shadow(0 0 8px #c9fff1)}
+#world[data-carrying] #findCup .firstVessel>:not(defs):not(.cupPedestal){opacity:0}
+
+/* Dry rehearsal: a real hand bellows on the cup's gasketed test cradle. */
+#bench button#benchPuff{
+ position:absolute;z-index:3;left:var(--joint-x,26%);top:var(--joint-y,78%);
+ transform:translate(-50%,-50%);width:56px;height:46px;
+ border:0;background:none;box-shadow:none;padding:0;touch-action:manipulation;color:#fff0c6
+}
+#bench .jigControl span{
+ position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+ background:#30261c;color:inherit;border-radius:4px;padding:0 4px;font-size:.71rem;white-space:nowrap
+}
+#bench .jigControl:focus-visible{outline:2px solid #fff1b6;outline-offset:2px}
+#bench .jigControl:is(:hover,:active) span{background:#6b472e}
+#benchBellowsArt .jigLid,#benchBellowsArt .jigPleats{transform-box:fill-box;transform-origin:center bottom}
+#bench[data-puff] .jigLid{animation:jig-press .36s ease-in-out}
+#bench[data-puff] .jigPleats{animation:jig-squeeze .36s ease-in-out}
+#benchPuffArt path{opacity:0;stroke:#d0fbef;stroke-width:2.75;stroke-dasharray:4 4}
+#bench[data-puff] .jigFeed,
+#bench[data-puff=hole] .jigOpen,
+#bench[data-puff=tube] .jigTube,
+#bench[data-puff=stopped] .jigStop{opacity:1;animation:jig-air 1s ease-out both}
+#bench[data-puff=hole] .jigOpen,#bench[data-puff=tube] .jigTube,#bench[data-puff=stopped] .jigStop{animation-delay:.17s}
+#bench[data-puff] .jigWind{stroke-width:2;stroke-dasharray:none}
+#bench[data-puff=stopped] .jigStop{stroke:#ffe0a4}
+@keyframes jig-air{0%{opacity:0;stroke-dashoffset:0}32%{opacity:1}100%{opacity:.86;stroke-dashoffset:-24}}
+@keyframes jig-press{43%{transform:translateY(6px)}}
+@keyframes jig-squeeze{43%{transform:scaleY(.62)}}
+@media(prefers-reduced-motion:reduce){#bench[data-puff] :is(.jigFeed,.jigOpen,.jigTube,.jigStop,.jigLid,.jigPleats){animation:none}}
+@media (orientation:landscape) and (max-height:500px){
+ #bench .benchScene{height:clamp(206px,calc(100dvh - 103px),360px)}
+}
+
+/* The real cup temporarily leaves the plinth and travels in front of the
+   character. A carried prop never intercepts an input or duplicates a target. */
+#world[data-vessel-transit] #findCup .firstVessel>:not(defs):not(.cupPedestal),
+#world[data-vessel-transit] #findCup .toolTick,#world[data-vessel-transit] #findCup b{opacity:0}
+#actorCarryVessel[hidden],#actorCarryVessel [hidden]{display:none!important}
+#actorCarryVessel{
+ position:absolute;top:50%;left:58%;width:34%;height:auto;pointer-events:none;
+ transform:translateX(calc((1 - var(--face,1)) * -76%)) scaleX(var(--face,1));
+ transform-origin:50% 75%;filter:drop-shadow(0 2px 1px #1d3028ac);
+}
+#world .actor[data-state=walk] #actorCarryVessel{animation:carriedToolsStep .54s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){#world .actor #actorCarryVessel{animation:none}}
+/* A completed search tap can be handled without blocking nearby scrolling. */
+#findTools{touch-action:manipulation}

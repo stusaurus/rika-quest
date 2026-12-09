@@ -1,0 +1,68 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資料庫の止まった扉｜アクアクエスト・制作検証</title>
+<style>
+:root{color-scheme:dark;--ink:#e9ecd3;--brass:#cfb879;--deep:#132525}*{box-sizing:border-box}body{margin:0;background:#101e20;font:16px/1.6 system-ui,sans-serif;color:var(--ink)}
+main{max-width:52rem;margin:auto;padding:clamp(.75rem,3vw,1.65rem)} h1{font-size:clamp(1.36rem,4vw,2.4rem);line-height:1.26;margin:.48rem 0 1rem} .kicker{color:#cfb879;font-size:.8rem;letter-spacing:.12em}
+#room{background:#163438 url(assets/lab-alcove.webp) center/cover;border:1px solid #78917d;border-radius:12px;overflow:hidden}svg{display:block;width:100%;height:auto;touch-action:none}
+.v-stage{position:relative}.target{position:absolute;transform:translate(-50%,-50%);border:1px solid transparent;background:transparent;padding:0;width:max(44px,8.7%);height:max(44px,17%);min-height:0;border-radius:50%;box-shadow:none;display:grid;place-content:center}.target::after{content:"";display:block;width:24px;height:24px;border:2px solid #ffe6ab;border-radius:50%;box-shadow:0 0 0 2px #263a2e99,0 0 12px #293525aa;transition:opacity .18s;opacity:.66;pointer-events:none}.target:hover::after,.target:focus-visible::after{opacity:1}.target:focus-visible{outline:2px solid #fff0c1;outline-offset:1px}.target span{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}.target:focus-visible span{transform:translate(-50%,28px);clip-path:none;white-space:nowrap;background:#1d312d;padding:3px 6px;inline-size:auto;block-size:auto;border-radius:4px;font-size:.8rem;left:50%;top:50%;z-index:2}#inlet{left:11.45%;top:69.25%}#pierce{left:37.9%;top:30.25%}#remove{left:37.9%;top:59.5%}#targetDash{stroke:#f0d191}main[data-latched=true] #targetDash{stroke:#d9f1b1}main[data-phase=release] #actions{display:none}@media(prefers-reduced-motion:reduce){.target::after{transition:none}}
+#actions{display:flex;flex-wrap:wrap;gap:.5rem;background:#182d30;padding:.75rem}button{touch-action:manipulation;min-height:44px;max-width:100%;padding:.35rem .8rem;border:1px solid #a4bd98;border-radius:.45rem;background:#224742;color:#fffbe7;font-size:.96rem;font-weight:750} button:disabled{opacity:.55}button[aria-pressed=true]{border-color:#e9bf7f;background:#2f5451;box-shadow:0 0 0 1px #e9bf7f}
+button:focus-visible, input:focus-visible, #vessel:focus-visible{outline:3px solid #ffdc97;outline-offset:3px}.vg-hud{display:grid;grid-template-columns:1fr auto;align-items:start;gap:1rem;margin-top:.9rem;color:#e4eee2} #status{margin:0;min-height:4.6em} .assist{margin:0;padding:.55rem .7rem;background:#1d3635;border-radius:7px} .assist summary{min-height:38px;cursor:pointer}.assist label{display:flex;gap:.55rem;align-items:center;margin-inline:.35rem} .assist input{flex:1;min-height:44px}.quiet{color:#b3c8bf;font-size:.85rem}
+@media(max-width:500px){.vg-hud{grid-template-columns:1fr}#status{min-height:auto}}
+@media(prefers-reduced-motion:no-preference){#lift,#gateFace{transition:transform .48s ease-out}}
+[hidden]{display:none!important} #vessel{cursor:grab} #vessel:active{cursor:grabbing} .hit{fill:transparent;pointer-events:all}
+</style>
+<main data-proof="experimental" aria-label="資料庫の扉">
+<p class="kicker">アクアクエスト・制作中の実験</p><h1>資料庫の止まった扉</h1>
+<section id="room" aria-label="ガラスの浮き装置">
+<div class="v-stage"><svg id="panel" viewBox="0 0 760 400" aria-label="左にガラス器と給水栓、右に資料庫の扉">
+ <defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#7cbdd0" stop-opacity=".64"/><stop offset="1" stop-color="#2c718f" stop-opacity=".89"/></linearGradient><linearGradient id="screenShade" x2="0" y2="1"><stop stop-color="#0d3537" stop-opacity=".05"/><stop offset="1" stop-color="#0b1f25" stop-opacity=".76"/></linearGradient>
+ <clipPath id="floatMask"><path d="M234 266V140q0-12 14-12h77q14 0 14 12v126Z"/></clipPath><clipPath id="delivery"><path d="M458 60h254v278H458z"/></clipPath></defs>
+ <path d="M0 0h760v400H0z" fill="url(#screenShade)"/>
+ <g id="chamber">
+  <image x="444" y="48" width="274" height="303" href="assets/temple-archive-water-gate-arch-original-v1.webp" preserveAspectRatio="xMidYMid meet"/>
+  <path id="recess" d="M528 191q0-53 49-53t49 53v103h-98Z" fill="#111b1c" opacity=".82"/>
+  <g clip-path="url(#delivery)"><image id="gateFace" x="515" y="133" width="125" height="164" href="assets/cistern-gate-leaf-painted-v1.webp" preserveAspectRatio="none"/></g>
+  <path d="M120 308h300" stroke="#0e2526" stroke-width="29"/><image x="217" y="255" width="141" height="80" href="assets/temple-archive-pedestal-painted-v1.webp" preserveAspectRatio="none"/>
+  <path d="M87 277H286v-20" fill="none" stroke="#683f23" stroke-width="17" stroke-linejoin="round"/><path d="M87 274H281v-20" fill="none" stroke="#c1a574" stroke-width="6" stroke-linejoin="round"/>
+  <image x="53" y="244" width="68" height="66" href="assets/linked-bronze-valve-grip-painted-v1.webp" preserveAspectRatio="xMidYMid meet"/>
+  <path id="feedGlow" d="M90 277H280v-24" fill="none" stroke="#74c9dd" stroke-width="7" stroke-linejoin="round" opacity="0"/>
+  <image x="226" y="112" width="124" height="156" href="assets/temple-blown-glass-back-painted-v1.webp" preserveAspectRatio="none"/>
+  <rect id="level" x="233" y="265" width="109" height="0" fill="url(#blue)" clip-path="url(#floatMask)"/>
+  <path id="targetDash" d="M219 191h136" stroke="#f0d191" stroke-width="2" opacity=".85" stroke-dasharray="4 5"/><path d="M225 185v12m124-12v12" stroke="#f8dd98" stroke-width="3"/>
+  <g id="lift"><image x="260" y="240" width="57" height="24" href="assets/linked-vessel-brass-float-painted-v1.webp" preserveAspectRatio="xMidYMid meet"/></g>
+  <path id="wire" d="M287 243V109H577v25" stroke="#dbbd80" stroke-width="4" fill="none"/>
+  <image x="226" y="112" width="124" height="156" href="assets/temple-blown-glass-front-painted-v1.webp" preserveAspectRatio="none"/>
+  <circle id="hole" cx="288" cy="121" r="6" fill="#0e2526" stroke="#ead09a" stroke-width="2" visibility="hidden"/>
+  <g id="outflow" visibility="hidden" fill="none" stroke="#e3f7e4" stroke-linecap="round" opacity=".78"><path d="M288 114q-10-8 1-19t1-10" stroke-width="3"/><path d="m286 87 3-7 6 4" stroke-width="2"/></g>
+ </g>
+ <g id="crossing" hidden>
+  <path d="M0 222h760v178H0z" fill="url(#blue)" opacity=".82"/><path d="M0 222q43-7 85 0t85 0t85 0t85 0t85 0t85 0t85 0t85 0t85 0" fill="none" stroke="#d9efdd" stroke-width="3" opacity=".8"/>
+  <image x="458" y="55" width="49" height="197" href="assets/rooftop-damp-ashlar-parapet-v343.webp" preserveAspectRatio="none"/><path d="M458 55h49v197h-49z" fill="none" stroke="#c1b594" stroke-width="2" pointer-events="none"/>
+  <image x="590" y="329" width="119" height="67" href="assets/temple-archive-pedestal-painted-v1.webp" preserveAspectRatio="none"/>
+  <path d="M625 301h39m-19-15v31" stroke="#d9dfb6" stroke-width="2" opacity=".6" aria-hidden="true"/>
+  <image id="onDock" x="614" y="318" width="60" height="33" href="assets/temple-river-parchment-original-v1.webp" preserveAspectRatio="none" visibility="hidden"/>
+  <g id="vessel" role="group" tabindex="0" aria-label="コップ。矢印キーで動かす。">
+   <rect class="hit" x="-58" y="-67" width="116" height="140" rx="22"/>
+   <image x="-54" y="-62" width="108" height="132" href="assets/temple-blown-glass-back-painted-v1.webp" preserveAspectRatio="none" pointer-events="none"/>
+   <image id="paper" x="-29" y="-42" width="55" height="22" href="assets/temple-river-parchment-original-v1.webp" preserveAspectRatio="none" pointer-events="none"/>
+   <rect id="stain" x="-26" y="-41" width="49" height="18" rx="4" fill="#486672" opacity=".78" visibility="hidden" pointer-events="none"/>
+   <image x="-54" y="-62" width="108" height="132" href="assets/temple-blown-glass-front-painted-v1.webp" preserveAspectRatio="none" pointer-events="none"/>
+   <circle cx="0" cy="-54" r="5" fill="#142b2b" stroke="#cfbe8a" stroke-width="2" pointer-events="none"/>
+   <image id="cork" x="-11" y="-66" width="25" height="17" href="assets/temple-cork-stopper-painted-v1.webp" preserveAspectRatio="none" visibility="hidden" pointer-events="none"/>
+   <path id="tape" d="M-12-57H11" stroke="#edd0a4" stroke-width="8" visibility="hidden"/>
+  </g>
+  <polygon id="liquid" fill="#4389a9" opacity=".75" pointer-events="none"/>
+  <circle id="escape" r="9" fill="#ddfaf0" fill-opacity=".36" stroke="#ddfaf0" stroke-width="2" visibility="hidden"/>
+ </g>
+</svg>
+<button class="target" id="inlet" aria-describedby="status"><span>下の給水栓を開ける</span></button>
+<button class="target" id="pierce" aria-describedby="status" hidden><span>コップ上に小さな穴をあける</span></button>
+<button class="target" id="remove" aria-describedby="status" hidden><span>同じコップを外す</span></button></div>
+<div id="actions">
+ <button id="plug" hidden>せんでふさぐ</button><button id="tapeFit" hidden>テープでふさぐ</button><button id="open" hidden>上の穴を開ける</button><button id="retry" hidden>紙を入れ直す</button><button id="dock" hidden>古文書を台に置く</button>
+</div></section>
+<div class="vg-hud"><p role="status" id="status">扉が閉じている。水の管はコップの下からつながっている。</p><button id="reset">はじめから</button></div>
+<details class="assist" id="assist" hidden><summary>かたむきを操作する</summary><label>角度 <input id="angle" type="range" min="-80" max="80" step="1" value="0"><output id="value" for="angle">0°</output></label></details>
+<p class="quiet">同じコップを使うための制作検証。本編とセーブは別です。</p>
+</main>
+<script src="quest-model.js"></script><script src="vent-latch-model.js"></script><script src="vent-latch.js"></script>

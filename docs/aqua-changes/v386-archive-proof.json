@@ -1,0 +1,16 @@
+{
+  "baselineSha": "d746d1c94413e3a7bfca32f96c630f6e0c0ef9fb5e6a8690f44e1caba6088f06",
+  "candidateSha": "e648482f1076c8a5a1275ea02eb73ed70b0069d76d9da506825e5b22d1236593",
+  "bytes": 12095684,
+  "files": 633,
+  "byteIdentical": 630,
+  "changed": {
+    "reservoir.html": "6259ac3d4863c41030846cccaa5aef9be490bf4c02ebc1ce7b88672df4cdb589"
+  },
+  "added": {
+    "assets/reservoir-intake-upper-patinated-casting-original-v386.webp": "44aa8f29c02aa88e9d34d9b0dfc19e2ffc0d63f9b4c7ce315586c282f2be4a27",
+    "assets/reservoir-intake-upper-brass-cork-original-v386.webp": "fede8f470f1082683250232634316a47ab3b9eb047bfb68febf5d80e671dad2f"
+  },
+  "allZipIntegrityChecked": true,
+  "stateAndNavigationUnchanged": true
+}

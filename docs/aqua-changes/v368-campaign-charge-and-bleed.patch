@@ -1,0 +1,21 @@
+--- campaign-v367.cjs
++++ campaign-v368.cjs
+@@ -88,8 +88,16 @@
+   await tapTouch('worldWaterGate');await p.waitForURL(url('cistern'));
+   // Stage 2: connect hose, aim at the submerged vessel and pump.
+   await ready('hoseCoupler');A.equal(await e('nextShaft').isVisible(),false);await tapTouch('hoseCoupler');
+-  await drag('stageScene',[433,285],[600,365]);for(let i=0;i<2;i++){await drag('stageScene',[209,177],[209,81]);await drag('stageScene',[209,81],[209,177]);}
+-  await stat('vesselState','air',16);
++  await drag('stageScene',[433,285],[600,365]);
++  const pumpCistern=async()=>{await drag('stageScene',[209,177],[209,81]);await drag('stageScene',[209,81],[209,177]);};
++  await pumpCistern();await stat('vesselState','air',8);
++  await p.waitForFunction(()=>document.getElementById('cupVent2').getAttribute('aria-disabled')==='false');
++  const bleed=e('cupVent2').locator('.cupVentHit2');await bleed.scrollIntoViewIfNeeded();
++  const ventBounds=await bleed.boundingBox();A.ok(ventBounds.width>=46.8&&ventBounds.height>=46.8);
++  await p.touchscreen.tap(ventBounds.x+ventBounds.width/2,ventBounds.y+ventBounds.height/2);
++  await stat('vesselState','air',0);await p.waitForFunction(()=>document.getElementById('cupVentHandle2').getAttribute('transform')==='');
++  A.equal(await e('nextShaft').isVisible(),false);
++  await pumpCistern();await stat('vesselState','air',8);await pumpCistern();await stat('vesselState','air',16);
+   await tapTouch('bellEntry2');await vis('bellTapLeft2');
+   await e('bellDockLeft2').press('Enter');
+   await e('bellTapLeft2').press('Enter');await stat('bellAlcove2','caught',8);

@@ -1,0 +1,22 @@
+{
+  "chromium": {
+    "frame": [
+      376,
+      199
+    ],
+    "changed_in_vent_roi": 911,
+    "outside": 0,
+    "state_pixel_difference": 998,
+    "state_outside_vessel_and_wire": 0
+  },
+  "webkit": {
+    "frame": [
+      376,
+      199
+    ],
+    "changed_in_vent_roi": 786,
+    "outside": 0,
+    "state_pixel_difference": 326,
+    "state_outside_vessel_and_wire": 0
+  }
+}

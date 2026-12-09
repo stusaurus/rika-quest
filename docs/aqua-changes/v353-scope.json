@@ -1,0 +1,27 @@
+{
+  "base_source_commit": "8bebb4f7f4124b52870aa0aac04b6e125e6a3fed",
+  "base_dist_files": 586,
+  "candidate_dist_files": 593,
+  "changed": {
+    "index.html": {
+      "old": "df684621bd11772d874fdc2fa8b2ea205cf9c788236b41de1218552e7fd8fce6",
+      "new": "32a1ad8a0a23f3d3cd09fee34f0f921d3376aa0ab69f24b597a47193340dd3ea"
+    },
+    "ultra.js": {
+      "old": "59e64f9ff28c5de717ff47a5e9a0f907b720f377812b29068fe48ac3065949ac",
+      "new": "c8ff165f74c27108afc62c1a05586fec7eb209bc3cbcdba2414b7403565f3c1e"
+    }
+  },
+  "additions": {
+    "assets/painted-feed-handwheel-v1.webp": "5360079ffa41f787c096f8b4068704ab4c0db9cd3ad69200d0e717ffc97aad55",
+    "assets/painted-feed-pipe-v1.webp": "e22d7fbda294c4d7860239a427d7394ef3bb453649e49d23482f4a4588590bd0",
+    "vent-latch-entry.css": "bbec02558686cde48e98fb9a846a9b1640efdbe40f0dfec16eb83f6767c001b8",
+    "vent-latch-entry.js": "37d1106d3bb3fa034de64d5e2e41821b494005791fd267cab2de296f1ae7543c",
+    "vent-latch-model.js": "150eedab7c6d0172a2bea14eb9989efb0e0007d0a44e6ac07e20678c4c7182bd",
+    "vent-latch-save.js": "94b39379f9c24be0dc831705bbf308926705d1f04d1caa661bbbe47c86729ba0",
+    "vent-motion.js": "1d234be2034b2fefd90562c76a5595e9645847b324067e9cd02236c882772ab6"
+  },
+  "unchanged_dist_count": 584,
+  "main_or_deployment_changed": false,
+  "draft_only": true
+}

@@ -1,0 +1,19 @@
+--- campaign-v360.cjs
++++ campaign-v361.cjs
+@@ -147,9 +147,13 @@
+     await require('./mirror-v359-flow.cjs')(p,e,console.log,null);
+     await p.locator('#solved a[href="starlight.html"]').tap();await p.waitForURL('**/starlight.html');
+     await require('./roof-greenhouse-v360-flow.cjs')(p,e,console.log,null);
+-    await p.locator('#glass-stair summary').tap();
+-    await e('glass-to-gallery').tap();await p.waitForURL('**/canal.html?arrive=glasshouse');
+-    await p.waitForFunction(()=>document.documentElement.dataset.canalRoom==='gallery');
++    A.ok(await e('glass-ice-entry').isVisible());
++    if(process.env.ICE_FIXTURE_OUT){
++      const fixture=await p.evaluate(()=>Object.fromEntries(['ultra7','canal-city','balance-basin','starlight-garden','glasshouse'].map(k=>['rika-quest.aqua.'+k+'.v1',localStorage.getItem('rika-quest.aqua.'+k+'.v1')])));
++      A.ok(Object.values(fixture).every(Boolean));writeFileSync(process.env.ICE_FIXTURE_OUT,JSON.stringify(fixture));
++    }
++    await e('glass-ice-entry').locator('a').tap();await p.waitForURL('**/icewing.html');
++    await require('./ice-stones-v361-flow.cjs')(p,e,console.log,null);
+     districtSaved=await p.evaluate(()=>localStorage.getItem('rika-quest.aqua.canal-city.v1'));
+    }
+ 

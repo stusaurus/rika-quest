@@ -1,0 +1,135 @@
+--- a/index.html
++++ b/index.html
+@@ -177,13 +177,14 @@
+  <button id="closeNotebook" data-close="notebook">閉じる</button></aside>
+  <section class="panel archiveLatch" id="archiveLatch" hidden aria-labelledby="archiveLatchTitle">
+  <div class="archiveHead"><div><small>第一の神殿 · 資料庫の入口</small><h2 id="archiveLatchTitle">浮きで開く扉</h2></div><button type="button" class="archiveBack" id="al-back">神殿へ戻る</button></div>
+- <div class="archiveStage"><svg id="al-panel" viewBox="0 0 760 400" role="img" aria-label="左の給水栓がガラスのコップにつながり、コップの浮きから右の資料庫の扉へ線が伸びている">
++ <div class="archiveStage"><svg id="al-panel" viewBox="0 0 760 400" role="img" aria-label="左の給水栓がガラスのコップにつながり、コップの浮きから右の資料庫の扉へ線が伸びている。扉が開くと古文書が見える。">
+  <defs><linearGradient id="al-blue" x2="0" y2="1"><stop stop-color="#7cbdd0" stop-opacity=".64"/><stop offset="1" stop-color="#2c718f" stop-opacity=".89"/></linearGradient><linearGradient id="al-screenShade" x2="0" y2="1"><stop stop-color="#0d3537" stop-opacity=".05"/><stop offset="1" stop-color="#0b1f25" stop-opacity=".76"/></linearGradient>
+- <radialGradient id="al-footShadow"><stop stop-color="#081717" stop-opacity=".56"/><stop offset="1" stop-color="#081717" stop-opacity="0"/></radialGradient><clipPath id="al-floatMask"><path d="M234 266V140q0-12 14-12h77q14 0 14 12v126Z"/></clipPath><clipPath id="al-delivery"><path d="M458 60h254v278H458z"/></clipPath></defs>
++ <radialGradient id="al-footShadow"><stop stop-color="#081717" stop-opacity=".56"/><stop offset="1" stop-color="#081717" stop-opacity="0"/></radialGradient><clipPath id="al-floatMask"><path d="M234 266V140q0-12 14-12h77q14 0 14 12v126Z"/></clipPath><clipPath id="al-delivery"><path d="M458 60h254v278H458z"/></clipPath><clipPath id="al-scrollShape"><path d="M-38-8q0-8 7-8l60 3q9 0 9 8l-3 11q-2 8-8 8l-59-2q-7 0-8-7Z"/></clipPath><radialGradient id="al-scrollLight"><stop stop-color="#f8c674" stop-opacity=".48"/><stop offset="1" stop-color="#c68a44" stop-opacity="0"/></radialGradient></defs>
+  <path d="M0 0h760v400H0z" fill="url(#al-screenShade)"/>
+  <g id="al-chamber">
+   <image x="444" y="48" width="274" height="303" href="assets/temple-archive-water-gate-arch-original-v1.webp" preserveAspectRatio="xMidYMid meet"/>
+   <path id="al-recess" d="M528 191q0-53 49-53t49 53v103h-98Z" fill="#111b1c" opacity=".82"/>
++  <g id="al-niche" visibility="hidden" pointer-events="none"><ellipse cx="577" cy="231" rx="55" ry="49" fill="url(#al-scrollLight)"/><path d="M534 249h86l-7 11h-72Z" fill="#70604a"/><path d="M535 248h84l-7 4h-70Z" fill="#c0a071" opacity=".72"/><ellipse cx="577" cy="246" rx="41" ry="8" fill="#1c180d" opacity=".73"/></g>
+   <g clip-path="url(#al-delivery)"><image id="al-gateFace" x="515" y="133" width="125" height="164" href="assets/cistern-gate-leaf-painted-v1.webp" preserveAspectRatio="none"/></g>
+   <ellipse cx="256" cy="313" rx="170" ry="16" fill="url(#al-footShadow)"/><image x="217" y="255" width="141" height="80" href="assets/temple-archive-pedestal-painted-v1.webp" preserveAspectRatio="none"/>
+   <image id="al-feedPipe" x="110" y="246" width="191" height="60" href="assets/painted-feed-pipe-v1.webp" preserveAspectRatio="none"/>
+@@ -194,6 +195,11 @@
+   <path id="al-targetDash" d="M219 191h136" stroke="#f0d191" stroke-width="2" opacity=".85" stroke-dasharray="4 5"/><path d="M225 185v12m124-12v12" stroke="#f8dd98" stroke-width="3"/>
+   <g id="al-lift"><image x="260" y="240" width="57" height="24" href="assets/linked-vessel-brass-float-painted-v1.webp" preserveAspectRatio="xMidYMid meet"/></g>
+   <path id="al-wire" d="M287 243V109H577v25" stroke="#dbbd80" stroke-width="4" fill="none"/>
++  <g id="al-scroll" visibility="hidden" transform="translate(577 229)" pointer-events="none">
++   <path d="M-38-8q0-8 7-8l60 3q9 0 9 8l-3 11q-2 8-8 8l-59-2q-7 0-8-7Z" fill="#b98455" stroke="#3c291d" stroke-width="3.6"/>
++   <image id="al-scrollArt" x="-42" y="-16" width="86" height="34" href="assets/temple-river-parchment-original-v1.webp" preserveAspectRatio="none" clip-path="url(#al-scrollShape)" visibility="hidden"/>
++   <path d="M-33-10q-9 6-1 16m63-17q8 5 2 17M-24 7l46 2" fill="none" stroke="#724b2f" stroke-linecap="round" stroke-width="1.8" opacity=".78"/><path d="M2-14-1 12h6l3-25" fill="#874637" stroke="#e1a272" stroke-width=".8"/>
++  </g>
+   <image x="226" y="112" width="124" height="156" href="assets/temple-blown-glass-front-painted-v1.webp" preserveAspectRatio="none"/>
+   <circle id="al-hole" cx="288" cy="121" r="6" fill="#0e2526" stroke="#ead09a" stroke-width="2" visibility="hidden"/>
+   <g id="al-outflow" visibility="hidden" fill="none" stroke="#e3f7e4" stroke-linecap="round" opacity=".78"><path d="M288 114q-10-8 1-19t1-10" stroke-width="3"/><path d="m286 87 3-7 6 4" stroke-width="2"/></g>
+@@ -202,7 +208,8 @@
+  </svg>
+  <button class="al-target" type="button" id="al-inlet" aria-label="下の給水栓を回す" aria-describedby="al-status"></button>
+  <button class="al-target" type="button" id="al-pierce" aria-label="コップの上に小さな穴をあける" aria-describedby="al-status" hidden></button>
+- <button class="al-target" type="button" id="al-remove" aria-label="水を抜いて同じコップを外す" aria-describedby="al-status" hidden></button></div>
++ <button class="al-target" type="button" id="al-remove" aria-label="水を抜いて同じコップを外す" aria-describedby="al-status" hidden></button>
++ <button class="al-target" type="button" id="al-take" aria-label="扉の奥の古文書を取る" aria-describedby="al-status" hidden></button></div>
+  <div class="archiveStatus"><p id="al-status" role="status"></p><button type="button" id="al-carry" hidden>古文書を同じコップへ</button></div>
+ </section>
+  <section class="panel" id="bench" hidden>
+--- a/vent-latch-entry.css
++++ b/vent-latch-entry.css
+@@ -10,6 +10,11 @@
+ .al-target::after{content:"";width:24px;height:24px;border:2px solid #ffe4a9;border-radius:50%;opacity:.66;box-shadow:0 0 0 2px #1e342b88;pointer-events:none}
+ #al-inlet{left:11.45%;top:69.25%}#al-inlet::after{opacity:0}#al-inlet:focus-visible::after,#al-inlet:active::after{opacity:1}
+ #al-pierce{left:37.9%;top:30.25%}#al-remove{left:37.9%;top:59.5%}
++#al-remove::after{opacity:0}#al-remove:active::after,#al-remove:focus-visible::after{opacity:.8}
++#al-take{left:75.92105%;top:57.25%;width:max(44px,11.5%)}
++#al-take::after{width:32px;height:20px;border-radius:46%;opacity:0;box-shadow:0 0 9px #ffcf8170}
++#al-take:focus-visible::after,#al-take:active::after,#al-take:hover::after{opacity:.82}
++#al-scrollArt,#al-niche,#al-scroll{pointer-events:none}
+ #al-feedPipe,#al-feedWheel{filter:drop-shadow(0 2px 2px #071d1ab0)}
+ .archiveLatch [aria-disabled="true"]::after{opacity:.25}
+ .archiveLatch button:focus-visible{outline:2px solid #fff2b4;outline-offset:2px}
+--- a/vent-latch-entry.js
++++ b/vent-latch-entry.js
+@@ -3,11 +3,16 @@
+  const L=window.AquaVentLatch,F=window.AquaVentMotion;
+  function mount({read,apply,back}){
+   const panel=document.getElementById('archiveLatch');
+-  const el=id=>document.getElementById('al-'+id), reduce=matchMedia('(prefers-reduced-motion:reduce)');
++  const el=id=>document.getElementById('al-'+id), reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+   let frame=0,generation=0,height=0,busy=false;
++  const pose=(visible,x=577,y=229,scale=1)=>{
++   const v=visible?'visible':'hidden';
++   el('scroll').setAttribute('visibility',v);el('scrollArt').setAttribute('visibility',v);
++   el('scroll').setAttribute('transform','translate('+x+' '+y+') scale('+scale+')');
++  };
+   const stop=()=>{
+    generation++;cancelAnimationFrame(frame);frame=0;busy=false;
+-   panel.dataset.filling='false';
++   panel.dataset.filling='false';panel.dataset.retrieving='false';
+   };
+   function draw(h,gate,flow,air,t=0){
+    height=h;const rise=h*.9,a=Math.min(1,t*5),b=Math.max(0,(t-.73)/.27),turn=47*(1-(1-a)**3)*(1-b*b);
+@@ -26,11 +31,12 @@
+    el('inlet').hidden=s.latched;
+    el('inlet').setAttribute('aria-disabled',String(busy));
+    el('pierce').hidden=busy||!s.attempted||s.fit!=='plain';
+-   el('remove').hidden=el('carry').hidden=!s.latched;
++   el('remove').hidden=el('carry').hidden=el('take').hidden=busy||!s.latched;
+    el('hole').setAttribute('visibility',s.fit==='open'?'visible':'hidden');
+    if(busy)return;
+    draw(s.latched?L.HEAD:s.attempted&&s.fit==='plain'?L.inlet('plain'):0,s.latched?1:0,0,false);
+-   el('status').textContent=s.latched?'扉が開いた。水を抜いて、同じコップに古文書を入れよう。':
++   el('niche').setAttribute('visibility',s.latched?'visible':'hidden');pose(s.latched);
++   el('status').textContent=s.latched?'扉の奥に古文書が見えた。取って、このコップに入れよう。':
+     s.fit==='open'?'小さな穴が開いた。もう一度、下の給水栓を回してみよう。':
+     s.attempted?'水を送っても浮きが目印に届かない。コップの上を調べてみよう。':
+     '古文書は扉の向こう。下の給水栓を回して、コップの浮きで扉を動かせるかな。';
+@@ -42,9 +48,9 @@
+     if(turn!==generation||panel.hidden)return;
+     const key=document.activeElement===el('inlet');
+     stop();apply('inlet');show();
+-    if(key) (read().latched?el('remove'):el('pierce')).focus({preventScroll:true});
++    if(key) (read().latched?el('take'):el('pierce')).focus({preventScroll:true});
+    };
+-   if(reduce.matches){finish();return;}
++   if(reduce()){finish();return;}
+    busy=true;panel.dataset.filling='true';show();
+    el('status').textContent='水が下から入る。コップの中の浮きを見よう。';
+    frame=requestAnimationFrame(function tick(now){
+@@ -56,10 +62,28 @@
+   }
+   el('inlet').onclick=inlet;
+   el('pierce').onclick=()=>{if(panel.hidden||busy||el('pierce').hidden)return;apply('pierce');show();el('inlet').focus({preventScroll:true});};
+-  const leave=()=>{if(!panel.hidden&&!busy&&read()?.latched){stop();apply('remove');}};
+-  el('remove').onclick=el('carry').onclick=leave;
++  function leave(){
++   if(panel.hidden||busy||!read()?.latched)return;
++   stop();
++   if(reduce()){apply('remove');return;}
++   busy=true;panel.dataset.retrieving='true';
++   for(const id of ['take','remove','carry'])el(id).hidden=true;
++   el('back').focus({preventScroll:true});
++   el('status').textContent='水を抜いて、さっきのコップに古文書を入れる。';
++   const started=performance.now(),turn=++generation;
++   frame=requestAnimationFrame(function tick(now){
++    if(turn!==generation||panel.hidden)return;
++    const t=Math.min(1,Math.max(0,(now-started)/740));
++    const drain=Math.min(1,t/.32),u=Math.min(1,Math.max(0,(t-.33)/.5)),ease=u*u*(3-2*u);
++    draw((1-drain)*L.HEAD,1,0,false);
++    pose(true,577-289*ease,229-16*ease-54*Math.sin(Math.PI*ease),1-.13*ease);
++    if(t<1){frame=requestAnimationFrame(tick);return;}
++    stop();apply('remove');
++   });
++  }
++  el('take').onclick=el('remove').onclick=el('carry').onclick=leave;
+   el('back').onclick=()=>{stop();back();};
+-  return Object.freeze({show,stop,focus:()=> (read()?.latched?el('remove'):el('inlet')).focus({preventScroll:true})});
++  return Object.freeze({show,stop,focus:()=> (read()?.latched?el('take'):el('inlet')).focus({preventScroll:true})});
+  }
+  return Object.freeze({mount});
+ })();

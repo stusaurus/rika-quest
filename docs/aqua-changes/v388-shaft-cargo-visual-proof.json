@@ -1,0 +1,42 @@
+{
+  "chromium": {
+    "stone": {
+      "changedTargetPixels": 917,
+      "outsidePixels": 0,
+      "before": "3653a9711f2e0f9d91d17edeb833fe99faa98f6bc7cd480052c6ab5d063edba5",
+      "after": "25beaf87f2605f178734acce63533f797ecc91c34f3eb1f7d0f36d10ec07e628"
+    },
+    "empty": {
+      "changedTargetPixels": 1156,
+      "outsidePixels": 0,
+      "before": "1ebb6b211eae58679d6eaab7492585b31adbe6fd6219ad88bc24bca0bdbaaa3d",
+      "after": "5c8f9756997a6066881756ca8a5bcae96fa0a0f24467b10de3dfed1bffd7bffa"
+    },
+    "loaded": {
+      "changedTargetPixels": 1012,
+      "outsidePixels": 0,
+      "before": "24f3998594b53a1e148d6d1b61c6b47e40ec1d9b54078c07eb303d640b2f6c68",
+      "after": "590874e726fcadf647d5897476e430b71e52214573ff4c591f34d4ccc07cc2c4"
+    }
+  },
+  "webkit": {
+    "stone": {
+      "changedTargetPixels": 812,
+      "outsidePixels": 0,
+      "before": "d7c1725757abf58ea39e9ab273002e3a73b6bc12dd3f3b2e59a83fdc23d47cca",
+      "after": "e190d8ff08828491de7c5fec0dd8921952d59f427e52a2f0184cde31d080c097"
+    },
+    "empty": {
+      "changedTargetPixels": 1013,
+      "outsidePixels": 0,
+      "before": "22d25ee549c8b30c71ee11d881daa699276dd2fcb8dd15d1c6f84e4e63644b7e",
+      "after": "1080329cce57ffa1fa9a93e435af62f8fca5e15d7f72e4ffaf1413a608c91b74"
+    },
+    "loaded": {
+      "changedTargetPixels": 924,
+      "outsidePixels": 0,
+      "before": "fc33934c28af2edca4cea7406c5170ace4faed167b65c89cc5dddf1080764018",
+      "after": "99b8d3fd0ab089c9fde374cdb6d7f58b4db91bca95f695943daa8137218b4cb8"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+diff --git a/dist/linked-vessels.html b/dist/linked-vessels.html
+index d4a0d0f..925f77b 100644
+--- a/dist/linked-vessels.html
++++ b/dist/linked-vessels.html
+@@ -19,7 +19,16 @@
+ .lv-passage{background:transparent;border-color:transparent;box-shadow:none}.lv-passage>span{position:absolute;right:-7px;top:0;pointer-events:none;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#473c2ce8;border:1px solid #ebcc89;color:#fff1cd;font-size:12px}.lv-passage:focus-visible{outline:2px solid #ffe9b9;outline-offset:2px}</style>
+ <image id="lv-painted-damp-gallery" href="assets/linked-gallery-damp-vault-original-v1.webp" x="0" y="0" width="720" height="426" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/>
+ <image id="lv-painted-forged-branches" href="assets/linked-vessels-forged-branches-painted-v1.webp" x="145" y="290" width="368" height="75" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
+-<path id="lv-waterpipe" d="" stroke="#77d6be" stroke-width="6" fill="none" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>
++<g id="lv-view-tube350" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" pointer-events="none">
++ <defs><path id="lv-waterpipe" d=""/>
++ <linearGradient id="lv-filled-channel350" x1="0" y1="305" x2="0" y2="355" gradientUnits="userSpaceOnUse"><stop stop-color="#9be2cd"/><stop offset=".65" stop-color="#477c77"/><stop offset=".83" stop-color="#4d9b98"/><stop offset="1" stop-color="#a0d9c0"/></linearGradient>
++ <pattern id="lv-painted-channel350" width="82" height="12" patternUnits="userSpaceOnUse" viewBox="0 0 1200 96" preserveAspectRatio="none"><image id="lv-painted-water350" href="assets/gh-common-water-reflection-painted-v1.webp" width="1200" height="96" preserveAspectRatio="none"/></pattern></defs>
++ <use href="#lv-waterpipe" stroke="#201b15" stroke-width="12" opacity=".76"/>
++ <use href="#lv-waterpipe" stroke="#978367" stroke-width="9.2" opacity=".9"/>
++ <use href="#lv-waterpipe" stroke="url(#lv-filled-channel350)" stroke-width="6.6"/>
++ <use href="#lv-waterpipe" stroke="url(#lv-painted-channel350)" stroke-width="5.2" opacity=".52"/>
++ <use href="#lv-waterpipe" transform="translate(-.75 -1.35)" stroke="#c4e8ce" stroke-width="1.55" opacity=".66"/>
++</g>
+ <image id="lv-painted-stone-arch" href="assets/linked-vessels-stone-arch-painted-v1.webp" x="558" y="105" width="136" height="252" preserveAspectRatio="none" aria-hidden="true" pointer-events="none"/>
+ <g clip-path="url(#lv-door-clip)">
+  <path d="M580 145h90v211h-90Z" fill="#142427"/><path d="M608 353l13-95h16l15 95Z" fill="#586d62"/>

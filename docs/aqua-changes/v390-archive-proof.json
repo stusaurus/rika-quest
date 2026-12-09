@@ -1,0 +1,16 @@
+{
+  "baselineSha": "883e39dff82274fbebc21ca2d4c95011ba2fd1a5c2ad26de286c1178995f8b1d",
+  "candidateSha": "6269d76c4a61071a2baa364857aefff43cc95105ac7c66173d26ac678c26d28a",
+  "bytes": 12226386,
+  "files": 642,
+  "byteIdentical": 639,
+  "changed": {
+    "reservoir.html": "822d791a1f2c0ebb7f088d5cf6408bda86700ee33e793312fe0948bfe40de7e7"
+  },
+  "added": {
+    "assets/reservoir-lower-vent-recess-and-bolts-original-v390.webp": "2b8413b635a14bedad989872f8a4dd2775915c8fbb1b7ce7451b56aa84e8ba6c",
+    "assets/reservoir-lower-vent-slotted-stopper-original-v390.webp": "381b2a84aeee8cbe027ab25f450e7b9c0c65f501f0803ee8e625ca2bf96c7b24"
+  },
+  "allZipIntegrityChecked": true,
+  "stateAndNavigationUnchanged": true
+}

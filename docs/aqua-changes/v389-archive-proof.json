@@ -1,0 +1,16 @@
+{
+  "baselineSha": "2a02cdc8d0fb69ca745f8351a7d3be2f9229c6fc8ac05cf044acbdfd623f2ffe",
+  "candidateSha": "883e39dff82274fbebc21ca2d4c95011ba2fd1a5c2ad26de286c1178995f8b1d",
+  "bytes": 12211698,
+  "files": 640,
+  "byteIdentical": 637,
+  "changed": {
+    "canal.js": "98899719ad25fc540fe2542c825eaaf9d4972b0875144e4a7a5533aa8943efde"
+  },
+  "added": {
+    "assets/canal-clock-start-seated-casting-original-v389.webp": "4b7b525d0a141be19b6689b50e342eef3dd465d63bad59ed2487ae27ad59fea3",
+    "assets/canal-clock-start-walnut-lever-original-v389.webp": "e286f4e7abd2d8765a25f545b0001082d025063db25712c712a7a796f1a6140b"
+  },
+  "allZipIntegrityChecked": true,
+  "stateAndNavigationUnchanged": true
+}
