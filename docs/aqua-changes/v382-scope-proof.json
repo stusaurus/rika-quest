@@ -1,0 +1,14 @@
+{
+  "files": 627,
+  "bytes": 12001151,
+  "sha256": "5fd6bd7741bf79031b387510c1bb0f3ec43488878b0f6e679682fa2d133ee91c",
+  "unchanged": 624,
+  "changes": [
+    "starlight.html"
+  ],
+  "new": {
+    "assets/rooftop-signal-amber-glass-original-v382.webp": "bfbc7e2ee63913086331c963d36c4a963584bd61210463db4aed98c6419674ac",
+    "assets/rooftop-signal-cast-verdigris-original-v382.webp": "3e2dc30471961edde1ad77e2a7801e20359a4354e5880be482aa5430845fa2a2"
+  },
+  "rulesAndSaveByteExact": true
+}
