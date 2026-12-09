@@ -1,0 +1,16 @@
+{
+  "baselineSha": "e648482f1076c8a5a1275ea02eb73ed70b0069d76d9da506825e5b22d1236593",
+  "candidateSha": "b5506d77d63858b3055e0ee9e01b5b788223b6cf262bdff732e1512694bdb562",
+  "bytes": 12123557,
+  "files": 635,
+  "byteIdentical": 632,
+  "changed": {
+    "basin.html": "332169ddee31c273b19be7d85283e46d006aabb608b3d13acf1be68cc45bfb07"
+  },
+  "added": {
+    "assets/mirror-tower-bolted-casting-original-v387.webp": "002aea9d7c22effe399b6b218a91fb8ea8ec725b22514314a282f73f677ba764",
+    "assets/mirror-tower-cast-bronze-wheel-original-v387.webp": "0b513288a4f705ae535a9af2532f8828ae6b2e57ce9b05b7abece03da27694fe"
+  },
+  "allZipIntegrityChecked": true,
+  "stateAndNavigationUnchanged": true
+}
