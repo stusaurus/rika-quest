@@ -1,0 +1,2 @@
+# v385: cedar and brass water floats
+The two matching flotation pieces use a new original cedar core, rolled brass binding and physical eye mount. The pale datum beads sit inside the mount; their exact x/y centers are unchanged. Only two image references and the decorative bead radius/stroke change. Actual stage logic, travel, tap targets, water height, refill/reset and storage are kept; the old asset remains. Draft only.
