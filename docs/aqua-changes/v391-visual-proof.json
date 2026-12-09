@@ -1,0 +1,110 @@
+[
+  {
+    "engine": "chromium",
+    "views": "390 px actual browser screenshots; overlays and mascot hidden for pixel comparison only",
+    "compared": [
+      {
+        "state": "waiting",
+        "size": [
+          370,
+          181
+        ],
+        "box": [
+          211,
+          36,
+          235,
+          54
+        ],
+        "targetChangedPixels": 299,
+        "nonTargetChangedPixels": 0,
+        "nonTargetMax8BitDifference": 0
+      },
+      {
+        "state": "ready",
+        "size": [
+          370,
+          181
+        ],
+        "box": [
+          211,
+          39,
+          236,
+          54
+        ],
+        "targetChangedPixels": 299,
+        "nonTargetChangedPixels": 0,
+        "nonTargetMax8BitDifference": 0
+      },
+      {
+        "state": "caught",
+        "size": [
+          370,
+          181
+        ],
+        "box": [
+          102,
+          39,
+          232,
+          153
+        ],
+        "targetChangedPixels": 276,
+        "nonTargetChangedPixels": 188,
+        "nonTargetMax8BitDifference": 6
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "views": "390 px actual browser screenshots; overlays and mascot hidden for pixel comparison only",
+    "compared": [
+      {
+        "state": "waiting",
+        "size": [
+          370,
+          181
+        ],
+        "box": [
+          212,
+          37,
+          235,
+          54
+        ],
+        "targetChangedPixels": 264,
+        "nonTargetChangedPixels": 0,
+        "nonTargetMax8BitDifference": 0
+      },
+      {
+        "state": "ready",
+        "size": [
+          370,
+          181
+        ],
+        "box": [
+          212,
+          40,
+          236,
+          54
+        ],
+        "targetChangedPixels": 264,
+        "nonTargetChangedPixels": 0,
+        "nonTargetMax8BitDifference": 0
+      },
+      {
+        "state": "caught",
+        "size": [
+          370,
+          181
+        ],
+        "box": [
+          212,
+          40,
+          231,
+          58
+        ],
+        "targetChangedPixels": 243,
+        "nonTargetChangedPixels": 0,
+        "nonTargetMax8BitDifference": 0
+      }
+    ]
+  }
+]

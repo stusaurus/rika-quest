@@ -1,0 +1,16 @@
+{
+  "baselineSha": "6269d76c4a61071a2baa364857aefff43cc95105ac7c66173d26ac678c26d28a",
+  "candidateSha": "19eeb8bee7470b94079e4343590a2122c9ef7459ed76aa400e821099b3003c1b",
+  "bytes": 12236148,
+  "files": 644,
+  "byteIdentical": 641,
+  "changed": {
+    "canal.js": "e202df58a07e130fb4ff5941346d22147a45eb3b75cee6972d589405364a149c"
+  },
+  "added": {
+    "assets/canal-lift-bracket-forged-original-v391.webp": "55d228ce25716c4a73d3c256d5a3b823213d8cd07ed35d1945d9e3cd3792d8ad",
+    "assets/canal-lift-pawl-forged-original-v391.webp": "9bc96bbe7b8983b71f56d587963b1afa63571d00acdbad0e80761ab705b3de98"
+  },
+  "allZipIntegrityChecked": true,
+  "stateAndNavigationUnchanged": true
+}

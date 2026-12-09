@@ -1,0 +1,44 @@
+--- a/canal.js
++++ b/canal.js
+@@ -51,13 +51,19 @@
+ };
+ const observations={unfilled:'管に空気が残っていると、水は岩をこえなかった。','intake-high':'水を取る先が水面に出ていた。','outlet-high':'出口が水そうの水面と同じか高いと、水が流れなかった。',unsealed:'継ぎ目から空気が入り、水のつながりが切れた。',garden:'低い出口から水が庭へ向かった。',catch:'途中の出口では、庭でなく手前の受け皿に水が落ちた。','air-entered':'水面が下がると浅い入口に空気が入った。',restored:'入口を水の中に保ち、低い出口から庭に水を届けた。','jug-use':'水がめで運んだ水が、広場の水盤に入った。','channel-use':'庭の水路から、残っていた水が広場に届いた。','fountain-ready':'水が浮きを持ち上げ、広場と石段がつながった。','gallery-west':'分かれ道を西に向けると、西の受け槽だけに水が落ちた。','gallery-east':'分かれ道を東に向けると、今度は東の受け槽が満ちた。','gallery-return':'受け槽から上の水そうへ、水を手でくみ戻した。','gallery-clear':'必要な水の量がそろい、水路街の回廊の窓に灯りがともった。'};
+ const artRoot=$('canal-art'),actor=$('canal-actor');
++let liftLatchTrailing=null;
++$('canal-window').addEventListener('pointerdown',ev=>{if(ev.isTrusted)liftLatchTrailing=null;},true);
+ $('canal-window').addEventListener('click',ev=>{
+  const now=performance.now();
+  const grip=ev.target.closest('[data-grip]')?.dataset.grip;
+  const trailingCliffClick=ev.detail!==0&&cliffTrailingClick?.grip===grip&&now<(cliffTrailingClick?.until??0);
+  const trailingGalleryClick=now<galleryClickQuietUntil&&ev.detail!==0&&ev.target.closest('[data-canal-action="gallery-switch"]');
+- if(!ev.isTrusted||(!trailingCliffClick&&!trailingGalleryClick))return;
++ const exit=ev.target.closest('[data-canal-action]')?.dataset.canalAction;
++ const trailingLiftExit=Boolean(liftLatchTrailing&&ev.detail>0&&now<liftLatchTrailing.until&&
++  (exit==='clock-court'||exit==='terrace')&&Math.hypot(ev.clientX-liftLatchTrailing.x,ev.clientY-liftLatchTrailing.y)<=16);
++ if(!ev.isTrusted||(!trailingCliffClick&&!trailingGalleryClick&&!trailingLiftExit))return;
+  if(trailingCliffClick)cliffTrailingClick=null;
++ if(trailingLiftExit)liftLatchTrailing=null;
+  ev.preventDefault();ev.stopImmediatePropagation();
+ },true);
+ const look={terrace:'city',workbench:'workbench',waterworks:'submerged-ruins',garden:'shore-distant-hall',fountain:'city',gallery:'submerged-ruins',nursery:'shore-distant-hall','lift-yard':'workbench'};
+@@ -159,6 +165,12 @@
+   return `<ellipse cx="427" cy="324" rx="165" ry="14" fill="#172a2c" opacity=".57"/><ellipse cx="430" cy="326" rx="52" ry="7" fill="#192526" opacity=".52"/>
+   <path d="M489 76h163v216H489Z" fill="#152e38" fill-opacity=".48" stroke="#788f85" stroke-width="3"/>
+   <path d="M548 121h88" stroke="#edbf70" stroke-width="4" stroke-dasharray="11 7"/>
++  <g id="canal-lift-latch-paint391" data-latch-position="${q.latched?'caught':L.ready(q)?'ready':'waiting'}" aria-hidden="true" pointer-events="none">
++   <image href="assets/canal-lift-bracket-forged-original-v391.webp" x="490" y="86.521739" width="42" height="38.956522" preserveAspectRatio="none" data-lift-latch-part="bracket"/>
++   <g transform="rotate(${q.latched?47:L.ready(q)?0:-28} 511 106)" data-lift-latch-part="pawl-motion">
++    <image href="assets/canal-lift-pawl-forged-original-v391.webp" x="498.356322" y="93.356322" width="55" height="24.971264" preserveAspectRatio="none" data-lift-latch-part="pawl"/>
++   </g>
++  </g>
+   <image href="assets/canal-lift-balance-pedestal-painted-v1.webp" x="381" y="129" width="101" height="218" preserveAspectRatio="none" aria-hidden="true" pointer-events="none" data-lift-balance-part="pedestal"/>
+   <g transform="matrix(1 ${-d/173} 0 1 430 166)" data-lift-balance-beam>
+    <image href="assets/canal-lift-balance-beam-painted-v1.webp" x="-194" y="-23" width="388" height="46" preserveAspectRatio="none" aria-hidden="true" pointer-events="none" data-lift-balance-part="beam"/>
+@@ -722,6 +734,7 @@
+       if(!f||f.id!==ev.pointerId||Math.hypot(ev.clientX-f.x,ev.clientY-f.y)>8)return;
+       if(galleryButton&&el.isConnected&&!el.disabled){
+        // Complete this touch once, even when a browser does not emit its later click.
++       if(el===hit&&k==='lift-latch'&&ev.isTrusted)liftLatchTrailing={x:ev.clientX,y:ev.clientY,until:performance.now()+520};
+        galleryTouchClick={action:k,until:performance.now()+520};touchRecovery=false;select();return;
+       }
+       touchFallback=setTimeout(()=>{

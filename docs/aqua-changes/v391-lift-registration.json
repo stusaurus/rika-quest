@@ -1,0 +1,38 @@
+{
+  "bracket": {
+    "pixels": [
+      138,
+      128
+    ],
+    "pivot_px": [
+      69,
+      64
+    ],
+    "opaque_bounds": [
+      7,
+      10,
+      133,
+      120
+    ],
+    "bytes": 5596,
+    "sha256": "55d228ce25716c4a73d3c256d5a3b823213d8cd07ed35d1945d9e3cd3792d8ad"
+  },
+  "pawl": {
+    "pixels": [
+      174,
+      79
+    ],
+    "pivot_px": [
+      40,
+      40
+    ],
+    "opaque_bounds": [
+      9,
+      16,
+      159,
+      67
+    ],
+    "bytes": 3486,
+    "sha256": "9bc96bbe7b8983b71f56d587963b1afa63571d00acdbad0e80761ab705b3de98"
+  }
+}
