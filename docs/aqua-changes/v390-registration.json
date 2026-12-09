@@ -1,0 +1,44 @@
+[
+  {
+    "part": "collar",
+    "old": "reservoir-intake-lower-collar-painted-v1.webp",
+    "new": "reservoir-lower-vent-recess-and-bolts-original-v390.webp",
+    "canvas": [
+      165,
+      144
+    ],
+    "pivot": [
+      81,
+      72
+    ],
+    "alpha": [
+      3,
+      9,
+      157,
+      140
+    ],
+    "bytes": 10054,
+    "sha256": "2b8413b635a14bedad989872f8a4dd2775915c8fbb1b7ce7451b56aa84e8ba6c"
+  },
+  {
+    "part": "plug",
+    "old": "reservoir-intake-lower-slot-plug-painted-v1.webp",
+    "new": "reservoir-lower-vent-slotted-stopper-original-v390.webp",
+    "canvas": [
+      117,
+      96
+    ],
+    "pivot": [
+      57,
+      45
+    ],
+    "alpha": [
+      12,
+      9,
+      102,
+      85
+    ],
+    "bytes": 4210,
+    "sha256": "381b2a84aeee8cbe027ab25f450e7b9c0c65f501f0803ee8e625ca2bf96c7b24"
+  }
+]

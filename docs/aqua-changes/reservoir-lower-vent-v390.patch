@@ -1,0 +1,13 @@
+--- a/reservoir.html
++++ b/reservoir.html
+@@ -76,8 +76,8 @@
+ </g>
+ <g id="ventLow5" role="button" tabindex="0" aria-label="下の栓">
+  <g transform="translate(323 292.3)" pointer-events="none">
+-  <image id="lowerVentCollarPaint5" href="assets/reservoir-intake-lower-collar-painted-v1.webp" x="-27" y="-24" width="55" height="48" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/>
+-  <g class="pulledPlug5" id="lowerVentStopper5"><image id="lowerVentStopperPaint5" href="assets/reservoir-intake-lower-slot-plug-painted-v1.webp" x="-19" y="-15" width="39" height="32" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
++  <image id="lowerVentCollarPaint5" href="assets/reservoir-lower-vent-recess-and-bolts-original-v390.webp" x="-27" y="-24" width="55" height="48" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/>
++  <g class="pulledPlug5" id="lowerVentStopper5"><image id="lowerVentStopperPaint5" href="assets/reservoir-lower-vent-slotted-stopper-original-v390.webp" x="-19" y="-15" width="39" height="32" preserveAspectRatio="none" pointer-events="none" aria-hidden="true"/></g>
+  </g>
+  <ellipse class="ventAimRim365" cx="327" cy="290" rx="34" ry="31" fill="none" pointer-events="none" aria-hidden="true"/>
+  <circle id="ventLowHit365" cx="323" cy="292.3" r="67" class="largeTap ventHit365" fill="transparent" pointer-events="all" aria-hidden="true"/>
