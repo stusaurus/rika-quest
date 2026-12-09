@@ -1,0 +1,7 @@
+# Aqua Quest v392 — the walk's two pictures in one floor mosaic
+
+The skywalk used to show a pale, faint oval against a very detailed floor. It is now a low inlaid bronze bezel with hand-cut enamel stones, tile grout, wear and small fasteners. The present scene has a connected teal/amber river and four lit markers. The remembered scene has stretches separated and markers dark. Map and housing are original registered Blender renders; both images share the same floor center and logical target.
+
+At the actual mobile view the previous near-center prompt overlapped the plaza label. The new 「見比べる」 pill sits beside the inset and is itself touchable; hitting the inset still works at its existing logical target. Tyranon stands beside the marker after tapping so the plate stays visible. Existing screen-reader button name and pressed state, action-row and keyboard inputs are unchanged. Neither view changes water, doors, routes, save format or observations; inspecting a landmark while looking at the remembered scene still does not record a present-day observation. Without any restored landmark there is no comparison device. Reload and leave/return still start in the present.
+
+Exact QA keeps all other scene assets, actors, water and route models, and save keys unchanged. Comparison captures from both Chromium and WPE WebKit, 320/390/1440 actual touch plus local-file 834 touch, and same-origin old save replay. Child first-use and a physical iPad remain unverified.

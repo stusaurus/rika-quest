@@ -1,0 +1,11 @@
+--- a/canal.css
++++ b/canal.css
+@@ -91,7 +91,7 @@
+ [data-canal-room="skywalk"] :is(.canal-hit,#canal-actions button){touch-action:manipulation}
+ [data-canal-room="skywalk"] #canal-actions button[data-tool]{background:#203f47;border-color:#9cb6ae}
+ [data-canal-room="skywalk"] .canal-hit[data-canal-action="sky-clock"] span{top:-5px}
+-[data-canal-room="skywalk"] .canal-hit[data-canal-action="sky-compare"] span{top:53%;background:#382f32;border-color:#e2bf82;color:#fff1cc}
++[data-canal-room="skywalk"] .canal-hit[data-canal-action="sky-compare"] span{top:60%;left:calc(50% + clamp(59px,16vw,128px));transform:translate(-50%,-50%);pointer-events:auto;background:#382f32;border-color:#e2bf82;color:#fff1cc}
+ [data-canal-room="skywalk"] [data-canal-action="sky-compare"][aria-pressed="true"] :is(span){background:#e2bf82;color:#202934}
+ [data-canal-room="skywalk"] #canal-actions [data-canal-action="sky-compare"][aria-pressed="true"]{background:#443d34;border-color:#e7ca8b;color:#fff1cc}
+ .sky-reflection{animation:sky-water-glow 3.2s ease-in-out infinite alternate}

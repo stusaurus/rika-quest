@@ -1,0 +1,17 @@
+{
+  "baselineSha": "19eeb8bee7470b94079e4343590a2122c9ef7459ed76aa400e821099b3003c1b",
+  "candidateSha": "304b5342dd1da842dd7ab925c841c544a36e1c1794e97b96721829d1461bfec1",
+  "bytes": 12259188,
+  "files": 647,
+  "byteIdentical": 642,
+  "changed": {
+    "canal.js": "ddf125a2b7e74b24bf20001cf8bb5757732c7922e60a69a46c3b692dece9c779",
+    "canal.css": "3ef6acc70c5e3ae361ca84f6c3dd15cfd7ec5f40d5a5ab54a09c818928a27e3d"
+  },
+  "added": {
+    "assets/canal-sky-mosaic-socket-original-v392.webp": "3f1bc29c9be9bf788d3ecae911968e100e2317d5a14adc67dfb6d09e1353e497",
+    "assets/canal-sky-mosaic-live-original-v392.webp": "4a645e0116947976108577fc869b6c2f34b3e009b33b82c3aafa07b05f455097",
+    "assets/canal-sky-mosaic-memory-original-v392.webp": "ee03b889a74f726ef36ff1b38496100cb8730c07585386159d091769f622297a"
+  },
+  "allZipIntegrityChecked": true
+}

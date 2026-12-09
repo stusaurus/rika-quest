@@ -1,0 +1,56 @@
+{
+  "socket": {
+    "image_size": [
+      296,
+      124
+    ],
+    "pivot_px": [
+      148,
+      62
+    ],
+    "opaque_bounds": [
+      3,
+      8,
+      293,
+      118
+    ],
+    "bytes": 8254,
+    "sha256": "3f1bc29c9be9bf788d3ecae911968e100e2317d5a14adc67dfb6d09e1353e497"
+  },
+  "live": {
+    "image_size": [
+      296,
+      124
+    ],
+    "pivot_px": [
+      148,
+      62
+    ],
+    "opaque_bounds": [
+      26,
+      22,
+      270,
+      98
+    ],
+    "bytes": 7562,
+    "sha256": "4a645e0116947976108577fc869b6c2f34b3e009b33b82c3aafa07b05f455097"
+  },
+  "memory": {
+    "image_size": [
+      296,
+      124
+    ],
+    "pivot_px": [
+      148,
+      62
+    ],
+    "opaque_bounds": [
+      26,
+      22,
+      270,
+      98
+    ],
+    "bytes": 6648,
+    "sha256": "ee03b889a74f726ef36ff1b38496100cb8730c07585386159d091769f622297a"
+  }
+}

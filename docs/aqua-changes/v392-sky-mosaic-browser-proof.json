@@ -1,0 +1,162 @@
+[
+  [
+    {
+      "engine": "chromium",
+      "width": 320,
+      "offline": false,
+      "paintedTap": [
+        160.68809509277344,
+        440.8754577636719
+      ],
+      "target": [
+        44,
+        44
+      ],
+      "amendedArtVisible": true,
+      "comparesPreviousAndCurrent": true,
+      "noWorldChangesDuringPreview": true,
+      "recordsOnlyRealObservation": true,
+      "actorAndLabelClear": true,
+      "reloadAndReturn": true
+    },
+    {
+      "engine": "chromium",
+      "width": 390,
+      "offline": false,
+      "paintedTap": [
+        195.85089111328125,
+        416.06787109375
+      ],
+      "target": [
+        44,
+        44
+      ],
+      "amendedArtVisible": true,
+      "comparesPreviousAndCurrent": true,
+      "noWorldChangesDuringPreview": true,
+      "recordsOnlyRealObservation": true,
+      "actorAndLabelClear": true,
+      "reloadAndReturn": true
+    },
+    {
+      "engine": "chromium",
+      "width": 1440,
+      "offline": false,
+      "paintedTap": [
+        722.1997680664062,
+        624.9525756835938
+      ],
+      "target": [
+        94.796875,
+        87.765625
+      ],
+      "amendedArtVisible": true,
+      "comparesPreviousAndCurrent": true,
+      "noWorldChangesDuringPreview": true,
+      "recordsOnlyRealObservation": true,
+      "actorAndLabelClear": true,
+      "reloadAndReturn": true
+    }
+  ],
+  [
+    {
+      "engine": "webkit",
+      "width": 320,
+      "offline": false,
+      "paintedTap": [
+        160.69302368164062,
+        369.3453369140625
+      ],
+      "target": [
+        44,
+        44
+      ],
+      "amendedArtVisible": true,
+      "comparesPreviousAndCurrent": true,
+      "noWorldChangesDuringPreview": true,
+      "recordsOnlyRealObservation": true,
+      "actorAndLabelClear": true,
+      "reloadAndReturn": true
+    },
+    {
+      "engine": "webkit",
+      "width": 390,
+      "offline": false,
+      "paintedTap": [
+        195.85581970214844,
+        399.3809509277344
+      ],
+      "target": [
+        44,
+        44
+      ],
+      "amendedArtVisible": true,
+      "comparesPreviousAndCurrent": true,
+      "noWorldChangesDuringPreview": true,
+      "recordsOnlyRealObservation": true,
+      "actorAndLabelClear": true,
+      "reloadAndReturn": true
+    },
+    {
+      "engine": "webkit",
+      "width": 1440,
+      "offline": false,
+      "paintedTap": [
+        722.2046508789062,
+        647.246337890625
+      ],
+      "target": [
+        94.796875,
+        87.765625
+      ],
+      "amendedArtVisible": true,
+      "comparesPreviousAndCurrent": true,
+      "noWorldChangesDuringPreview": true,
+      "recordsOnlyRealObservation": true,
+      "actorAndLabelClear": true,
+      "reloadAndReturn": true
+    }
+  ],
+  [
+    {
+      "engine": "chromium",
+      "width": 834,
+      "offline": true,
+      "paintedTap": [
+        418.88348388671875,
+        615.59619140625
+      ],
+      "target": [
+        81.1875,
+        75.140625
+      ],
+      "amendedArtVisible": true,
+      "comparesPreviousAndCurrent": true,
+      "noWorldChangesDuringPreview": true,
+      "recordsOnlyRealObservation": true,
+      "actorAndLabelClear": true,
+      "reloadAndReturn": true
+    }
+  ],
+  [
+    {
+      "engine": "webkit",
+      "width": 834,
+      "offline": true,
+      "paintedTap": [
+        418.88836669921875,
+        613.8911743164062
+      ],
+      "target": [
+        81.1875,
+        75.140625
+      ],
+      "amendedArtVisible": true,
+      "comparesPreviousAndCurrent": true,
+      "noWorldChangesDuringPreview": true,
+      "recordsOnlyRealObservation": true,
+      "actorAndLabelClear": true,
+      "reloadAndReturn": true
+    }
+  ]
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "engine": "chromium",
+    "source": "Actual browser pixels at 390 CSS px. Matching fixed scene crop, app labels/mascot hidden for isolated art proof.",
+    "states": [
+      {
+        "state": "live",
+        "changed": 1241,
+        "outside": 0,
+        "bounds": [
+          154,
+          146,
+          218,
+          171
+        ]
+      },
+      {
+        "state": "previous",
+        "changed": 1241,
+        "outside": 0,
+        "bounds": [
+          154,
+          146,
+          218,
+          171
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "source": "Actual browser pixels at 390 CSS px. Matching fixed scene crop, app labels/mascot hidden for isolated art proof.",
+    "states": [
+      {
+        "state": "live",
+        "changed": 1144,
+        "outside": 0,
+        "bounds": [
+          155,
+          147,
+          217,
+          170
+        ]
+      },
+      {
+        "state": "previous",
+        "changed": 1144,
+        "outside": 0,
+        "bounds": [
+          155,
+          147,
+          217,
+          170
+        ]
+      }
+    ]
+  }
+]
