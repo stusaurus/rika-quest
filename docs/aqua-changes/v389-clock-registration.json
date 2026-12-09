@@ -1,0 +1,44 @@
+[
+  {
+    "part": "stand",
+    "original": "canal-clock-lever-stand-painted-v1.webp",
+    "asset": "canal-clock-start-seated-casting-original-v389.webp",
+    "dimension": [
+      350,
+      840
+    ],
+    "alphaBounds": [
+      11,
+      74,
+      339,
+      821
+    ],
+    "pivotPx": [
+      175.0,
+      170.0
+    ],
+    "bytes": 51314,
+    "sha256": "4b7b525d0a141be19b6689b50e342eef3dd465d63bad59ed2487ae27ad59fea3"
+  },
+  {
+    "part": "arm",
+    "original": "canal-clock-lever-arm-painted-v1.webp",
+    "asset": "canal-clock-start-walnut-lever-original-v389.webp",
+    "dimension": [
+      310,
+      140
+    ],
+    "alphaBounds": [
+      25,
+      37,
+      281,
+      103
+    ],
+    "pivotPx": [
+      50.06211,
+      70.0
+    ],
+    "bytes": 5558,
+    "sha256": "e286f4e7abd2d8765a25f545b0001082d025063db25712c712a7a796f1a6140b"
+  }
+]

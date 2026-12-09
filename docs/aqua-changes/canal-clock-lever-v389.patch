@@ -1,0 +1,13 @@
+--- a/canal.js
++++ b/canal.js
+@@ -140,8 +140,8 @@
+   </g>
+   ${[0,1,2].map(i=>`<circle cx="${463+i*21}" cy="156" r="6.1" fill="${q.beat>i?'#ffd889':'#203641'}" stroke="#c6ac81" stroke-width="2"/>`).join('')}
+   <g transform="translate(584 178)" id="clock-painted-start-control">
+-   <image href="assets/canal-clock-lever-stand-painted-v1.webp" x="-35" y="-12" width="70" height="168" aria-hidden="true" pointer-events="none"/>
+-   <g id="clock-lever-motion" transform="translate(0 22) rotate(${running?-25.7693:-53.3696}) scale(${running?0.8362:1.2626} 1)"><image href="assets/canal-clock-lever-arm-painted-v1.webp" x="-10" y="-14" width="62" height="28" aria-hidden="true" pointer-events="none"/></g>
++   <image href="assets/canal-clock-start-seated-casting-original-v389.webp" x="-35" y="-12" width="70" height="168" aria-hidden="true" pointer-events="none"/>
++   <g id="clock-lever-motion" transform="translate(0 22) rotate(${running?-25.7693:-53.3696}) scale(${running?0.8362:1.2626} 1)"><image href="assets/canal-clock-start-walnut-lever-original-v389.webp" x="-10" y="-14" width="62" height="28" aria-hidden="true" pointer-events="none"/></g>
+   </g>
+   <g id="clock-painted-gate" data-open="${q.gate}" aria-hidden="true" pointer-events="none">
+    <defs><clipPath id="clockGateExistingArch"><path d="M742 282V119Q744 79 773 53Q813 19 860 18V283Z"/></clipPath></defs>

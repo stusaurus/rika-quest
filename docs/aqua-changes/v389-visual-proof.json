@@ -1,0 +1,34 @@
+[
+  {
+    "engine": "chromium",
+    "vp": [
+      368,
+      179
+    ],
+    "changedArtworkOnly": true,
+    "changedPixels": 965,
+    "box": [
+      235,
+      63,
+      268,
+      143
+    ],
+    "screenshot": "clock rest / running / gate cleared at viewport 390"
+  },
+  {
+    "engine": "webkit",
+    "vp": [
+      368,
+      181
+    ],
+    "changedArtworkOnly": true,
+    "changedPixels": 876,
+    "box": [
+      235,
+      65,
+      267,
+      144
+    ],
+    "screenshot": "clock rest / running / gate cleared at viewport 390"
+  }
+]
